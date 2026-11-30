@@ -1,0 +1,12 @@
+﻿l_simp_chinese:
+ spa_seize_control_of_the_orders.title: "没收骑士团地产"
+ spa_seize_control_of_the_orders.desc: "[ShowRegionName('iberia_region')]的宗教骑士团在击退穆斯林威胁、重建我们对半岛的统治中发挥了至关重要的作用。然而，既然我们的#italic 收复失地运动#!已经完成，这些骑士团必须置于政府的直接控制之下，引导其未来的使命转向治国与行政，而非继续充当战士与骑士。"
+ spa_seize_control_of_the_orders.a: "没收他们所有地产！"
+ spa_seize_control_of_the_orders.a.entry: "将各骑士团团长之职纳入 $crown_estate$ 之下。"
+ establish_council_of_military_orders_tt: "解锁[ShowBureaucracyTypeName('spa_council_of_military_orders_bureaucracy')]"
+ established_council_of_military_orders_tt: "使用$spa_seize_control_of_the_orders.title$决议建立[ShowBureaucracyTypeName('spa_council_of_military_orders_bureaucracy')]。"
+ spa_council_of_crusade_decision.title: "设立$spa_council_of_crusade_bureaucracy$。"
+ spa_council_of_crusade_decision.desc: "捍卫信仰，即使在异国他乡，也须得到最高权威的祝福。获得[pope]的批准后，我们将成为[ShowReligionAdjective('catholic')]信仰的首要堡垒。"
+ spa_council_of_crusade_decision.a: "请求教宗的支持。"
+ establish_council_of_crusade_tt: "解锁[ShowBureaucracyTypeName('spa_council_of_crusade_bureaucracy')]"
+ established_council_of_crusade_tt: "使用$spa_council_of_crusade_decision.title$决议建立[ShowBureaucracyTypeName('spa_council_of_crusade_bureaucracy')]。"

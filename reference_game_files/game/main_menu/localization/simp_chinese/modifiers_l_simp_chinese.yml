@@ -9,6 +9,7 @@
  no_less_left_than_right: "$LEFT|Y$不少于$RIGHT|Y$"
  potential_modifier_desc: "如果我们有$REQUIREMENTS$；我们会获得：\n$MODIFIER|Y$：\n$EFFECTS$"
  potential_modifier_scale: "（按$FACTORS$调整）"
+ auto_modifier_current_scale: "由于 $FACTORS$ ，效果目前乘以 $VALUE|2Y$"
  crown_estate_satisfaction: "王室[estate_satisfaction|e]"
  nobles_estate_satisfaction: "[ShowEstateTypeName('nobles_estate')][estate_satisfaction|e]"
  clergy_estate_satisfaction: "[ShowEstateTypeName('clergy_estate')][estate_satisfaction|e]"

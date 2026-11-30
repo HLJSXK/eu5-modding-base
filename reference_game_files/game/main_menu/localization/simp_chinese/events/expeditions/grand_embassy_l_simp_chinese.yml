@@ -47,6 +47,7 @@
  grand_embassy.5.d: "[target_3.GetNameWithNoTooltip]可能更殷勤。"
  grand_embassy.5.e: "改为在[target_4.GetNameWithNoTooltip]碰运气。"
  grand_embassy.5.f: "还有[target_5.GetNameWithNoTooltip]可拜访。"
+ grand_embassy.discretion_down_4_tt: "一闪而过的辨认（#R -4#! 谨慎）"
  grand_embassy.discretion_down_5_tt: "可藏身之处更少（#R ‑5#!隐蔽）"
  grand_embassy.discretion_down_10_tt: "宫廷起疑（#R ‑10#!隐蔽）"
  grand_embassy.discretion_down_20_tt: "太多恩宠引来太多目光（#R ‑20#!隐蔽）"

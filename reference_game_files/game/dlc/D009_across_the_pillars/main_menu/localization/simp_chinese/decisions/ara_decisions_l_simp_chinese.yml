@@ -1,0 +1,10 @@
+﻿l_simp_chinese:
+ ara_unite_barcelona_dynasty.title: "统一王朝"
+ ara_unite_barcelona_dynasty.desc: "随着 [ShowCultureName('sicilian')] 晚祷事件为我们的王朝稳固了王位，我们在 [ShowRegionName('italy_region')] 的影响力也随之增长。尽管如此， [ShowAreaName('sicily_area')] 仍然保持着自身的主权，与我们的王朝政治保持距离。与其坐视这一良机流逝，不如联络我们在当地的亲族，建立更为牢固的王朝联盟，或许借此契机开启我们在 [ShowRegionNameWithNoTooltip('italy_region')] 的雄图霸业。"
+ ara_unite_barcelona_dynasty.a: "让我们设法统一这两顶王冠。"
+ ara_unite_barcelona_dynasty.b: "他们将成为我们的附庸。"
+ ara_effects_only_take_place_if_sic_accepts_tt: "只有当 [GetCountry('SIC').GetName] 接受时，效果才会生效"
+ ara_vassalize_bosnia.title: "要求 [GetCountry('BOS').GetNameWithNoTooltip] 臣服为附庸"
+ ara_vassalize_bosnia.desc: "[GetCountry('BOS').GetName]的伟大统治者长期以来一直艰难地维护着国家的主权，以对抗贪得无厌的邻国。由于无力独自自保，[GetCountry('BOS').GetGovernment.GetEstateName('nobles_estate')]中的几位已经找上了我们的统治者与宫廷，请求我们庇护他们免受任何侵略。相较于落入异教徒之手，他们更愿意成为我们的附庸——这正是我们可以善加利用的机会。"
+ ara_vassalize_bosnia.a: "是时候要求他们臣服了。"
+ ara_ask_bosnia_for_vassalization: "我们将要求 [GetCountry('BOS').GetName] 臣服"

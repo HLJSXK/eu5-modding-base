@@ -205,8 +205,12 @@
  rise_of_the_szlachta: "$nobles_estate_szlachta$的崛起"
  rise_of_the_szlachta_desc: "我们对$nobles_estate_szlachta$渴望权力的本性并不陌生。随着$nobles_estate_szlachta$的影响力增长，对特权的要求充斥着宫廷。他们的政治动作就如同伺机而动的丛林猛兽。毫无疑问，他们将抓住机会挑战我们的权威！"
  rise_of_the_szlachta_crown_triumphant: "王权凯旋"
+ rise_of_the_szlachta_crown_triumphant_desc: "授予#Y长达20年的$STATIC_MODIFIER_NAME_pol_supremacy_over_the_nobles_modifier$#!，其效果随我们的[crown_power|e]而增强。撤销$nobles_estate_szlachta$所拥有的至多三项[estate_privilege|e]，并大幅提升我们的[stability|e]。"
  rise_of_the_szlachta_nobles_ascendant: "贵族崛起"
+ rise_of_the_szlachta_nobles_ascendant_desc: "将我们的主要[government_reform|e]替换为[ShowGovernmentReformName('rule_of_the_sejm')]，若我们尚非[ShowGovernmentTypeName('monarchy')]政体，则使我们转变为该政体。此后$nobles_estate_szlachta$获得[ShowEstatePrivilegeName('golden_liberty')]，我们的王位将依[ShowHeirSelectionName('elective_succession')]传承。"
  rise_of_the_szlachta_burghers_empowered: "市民掌权"
+ rise_of_the_szlachta_burghers_empowered_desc: "使我们大幅转向 [ShowSocietyDirectionName('plutocracy')]，并在 [ShowAgeName('age_4_reformation')] 开始后转向 [ShowSocietyDirectionName('mercantilism')]。[ShowEstateTypeName('burghers_estate')] 将获得多达三种不同的 [estate_privilege|e]。自此以后，我们成为 [ShowGovernmentTypeName('republic')] 所需的 [societal_value|e]、[legitimacy|e] 以及 [ShowEstateTypeName('burghers_estate')] [estate_power|e] 将大大减少。"
+ variable_rise_of_szlachta_burghers_outcome_variable_tt: "[ShowEstateTypeName('burghers_estate')] 已夺取政权"
  #Actions
  pw_push_for_aristocracy: "推动[ShowSocietyDirectionNameWithNoTooltip('aristocracy')]"
  pw_push_for_aristocracy_desc: "我们的政策愈发倾向[SCOPE.sCountry('actor').GetGovernment.GetEstateName('nobles_estate')]的特权与传统等级制度。在这个体制中，剑与血统决定社会地位，旧贵族家族必须收紧权力的缰绳。但这种权力固化很可能会激怒其他强势的阶层，例如[SCOPE.sCountry('actor').GetGovernment.GetEstateName('burghers_estate')]……"

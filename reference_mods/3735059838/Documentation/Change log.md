@@ -6,10 +6,12 @@
   - Urban Rights for industry specialization now completely uncap their associated industry levels rather than giving inherent production bonuses/maluses
   - The Borough Privileges advance, which unlocks generic specialization Urban Rights, has been moved from the Age of Discovery to the Age of Renaissance (banking tree) so it is available earlier
 - Change scaling production efficiency to 1% per additional building level, not modified by current age
+- Buildings that only boost the output of goods in their location, without producing anything themselves, are now Infrastructure buildings: mercury patios, smelters, windmills, sawmills and the special buildings doing the same. They are no longer left unstaffed by employment systems that staff the most profitable buildings first, and they moved out of other building categories, which also affects the categories' triggers.
+
 
 ### Initial test-release v0.1
 
-Date: 21/05/2026
+Date: 21/05/2026 
 
 #### Features
 
@@ -191,6 +193,7 @@ Date: 21/05/2026
 - Tribesmen pops now have same share of the tax base as peasants
 - Stop randomly spawning Eunuch children
 - Added tribes to the Steppe
+
 
 ##### Religion
 
@@ -512,3 +515,248 @@ Date: 21/05/2026
 ### GUI
 - Fix location and economy GUI issues, including zero-level RGO cards, environment icons, indicator alignment, and income graph controls
 - Silence income graph helper-variable warnings during startup
+
+##### M&T v0.2.4
+
+### Mechanics
+- Cap Court demand of goods at 3x max at 1/3 min depending on court_maintenance efficiency (prevent edge-cases where either almost nothing or a boatload are demanded)
+- Broaden the basket for Diplomatic Spending to include more types of goods, but less of them
+- Instead of transferring always 50% of Diplomatic spending to Nobles, give their power plus if you have elaborate_court_ceremonies Privilege
+- Make sure this transfer does not error if there are no Nobles in a given nation
+
+### Balance
+- Allow Beeswax RGO building to be built more broadly
+  - Try to combat shortage of Beeswax without buffing output
+  - Allow in seemingly reasonable places
+
+### Fixes
+- Fix max level for sugar/cotton/tobacco Plantation building being zero globally
+- Fix missing keys in RGO buildings max level
+- Replace backend check for Milanese and Florentine cloth producing Burgher privs
+  - Due to how they were scripted they would often randomly be auto-revoked, this fix prevents that from happening
+
+##### M&T v0.2.5
+
+### Balance
+- Increased Levy Cost to a relevant value (75% compared to normal units) compared to vanillas 1%. This is meant to make war actually costly for Feudal nations.
+- Remove local_access_to_raw_materials from raised_levies Location modifier, as cost is now handled by making Levies actually cost upkeep
+- Reduced AI willingness to join the War of Religions for non-HRE, non-Catholic, and non-Protestant countries, especially Orthodox countries, and added distance from the selected league leader as a negative factor. Truces prevent nations from joining again...
+- Don't allow building Amenities in Rural
+- Require less Amenities for City (4) and Megalopolis (8)
+- Require 200k instead of 400k pops for Megalopolis and no longer restrict to Capital + Market Capital + not a subject
+- Nerf bailiffs to only Rural and 20% control
+
+### Fixes
+- Fix errors from Dominion subject type
+
+### Misc changes
+- Remove modcon loading screen again
+
+##### M&T v0.2.6
+
+### Balance
+- Up Amenities required for City (4 -> 5) and Megalopolis (8 -> 11)
+- Set important_for_AI flag to Amenities building_type
+- Require 20k Burghers for a Location to be valid to become a Megalopolis (in addition to total pop being 200k)
+- Make Levies cost only 35% of 'real' cost instead of 75%
+  - Was bankrupting too many AIs
+  - AI too dumb to not fully mobilize
+  - Reduce Tribal Levy cost even more as their goods demand for horses was very harsh on the Tribal nations with poor eco's
+- Bailiff tweak:
+  - Re-enable Bailiffs for Urban Locations
+  - Let them be a source of local Proximity (25) instead of giving maximum Control
+  - Building a Local Governor will destroy any Bailiff in the Location (and make Bailiff not buildable)
+  - Add this extra info to the in-game description
+
+# Mechanics
+- Don't let nations and estates build farming villages
+  - There is a scripted system that handles that and should be the only thing handling it
+
+##### M&T v0.2.7
+
+### Great Pestilence reworked
+- Imaginary disease Great Pestilence is gone
+- Reworked the Great Pestilence Situation:
+  - Now tracks Smallpox, Influenza and Measles
+  - During the Great Pestilence Situation these diseases can start spawning in the new world
+  - First they can only spawn in Locations with top-overlord in the Old World, but everywhere any of the 3 diseases spread will become a valid location for its start
+  - Situation-linked events are all reworked to be working off these diseases instead of a 'Great Pestilence' disease
+  - Situation mapmode will display with stripes any locations that have already been affected
+  - At start 1 smallpox is release on the New World to have something happen for sure
+  - Situation otherwise functions pretty much the same
+
+### Fixes
+- Fix local RGO size modifier not being applied (we coded global but forgot local D: )
+
+##### M&T v0.2.8
+
+### Faster Universalis integrated
+- To be specific, the 24h tick versions, aka, 1 tick = 1 day now
+- Ported over performance Defines
+- Ported over map market optimizations (actually cache map markers)
+- Remove all Societies of Pops at game initialization (as they don't do anything atm)
+- NOT (yet) ported: character culling, region removal
+- All Credits for these changes should go the authors of Faster Universalis, with a specific mention to Conner, its lead developer
+
+##### M&T v0.2.9
+
+#### Features
+- Centers of Importance are shown in the location header, next to the location name and pin, as one tile per category (trade / production / culture / education) tinted by category:
+  - a tile displays the center's current tier and is greyed out when the location holds no center of that category, with the tier number (1-4) in the corner
+  - the tile tooltip lists the effects the center grants the location, its score and the threshold needed for the next tier, with a progress bar
+  - the tier number opens the score breakdown, i.e. every factor feeding that center's score
+- The four per-category center map modes become one "Centers of Importance" map mode with its own icon:
+  - the colour of a location says which category its most important center belongs to (trade gold, production red, culture violet, education blue) and how full and bright that colour is says how high the center ranks, from a dull local center to a vivid world one
+  - stripes mark a location holding a second center, so two kinds of center are visible at once
+  - the map mode tooltip lists all four categories - the tier a location holds, its score, the factors behind it and the effects it grants - and, for a category the location holds no center of, the score and the factors behind it that fall short of the local threshold
+  - locations without a center keep the default map colour
+
+### Balance
+- Disable selling Works of Art to either other Nations or Estates
+  - Too exploitative for the player
+- Development now directly reduced by looting and sieges.
+- Development will now decay at low enough prosperity levels.
+- Promotion rules changed, peasants unable to promote to nobles, many other classes able to promote 'upward'.
+
+##### Population
+- Entire max population system reworked to be more climate related, and lower in general.
+- Population growth does not cease after max population is reached, but instead slowly tapers off with a soft cap.
+- Paradox rescaled population promotion speed, causing our own scaling to be too aggressive. 
+
+### Fixes
+- Fixed a typo which had made the 'Subtropical Highland' climate give -50% dev growth instead of the intended -5% dev growth.
+- Fixed the 'Great Pestilence' situation being visible to 'Old World' nations when they had gotten one of the three diseases during the situation.
+- Fixed errors on startup which had caused too many farming villages in locations.
+- Fixed morale loss, which failed to scale with the removal of hours.
+- Fixed duplicated movement speed in defines, correcting movement speed to M&T values.
+- Fixed colonized locations not integrating automatically.
+- Every country now receives two months of zeroed building maintenance costs to allow time for the estate building maintenance reductions to kick in. This should prevent most day 1 bankruptcies.
+- Foreign buildings now properly have their maintenance accounted for when distributing building maintenance to estates. This should prevent building based countries from collapsing.
+- Building maintenance reductions for AI countries should now be applied properly instead of them being double charged.
+- Fix the production center score erroring out when a location has no urban goods value yet (that value is only written by the yearly pass), which blanked the score in tooltips and spammed script errors
+- Remove non-working performance Defines for now (they were in the wrong folder so didn't do anything)
+
+##### 0.2.9.1
+
+### Hotfix
+- Reduce global upkeep cost of Levies from 35% to 20%
+- Reduce Tribal Levies goods upkeep cost on top of that
+
+##### 0.2.10
+
+### 1.4 Rio Salado Compatibility
+- Make the mod work
+- Add Camels RGO building and everything it needs
+- Remove navy_demands file; Vanilla upped demands for goods even more than we did making our changes obsolete
+- Remove Faster Universalis hourly tick removal files, since Vanilla implemented this, we will use Vanilla way
+- Vanilla removed Marry Noble interaction, we do not
+
+### Optimization
+- Use every_ownable_location instead of every_location_in_the_world for calculating Centers of X. Should be significantly faster
+
+### Features
+- Add a specific Price Type for Urban Amenities
+- Split RGO upgrade costs to all the Vanilla types of expand RGO cost, so no longer farming cost modifier for all of them
+- Add a clause to make integration speed faster when connected via a lake
+
+### Balance
+- Child eduction balancing
+  - 3 tiers of goods stat traits
+  - 2 tiers of bad
+  - 4 mixed stats pretty good trais (less rare)
+  - 1 (Rowdy) trait that is the best for mil but reduces education effect slightly
+- Disable Navy Upkeep doubling (exponentially) every age; might need some increase in goods later but Vanilla thing was bonkers
+- Add food output to RGO-Buildings for Camels, Horses and Wool as a modifier, so that their operation makes food but that the food isn't traded together with the goods
+- Rebalanced trade distance cost by reducing trade range from tech and modifying distance calculations. Also results in more believable trade routes. (But for crossing unexplored teritory)
+
+### Fixes
+- Fix Levy Scales (reduced Levy Sizes by 25%) not working
+- Fix Ottomans special reform instantly becoming invalid
+
+##### 0.2.11
+
+#### 1.4 GUI compatibility
+- Center the compact RGO card within the location infrastructure row.
+- Place the four location center indicators in larger horizontal pairs beside the owner flag below the location name.
+- Show RGO buildings by default in the production table while preserving explicit visibility choices.
+- Migrate the M&T interface to EU5 1.4, restoring economy and map-marker panels while preserving building-based RGO management, production filters, historical graphs, center icons, and estate maintenance breakdowns.
+- Remove obsolete FUM speed controls and redundant marker definitions; retain the precomposed marker and pie-chart visuals.
+
+### Balance
+- Tribal Camelry balancing:
+  - Make sure that Tribal Camelry Levies are the same size as Tribal Cavelry (which we reduced vs Vanilla)
+  - Make Tribal Camelry Levies only recruitable in Provinces which produce Camels, not entire Markets
+  - Fix the camel recruitment province scope check to prevent repeated script errors.
+
+##### 0.2.12
+
+### Ongoing Camel Unit balancing: 
+- Replace Climate checks for movement speed/combat with vegetation checks
+  - Camels are for now 50% faster in Desert (Vanilla 75% move cost reduction seems absurdly much)
+  - 25% faster in Sparse vegetation (aka steppes)
+  - 25% slower in Jungle and 15% slower in Forest
+  - Combat boni: 15% in Desert and 10% in Sparse
+- For now left Camels (both Regulars and Levies) to be only recruitable in Provinces that produce them
+  - This should prevent full camel armies, and help give the player a sense of 'my camel units come from place x where they breed camels'
+
+### Fixes
+- Add missing auto_modifier sea_land_transition_cost_distance_from_capital
+  - This missing caused proximity from capital land -> sea cost to be virtually free
+  - Make value 25 instead of Vanilla's 35 (in M&T you get more proximity but its effects are less strong)
+- Fix the "Legacy of Osman" special Gov Reform still being available after the end of the Rise of the Ottomans Situation
+  - Lock it requiring: 
+    - Be country TUR (the Ottomans) AND:
+    - Current date is either before 1350 (the last possible start of the Situation) or the Situation is ongoing
+
+### Balance
+- Remove the 25% global lumber output modifier on paper_guild_cloth_maintenance_advance (Banking tech in Age of Renaissance)
+  - Our data indicates that there was just an oversupply of lumber worldwide in the game
+- Tune down the modifiers of "Legacy of Osman" a bit as they were stupidly overpowered
+- Buff Sand production output
+  - Quartz sand RGO building: 1 -> 1.25
+  - Bad Sand pit building: 0.6 -> 0.9
+- Add new improved RGO-building production-methods for tea, coffee, cocoa, alum, horses, camels and sand
+  - Mostly to combat lategame shortages as identified from observer games
+  - We tried to tie it to real historical technological improvements
+
+##### 0.2.13
+
+### Fixes
+- Add missing stab cost efficiency malus to new subject types
+- halved AI/trade order minimum trade profit to match halved goods prices.
+- Remove the wartime commander requirement from Legacy of Osman.
+- Taper AI food construction weight smoothly as surplus rises relative to consumption, and apply the scaled starvation penalty as a province modifier on the monthly update.
+
+### Balance
+- Further rebalanced trade routes to actually cost more at long distances. And shifted age 4 trade maintanance bonus to be less overpowering.
+- Subsistence agriculture output: 0.8 → 1.1. Double the food production bonuses from five agricultural advances.
+- Add 27 researched production methods for food RGO buildings.
+- Increase AI construction priority for food RGO buildings and Irrigation in provinces with low food surpluses. AI Irrigation requires at least 40 local food production.
+- Scale the population growth and life expectancy penalties from starvation with the estimated local food shortfall.
+- Add basic PM for most RGO buildings and make sure there is an input for those generating 1 unit.
+
+### Features
+- Split Transhumant Wool Pasture into tribal livelihood buildings with different production methods based on local climate and terrain.
+
+##### 0.2.14
+
+### Compatibility
+- 1.4.9 compatibility
+- Fixed urban rights impact on marketplace caps
+
+### Fixes
+- Add missing climate icons and frames (tinted frame with the corresponding koppen color code
+  and gave a frame background for topography)
+- AI will now consider producing a good in a rural location even if it can be built in a urban location in the same province instead
+- Centers of Importance: fixed regional promotion at exactly the threshold and the world tier modifier duration, moved the culture centre country effects to a scaled auto modifier, and rescaled production centre efficiency to vanilla constants.
+
+### Balance
+- Increase bog iron smelter output by 40%, lower the iron mine per-level expansion surcharge from 50% to 10%, and split Iron Mines into an input-free baseline method (1 Iron) plus a second method using Tools and Coal/Lumber (bringing totals to 1.7 / 2.26 / 3.1 Iron).
+- Remove the tools requirement from Logging Camp construction.
+- Logging Camps produce 0.75 Lumber without upkeep goods. The Mills advance unlocks Timber Works, which produce 1.125 Lumber without inputs. A second production method brings total output to 1.75 with Tools or 2.25 with Tools and draft animals.
+
+#### AI
+- AI gold importance now tracks each country's finances. Countries with a low income or a small treasury value gold more, save, and favor buildings that pay back well. Rich countries value gold less and spend on infrastructure such as bridges, libraries and universities. Income and treasury are measured against the world average tax base, scaled to the country's size.
+- The AI builds more iron, coal and lumber production and more tools production, which were short across the world and held back construction.
+- The AI now compares building costs to 10 years of tax base instead of 1, so it no longer rejects buildings as too expensive eeven when it has the money to build them.
+- The AI builds production for missing goods inputs at a minimum of 5% profit instead of 20%.

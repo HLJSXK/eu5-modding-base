@@ -30,3 +30,5 @@
  CANT_BREAK_COBELLIGERENT_TRUCE: "该[country|e]与敌人处于[truce|e]，无法召唤参战"
  WILL_ACCEPT_PROMISE_LAND: "如果你向[Country.GetName]许诺在[peace_treaty|e]中给他们割让一些领土，那么他们就愿意接受[call_to_arms]"
  PRICE_ON_WAR_TRUST: "宣战将立即使我国与防御方的[trust|e]降低[GetDefine('NDiplomacy', 'TRUST_CHANGE_DECLARE_WAR')|R]；若此举撕毁了[Concept( 'truce', '停战协议' )|e]，则额外再降低[GetDefine('NDiplomacy', 'TRUST_CHANGE_BREAK_TRUCE_DEFENDER')|R]。撕毁停战协定还将使我国与外交范围内所有其他国家的信任度降低[GetDefine('NDiplomacy', 'TRUST_CHANGE_BREAK_TRUCE_IN_RANGE')|R]。"
+ PRICE_ON_WAR_TRUST_JOIN: "加入这场战争 $PRICE_ON_WAR_TRUST_COMMON$"
+ PRICE_ON_WAR_TRUST_COMMON: "将立即使我们与防御方的 [trust|e] 降低 [GetDefine('NDiplomacy', 'TRUST_CHANGE_DECLARE_WAR')|R]，若我们是在违背与其订立的 [truce|e]，还会额外降低 [GetDefine('NDiplomacy', 'TRUST_CHANGE_BREAK_TRUCE_DEFENDER')|R]。破坏停战协议会使我们与周边所有其他国家的信任降低 [GetDefine('NDiplomacy', 'TRUST_CHANGE_BREAK_TRUCE_IN_RANGE')|R]。"

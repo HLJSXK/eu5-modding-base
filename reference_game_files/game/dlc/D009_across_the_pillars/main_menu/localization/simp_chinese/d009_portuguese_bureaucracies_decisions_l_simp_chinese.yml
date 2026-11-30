@@ -1,0 +1,13 @@
+﻿l_simp_chinese:
+ por_assumed_grandmastership_of_military_orders_tt: "解锁[ShowDecisionName('por_mesa_da_consciencia_e_ordens_decision')][decision|e]"
+ por_assumed_grandmastership_of_military_orders_requirement_tt: "该国必须已担任军事修会的大团长"
+ por_mesa_da_consciencia_e_ordens_decision.title: "设立$por_mesa_da_consciencia_e_ordens_bureaucracy$"
+ por_mesa_da_consciencia_e_ordens_decision.desc: "我们的军事修会拥有庞大的辖区与收入，不受普通行政体系管辖，他们的事务只能由最竭力争取王室恩宠的教士或将官零散处理。让我们设立一个常设法庭——“良知及修会委员会”，来审核他们的请愿，分配他们的辖区，将他们的宗教权威更紧密地系于王室的目标。"
+ por_mesa_da_consciencia_e_ordens_decision.a: "设立法庭。"
+ establish_mesa_da_consciencia_e_ordens_tt: "解锁[ShowBureaucracyTypeName('por_mesa_da_consciencia_e_ordens_bureaucracy')]"
+ established_mesa_da_consciencia_e_ordens_tt: "通过$por_mesa_da_consciencia_e_ordens_decision.title$决议设立[ShowBureaucracyTypeName('por_mesa_da_consciencia_e_ordens_bureaucracy')]。"
+ por_estado_da_india_decision.title: "葡属印度"
+ por_estado_da_india_decision.desc: "#italic 印度商行#!负责我们的贸易，但我们从$india$到南中国海的堡垒和商站仍然不受任何单一部门管辖。有人建议将果阿升格为正式总督辖区驻地——即#italic 葡属印度#!，使好望角以东的每一处驻军、舰队和会计室，都向同一个王室权威汇报。"
+ por_estado_da_india_decision.desc.entry: "印度商行管着我们的账目，但好望角以东的驻军、舰队和官厂仍不归任何单一机构统管。在果阿设一名总督，就能把它们全部纳入同一个管理署的管辖。"
+ por_estado_da_india_decision.a: "让果阿管理东方。"
+ por_estado_da_india_decision.a.tt: "解锁[ShowGovernmentReformName('por_estado_da_india_reform')][government_reform|e]"

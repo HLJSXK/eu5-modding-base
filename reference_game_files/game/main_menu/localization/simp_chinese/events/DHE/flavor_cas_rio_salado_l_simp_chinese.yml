@@ -15,6 +15,7 @@
  flavor_cas_rio_salado_response.34.a: "支援我们的[target_ally.GetNameWithNoTooltip]朋友。"
  flavor_cas_rio_salado_response.34.a.entry: "协助我们的盟友。"
  flavor_cas_rio_salado_response.34.b: "回绝请求。"
+ castile_less_likely_to_conquer_portugal_tt: "[target_ally.GetName]将大大降低[conquer|e][ShowAreaName('north_portugal_area')]或[ShowAreaName('south_portugal_area')]的可能性"
  flavor_cas_rio_salado.5.title: "[GetCountry('MOR').GetNameWithNoTooltip]被逐出[ShowRegionNameWithNoTooltip('iberia_region')]"
  flavor_cas_rio_salado.5.entry: "摩洛哥在萨拉多河战役后退出伊比利亚"
  flavor_cas_rio_salado.5.desc: "我们赢得了对于[GetCountry('MOR').GetName]军队的艰苦胜利，终于打破了[GetCountry('MOR').GetAdjective]对[ShowLocationName('strait_of_gibraltar')]的统治，并在[ShowLocationName('algeciras')]建立了我们自己的统治。有了战斗及和平条约带来的战利品，我们将能够在未来几个世纪里享受这场胜利的荣耀！"

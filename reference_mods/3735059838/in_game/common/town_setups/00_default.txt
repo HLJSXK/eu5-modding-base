@@ -1332,7 +1332,6 @@ east_african_town = {
 
 kilwan_merchant_settlement = {
 	mason = 1
-	pottery_guild = 1
 	local_markets = 1
 	market_village = 3
 	fiber_crops_farm = 1
@@ -1449,6 +1448,38 @@ toledo_city = {
 	copy_from = iberian_city
 	weapon_guild = 2			# base 2 → 4: Toledo blades — European standard for sword quality since Roman times
 	fine_cloth_guild = 2		# not in base → 2: Toledo silk from the Islamic period
+}
+
+granada_city = {
+	copy_from = iberian_city
+	fine_cloth_guild = 2
+	pottery_guild = 1
+	paper_guild = 1
+	jewelry_guild = 1
+	scriptorium = 2
+	dyes_guild = 1
+	marketplace = 2 #M&T from 1
+	tools_guild = 2
+}
+
+malaga_city = {
+	copy_from = iberian_city_port
+	winery = 2
+	marketplace = 3 #M&T from 2
+	naval_supplies_guild = 1
+	fine_cloth_guild = 1
+	glass_guild = 1
+	tannery = 1
+	tools_guild = 2
+}
+
+almeria_town = {
+	copy_from = iberian_town_port
+	fine_cloth_guild = 2
+	marketplace = 3 # M&T from 2
+	naval_supplies_guild = 1
+	pottery_guild = 1
+	tools_guild = 2
 }
 
 damascus_city = {

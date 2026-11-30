@@ -305,6 +305,7 @@
  bestow_kingdom_title_desc: "我们将向[GetUniqueInternationalOrganization('hre').GetName]的一位[member|e]授予$kingdom_title$，使其得以晋升为[ShowCountryRankName('rank_kingdom')]。$kingdom_title_available_titles$"
  bestow_kingdom_title_effect_text: "[SCOPE.sCountry('actor').GetName]授予[SCOPE.sCountry('recipient').GetName][SCOPE.sFormableCountry('target').GetName]的$kingdom_title$。"
  bestow_kingdom_title_effect_text_past: "[SCOPE.sCountry('actor').GetName]已授予[SCOPE.sCountry('recipient').GetName][SCOPE.sFormableCountry('target').GetName]的$kingdom_title$。"
+ bestow_kingdom_title_declined_recently_tt: "他们近期未曾拒绝我方提供的 $kingdom_title$"
  PROPOSE_bestow_kingdom_title: "我们是否希望授予$RECIPIENT$一个$kingdom_title$？\n\n$INFO$"
  no_available_kingdom_title: "@trigger_no!该国无可用$kingdom_title$，因为他们在[ShowScriptedGeographyName('kingdom_of_italy_geography')]、[ShowScriptedGeographyName('kingdom_of_burgundy_geography')]、[ShowScriptedGeographyName('kingdom_of_lotharingia_geography')]和[ShowScriptedGeographyName('kingdom_of_bohemia_geography')]没有足够多的地点"
  request_kingdom_title: "请求$kingdom_title$"

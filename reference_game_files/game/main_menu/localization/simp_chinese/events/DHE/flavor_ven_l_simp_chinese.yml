@@ -10,6 +10,7 @@
  flavor_ven.2.entry: "$flavor_ven.2.title$"
  flavor_ven.2.desc: "在[ShowLocationName('constantinople')]陷落后，大量[ShowCultureName('greek_culture')|U]和[ShowCultureName('albanian')|U]士兵加入了[ROOT.GetCountry.GetLongName]的事业，与[GetCountry('TUR').GetAdjective]作战。他们被称为“斯特拉蒂奥蒂”，其名称源自[ShowCultureNameWithNoTooltip('greek_culture')|U]语中的“士兵”一词，是令人生畏的轻骑兵。其中一位最著名的领袖是格赖察斯·巴列奥略，他在1461年之前仍作为[GetCountry('BYZ').GetAdjective]指挥官坚守阵地。"
  flavor_ven.2.a: "他们将令敌人闻风丧胆！"
+ flavor_ven.2.trigger_tt: "[ShowLocationName('constantinople')] 归属于 [GetCountry('TUR').GetNameWithNoTooltip]"
  flavor_ven.3.title: "道明会宗教裁判所"
  flavor_ven.3.entry: "$flavor_ven.3.title$"
  flavor_ven.3.desc: "当[GetCountry('PAP').GetGovernment.GetRulerTitle]为了根除阿尔比派与巴达利亚派异端，企图在整个[ShowRegionName('italy_region')]推行道明会宗教裁判所时，[ROOT.GetCountry.GetFlavorRank]拒绝在[ROOT.GetCountry.GetName]设立该机构。国家自行承担起审查异端的职责，被指控者由宗主教、卡斯泰洛主教或其他[ROOT.GetCountry.GetAdjectiveWithNoTooltip]教长审问。审判庭仅负责事实认定，判断被审查者是否为异端，惩罚则由世俗权力执行。此安排未能让[ShowLocationName('rome')]的宗座法庭满意，[GetCountry('PAP').GetGovernment.GetRulerTitle]任命了一位宗教裁判官，但他必须取得[ROOT.GetCountry.GetGovernment.GetRulerTitle]的批准后方可行使职权。同时，一个由三位[ROOT.GetCountry.GetAdjectiveWithNoTooltip]贵族组成的评审团被设立，监督宗教裁判所，以保障[ROOT.GetCountry.GetAdjectiveWithNoTooltip]公民的权利不受教会侵犯，包括不干预殖民地宗教事务。没有他们的参与与许可，任何宗教裁判所的行为在[ROOT.GetCountry.GetNameWithNoTooltip]皆属无效。正是由于国家的独立态度，坚持在每次审判中设有世俗评审，[ROOT.GetCountry.GetNameWithNoTooltip]的宗教裁判所才未变成一个血腥的机构。"

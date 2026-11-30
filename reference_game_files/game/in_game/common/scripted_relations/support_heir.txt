@@ -41,6 +41,10 @@
 	request_visible = { always = no }
 	break_visible = { always = no }
 
+	should_ai_offer_trigger = {
+		exists = scope:target
+	}
+
 	select_trigger = {
 		looking_for_a = character
 		source = actor
@@ -247,6 +251,7 @@
 						scope:recipient = {
 							has_regent = yes
 							has_heir = no
+							NOT = { regency_type ?= regency_type:expedition_regency }
 						}
 					}
 					value = 150
@@ -259,6 +264,27 @@
 				desc = "POTENTIAL_HEIR_SCORE"
 				value = "scope:target.heir_score(scope:recipient)"
 			}
+		}
+	}
+
+	wants_to_keep = {
+		value = -10
+		if = {
+			limit = {
+				scope:recipient = {
+					OR = {
+						AND = {
+							has_regent = yes
+							NOT = { regency_type ?= regency_type:expedition_regency }
+						}
+						heir ?= {
+							has_variable = home_country
+							var:home_country ?= scope:actor
+						}
+					}
+				}
+			}
+			value = 10
 		}
 	}
 }

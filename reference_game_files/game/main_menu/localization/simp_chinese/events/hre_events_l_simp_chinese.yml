@@ -75,7 +75,7 @@
  hre.910.title: "诸侯落入异教徒之手"
  hre.910.desc: "[GetUniqueInternationalOrganization('hre').GetName]的诸侯[enslaved_hre_member.GetName]，已被帝国之外、非基督教信仰的外族政权[foreign_overlord.GetName]征服，向他们纳贡称臣。\n\n身为[GetUniqueInternationalOrganization('hre').GetLeaderTitle]，我们既有权利、也有责任对此发起挑战。[GetUniqueInternationalOrganization('hre').GetName]的军队已整装待发。"
  hre.910.a: "帝国之辱，必当血偿。召集诸侯！"
- hre.910.b: "我们暂无力讨伐[foreign_overlord.GetName]。审慎行事，暂且隐忍。"
+ hre.910.a.tt: "[GetUniqueInternationalOrganization('hre').GetName]的每个[ShowReligionGroupAdjective('christian')]成员都会对[foreign_overlord.GetName]获得[ShowBiasValue('antagonism_hre_member_under_infidel_domination')|+=0]点[antagonism|e]"
  hre.911.title: "诸侯沦为域外国家属国"
  hre.911.desc: "[GetUniqueInternationalOrganization('hre').GetName]诸侯[enslaved_hre_member.GetName]，被迫臣服于异教信仰的域外政权[foreign_overlord.GetName]。[GetUniqueInternationalOrganization('hre').GetLeaderTitle]已知晓这一对帝国的公然冒犯。"
  hre.911.a: "基督教世界悲伤的一天。"

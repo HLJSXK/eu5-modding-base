@@ -275,6 +275,8 @@
  flavor_mos.38.desc: "位于[ShowLocationName('pushkino')]附近的谢尔吉耶夫镇，[ShowWorkOfArtName('holy_trinity_st_sergius_lavra')]修院已经成为[ShowPopTypeName('clergy')]的静修胜地，并吸引了越来越多的朝圣者。我们应考虑正式将其指定为[ShowReligionAdjective('orthodox')]信仰的主要圣地，以增强[ROOT.GetCountry.GetName]日益增长的影响力。"
  flavor_mos.38.a: "对虔诚的信徒而言，这是庄严的时刻。"
  flavor_mos.38.b: "可能会在教会内部造成裂痕。"
+ flavor_mos.38.tt1: "$trinity_lavra_st_sergius_work_of_art$ 位于 [ShowLocationName('pushkino')]"
+ flavor_mos.38.tt2: "$st_sergius_relics$ 位于 [ShowLocationName('pushkino')]"
  flavor_mos.38.historical_info: "圣塞尔吉圣三一修道院在建成约一个世纪后，成为重要的朝圣地，被视为俄罗斯东正教的精神和文化中心。它不仅是宗教圣地，还保存了多件文化和艺术瑰宝。尽管地理位置脆弱，该修院经历了包括动荡时期及苏联时代的多个历史阶段，依然屹立不倒。"
  flavor_mos.39.title: "[target_country.GetAdjectiveWithNoTooltip]远征"
  flavor_mos.39.entry: "克里米亚汗国远征"

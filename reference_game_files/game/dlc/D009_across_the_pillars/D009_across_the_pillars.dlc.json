@@ -1,0 +1,22 @@
+﻿{
+	"name":	"d009_across_the_pillars",
+	"localizable_name":	"across_the_pillars_key",
+	"path":	"dlc/D009_across_the_pillars",
+	"picture":	"thumbnail.dds",
+	"checksum":	"e46b4489c91fcb6e9e5afd441252ad19",
+	"description":	"",
+	"supported_version":	"",
+	"dependencies":	[],
+	"replace_path":	[],
+	"tags":	[],
+	"pops_id":	"d009_across_the_pillars",
+	"msgr_id":	"",
+	"steam_id":	3698990,
+	"review_steam_id":	4097780,
+	"affects_save_compatibility":	true,
+	"mp_synced":	true,
+	"third_party_content":	false,
+	"enabled":	true,
+	"hidden":	false,
+	"verify":	true
+}

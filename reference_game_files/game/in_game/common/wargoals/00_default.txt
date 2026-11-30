@@ -536,6 +536,18 @@ naval = {
 	ticking_war_score = 0.5
 }
 
+enforce_tariff_exemption = {
+	type = superiority
+
+	attacker = {
+		conquer_cost = 10.0
+		subjugate_cost = 10.0
+	}
+	defender = {
+	}
+	ticking_war_score = 0.5
+}
+
 demand_military_access = {
 	type = enforce_military_access
 	
@@ -869,6 +881,9 @@ superiority_reclaim_andalucia = {
 	attacker = {
 		conquer_cost = 0.75
 		subjugate_cost = 0.75
+		allowed_locations = {
+			area = area:andalusia_area
+		}
 	}
 	defender = {
 		conquer_cost = 0.75

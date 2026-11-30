@@ -4,6 +4,7 @@
 		hide_buildings_on_start
 		epbm_on_initialize
 		aut_on_game_start
+		MnT_avg_tax_base_per_location_on_game_start
 		delay = { days = 1 }
 		on_game_has_started_MnT
 	}
@@ -14,6 +15,7 @@ weather_monthly_pulse = {
 		epbm_on_global_monthly
 		aut_init_check 
 		aut_monthly_update
+		MnT_avg_tax_base_per_location_yearly
 	}
 }
 
@@ -33,14 +35,18 @@ biyearly_country_pulse = {
 
 monthly_country_pulse = {
 	on_actions = {
+		MnT_food_monthly_response
 		monthly_country_pulse_MnT
 		epbm_on_country_monthly
+		MnT_ai_gold_importance_monthly
 	}
 }
 
 # The below runs BEFORE country selection so is_ai and is_human checks will not work!
 on_game_start_MnT = {
 	effect = {
+		# Remove Societies of Pops, they don't do anything yet cost performance
+		fum_remove_sop_effect = yes
 		# Initialize center of importance systems on game start
 		random_country = { trigger_event_silently = { id = mnt_centers.1 } }
 		location:al_hajr.market = { destroy_market = { } }
@@ -82,8 +88,12 @@ on_game_has_started_MnT = {
 			limit = {
 				is_human = yes
 			}
-			# Show RGO buildings in the UI for the player by default
-			set_variable = { name = mnt_show_rgo_buildings value = 1 }
+			# Do not overwrite a visibility choice made before this delayed startup pulse.
+			if = {
+				limit = { NOT = { has_variable = mnt_rgo_visibility_initialized } }
+				set_variable = { name = mnt_show_rgo_buildings value = 1 }
+				set_variable = { name = mnt_rgo_visibility_initialized value = 1 }
+			}
 			# M&T Startup welcome event	
 			trigger_event_non_silently = { id = mnt_information.1 }
 			# Income graph for the player
@@ -166,6 +176,7 @@ hide_buildings_on_start = {
 			add_to_global_variable_list = { name = mnt_global_hidden_buildings target = building_type:RGO_building_alum }
 			add_to_global_variable_list = { name = mnt_global_hidden_buildings target = building_type:RGO_building_amber }
 			add_to_global_variable_list = { name = mnt_global_hidden_buildings target = building_type:RGO_building_beeswax }
+			add_to_global_variable_list = { name = mnt_global_hidden_buildings target = building_type:RGO_building_camels }
 			add_to_global_variable_list = { name = mnt_global_hidden_buildings target = building_type:RGO_building_chili }
 			add_to_global_variable_list = { name = mnt_global_hidden_buildings target = building_type:RGO_building_clay }
 			add_to_global_variable_list = { name = mnt_global_hidden_buildings target = building_type:RGO_building_cloves }
@@ -190,6 +201,7 @@ hide_buildings_on_start = {
 			add_to_global_variable_list = { name = mnt_global_hidden_buildings target = building_type:RGO_building_legumes }
 			add_to_global_variable_list = { name = mnt_global_hidden_buildings target = building_type:RGO_building_livestock }
 			add_to_global_variable_list = { name = mnt_global_hidden_buildings target = building_type:RGO_building_lumber }
+			add_to_global_variable_list = { name = mnt_global_hidden_buildings target = building_type:mnt_timber_works }
 			add_to_global_variable_list = { name = mnt_global_hidden_buildings target = building_type:RGO_building_maize }
 			add_to_global_variable_list = { name = mnt_global_hidden_buildings target = building_type:RGO_building_marble }
 			add_to_global_variable_list = { name = mnt_global_hidden_buildings target = building_type:RGO_building_medicaments }
@@ -220,5 +232,32 @@ hide_buildings_on_start = {
 }
 
 on_location_changed_owner = {
-	on_actions = { aut_on_location_conquered }
+	on_actions = { aut_on_location_conquered MnT_centers_owner_changed }
+}
+
+MnT_food_monthly_response = {
+    events = {
+        delay = { days = 2 }
+        mnt_food.4
+    }
+}
+
+
+MnT_centers_owner_changed = {
+	trigger = {
+		exists = scope:winner
+		OR = {
+			has_location_modifier = mnt_center_culture_local
+			has_location_modifier = mnt_center_culture_regional
+			has_location_modifier = mnt_center_culture_continental
+			has_location_modifier = mnt_center_culture_world
+		}
+	}
+	effect = {
+		scope:winner = { mnt_center_culture_tier_recalc = yes }
+		if = {
+			limit = { exists = scope:loser }
+			scope:loser = { mnt_center_culture_tier_recalc = yes }
+		}
+	}
 }

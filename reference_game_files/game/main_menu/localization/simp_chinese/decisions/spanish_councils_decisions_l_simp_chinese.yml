@@ -5,5 +5,5 @@
  spa_establish_the_council_of_castile_decision.a: "让枢密院监督[ROOT.GetCountry.GetFlavorRank]。"
  spa_establish_the_council_of_castile_decision.a.entry: "让议会监管王国。"
  establish_the_council_of_castile_tt: "设立[ShowBureaucracyTypeName('spa_council_of_castile_bureaucracy')]"
- established_the_council_of_castile_tt: "使用$spa_establish_the_council_of_castile_decision.title$设立[ShowBureaucracyTypeName('spa_council_of_castile_bureaucracy')]。"
+ established_the_council_of_castile_tt: "使用$spa_establish_the_council_of_castile_decision$设立[ShowBureaucracyTypeName('spa_council_of_castile_bureaucracy')]。"
  spa_establish_the_council_of_castile_decision.historical_info: "卡斯蒂利亚御前最高枢密院在15世纪晚期由天主教双王阿拉贡的斐迪南二世与卡斯蒂利亚的伊莎贝拉一世设立。最初它是一个中世纪的咨议机构，后来被改造为王权的核心工具。它旨在削弱高等贵族的权力，绕过地方特权，并通过任用受过大学教育的法律人士和官僚来实现国家治理的专业化。"

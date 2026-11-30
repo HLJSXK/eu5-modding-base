@@ -145,3 +145,7 @@
  religious_orders.201.desc: "修士们带着战利品和俘虏从突袭中归来，指挥部对如何纪念此事意见不一。"
  religious_orders.201.a: "游行展示战利品，让修会对边境的热忱燃烧得更旺。"
  religious_orders.201.b: "将收益悄悄并入边境防御。"
+ religious_orders.202.title: "异教徒中的立足点"
+ religious_orders.202.desc: "我们的将士已从异教徒手中夺得 [ro_conquest_location.GetName]，[ro_conquest_order.GetName] 的修士们对此别有意图。在信仰尚未扎根之地，他们欲建立一座要塞领地，一座祈祷与刀剑并存的会院，矗立于新的边疆，并请求我们的许可以兴建之。"
+ religious_orders.202.a: "准许他们建立要塞领地。"
+ religious_orders.202.b: "边疆尚非他们立足之地。"

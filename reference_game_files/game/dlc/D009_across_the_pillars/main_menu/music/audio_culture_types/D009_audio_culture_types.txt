@@ -1,0 +1,17 @@
+﻿@dlc = "d009_across_the_pillars"
+##########################
+## DLC ARCHETYPES ##
+##########################
+# Audio -  wwise states for DLCs should have D0xx_ defined at the star.
+
+d009_castilian_sfx =
+{
+    priority = 100
+    culture_tag = iberian_gfx
+}
+
+d009_moroccan_sfx =
+{
+    priority = 100
+    culture_tag = maghrebi_gfx
+}

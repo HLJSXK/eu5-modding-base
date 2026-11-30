@@ -2,10 +2,12 @@
     id = "d009_across_the_pillars/d009_across_the_pillars.dlc.json"
     name = "across_the_pillars_key"
     desc = "across_the_pillars_dlc_desc"
+    features_desc = "across_the_pillars_dlc_features"
     category = "dlc_chronicle_pack"
     review_steam_id = "4097780"
     steam_id = "3698990"
     show_tags_in_ui = { "CAS" "MOR" "GRA" }
+    show_tags_in_ui_secondary = { "POR" "ARA" "NAV" "MLL" "TUN" "ATH" "TLE" "ANR" "NEO" "SAO" "BTL" "TMK" "LON" "ALG" "CAT" "GLC" "ATU" "CRD" "FEZ" "JAE" "MRK" "MUC" "SEV" "TOL" "VAL" "SPA" "ADU" }
     type = content
     color = hsv360 { 15 75 65 }
     desc_id = "d009_across_the_pillars"

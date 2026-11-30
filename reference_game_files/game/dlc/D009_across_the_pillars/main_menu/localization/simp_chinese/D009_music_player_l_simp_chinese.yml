@@ -1,0 +1,44 @@
+﻿l_simp_chinese:
+ #### TRACK NAMES AND FLAVOUR TEXT ####
+ #MOROCCO
+ musicplayer_sol_moroccan_berma_lalla: "摩洛哥‑《祈唤拉莱》"
+ musicplayer_sol_moroccan_berma_lalla_flavour: "一首为拉莱所作的祈唤歌，她是格纳瓦神灵谱系中的女性精魂之一。由摩洛哥首位女性格纳瓦艺人，阿斯玛·哈姆扎维及其乐团“廷布克图之女”演奏。"
+ musicplayer_sol_moroccan_boulila: "摩洛哥‑《布利拉》"
+ musicplayer_sol_moroccan_boulila_flavour: "格纳瓦曲目中的常用作品，在“莱拉”仪式中演奏——这是一项通宵疗愈仪式，歌曲召唤与色彩、熏香和典礼相关的精魂。"
+ musicplayer_sol_moroccan_soyo_soyo: "摩洛哥‑《索约索约》"
+ musicplayer_sol_moroccan_soyo_soyo_flavour: "一首代代相传的格纳瓦大师曲目，从马哈茂德·吉尼亚到廷布克图之女均以演奏此曲见长，植根于16世纪以来塑造摩洛哥音乐遗产的西非离散社群。"
+ #CASTILE
+ musicplayer_sol_castilian_ay_triste_que_vengo: "卡斯蒂利亚‑《唉，我悲恸而来》"
+ musicplayer_sol_castilian_ay_triste_que_vengo_flavour: "这首节庆曲取材于胡安·恩西纳的《歌集》（1496）中的一首诗，展现出阿尔瓦公爵文艺复兴宫廷中诗歌与歌曲之间流动的界限。"
+ musicplayer_sol_castilian_con_amores_la_mi_madre: "卡斯蒂利亚‑《吾母以爱育我》"
+ musicplayer_sol_castilian_con_amores_la_mi_madre_flavour: "这首比良西科创作于双王的宫廷中，介于女儿的恋歌与灵魂和圣母玛利亚之间的神秘对话之间。"
+ musicplayer_sol_castilian_conde_claros: "卡斯蒂利亚‑《克拉罗斯伯爵》"
+ musicplayer_sol_castilian_conde_claros_flavour: "克拉罗斯伯爵与克拉拉尼尼亚公主的故事，是16世纪西班牙最受喜爱的谣曲之一，此处以纳尔瓦埃斯所作的比维拉琴变奏曲形式保存下来，盲人街头歌手曾据此演唱。"
+ musicplayer_sol_castilian_falai_minha_amor: "卡斯蒂利亚‑《说吧，我的爱人》"
+ musicplayer_sol_castilian_falai_minha_amor_flavour: "这首歌出自《大师》（1536年），这是历史上第一部刊印的比尤埃拉琴曲集，其葡萄牙语歌词反映了巴伦西亚与里斯本之间的王朝联系，用以致敬米兰的赞助人人若昂三世国王。"
+ musicplayer_sol_castilian_recercada_i_sopra_i_tenori_italiani: "卡斯蒂利亚‑《意大利男高音主题第一随想曲》"
+ musicplayer_sol_castilian_recercada_i_sopra_i_tenori_italiani_flavour: "出自第一本专门教授维奥尔琴装饰奏法的教程，这首曲子示范了如何在古老的帕萨梅佐上作装饰变奏，那是当时意大利标准性和声进行之一。"
+ musicplayer_sol_castilian_recercada_ii_sobre_l_espagna: "卡斯蒂利亚‑《西班牙主题第二变奏曲》"
+ musicplayer_sol_castilian_recercada_ii_sobre_l_espagna_flavour: "基于《西班牙舞曲》——文艺复兴时期被配曲最多的旋律之一——奥尔蒂斯的在其《装饰奏法论著》（罗马，1553年）中展示了“格洛萨尔”技艺，即在著名固定低音上即兴作分解变奏的艺术。"
+ #### CONTRIBUTING COMPOSERS, PERFORMERS AND SOLOISTS ####
+ traditional: "传统"
+ improvisational: "即兴"
+ placeholder: "占位符"
+ #CASTILE
+ Juan_del_Encina: "胡安·德尔·恩西纳（1468—1529）"
+ Juan_de_Anchieta: "胡安·德·安奇埃塔（约1462—1523）"
+ Luis_de_Milan: "路易斯·德·米兰（约1500—约1561）"
+ Diego_Ortiz: "迭戈·奥尔蒂斯（约1510—约1570）"
+ Luys_de_Narvaez: "路易斯·德·纳尔瓦埃斯"
+ #### SOLOISTS ####
+ #MOROCCO
+ Asmaa_El_Hamzaoui: "阿斯玛·哈姆扎维（甘布里琴、演唱）"
+ Bnat_Timbouktou: "廷布克图之女（全女声格纳瓦乐团）"
+ Asmaa_El_Hamzaoui_and_Bnat_Timbouktou: "$Asmaa_El_Hamzaoui$和$Bnat_Timbouktou$"
+ #CASTILE
+ Altamar: "阿尔塔马尔（乐团）"
+ Xisco_Aguilo: "希斯科·阿吉洛（维奥洛内提琴）"
+ Guillermo_Femenias: "吉列尔莫·费梅尼亚斯（比维拉琴）"
+ Teresa_Femenias: "特蕾莎·费梅尼亚斯（演唱）"
+ Xisco_Aguilo_and_Guillermo_Femenias_and_Teresa_Femenias: "$Xisco_Aguilo$、$Guillermo_Femenias$及$Teresa_Femenias$"
+ Xisco_Aguilo_and_Guillermo_Femenias: "$Xisco_Aguilo$及$Guillermo_Femenias$"

@@ -834,6 +834,7 @@
  #Battle for the Strait — influence_over_granada signed axis
  change_influence_over_granada_effect_tt: "$influence_over_granada$向[GetCountry('MOR').GetName]移动$VALUE|+$"
  pull_granada_toward_castile_effect_tt: "$influence_over_granada$向[GetCountry('CAS').GetName]移动$VALUE|-$"
+ reset_influence_over_granada_effect_tt: "$influence_over_granada$将重置为中立，抹去[GetCountry('CAS').GetName]已取得的一切增益"
  #Battle for the Strait — granadan_sovereignty [0..100]
  challenge_action_locked_for_everyone_for_10_years_tt: "我们联盟的[members|e]将无法使用[ShowGenericActionName('challenge_league_leadership')][action|e]，持续#Y 10#!年"
  historical_rival_key: "#Y $opinion_historical_rival$#!"

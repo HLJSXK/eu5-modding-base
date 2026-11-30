@@ -3,7 +3,7 @@
  rainforest_climate: "Rainforest Climate (Af)"
  monsoon_climate: "Monsoon Climate (Am)"
  savanna_winter_climate: "Savanna Climate (Dry winter) (Aw)"
- savanna_summer_climate: "Savanna Climate (Dry summer) (Aw)"
+ savanna_summer_climate: "Savanna Climate (Dry summer) (As)"
  hot_desert_climate: "Hot Desert Climate (BWh)"
  cold_desert_climate: "Cold Desert Climate (BWk)"
  hot_steppe_climate: "Hot Steppe Climate (BSh)"
@@ -13,7 +13,7 @@
  subalpine_mediterranean_climate: "Subalpine Mediterranean Climate (Csc)"
  monsoon_humid_subtropical_climate: "Subtropical Monsoon Climate (Cwa)"
  monsoon_oceanic_climate: "Subtropical Highland Climate (Cwb)"
- monsoon_subpolar_oceanic_climate: "Subtropical Subpolar Climate (Cwb)"
+ monsoon_subpolar_oceanic_climate: "Monsoon Subpolar Oceanic Climate (Cwc)"
  humid_subtropical_climate: "Humid Subtropical Climate (Cfa)"
  oceanic_climate: "Oceanic Climate (Cfb)"
  subpolar_oceanic_climate: "Subpolar Oceanic Climate (Cfc)"
@@ -65,3 +65,6 @@
  andean_tundra_climate_desc: "This climate is similar to the $tundra_climate$, except that captures the excepcionality of the Andean region, where snow is uncommon below 4.500 m over the sea level."
  tundra_climate_desc: "This climate embodies the barren treeless tundra. Very brief chilly summers amid mostly frozen conditions. Mats of moss, lichens, low grasses, and small flowers hug the ground."
  polar_climate_desc: "This climate typifies the eternal polar ice cap. Constant deep freeze with virtually no melting even in summer. Thick ice and snow cover everything—no plants can grow here."
+
+ # Scripted geographies
+ MnT_tsetse_geography: "Tsetse Fly Belt"

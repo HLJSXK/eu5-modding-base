@@ -9,8 +9,8 @@ REPLACE:megalopolis = {
 		local_clergy_desired_pop = 0.400
 	
 		local_max_control = 0.2
-		local_population_capacity = 350
-		local_population_capacity_modifier = 0.5
+		local_population_capacity = 40 #M&T from 350
+		local_population_capacity_modifier = 0.7 #M&T from 0.5
 		
 		local_food_capacity = 800 #MnT from 1000
 		
@@ -22,7 +22,7 @@ REPLACE:megalopolis = {
 		
 		local_integration_speed_modifier = -1.00
 		
-		local_monthly_food_modifier = -0.67
+		#M&T Removed: local_monthly_food_modifier = -0.67 #WTF no...
 		
 		local_pop_promotion_speed_modifier = 0.50
 		
@@ -48,19 +48,19 @@ REPLACE:megalopolis = {
 		global_max_bureaucracy_slots = 1
 		capital_movement_cost_modifier = 1.0
 	}
-	
+
+	upgrade_from = city
 	allow = {
-		location_rank = location_rank:city
-		population >= 400.000
+		population >= 200.000			# M&T changed from 400k
+		num_pop_type:burghers >= 20		# M&T added, at least 20k Burghers
 		modifier:cannot_upgrade_location = no
-		is_market_center = yes
-		is_capital = yes
-		owner ?= { is_subject = no }
+		#is_market_center = yes			#M&T removed as arbitrary limitations
+		#is_capital = yes				#M&T removed as arbitrary limitations
+		#owner ?= { is_subject = no }   #M&T removed as arbitrary limitations
 		location_building_level = {
 			building_type = building_type:urban_amenities
-			value > 9
+			value >= 11
 		}
-		#urban_amenities >= 10
 	}
 	max_rank = yes
 	
@@ -70,7 +70,9 @@ REPLACE:megalopolis = {
 	is_established_city = yes
 	
 	construction_demand = build_megalopolis_demand
-	
+
+	institution_spawn_chance_factor = 4
+	tier = 4
 	frame_tier = 4
 	show_in_label = yes
 
@@ -87,8 +89,8 @@ REPLACE:city = {
 		local_trade_center_power = 0.01	#M&T from 0.025
 
 		local_max_control = 0.1
-		local_population_capacity = 70
-		local_population_capacity_modifier = 0.25
+		local_population_capacity = 10 #M&T from 70
+		local_population_capacity_modifier = 0.40 #M&T from 0.25
 		
 		local_food_capacity = 400 #MnT from 500
 		
@@ -118,14 +120,14 @@ REPLACE:city = {
 		monthly_doom = 0.03
 		fort_limit = 1
 	}
-	
+
+	upgrade_from = town
 	allow = {
-		location_rank = location_rank:town
 		population >= 30
 		modifier:cannot_upgrade_location = no
 		location_building_level = {
 			building_type = building_type:urban_amenities
-			value > 4
+			value >= 5
 		}
 		#urban_amenities >= 5
 	}
@@ -136,7 +138,9 @@ REPLACE:city = {
 	is_established_city = yes
 	
 	construction_demand = build_city_demand
-	
+
+	institution_spawn_chance_factor = 3
+	tier = 3
 	frame_tier = 3
 	show_in_label = yes
 
@@ -153,8 +157,8 @@ REPLACE:town = {
 		local_clergy_desired_pop = 0.05
 		
 		local_max_control = 0.05
-		local_population_capacity = 10
-		local_population_capacity_modifier = 0.10
+		local_population_capacity = 5 #M&T from 10
+		local_population_capacity_modifier = 0.20 #M&T from 0.1
 		local_food_capacity = 200 #MnT was 250
 		local_integration_speed_modifier = -0.25
 		
@@ -183,6 +187,8 @@ REPLACE:town = {
 	build_time = 365
 	construction_demand = build_town_demand
 
+	institution_spawn_chance_factor = 2
+	tier = 2
 	frame_tier = 2
 	show_in_label = yes
 
@@ -205,6 +211,8 @@ REPLACE:rural_settlement = {
 	
 	color = color_rank_county
 
+	institution_spawn_chance_factor = 1
+	tier = 1
 	frame_tier = 1
 	show_in_label = no
 

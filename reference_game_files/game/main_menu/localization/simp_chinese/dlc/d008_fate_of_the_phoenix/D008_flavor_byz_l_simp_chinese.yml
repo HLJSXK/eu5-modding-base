@@ -21,6 +21,7 @@
  d008_flavor_byz.5.a.entry: "让御营军重铸为罗马的先锋。"
  d008_flavor_byz.5.b: "各军团能在烈火中证明自身就够了。"
  variable_won_fate_of_the_phoenix_disaster_variable_tt: "[ShowDisasterName('fate_of_the_phoenix')]已成功渡过"
+ variable_not_won_fate_of_the_phoenix_disaster_variable_tt: "[ShowDisasterName('fate_of_the_phoenix')] 尚未被克服"
  d008_flavor_byz.4.title: "[target.GetNameWithNoTooltip]的研究无果而终"
  d008_flavor_byz.4.desc: "[target.GetName]的意外离世不幸地导致[target.GetHerHis]对希腊火的探索无果而终。[target.GetHerHis]的弟子和其他杰出的炼金术士们检查了[target.GetHerHis]的笔记，想看看是否能够挽救并延续[target.GetHerHis]的研究。遗憾的是，[target.GetHerHis|U]的实验似乎一直在原地打转，没有任何实质性的进展可供把握。因此，希腊火将永远作为一个谜团封存在历史之中。"
  d008_flavor_byz.4.a: "唉……算了，就这样吧……"

@@ -79,6 +79,18 @@ glorpui_register_cmf_mod = {
 		alias = disableLeftPanelStatsBar
 	}
 
+	cmm_register_bool_setting = {
+		mod_id = glorpui
+		setting_id = useRedesignedGovernmentView
+		tab_id = toggles
+		group_id = leftpanel
+		default_value = 1
+	}
+	cmm_sync_bool_alias = {
+		setting = glorpui__useRedesignedGovernmentView
+		alias = has_variableuseRedesignedGovernmentView
+	}
+
 	## Right Panel (rightpanel) Group
 	cmm_register_bool_setting = {
 		mod_id = glorpui
@@ -103,6 +115,18 @@ glorpui_register_cmf_mod = {
 	cmm_sync_bool_alias = {
 		setting = glorpui__showUnavailableSocietalValueSuggestions
 		alias = showUnavailableSocietalValueSuggestions
+	}
+
+	cmm_register_bool_setting = {
+		mod_id = glorpui
+		setting_id = flagOnMapMarker
+		tab_id = toggles
+		group_id = other
+		default_value = 1
+	}
+	cmm_sync_bool_alias = {
+		setting = glorpui__flagOnMapMarker
+		alias = flagOnMapMarker
 	}
 
 	# Top Bar (top_bar) Tab
@@ -310,6 +334,12 @@ glorpui_handle_cmf_callback = {
 				alias = disableLeftPanelStatsBar
 			}
 		}
+		flag:glorpui__useRedesignedGovernmentView = {
+			cmm_sync_bool_alias = {
+				setting = glorpui__useRedesignedGovernmentView
+				alias = has_variableuseRedesignedGovernmentView
+			}
+		}
 		## Right Panel (rightpanel) Group
 		flag:glorpui__useDefaultIconsBGRightPanel = {
 			cmm_sync_bool_alias = {
@@ -322,6 +352,12 @@ glorpui_handle_cmf_callback = {
 			cmm_sync_bool_alias = {
 				setting = glorpui__showUnavailableSocietalValueSuggestions
 				alias = showUnavailableSocietalValueSuggestions
+			}
+		}
+		flag:glorpui__flagOnMapMarker = {
+			cmm_sync_bool_alias = {
+				setting = glorpui__flagOnMapMarker
+				alias = flagOnMapMarker
 			}
 		}
 		# Top Bar (top_bar) Tab

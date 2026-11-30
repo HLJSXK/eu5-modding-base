@@ -1,0 +1,9 @@
+﻿l_simp_chinese:
+ game_concept_granadan_sovereignty: "格拉纳达主权"
+ game_concept_granadan_sovereignty_desc: "衡量[GetCountry('GRA').GetName]在[ShowSituationName('battle_for_the_strait')]期间夹在[GetCountry('CAS').GetName]与[GetCountry('MOR').GetName]之间维持了多少自治权力的指标。其数值范围从#Y 0#!到#Y 100#!。\n\n该数值越高，中央权威越强，可提升[stability|e]、每月[legitimacy|e]、[political_influence|e]以及[GetCountry('GRA').GetNameWithNoTooltip]对其领土的[max_control|e]。此外，它还影响[estates|e]与附属国的忠诚度。该数值在王国维持独立与和平时上升，在沦为附属国、卷入战争或[GetCountry('CAS').GetNameWithNoTooltip]与[GetCountry('MOR').GetNameWithNoTooltip]对王座施加影响时下降。维持高主权是[GetCountry('GRA').GetNameWithNoTooltip]在这场角逐中保全独立、持久存续的最可靠途径。"
+ game_concept_gc_colonial_dominance: "殖民地优势"
+ game_concept_gc_colonial_dominance_desc: "衡量[ShowSituationName('golden_century')]的主角[country|e]在新大陆掌握的权势，通过殖民、珍宝船队及海外传教等多种途径逐步提升。该数值提高后，可以在局势持续期间解锁独特的风味内容与地位加成。"
+ game_concept_gc_european_dominance: "欧洲优势"
+ game_concept_gc_european_dominance_desc: "衡量[ShowSituationName('golden_century')]的主角[country|e]在欧洲掌握的权势，通过赢得欧陆战争、持有关键领地、提高王朝与宗教地位等多种途径逐步提升。该数值提高后，可以在局势持续期间解锁独特的风味内容与地位加成。"
+ game_concept_flashpoint: "爆发点"
+ game_concept_flashpoint_desc: "决定成败的关键时刻，在[ShowSituationName('golden_century')]达到临界阶段时触发。爆发点将触发一场撼动整个国家的重大事件，无论吉凶：可能是一个强力加成、一场内战或是另一场重塑国运的剧变。"

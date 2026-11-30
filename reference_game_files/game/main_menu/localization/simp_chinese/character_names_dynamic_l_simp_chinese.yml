@@ -309,7 +309,7 @@
  name_adam.south_italian_language: "阿达莫" #Median, Neapolitan & Tuscan
  name_adam.spanish_language: "阿丹"
  name_adam.venetian_dialect: "阿达莫"
- name_adam.welsh_dialect: "阿达夫"
+ name_adam.brythonic_language: "阿达夫"
  name_adela: "阿德拉" #North Italian (Emilian & Venetian), Romanian, South Italian (Dalmatian, Median &  Sicilian ) Spanish & Polish
  name_adela.arpitan_dialect: "阿代拉"
  name_adela.catalan_dialect: "阿德拉"
@@ -4582,7 +4582,7 @@
  name_chrysostom.portuguese_language: "克里索斯托莫"
  name_chrysostom.serbo_croatian_language: "克里佐斯托姆"
  name_chrysostom.spanish_language: "克里索斯托莫"
- name_cianghella: "钱盖拉" #Female name meaning "Wild Boar"
+ name_cianghella: "钱盖拉" #Female name meaning 'Wild Boar'
  name_cillian: "基利安"
  name_cillian.basque_language: "西利安"
  name_cillian.greek_language: "基利亚诺斯"
@@ -5313,6 +5313,7 @@
  name_david.sicilian_dialect: "达维迪"
  name_david.south_arabic_language: "达乌德"
  name_david.south_italian_language: "达维德"
+ name_david.turkish_language: "达乌特"
  name_david.west_slavic_language: "达维德"
  name_davor: "达沃尔"
  name_de: "德" #德 [same as base: huizhou, xiang]
@@ -6518,7 +6519,6 @@
  name_eugene.serbo_croatian_language: "埃夫盖尼耶" #Croatian, Serbian & Slovene
  name_eugene.sicilian_dialect: "埃乌吉尼"
  name_eugene.spanish_language: "欧亨尼奥"
- name_eugene.welsh_dialect: "欧文"
  name_eugene.west_slavic_language: "欧根尼乌什"
  name_eugenie: "欧仁妮"
  name_eugenie.albanian_language: "埃夫根尼娅"
@@ -6537,7 +6537,7 @@
  name_eugenie.serbo_croatian_language: "埃夫根尼娅" #Croatian, Serbian & Slovene
  name_eugenie.south_italian_language: "埃乌杰尼亚"
  name_eugenie.spanish_language: "埃乌赫尼亚"
- name_eugenie.welsh_dialect: "奥韦娜"
+ name_eugenie.brythonic_language: "欧根妮娅"
  name_eugenie.west_slavic_language: "欧根妮娅"
  name_eulalia: "优拉利亚"
  name_eulalia.catalan_dialect: "优拉利亚"
@@ -7400,6 +7400,7 @@
  name_gabriel.slovene_dialect: "加布里耶尔"
  name_gabriel.south_arabic_language: "吉布里勒"
  name_gabriel.south_italian_language: "加布里埃莱"
+ name_gabriel.tamazight_language: "吉卜利勒"
  name_gabrielle: "加布里埃拉"
  name_gabrielle.greek_language: "加夫里拉"
  name_gabrielle.spanish_language: "加芙列拉"
@@ -8001,7 +8002,7 @@
  name_godfrey.sicilian_dialect: "戈夫里杜"
  name_godfrey.south_italian_language: "戈弗雷多"
  name_godfrey.spanish_language: "戈多弗雷多"
- name_godfrey.welsh_dialect: "格里夫里"
+ name_godfrey.brythonic_language: "格里弗里"
  name_godimir: "戈季米尔"
  name_godimir.west_slavic_language: "戈济米尔"
  name_godwin: "戈德温"
@@ -9479,7 +9480,7 @@
  name_isaac.hungarian_language: "伊若克"
  name_isaac.ladino_dialect: "伊茨雅克"
  name_isaac.serbo_croatian_language: "伊扎克" #Croatian, Serbian & Slovene
- name_isaac.turkish_language: "Ishak"
+ name_isaac.turkish_language: "伊沙克"
  name_isbrand: "伊斯布兰德"
  name_isbrand.dutch_dialect: "艾斯布兰德"
  name_isbrand.dutch_dialect.alternative: "艾斯布雷赫特"
@@ -10205,7 +10206,6 @@
  name_john.venetian_dialect: "祖安"
  name_john.venetian_dialect.alternative: "祖阿内"
  name_john.venetian_dialect.diminutive: "扎尼诺"
- name_john.welsh_dialect: "埃文" #welsh culture
  name_john.west_slavic_language: "扬"
  name_john.west_slavic_language.alternative: "雅努什"
  name_john.west_slavic_language.diminutive: "亚什"
@@ -12022,7 +12022,7 @@
  name_malley: "马利"
  name_malley.gaelic_language: "马莱"
  name_malley.gaelic_language.genitive: "马莱"
- name_mamica: "马米察" #Albanian & Serbo-Croatian (Croatian, Serbian & Slovene). Meaning "Mommy"
+ name_mamica: "马米察" #Albanian & Serbo-Croatian (Croatian, Serbian & Slovene). Meaning 'Mommy'
  name_manasses: "马纳塞"
  name_manasses.french_language: "马纳塞"
  name_manasses.greek_language: "马纳西斯"
@@ -12957,7 +12957,7 @@
  name_ming2.wu_language: "鸣"
  name_ming2.xiang_language: "鸣" #derived
  name_ming2.yue_language: "鸣"
- name_miran: "米兰" #From Slav "Peace" or "Mond"
+ name_miran: "米兰" #From Slav 'Peace' or 'Mond'
  name_miriam: "米里亚姆" #Alternative of Mary
  name_miriam.greek_language: "玛丽亚姆"
  name_miriam.ladino_dialect: "米里亚姆"
@@ -14318,7 +14318,7 @@
  name_philip.south_italian_language: "菲利波"
  name_philip.south_italian_language.diminutive: "利波"
  name_philip.spanish_language: "费利佩"
- name_philip.welsh_dialect: "菲利普"
+ name_philip.brythonic_language: "费利普"
  name_philippa: "菲莉帕"
  name_philippa.basque_language: "菲莉帕"
  name_philippa.dutch_dialect: "菲莉帕"
@@ -17167,7 +17167,6 @@
  name_theodore.south_italian_language.diminutive: "多里诺"
  name_theodore.spanish_language: "特奥多罗"
  name_theodore.venetian_dialect.diminutive: "托多雷洛"
- name_theodore.welsh_dialect: "都铎"
  name_theodota: "塞奥多塔" #English, Latin, Portuguese (Galician & Portuguese) & Spanish
  name_theodota.greek_language: "塞奥多塔"
  name_theodota.greek_language.alternative: "忒俄多忒"
@@ -17804,10 +17803,12 @@
  name_vasco.greek_language: "瓦斯科斯" #Βάσκος
  name_vasco.leonese_dialect: "贝拉斯库"
  name_vasco.north_italian_language: "布拉斯科"
+ name_vasco.portuguese_language.patronym: "瓦斯克斯"
  name_vasco.sicilian_dialect: "布拉斯库"
  name_vasco.south_italian_language: "布拉斯科"
  name_vasco.spanish_language: "贝拉斯科"
  name_vasco.spanish_language.alternative: "布拉斯科"
+ name_vasco.spanish_language.patronym: "巴斯克斯"
  name_vasilisa: "瓦西里莎"
  name_vasilisa.bulgarian_language: "瓦西尔卡"
  name_vasilisa.slovene_dialect: "瓦西利卡"

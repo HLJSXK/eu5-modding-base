@@ -2,3 +2,7 @@
   files=4584 total_size_mb=101.2
   skipped_binary_ext=303 skipped_binary_content=1648 skipped_locale_dir=27 skipped_locale_file=36
   skipped_oversized_file=0 skipped_oversized_dir=1
+[2026-11-30T14:02:57] mode=sync source=C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis V
+  files=4919 total_size_mb=103.9
+  skipped_binary_ext=304 skipped_binary_content=1810 skipped_locale_dir=36 skipped_locale_file=36
+  skipped_oversized_file=0 skipped_oversized_dir=1

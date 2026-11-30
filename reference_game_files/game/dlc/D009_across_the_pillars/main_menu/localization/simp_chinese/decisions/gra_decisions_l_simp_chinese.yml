@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ expand_the_alhambra.title: "扩建$alhambra$"
+ expand_the_alhambra.desc: "萨比卡山丘之上，又落成一座新的侧殿。先代诸王建造了最初的庭院和塔楼，如今我们增添了属于自己的厅堂——穹顶以#italic 穆卡纳斯#!装饰，墙壁上镌刻着诗句，让每一位登上宫阙的使节都能从石头上读出我们家族的恒久。\n\n这笔花费不仅仅在大理石本身，更在于它所承载的讯息：王朝从不认为自己会轻易倾覆。每完成一层，都使城堡的守备更加巩固，也扩大了花园的范围，同时向[GetCountry('CAS').GetName]和[GetCountry('MOR').GetName]表明：我们决意做自己海岸的主人。"
+ expand_the_alhambra.a: "打下地基。"
+ expand_the_alhambra_construct_tt: "开始扩建[ShowBuildingTypeName('alhambra')]"

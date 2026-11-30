@@ -46,6 +46,7 @@
  flavor_zmw.1101.a: "[ROOT.GetCountry.Custom('common_string_positive')]"
  flavor_zmw.1101.a.entry: "$common_string_brilliant$"
  flavor_zmw.1101.b: "我们不感兴趣。"
+ flavor_zmw.1101.c: "熟知这片土地的人理应担任我们的 [ROOT.GetCountry.GetGovernment.GetCourtTitle] 。"
  flavor_zmw.1200.title: "[target_character.GetNameWithNoTooltip]的传教"
  flavor_zmw.1200.entry: "津巴布韦的基督教传教士"
  flavor_zmw.1200.desc: "来自[target_country.GetName]的[target_character.GetName]曾为他的国家担任外交官和总督，但他却希望过上[ShowReligionAdjective('catholic')]传教士的生活，这将他带到了我们的[ROOT.GetCountry.GetGovernment.GetCourtTitle]。他正申请传教的许可，并希望让[target_ruler.GetName]个人改信[ShowReligionNameWithNoTooltip('catholic')]。"

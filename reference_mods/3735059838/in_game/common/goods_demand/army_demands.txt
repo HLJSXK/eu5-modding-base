@@ -204,11 +204,11 @@ pikemen_maintenance = {
 	category = regiment_maintenance
 }
 
-steppe_horse_archers_maintenance  = {
-	leather = 0.02
-	horses = 0.4
-	weaponry = 0.02
-	category = regiment_construction
+steppe_horse_archers_maintenance  = {		#M&T reduced values because we made levies cost maintenance. These tribal cav where too expensive for Tribal Nations
+	leather = 0.01
+	horses = 0.01
+	weaponry = 0.01
+	category = regiment_maintenance
 }
 rifle_infantry_maintenance = {
 	firearms = 0.60 # 6x more expensive than muskets
@@ -220,9 +220,9 @@ rifle_infantry_maintenance = {
 
 steppe_horse_auxiliary_maintenance = {
 	leather = 0.02
-	horses = 1.0
+	horses = 0.1
 	salt = 0.02
-	category = regiment_construction
+	category = regiment_maintenance
 }
 
 cavalry_maintenance  = {
@@ -293,10 +293,96 @@ elephant_infantry_maintenance = {
 	category = regiment_maintenance
 }
 
+camel_auxiliary_construction = {
+	camels = 0.3
+	leather = 0.1
+	tools = 0.1
+	category = regiment_construction
+}
 
-a_tribesmen_maintenance = {
+camel_auxiliary_maintenance = {
+	camels = 0.1
+	leather = 0.04
+	medicaments = 0.04
+	salt = 0.025
+	category = regiment_maintenance
+}
+
+camel_cavalry_early_construction = {
+	leather = 0.1
+	cloth = 0.1
+	camels = 0.5
 	weaponry = 0.1
 	category = regiment_construction
+}
+
+camel_cavalry_early_maintenance = {
+	leather = 0.04
+	cloth = 0.04
+	camels = 0.25
+	weaponry = 0.05
+	category = regiment_maintenance
+}
+
+camel_cavalry_late_construction = {
+	leather = 0.1
+	cloth = 0.1
+	camels = 0.5
+	weaponry = 0.1
+	firearms = 0.15
+	category = regiment_construction
+}
+
+camel_cavalry_late_maintenance = {
+	leather = 0.04
+	cloth = 0.04
+	camels = 0.25
+	weaponry = 0.05
+	firearms = 0.05
+	category = regiment_maintenance
+}
+
+camel_heavy_cavalry_early_construction = {
+	leather = 0.4
+	cloth = 0.2
+	camels = 1.0
+	weaponry = 0.4
+	tools = 0.4
+	category = regiment_construction
+}
+
+camel_heavy_cavalry_early_maintenance = {
+	leather = 0.1
+	cloth = 0.1
+	camels = 0.5
+	weaponry = 0.2
+	tools = 0.2
+	category = regiment_maintenance
+}
+
+camel_heavy_cavalry_late_construction = {
+	leather = 0.4
+	cloth = 0.2
+	camels = 1.0
+	weaponry = 0.4
+	firearms = 0.15
+	tools = 0.4
+	category = regiment_construction
+}
+
+camel_heavy_cavalry_late_maintenance = {
+	leather = 0.1
+	cloth = 0.1
+	camels = 0.5
+	weaponry = 0.2
+	firearms = 0.05
+	tools = 0.2
+	category = regiment_maintenance
+}
+
+a_tribesmen_maintenance = {
+	weaponry = 0.01
+	category = regiment_maintenance
 }
 a_warriors_maintenance = {
 	weaponry = 0.1
@@ -325,5 +411,12 @@ clan_retainer_cavalry_maintenance = {
 	weaponry = 0.04
 	leather = 0.02
 	horses = 0.04
+	category = regiment_maintenance
+}
+
+tornadizos_maintenance = {
+	weaponry = 0.08
+	leather = 0.05
+	horses = 0.5
 	category = regiment_maintenance
 }

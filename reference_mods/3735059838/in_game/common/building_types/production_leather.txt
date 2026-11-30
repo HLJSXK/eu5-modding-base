@@ -9,16 +9,24 @@
 	employment_size = guild_employment
 	
 	
+	# The AI ignores a rural building if an urban-only building makes the same good.
+	# rural_settlement = yes stops that. is_city in location_potential keeps the original urban limit but avoids the AI restrictions.
+	# Unblocks: forest_village.
+	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
+	location_potential = { hidden_trigger = { is_city = yes } }
 
 	
 
 	build_time = guild_build_time
+	graphical_tags = { factory_small }
 	
 	unique_production_methods = {
 		leather_guild_maintenance = {
+			icon_type = goods
+			icon = livestock
 			livestock = 1.0
 #			sand = 0.75
 			tar = 0.075
@@ -31,6 +39,8 @@
 		}
 	
 		tannery_maintenance = {
+			icon_type = goods
+			icon = wild_game
 			wild_game = 1.5
 #			sand = 0.75
 			tar = 0.075
@@ -47,7 +57,8 @@
 	}
 
 
-	custom_tags = { guild }
+	# mnt_urban_only hides the rural icon in the building tooltip.
+	custom_tags = { guild mnt_urban_only }
 	construction_demand = guild_construction
 }
 
@@ -63,16 +74,24 @@ tanning_workshop = {
 	employment_size = workshop_employment
 	
 	
+	# The AI ignores a rural building if an urban-only building makes the same good.
+	# rural_settlement = yes stops that. is_city in location_potential keeps the original urban limit but avoids the AI restrictions.
+	# Unblocks: forest_village.
+	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
+	location_potential = { hidden_trigger = { is_city = yes } }
 
 	
 
 	build_time = workshop_build_time
+	graphical_tags = { factory_medium }
 	
 	unique_production_methods = {
 		leather_livestock_workshop_maintenance = {
+			icon_type = goods
+			icon = livestock
 			livestock = 0.9
 #			sand = 0.70
 			tar = 0.05
@@ -87,6 +106,8 @@ tanning_workshop = {
 		}
 	
 		leather_wildgame_workshop_maintenance = {
+			icon_type = goods
+			icon = wild_game
 			wild_game = 1.4
 #			sand = 0.70
 			tar = 0.05
@@ -105,7 +126,8 @@ tanning_workshop = {
 	obsolete = tannery
 
 
-	custom_tags = { workshop }
+	# mnt_urban_only hides the rural icon in the building tooltip.
+	custom_tags = { workshop mnt_urban_only }
 	construction_demand = workshop_construction
 }
 
@@ -121,16 +143,24 @@ tannery_manufactory = {
 	employment_size = manufactory_employment
 	
 	
+	# The AI ignores a rural building if an urban-only building makes the same good.
+	# rural_settlement = yes stops that. is_city in location_potential keeps the original urban limit but avoids the AI restrictions.
+	# Unblocks: forest_village.
+	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
+	location_potential = { hidden_trigger = { is_city = yes } }
 
 	
 
 	build_time = manufactory_build_time
+	graphical_tags = { factory_large }
 	
 	unique_production_methods = {
 		leather_manufactory_maintenance = {
+			icon_type = goods
+			icon = livestock
 			livestock = 1.6
 #			sand = 1.5
 			tar = 0.1
@@ -144,6 +174,8 @@ tannery_manufactory = {
 		}
 	
 		tannery_manufactory_maintenance = {
+			icon_type = goods
+			icon = wild_game
 			wild_game = 2.3
 #			sand = 1.5
 			tar = 0.1
@@ -160,7 +192,8 @@ tannery_manufactory = {
 	obsolete = tanning_workshop
 	
 
-	custom_tags = { midgame_manufactory }
+	# mnt_urban_only hides the rural icon in the building tooltip.
+	custom_tags = { midgame_manufactory mnt_urban_only }
 	construction_demand = manufactory_construction
 }
 
@@ -177,16 +210,24 @@ tannery_mill = {
 	employment_size = mills_employment
 	
 	
+	# The AI ignores a rural building if an urban-only building makes the same good.
+	# rural_settlement = yes stops that. is_city in location_potential keeps the original urban limit but avoids the AI restrictions.
+	# Unblocks: forest_village.
+	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
+	location_potential = { hidden_trigger = { is_city = yes } }
 
 	
 
 	build_time = mills_build_time
+	graphical_tags = { factory_large }
 	
 	unique_production_methods = {
 		leather_mill_maintenance = {
+			icon_type = goods
+			icon = livestock
 			livestock = 3.0
 #			sand = 2.5
 			tar = 0.15
@@ -200,6 +241,8 @@ tannery_mill = {
 		}
 	
 		tannery_mill_maintenance = {
+			icon_type = goods
+			icon = wild_game
 			wild_game = 5.0
 #			sand = 2.5
 			tar = 0.15
@@ -216,7 +259,8 @@ tannery_mill = {
 	obsolete = tannery_manufactory
 	
 
-	custom_tags = { lategame_manufactory }
+	# mnt_urban_only hides the rural icon in the building tooltip.
+	custom_tags = { lategame_manufactory mnt_urban_only }
 	construction_demand = mill_construction
 
 	raw_modifier = {

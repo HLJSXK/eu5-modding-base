@@ -1,0 +1,4 @@
+﻿l_simp_chinese:
+ court_favorite: "宫廷宠臣"
+ desc_court_favorite: "此人的地位与财富完全来自我们的权威，且会致力于将更多权力交到我们手中。拥有该[trait|e]的[cabinet_member|e]如果成为我们的[head_of_the_cabinet|e]，我国将获得[GetAutoModifier('court_favorite_head_of_cabinet').GetName]增益。"
+ court_favorite_die_desc: "[CHARACTER.GetSheHe|U]的地位与财富完全来自我们的恩宠，他也以始终不变的忠诚回报这份恩遇。阶层的人听到这个消息几乎不会掉几滴泪。"

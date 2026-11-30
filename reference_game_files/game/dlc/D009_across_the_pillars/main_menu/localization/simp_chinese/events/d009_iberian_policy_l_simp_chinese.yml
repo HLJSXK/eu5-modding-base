@@ -1,0 +1,8 @@
+﻿l_simp_chinese:
+ d009_iberian_policy.1.title: "[ShowLocationNameWithNoTooltip('toledo')]法令"
+ d009_iberian_policy.1.entry: "托莱多法令"
+ d009_iberian_policy.1.desc: "关于[ShowLawName('limpieza_de_sangre_law')]的争论，已在[ShowLocationName('toledo')]达到沸点。[ROOT.GetCountry.GetGovernment.GetEstateName('clergy_estate')]的许多代表要求，最高荣誉与圣职只应保留给老基督徒，所有[ShowReligionName('judaism')]和[ShowReligionGroupName('muslim')]改宗者的后代应被排除在外。此事极具分裂性，许多大学与议会的代表均谴责该提案不公，因此[ROOT.GetCountry.GetGovernment.GetEstateName('crown_estate')]被号召介入并解决争端。"
+ d009_iberian_policy.1.a: "只有有血统最为纯净之人才能侍奉[ROOT.GetCountry.GetReligion.GetGodName]与[ROOT.GetCountry.GetFlavorRank]！"
+ d009_iberian_policy.1.b: "以审慎与克制之心施行法令。"
+ d009_iberian_policy.1.c: "试图在两派之间寻求平衡。"
+ d009_iberian_policy.1.historical_info: "1546年，新当选的托莱多大主教胡安·马丁内斯·西利塞奥针对一名改宗者的任命，发起并通过了一项新的血统净化法，成功让教宗撤销了这项任命。尽管许多副主教、市议员和大学代表提出了抗议，但他的血统净化法仍获得了国王腓力的批准，随后成为整个西班牙类似立法的标准范本。"

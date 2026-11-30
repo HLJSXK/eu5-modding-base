@@ -3,7 +3,7 @@
 		category = location
 	}
 	
-	local_devastation_recovery = 0.005
+	local_devastation_recovery = 0.0025
 	local_monthly_control = 0.0005
 
 
@@ -11,7 +11,7 @@
 	max_constructions_at_same_time = 1
 
 	
-	local_pop_promotion_speed = 0.0002 #M&T from 0.001
+	local_pop_promotion_speed = 0.0005 #M&T from 0.001
 	local_pop_demotion_speed = 0.10
 
 	local_food_capacity = 50
@@ -28,6 +28,7 @@
 	
 	local_max_rgo_size = 0		#Set to zero as a base
 	
+	local_monthly_development = -0.001 #added by M&T
 	local_monthly_prosperity = 0.0025
 	
 	local_trade_embark_disembark_efficiency = -0.1
@@ -54,19 +55,20 @@ REPLACE:cheap_food_in_location = {
 	#local_population_growth = 0.0015 #removed by M&T, price changed only based on stockpile, not helpful for long term
 }
 
+REPLACE:has_road = {
+	game_data = {
+		category = location
+	}
+	local_monthly_development_modifier = 0.1
+	local_construction_speed = 0.05
+}
+
 #multiplied with 1-control
 REPLACE:inverse_control = {
 	game_data = {
 		category = location
 	}
-	
-	
 	local_crown_estate_power = -1.0
-
-	local_levy_size_modifier = -0.6 #M&T from -1.0
-	local_manpower_modifier = -1.0
-	local_sailors_modifier = -1.0
-
 }
 
 REPLACE:proximity_to_capital = {
@@ -76,19 +78,45 @@ REPLACE:proximity_to_capital = {
 	local_max_control = 0.50  #M&T from 0.75
 }
 
+# Scales depending on how much over capacity
+REPLACE:overpopulation = {
+	game_data = {
+		category = location
+	}
+	#M&T Removed: cap_maximum_population_growth_at_zero = yes
+	local_population_growth = -0.005 #added by M&T, soft cap
+	local_pop_demotion_speed_modifier = 0.5
+	local_migration_attraction = -25.0
+	local_migration_speed = 0.15 # Pops migrate faster the more overpopulated the area is #M&T from 0.05
+	local_mercenaries_modifier = 0.5
+}
+
 REPLACE:total_population = {
 	game_data = {
 		category = location
 	}
 	local_pop_assimilation_speed = 0.0001 #added by M&T, to become the basis of all integration
 	local_pop_conversion_speed = 0.0002 #added by M&T, to become the basis of all integration
-	local_pop_promotion_speed = 0.00002 #added by M&T
-	supply_limit = 0.02
+	local_pop_promotion_speed = 0.00005 #added by M&T
+	supply_limit = 0.02 
 	blockade_force_required = 0.02
 	
 	#local_max_rgo_size = 0.025 		#M&T Removed
 
 	free_building_levels = 0.2  #M&T walking back building level change slightly, to prevent all areas never being concerned about building levels.
+}
+
+#multiplies with prosperity in location (0 to 1)
+REPLACE:prosperity = {
+	game_data = {
+		category = location
+	}
+	local_monthly_development = 0.005 #M&T from 0.004
+	local_migration_attraction = 0.1
+	local_life_expectancy = 10
+	local_population_growth = 0.002
+	
+	local_mercenaries_modifier = -0.75
 }
 
 #multiplies with development in location (0-100)
@@ -150,7 +178,7 @@ REPLACE:looted = {
 	local_population_growth = -0.005
 	local_prosperity_decay = 0.2 #M&T from 0.1
 
-	local_monthly_development_modifier = -0.4 #M&T from -0.25
+	local_monthly_development = -0.005 #M&T added
 	max_attrition = 5			#Maximum Attrition is increased by 5
 }
 
@@ -162,7 +190,108 @@ REPLACE:rural_development_modifier = {
 	#local_max_rgo_size = 1		#M&T Removed
 	local_raw_material_output = 0.2
 	local_monthly_development_modifier = 0.1
-} 
+}
+
+REPLACE:river_flowing_through_1 = {
+	game_data = {
+		category = location
+	}
+	local_population_capacity_modifier = 0.05 #M&T from 0.10
+	local_population_capacity = 2 #added by M&T
+	local_monthly_food_modifier = 0.05
+	local_supply_limit_modifier = 0.05
+	local_monthly_development_modifier = 0.05
+}
+
+REPLACE:river_flowing_through_coast_1 = {
+	game_data = {
+		category = location
+	}
+	natural_harbor_suitability = 0.05
+}
+
+REPLACE:river_flowing_through_2 = {
+	game_data = {
+		category = location
+	}
+	local_population_capacity_modifier = 0.1 #M&T from 0.20
+	local_population_capacity = 4 #added by M&T
+	local_monthly_food_modifier = 0.10
+	local_supply_limit_modifier = 0.10
+	local_monthly_development_modifier = 0.10
+}
+
+REPLACE:river_flowing_through_coast_2 = {
+	game_data = {
+		category = location
+	}
+	natural_harbor_suitability = 0.10
+}
+
+REPLACE:river_flowing_through_3 = {
+	game_data = {
+		category = location
+	}
+	local_population_capacity_modifier = 0.15 #M&T from 0.30
+	local_population_capacity = 6 #added by M&T
+	local_monthly_food_modifier = 0.15
+	local_supply_limit_modifier = 0.15
+	local_monthly_development_modifier = 0.15
+}
+
+REPLACE:river_flowing_through_coast_3 = {
+	game_data = {
+		category = location
+	}
+	natural_harbor_suitability = 0.15
+}
+
+REPLACE:river_flowing_through_4 = {
+	game_data = {
+		category = location
+	}
+	local_population_capacity_modifier = 0.20 #M&T from 0.40
+	local_population_capacity = 8 #added by M&T
+	local_monthly_food_modifier = 0.20
+	local_supply_limit_modifier = 0.20
+	local_monthly_development_modifier = 0.20
+}
+
+REPLACE:river_flowing_through_coast_4 = {
+	game_data = {
+		category = location
+	}
+	natural_harbor_suitability = 0.20
+}
+
+REPLACE:river_flowing_through_5 = {
+	game_data = {
+		category = location
+	}
+	local_population_capacity_modifier = 0.25 #M&T from 0.30
+	local_population_capacity = 10 #added by M&T
+	local_monthly_food_modifier = 0.25
+	local_supply_limit_modifier = 0.25
+	local_monthly_development_modifier = 0.25
+}
+
+REPLACE:river_flowing_through_coast_5 = {
+	game_data = {
+		category = location
+	}
+	natural_harbor_suitability = 0.25
+}
+
+REPLACE:coastal = {
+	game_data = {
+		category = location
+	}
+	local_population_capacity_modifier = 0.1 #M&T from 0.25
+	local_population_capacity = 4 #added by M&T
+	local_monthly_food_modifier = 0.05
+	local_supply_limit_modifier = 0.05
+	local_monthly_development_modifier = 0.10
+}
 
 REPLACE:building_levels = {
 	game_data = {
@@ -202,8 +331,40 @@ REPLACE:possible_promotion_percentage = {
         category = location
     }
     local_peasants_estate_power = 1 #M&T from 10
-    local_pop_promotion_speed_scaled = 0.001
+    local_pop_promotion_speed_scaled = 0.0004 #M&T from 0.001
     #local_burghers_estate_power = -1 #M&T removed
     #local_nobles_estate_power = -1 #M&T removed
     #local_clergy_estate_power = -1 #M&T removed
+}
+
+REPLACE:raised_levies = {
+	game_data = {
+		category = location
+	}
+	# local_raw_material_output = -0.2		# Would have only caused lower Max RGO sizes temporarily. M&T removed as penalty now in direct cost of levies
+	local_monthly_food_modifier = -0.2
+}
+# Mortality is handled by the monthly food response.
+REPLACE:province_starving = {
+	game_data = {
+		category = province
+	}
+	local_supply_limit_modifier = -0.25
+	local_migration_attraction = -1.0
+
+	local_pop_demotion_speed_modifier = 0.5
+
+	local_upper_class_capacity_modifier = -0.5
+
+	local_migration_speed = 0.025
+
+	local_tribesmen_migration_allowed = yes
+	local_laborers_migration_allowed = yes
+	local_peasants_migration_allowed = yes
+}
+
+mnt_food_starvation_severity = {
+	game_data = { category = province }
+	local_population_growth = -0.05
+	local_life_expectancy = -10
 }

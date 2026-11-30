@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ AUTO_MODIFIER_NAME_gra_sovereignty_country_effects: "[granadan_sovereignty|e]"
+ AUTO_MODIFIER_DESC_gra_sovereignty_country_effects: "在[GetSituationByKey('battle_for_the_strait').GetName][situation|e]期间，此项随我们的[granadan_sovereignty|e]变化"
+ AUTO_MODIFIER_NAME_court_favorite_head_of_cabinet: "宫廷宠臣内阁首脑"
+ AUTO_MODIFIER_DESC_court_favorite_head_of_cabinet: "当我们的[head_of_the_cabinet|e]拥有[ShowTraitName('court_favorite')]特质时给予"

@@ -1,7 +1,7 @@
 ﻿l_simp_chinese:
- BOOKMARK_YEAR_AD: "$YEAR$ AD"
- BOOKMARK_CONTINUE: "继续"
- bookmark_1337_name: "The Hundred Years' War"
- bookmark_1337_desc: "Europe is fractured by dynastic feuds, while the Black Death looms on the horizon. From the steppes of the Golden Horde to the budding Italian republics, every realm faces a crossroads."
- bookmark_1658_name: "Stormaktstiden (Test)"
- bookmark_1658_desc: "Test bookmark verifying include + override semantics. Most setup files reuse 1337's data via include; SWE is overridden with its 1658 borders (Skåne, Halland, Estonia, Livonia). Expect ERRORLOGs in the log for already-owned locations, as documented in agent_docs/bookmark_overrides.md."
+ BOOKMARK_YEAR_AD: "公元 $YEAR$ 年"
+ BOOKMARK_CONTINUE: "继续游戏"
+ bookmark_1337_name: "百年战争"
+ bookmark_1337_desc: "欧洲因王朝纷争而四分五裂，黑死病的阴影正于地平线上悄然逼近。从金帐汗国的草原，到初兴的意大利诸共和国，每一个政权都面临着命运的十字路口。"
+ bookmark_1658_name: "强权时代（测试）"
+ bookmark_1658_desc: "此为验证包含与覆盖语义的测试书签。大多数设置文件通过包含方式复用1337年书签的数据；瑞典（SWE）的数据被1658年边界（斯科讷、哈兰、爱沙尼亚、利沃尼亚）所覆盖。对于已被占据的地区，预计日志中会出现错误记录，具体请参见agent_docs/bookmark_overrides.md文档。"

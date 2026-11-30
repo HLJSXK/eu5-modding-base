@@ -441,7 +441,3 @@
  peace_take_shogunate_desc: "[GetUniqueInternationalOrganization('japanese_shogunate').GetName]领导权将移交给我们。这预示着新时代的到来，[ShowRegionName('japan_region')]的命运将由我们塑造。"
  return_cores_to_country_entry: "将[SCOPE.sLocation('target').GetName]归还给其合法的核心持有者"
  return_cores_to_country_entry_short: "[target.GetOwner.GetFlagIconWithNoTooltip][SCOPE.sLocation('target').GetName]将被归还给[SCOPE.sLocation('target').GetController.GetName]"
- claim_throne_of_naples: "对[GetCountry('NAP').GetNameWithNoTooltip]建立联合统治"
- claim_throne_of_naples_entry: "宣称[GetCountry('NAP').GetNameWithNoTooltip]的王位"
- claim_throne_of_naples_entry_short: "$claim_throne_of_naples_entry$"
- claim_throne_of_naples_desc: "我们对[GetCountry('NAP').GetLongName]部分领土的控制，为我们提供了充分的理由发动战争，夺取其剩余领土。"

@@ -4,6 +4,7 @@
 	potential = {
 		num_locations > 0 
 		modifier:can_send_royal_inspectors = no
+		NOT = { has_reform = government_reform:noblesse_oblige_reform }
 		or = {		#MnT add the is_active thingy here too
 			scope:is_active ?= yes
 			exists = low_control_best_tax_base
@@ -45,6 +46,8 @@
 		visible = {
 			"area_average_control(scope:actor)" < 1  #MnT: allow as long as it isn't perfect
 			NOT = { cabinet_already_performing_same_task_on_target = { cabinet_action = increase_control_area interaction_target = selected_area } }
+			NOT = { cabinet_control_province_action_in_area = { cabinet_action = increase_control_province } }
+			NOT = { cabinet_control_province_action_in_area = { cabinet_action = noblesse_oblige_cabinet_action } }
 		}
 		map_color = {
 			lerp = {

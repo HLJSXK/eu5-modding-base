@@ -14,6 +14,8 @@
  castile_conquer_spain: "统一西班牙"
  castile_conquer_new_world: "在西印度群岛建立殖民帝国"
  castile_no_portugal_conquest: "支持我们的葡萄牙盟友"
+ castile_conquer_maghreb: "夺取 $maghreb_region$ 沿岸地区"
+ morocco_conquer_iberia: "在 $iberia_region$ 恢复 $andalusi$ 人的统治"
  ottoman_expansion_anatolia: "征服安纳托利亚"
  ottoman_expansion_byzantium: "征服拜占庭"
  ottoman_expansion_balkan: "进军巴尔干半岛"
@@ -78,6 +80,7 @@
  ethiopia_colonization: "在非洲之角定居"
  treaty_of_tordesillas_colonize: "遵循《托德西利亚斯条约》"
  # Exploration and colonization preferences
+ new_world_institution_areas_explore: "探索新大陆的要求"
  england_explore_usa: "探索东美洲"
  england_explore_india: "触及印度财富之地"
  france_explore_usa: "探索东美洲"
@@ -98,6 +101,7 @@
  dutch_explore_cape_route: "开辟好望角‑印度航路"
  dutch_explore_atlantic_route: "开辟大西洋殖民航路"
  dutch_explore_gold_coast: "开辟黄金海岸贸易航路"
+ explore_african_coast: "探索非洲海岸"
  # Avoidance preferences (negative weighting)
  avoid_siberia_colonization: "避免殖民西伯利亚"
  avoid_south_east_asica_colonization: "避免殖民东南亚"

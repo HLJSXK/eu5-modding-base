@@ -1,0 +1,15 @@
+building_manager = {
+	tali_a_watchtower = { tag = GRA level = 1 location = malaga }
+	tali_a_watchtower = { tag = GRA level = 1 location = velez_malaga }
+	tali_a_watchtower = { tag = GRA level = 1 location = almunecar }
+	tali_a_watchtower = { tag = GRA level = 1 location = adra }
+	tali_a_watchtower = { tag = GRA level = 1 location = almeria }
+	tali_a_watchtower = { tag = GRA level = 1 location = mojacar }
+
+	thagr_fort = { tag = GRA level = 2 location = antequera }
+	thagr_fort = { tag = GRA level = 2 location = loja }
+	thagr_fort = { tag = GRA level = 2 location = illora }
+	thagr_fort = { tag = GRA level = 2 location = huescar }
+	thagr_fort = { tag = GRA level = 2 location = baza }
+	thagr_fort = { tag = GRA level = 2 location = velez_rubio }
+}

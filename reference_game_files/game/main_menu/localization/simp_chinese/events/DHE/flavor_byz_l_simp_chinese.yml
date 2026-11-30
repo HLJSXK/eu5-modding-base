@@ -571,6 +571,8 @@
  flavor_byz.1503.historical_info: "整个14世纪，占据安纳托利亚西部的突厥贝伊国艾登与拜占庭帝国维持着友善但复杂的关系。起初，他们在扩张时与拜占庭帝国进行了一系列联盟和对抗，后来艾登王朝的统治者与拜占庭人合作，作为雇佣兵甚至盟友对抗其他突厥贝伊国和不断发展的奥斯曼帝国。然而，这种合作通常是机会主义和务实的，双方都试图利用另一方的兵力实现互利，例如粉碎相邻的敌人。"
  flavor_byz.1503.a: "必须尽一切可能寻找可团结的力量。"
  flavor_byz.1503.b: "我们不在乎那些小诸侯的琐事。"
+ byz_tur_strongest_beylik_tt: "[GetCountry('TUR').GetName] 是最强大的贝伊国"
+ byz_ayd_second_or_third_strongest_beylik_tt: "[GetCountry('AYD').GetName] 是第二或第三强大的贝伊国"
  #has_variable custom tooltips
  variable_tt_byz_continued_byzantine_renaissance_event: "拜占庭文艺复兴蓬勃发展"
  variable_tt_morea_focus_flag: "摩里亚是帝国的心脏地带"

@@ -1,0 +1,4 @@
+﻿l_simp_chinese:
+ cas_alcabala_tax: "阿尔卡巴拉税"
+ cas_alcabala_tax_desc: "将一项永久性的王室税收制度化，会为国库创造一个稳定的收入来源，用于强化我们的财政并为未来的战争提供资金。"
+ crown_castile_reform_bfts_victory_tt: "已在[GetSituationByKey('battle_for_the_strait').GetName][situation|e]中获胜"

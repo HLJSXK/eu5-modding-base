@@ -1,4 +1,5 @@
 ﻿l_simp_chinese:
+ exploration_unfunded_penalty_tt: "由于没有为探索拨出资金，我们的探险者无法行动，我们的声望因此受损"
  exploration_monthly.1.title: "在[ROOT.GetExploration.GetArea.GetNameWithNoTooltip]的难关"
  exploration_monthly.1.desc: "在执行任务寻找可殖民的土地时，我们在[ROOT.GetExploration.GetLocation.GetName]遇到了阻碍。其原住民大都对我们抱有敌意，但这块土地却十分富饶。我们可以与其贸易以大额获利。不过我们可能需要贿赂一两个酋长……"
  exploration_monthly.1.a: "与之公平交易。"

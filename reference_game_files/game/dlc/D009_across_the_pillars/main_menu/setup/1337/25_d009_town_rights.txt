@@ -1,0 +1,18 @@
+townrights_manager = {
+	tunis = taifa_al_rais_town_rights
+	rabat = taifa_al_rais_town_rights
+	oran = taifa_al_rais_town_rights
+	bejaia = taifa_al_rais_town_rights
+	annaba = taifa_al_rais_town_rights
+	mahdia = taifa_al_rais_town_rights
+	algiers = taifa_al_rais_town_rights
+	azemmour = taifa_al_rais_town_rights
+	tripoli = taifa_al_rais_town_rights
+
+	sale = sale_arsenal_town_rights
+
+	fez = guich_charter_town_rights
+	marrakesh = guich_charter_town_rights
+	meknes = guich_charter_town_rights
+	taza = guich_charter_town_rights
+}

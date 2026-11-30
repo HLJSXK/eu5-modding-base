@@ -70,7 +70,7 @@ pacific_crossing_events.2 = {
 			expedition_leader = {
 				save_scope_as = target_leader
 			}
-			expedition_current_location ?= { save_scope_as = current_location }
+			location:guahan = { save_scope_as = current_location }
 		}
 		stall_expedition = scope:expedition
 	}
@@ -482,6 +482,7 @@ pacific_crossing_events.5 = {
 		custom_tooltip = pacific_crossing_events.morale_up_5_tt
 		discover_area = scope:location.area
 		scope:expedition = {
+			pause_expedition = 30
 			change_variable = { name = morale add = 5 }
 			clamp_variable = { name = morale min = 0 max = 100 }
 		}
@@ -501,6 +502,7 @@ pacific_crossing_events.5 = {
 		custom_tooltip = pacific_crossing_events.provisions_up_40_tt
 		discover_area = scope:location.area
 		scope:expedition = {
+			pause_expedition = 30
 			change_variable = { name = provisions add = 40 }
 			clamp_variable = { name = provisions min = 0 max = 100 }
 		}
@@ -1149,7 +1151,7 @@ pacific_crossing_events.19 = {
 			expedition_leader = {
 				save_scope_as = target_leader
 			}
-			expedition_current_location ?= { save_scope_as = current_location }
+			location:guahan = { save_scope_as = current_location }
 		}
 		stall_expedition = scope:expedition
 	}
