@@ -5953,3 +5953,16 @@
   source: Live Steamworks submission & readback on Workshop item 3769567082 (2026-11-19); .eu5-base/scripts/workshop_manager.py (plan_transactions); .eu5-base/scripts/test_workshop_manager.py
   notes: >-
     Verified live 2026-11-19 on sol-standalone (3769567082): english left its untouched title intact on a description-only update, whereas schinese description-only cleared schinese title to "" and schinese title-only cleared schinese description to "". Submitting both title and description restored both cleanly.
+
+- id: windows_worktree_remove_traverses_ntfs_junction
+  pattern: null
+  detectability: advisory
+  category: workflow
+  scope: any
+  bad: >-
+    Creating .eu5-base as a Windows NTFS directory junction (mklink /J) inside a git worktree and later running `git worktree remove --force` or `Remove-Item -Recurse`, assuming Git/PowerShell will unlink the junction without touching eu5-modding-base.
+  correction: >-
+    Enable Windows Developer Mode and create .eu5-base as a directory symlink (`mklink /D`) via `scripts/bootstrap_base.py`, and use `/.eu5-base` (no trailing slash) in `.gitignore` / `.git/info/exclude` so Git ignores directory symlinks. Before removing any legacy worktree that may still have an NTFS junction, check `(Get-Item <wt>\.eu5-base).LinkType` and unlink any `Junction` first via `cmd /c rmdir "<wt>\.eu5-base"`.
+  source: Empirical reproduction on Git 2.49.0.windows.1 (2026-11-30); .eu5-base/AGENTS.md; eu5-modding-project/scripts/bootstrap_base.py
+  notes: >-
+    Reproduced 2026-11-30: `git worktree remove --force` wiped the target directory through `mklink /J`, whereas `mklink /D` survived all three deletion paths (`git worktree remove --force`, PowerShell `Remove-Item -Recurse -Force`, and Python `shutil.rmtree`) while keeping workspace-local reads working with zero sandbox permission prompts.

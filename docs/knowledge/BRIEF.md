@@ -40,7 +40,7 @@
 
 ## Shared anti-patterns
 
-The shared registry contains **371** reusable rules. Load the workspace registry cumulatively; do not shadow a shared ID.
+The shared registry contains **372** reusable rules. Load the workspace registry cumulatively; do not shadow a shared ID.
 
 | ID | Category | Scope |
 | --- | --- | --- |
@@ -415,3 +415,4 @@ The shared registry contains **371** reusable rules. Load the workspace registry
 | `gui_template_inside_types_group` | gui | any |
 | `secret_or_api_key_exposure_in_commands_or_tracebacks` | workshop_and_secrets | any |
 | `steam_ugc_non_english_partial_update_clears_sibling_field` | workshop_and_secrets | any |
+| `windows_worktree_remove_traverses_ntfs_junction` | workflow | any |
