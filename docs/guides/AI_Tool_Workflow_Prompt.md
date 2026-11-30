@@ -30,6 +30,14 @@ risk card and regenerate owned outputs; validate before handoff. The reminder is
 independent of the capped advisory anti-pattern list and does not need `--full`.
 Path-only routes also work before a proposed action or generator file exists.
 
+## Secrets, Credentials, and Steam Web API Safety
+
+When modifying Workshop scripts, `.workshop/` configs, `workshop-targets.json`, or any credential-reading code, `scripts/ai_context.py` emits the untruncated `secret_non_exposure_protocol` required alert. Read `<base>/docs/knowledge/risk_cards/secrets_and_workshop_api.md` and enforce every rule below:
+
+- **Forbidden inspection & dump vectors**: NEVER ask the user to paste keys, and NEVER run or print `$env:STEAM_WEB_API_KEY`, `Get-ChildItem Env:`, `dir env:`, `set`, `env`, `printenv`, `reg query HKCU\Environment`, `[Environment]::GetEnvironmentVariable(...)`, `print(os.environ)`, printed `winreg.QueryValueEx(...)` tuples, slices, or lengths. Emit only a boolean (`bool(read_api_key())`) if checking presence.
+- **Forbidden transport & CLI vectors**: Never add/pass `--key` or `--api-key` CLI arguments, never run `curl -v` or `Invoke-WebRequest -Verbose`, never log `request.full_url`, and never construct ad-hoc `?key=...` one-liners in shell commands.
+- **Approved tooling & exception redaction**: Reuse `<base>/scripts/fetch_workshop_item.py` (or workspace thin launchers) and `<base>/scripts/update_workshop_tags.py`. Scrub raw/URL-encoded secrets and `([?&]key=)[^&\s"']+` with `redact_secret()`, re-raise HTTP/network errors with `from None` so tracebacks cannot leak `HTTPError.url`, and keep tests offline using synthetic dummy tokens.
+
 ## EU5 Resolution Rule
 
 EU5 uses Jomini; do not assume EU4 syntax. For uncertain syntax, consult these

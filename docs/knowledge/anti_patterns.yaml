@@ -5930,3 +5930,26 @@
   scope: any
   source: Runtime log 2026-10-24 17:11:07 gui/SOL_lshud_glorp_compat.gui:6-34; reference_game_files/game/main_menu/gui/shared/main_menu_cooltip_types.gui:6-27; ai_gui_assessment/renderer/tests/test_type_groups.py
   notes: The engine rejected template with cascading brace and equals-token errors. The shared parser formerly registered the nested template and concealed the error; it now rejects this direct nesting with a source line diagnostic.
+
+- id: secret_or_api_key_exposure_in_commands_or_tracebacks
+  pattern: null
+  detectability: advisory
+  category: workshop_and_secrets
+  scope: any
+  bad: Printing, echoing, slicing, or dumping STEAM_WEB_API_KEY or environment/registry variables ($env:*, Get-ChildItem Env:, os.environ, reg query HKCU\Environment), passing API keys via CLI flags or ad-hoc curl/urllib ?key= commands, or letting urllib.error.HTTPError / chained exceptions leak URLs with key= in tracebacks.
+  correction: Store credentials only in the user's OS environment (HKCU\Environment / process env); read them in-memory via read_api_key(), emit at most a boolean when checking presence, scrub raw/URL-encoded secrets and ([?&]key=)[^&\s"']+ with redact_secret(), re-raise errors with from None, and reuse .eu5-base/scripts/fetch_workshop_item.py.
+  source: .eu5-base/CLAUDE.md; .eu5-base/docs/knowledge/risk_cards/secrets_and_workshop_api.md; .eu5-base/scripts/fetch_workshop_item.py; .eu5-base/scripts/test_fetch_workshop_item.py
+  notes: Applies across all EU5 workspaces and agents. Unit tests must remain offline with synthetic dummy tokens.
+
+- id: steam_ugc_non_english_partial_update_clears_sibling_field
+  pattern: null
+  detectability: advisory
+  category: workshop_and_secrets
+  scope: any
+  bad: >-
+    Calling Steamworks ISteamUGC SetItemUpdateLanguage(handle, lang) + SubmitItemUpdate with only SetItemDescription or only SetItemTitle for a non-English language (lang != "english"), assuming Steamworks merges only the setter called (as it does for english).
+  correction: >-
+    For any non-English localization (lang != "english"), Steamworks overwrites the full (title, description) pair for that language, clearing any omitted sibling field to "". Always submit both SetItemTitle and SetItemDescription together on non-English handles. workshop_manager.py now automatically fetches and re-submits the existing remote localized sibling field from GetDetails/v1 whenever returned_language_id == language_id, and refuses partial non-English --skip-readback updates when STEAM_WEB_API_KEY is unset.
+  source: Live Steamworks submission & readback on Workshop item 3769567082 (2026-11-19); .eu5-base/scripts/workshop_manager.py (plan_transactions); .eu5-base/scripts/test_workshop_manager.py
+  notes: >-
+    Verified live 2026-11-19 on sol-standalone (3769567082): english left its untouched title intact on a description-only update, whereas schinese description-only cleared schinese title to "" and schinese title-only cleared schinese description to "". Submitting both title and description restored both cleanly.

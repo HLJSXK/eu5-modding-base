@@ -37,3 +37,19 @@ The current location-rank enum is `rural_settlement`, `town`, `city`, `megalopol
 Base files describe reusable engine behavior, reference evidence, and tooling contracts. Workspace files describe that project's source, generated outputs, design decisions, and implementation-specific rules. When a shared rule is discovered, update the base rule and its provenance; when it only depends on a project's solver, wonder, IO, victory, or GUI implementation, keep it local. Do not copy one project's strategy into another project's startup context.
 
 After changing shared knowledge or workflow files, regenerate `.eu5-base/docs/knowledge/BRIEF.md` and run the base and workspace knowledge tests. Keep `docs/knowledge/MIGRATION_COVERAGE.yaml` complete when moving entries.
+
+## Secrets & API keys (NON-NEGOTIABLE)
+
+Follow these rules across every EU5 workspace and when working inside `.eu5-base` directly. Follow the untruncated `secret_non_exposure_protocol` alert from `scripts/ai_context.py` and read `.eu5-base/docs/knowledge/risk_cards/secrets_and_workshop_api.md` before touching Workshop tools or API-key callers.
+
+1. **Zero chat, file, or git storage**: Never ask the user to paste API keys, tokens, passwords, or cookies into chat, prompts, `.env` files, `.workshop/*.json`, `metadata.json`, source files, test fixtures, scratch files, artifacts, or commit messages. Credentials stay strictly in the user's local OS environment (e.g., Windows User environment variable `STEAM_WEB_API_KEY` in `HKCU\Environment`).
+2. **Forbidden shell, registry, and Python inspection commands (zero-character exposure)**:
+   - NEVER execute or print `$env:STEAM_WEB_API_KEY`, `Get-ChildItem Env:`, `dir env:`, `set`, `env`, `printenv`, `reg query HKCU\Environment`, echoed `[Environment]::GetEnvironmentVariable(...)`, `print(os.environ)`, printed `winreg.QueryValueEx(...)` results, or any prefix, suffix, slice, character count, or `repr()` of a secret value.
+   - If you must verify whether a credential is configured, emit **only a boolean** (`configured: True` / `False`) from an in-memory check.
+3. **No CLI secret flags, verbose HTTP dumps, or ad-hoc URL scripts**:
+   - Never add or pass `--key` or `--api-key` CLI flags (command-line arguments appear in transcripts, shell history, and process tables).
+   - Never run `curl -v`, `Invoke-WebRequest -Verbose`, print `request.full_url`, or write ad-hoc inline `curl` / `urllib` one-liners containing `?key=...` when `.eu5-base/scripts/fetch_workshop_item.py` covers the operation.
+4. **Mandatory script & exception redaction contract**:
+   - Credential-consuming scripts read `STEAM_WEB_API_KEY` in-memory via `read_api_key()` (`os.environ` first, Windows `HKCU\Environment` fallback when unset).
+   - Scrub both literal/URL-encoded secrets and `(?i)([?&]key=)[^&\s"']+` (`redact_secret()`) across all `HTTPError`, `URLError`, `OSError`, `ValueError`, and JSON decode failures, and re-raise with `from None` so Python tracebacks never leak `HTTPError.url` or chained exception attributes.
+   - Unit tests must stay 100% offline with synthetic dummy tokens (e.g. `"dummy-key"`) and assert that failure paths redact secrets completely.

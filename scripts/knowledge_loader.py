@@ -81,7 +81,7 @@ def load_context_routes(workspace: Path) -> dict[str, Any]:
     shared = read_yaml(shared_path) or {}
     local = read_yaml(local_path) or {}
     result: dict[str, Any] = {"mod_roots": local.get("mod_roots") or shared.get("mod_roots") or ["src"]}
-    for key in ("core_reads", "domain_routes", "filename_routes", "content_routes", "object_alerts", "maintenance_routes"):
+    for key in ("core_reads", "domain_routes", "filename_routes", "content_routes", "object_alerts", "maintenance_routes", "task_routes"):
         rows: list[dict[str, Any]] = []
         seen: set[tuple[str, str]] = set()
         for origin, config in (("base", shared), ("local", local)):

@@ -1,7 +1,7 @@
 # EU5 Shared Knowledge Brief
 
 > Generated from this base checkout. Do not edit directly.
-> Last updated: 2026-10-24
+> Last updated: 2026-11-30
 
 ## Startup
 
@@ -10,12 +10,16 @@
 - Consult `.eu5-base/reference_official_defines/`, `.eu5-base/reference_game_files/`, and the workspace-appropriate community snapshot.
 - For GUI work, read `.eu5-base/docs/guides/EU5_GUI_Modding_Guide.md`; the renderer accepts explicit workspace and game paths.
 
+## Secrets & credentials (MANDATORY)
+
+- NEVER ask for, print, echo, slice, or dump `STEAM_WEB_API_KEY`, `$env:*`, `Env:`, `os.environ`, or `HKCU\Environment` (emit at most a boolean when checking readiness).
+- Never pass `--key` / `--api-key` CLI flags or run `curl -v` / ad-hoc `?key=` commands; scrub raw/URL-encoded secrets + `key=` params and re-raise errors with `from None`. Read `.eu5-base/docs/knowledge/risk_cards/secrets_and_workshop_api.md`.
+
 ## Shared resources
 
 - `reference_game_files/`: one filtered 1.4 text mirror; source snapshots/logs are recorded in `migration/`.
 - `reference_official_defines/`: official type and script definitions.
-- `reference_mods/`: complete SOL-source snapshot.
-- `reference_mods_variants/eu5-towards-victory/`: complete TV-source snapshot, retained to preserve divergent same-path files.
+- `reference_mods/`: shared community reference collection; installed Workshop refresh provenance is recorded in `migration/`.
 - `vanilla_error_filters.txt`: additive union of both vanilla log baselines; exact sources and rule origins are under `migration/`.
 
 ## Shared enums
@@ -27,12 +31,16 @@
 
 ## Shared tools
 
+- `scripts/workshop_manager.py`: full Steam Workshop manager (`validate`, `status`, `pull`, `diff`, `update`) combining Web API multilingual inspection/readback with granular `steam_api64.dll` updates (description-only, title-only, tags-only, thumbnail, visibility, content) and `7999`-byte / BBCode checks. See `docs/guides/Workshop_Manager.md` and `docs/knowledge/risk_cards/secrets_and_workshop_api.md`.
+- `scripts/test_workshop_manager.py`: offline regressions for payload validation, BBCode checks, CRLF/LF diffing, `--check`/`--apply` guards, per-setter DLL isolation, and secret redaction.
+- `scripts/fetch_workshop_item.py`: read-only Steam Workshop item fetcher (raw BBCode `file_description`, title, tags, UTF-8 byte count vs 8000-byte UGC limit); supports `--lang` via `STEAM_WEB_API_KEY` (`IPublishedFileService/GetDetails/v1`, process env then Windows `HKCU\Environment`) with unauthenticated English fallback and secret redaction. See `docs/guides/Workshop_Item_Fetch.md` and `docs/knowledge/risk_cards/secrets_and_workshop_api.md`.
+- `scripts/test_fetch_workshop_item.py`: offline regressions for language mapping, API key lookup, secret redaction in HTTP/URL errors, `--out`/`--json`/`--description-only` output, and English fallback.
 - `scripts/update_workshop_tags.py`: synchronize an existing EU5 Workshop item's tags from explicit `--metadata` and `--item-id`; offline preview by default, `--check` reads Steam, `--apply` submits tags and verifies the result. See `docs/guides/Workshop_Tags.md`.
 - `scripts/test_update_workshop_tags.py`: offline regressions for input validation, tag-only submission, callback handling and shared-path resolution.
 
 ## Shared anti-patterns
 
-The shared registry contains **369** reusable rules. Load the workspace registry cumulatively; do not shadow a shared ID.
+The shared registry contains **371** reusable rules. Load the workspace registry cumulatively; do not shadow a shared ID.
 
 | ID | Category | Scope |
 | --- | --- | --- |
@@ -405,3 +413,5 @@ The shared registry contains **369** reusable rules. Load the workspace registry
 | `gui_estate_hover_missing_typed_context` | gui | country |
 | `gui_goods_name_from_static_key_helper` | gui | any |
 | `gui_template_inside_types_group` | gui | any |
+| `secret_or_api_key_exposure_in_commands_or_tracebacks` | workshop_and_secrets | any |
+| `steam_ugc_non_english_partial_update_clears_sibling_field` | workshop_and_secrets | any |

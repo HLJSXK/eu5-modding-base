@@ -2,3 +2,7 @@ __pycache__/
 *.py[cod]
 .DS_Store
 *.tmp
+.env
+.env.*
+!.env.example
+*.secret

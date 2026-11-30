@@ -1,4 +1,4 @@
-﻿# Shared EU5 context routes. Workspace route tables add product-specific cards.
+# Shared EU5 context routes. Workspace route tables add product-specific cards.
 core_reads:
   - path: .eu5-base/CLAUDE.md
     reason: shared EU5 workflow
@@ -34,7 +34,7 @@ domain_routes:
     reason: generic actions can evaluate before confirmation
   - id: gui
     expand_mod_roots: true
-    path_prefixes: [in_game/gui/]
+    path_prefixes: [in_game/gui/, main_menu/gui/]
     card: gui.md
     summary: GUI type, data context, layout, and tooltip checks
     reason: GUI expression failures can be silent
@@ -56,12 +56,43 @@ domain_routes:
     card: localization.md
     summary: encoding, keys, and format tags
     reason: localization failures cascade to UI
+  - id: workshop_and_secrets
+    path_prefixes:
+      - .workshop/
+      - workshop-targets.json
+      - scripts/fetch_workshop
+      - scripts/test_fetch_workshop
+      - scripts/update_workshop
+      - scripts/test_update_workshop
+      - scripts/workshop_manager
+      - scripts/test_workshop_manager
+      - .eu5-base/scripts/fetch_workshop
+      - .eu5-base/scripts/test_fetch_workshop
+      - .eu5-base/scripts/update_workshop
+      - .eu5-base/scripts/test_update_workshop
+      - .eu5-base/scripts/workshop_manager
+      - .eu5-base/scripts/test_workshop_manager
+    required_check:
+      id: secret_non_exposure_protocol
+      message: >-
+        NON-NEGOTIABLE SECRET PROTOCOL: Never ask for, print, echo, slice, log, or dump STEAM_WEB_API_KEY or any credential
+        from $env:*, Env:, os.environ, or HKCU\Environment (emit only boolean presence if diagnosing). Never pass keys via CLI flags,
+        curl -v, or ad-hoc ?key= one-liners; reuse .eu5-base/scripts/fetch_workshop_item.py, scrub raw/URL-encoded secrets and key=
+        parameters with redact_secret(), and re-raise HTTP/network errors with `from None`.
+    card: secrets_and_workshop_api.md
+    summary: non-exposure protocol for STEAM_WEB_API_KEY, env/registry lookup, URL/traceback redaction, and Workshop tools
+    reason: Steam Workshop tooling or credential-bearing configuration touched
 filename_routes:
   - id: europedia
     substrings: [encyclopedia_lateralview]
     card: europedia.md
     summary: full-panel override and compatibility implications
     reason: Europedia has no verified data registration API
+  - id: workshop_and_secrets
+    substrings: [workshop_item, workshop_tags, workshop_manager, workshop-targets, steam_web_api, api_key]
+    card: secrets_and_workshop_api.md
+    summary: non-exposure protocol for STEAM_WEB_API_KEY and Steam Workshop tooling
+    reason: filename targets Steam Workshop API or API-key handling
 content_routes:
   - id: generic_actions
     markers: [generic_actions, generic_action_ai_lists, PERFORM_, "def actions(", action_name]
@@ -78,6 +109,13 @@ content_routes:
       - path: .eu5-base/docs/technical/EU5_Modding_Knowledge_Base.md
         reason: variable-map scope and right-hand-side rules
     reason: file content uses variable-map APIs
+  - id: workshop_and_secrets
+    markers: [STEAM_WEB_API_KEY, IPublishedFileService, ISteamRemoteStorage, api.steampowered.com]
+    excluded_prefixes: [docs/, tests/, tmp/, .tmp/, .editor_state/, assets/, reference_game_files/, reference_mods/, reference_official_defines/]
+    excluded_paths: [AGENTS.md, CLAUDE.md, scripts/ai_context.py]
+    card: secrets_and_workshop_api.md
+    summary: non-exposure protocol for STEAM_WEB_API_KEY and Steam Web API callers
+    reason: file references Steam Web API endpoints or STEAM_WEB_API_KEY
 object_alerts:
   - id: object_on_built
     severity: high
@@ -97,3 +135,22 @@ maintenance_routes:
       - path: .eu5-base/docs/guides/AI_Tool_Workflow_Prompt.md
         reason: shared AI-tool workflow contract
     reason: AI workflow or knowledge file touched
+
+task_routes:
+  - id: gui
+    keywords: ["UI缓存", "GUI缓存", "购买力显示缓存", "tooltip每帧", "tooltip缓存", "hidden tooltip", "GUI performance", "UI caching", "cache-first UI", "界面卡顿"]
+    card: gui.md
+    summary: cache-first display values, expandable-tooltip evaluation and cache lifecycle
+    reason: UI display evaluation or caching design
+  - id: workshop_and_secrets
+    keywords: ["STEAM_WEB_API_KEY", "api key", "api_key", "steam web api", "密钥", "环境变量", "IPublishedFileService", "创意工坊", "steam workshop", "workshop item", "workshop description", "workshop tags", "fetch_workshop_item", "update_workshop", "workshop_manager"]
+    card: secrets_and_workshop_api.md
+    summary: non-exposure protocol for STEAM_WEB_API_KEY, env/registry lookup, and Workshop tools
+    reason: task involves credentials, environment variables, or Steam Workshop tooling
+    required_check:
+      id: secret_non_exposure_protocol
+      message: >-
+        NON-NEGOTIABLE SECRET PROTOCOL: Never ask for, print, echo, slice, log, or dump STEAM_WEB_API_KEY or any credential
+        from $env:*, Env:, os.environ, or HKCU\Environment (emit only boolean presence if diagnosing). Never pass keys via CLI flags,
+        curl -v, or ad-hoc ?key= one-liners; reuse .eu5-base/scripts/fetch_workshop_item.py, scrub raw/URL-encoded secrets and key=
+        parameters with redact_secret(), and re-raise HTTP/network errors with `from None`.

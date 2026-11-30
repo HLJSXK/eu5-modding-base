@@ -115,7 +115,7 @@ def _add_card(cards: dict[str, dict[str, str]], route: dict[str, Any], domain: s
         cards[path] = {"path": path, "domain": domain, "reason": str(route.get("reason", "")), "summary": str(route.get("summary", ""))}
 
 
-def build_context(files: list[str]) -> dict[str, Any]:
+def build_context(files: list[str], task: str = "") -> dict[str, Any]:
     shared_root = base_root(REPO_ROOT)
     routes = load_context_routes(REPO_ROOT)
     files = sorted({_norm(path) for path in files if path})
@@ -140,6 +140,23 @@ def build_context(files: list[str]) -> dict[str, Any]:
             read_path = read_path[len(".eu5-base/"):]
         if read_path:
             reads[read_path] = str(route.get("reason", ""))
+    # Task descriptions are inert text, supplied explicitly by the caller.
+    matched_task_routes = []
+    for route in routes.get("task_routes", []):
+        if not any(str(word).strip() and str(word).casefold() in task.casefold()
+                   for word in route.get("keywords", []) or []):
+            continue
+        matched_task_routes.append(route)
+        domain = str(route.get("id", ""))
+        domains[domain] = {"id": domain, "reason": str(route.get("reason", ""))}
+        _add_card(cards, route, domain)
+        for read in route.get("reads", []) or []:
+            reads[str(read.get("path", ""))] = str(read.get("reason", ""))
+        check = route.get("required_check")
+        if check:
+            alerts.setdefault(check["id"], {"id": check["id"], "severity": "required",
+                                          "path": "", "source": "task", "message": check["message"],
+                                          "card": _card_path(route)})
     for original, candidates in routed.items():
         for path in candidates:
             for route in routes.get("domain_routes", []) + routes.get("filename_routes", []):
@@ -195,7 +212,7 @@ def build_context(files: list[str]) -> dict[str, Any]:
         reads = {path[len(".eu5-base/"):] if path.startswith(".eu5-base/") else path: reason for path, reason in reads.items()}
     common_rules = _load_yaml(shared_root / "docs/knowledge/anti_patterns.yaml") or []
     local_rules = _load_yaml(REPO_ROOT / "docs/knowledge/anti_patterns.yaml") or [] if REPO_ROOT != shared_root else []
-    return {"workspace": str(REPO_ROOT), "base": str(shared_root), "files": files, "generated": {path: generated[path] for path in files if path in generated}, "routed_paths": routed, "domains": sorted(domains.values(), key=lambda row: row["id"]), "cards": sorted(cards.values(), key=lambda row: row["path"]), "reads": [{"path": path, "reason": reason} for path, reason in reads.items()], "alerts": sorted(alerts.values(), key=lambda row: row["id"]), "anti_patterns": [row for _, row in matched[:20]], "relevant_anti_patterns_total": len(matched), "counts": {"shared_anti_patterns": len(common_rules), "workspace_anti_patterns": len(local_rules), "merged_anti_patterns": len(patterns)}}
+    return {"task": task, "task_routes": [{"id": str(route["id"]), "origin": route.get("_origin", ""), "source": "task"} for route in matched_task_routes], "workspace": str(REPO_ROOT), "base": str(shared_root), "files": files, "generated": {path: generated[path] for path in files if path in generated}, "routed_paths": routed, "domains": sorted(domains.values(), key=lambda row: row["id"]), "cards": sorted(cards.values(), key=lambda row: row["path"]), "reads": [{"path": path, "reason": reason} for path, reason in reads.items()], "alerts": sorted(alerts.values(), key=lambda row: row["id"]), "anti_patterns": [row for _, row in matched[:20]], "relevant_anti_patterns_total": len(matched), "counts": {"shared_anti_patterns": len(common_rules), "workspace_anti_patterns": len(local_rules), "merged_anti_patterns": len(patterns)}}
 
 
 def _short(value: Any, limit: int = 220) -> str:
@@ -208,6 +225,8 @@ def print_markdown(context: dict[str, Any], full: bool = False) -> None:
     print(f"Workspace: `{context['workspace']}`\nBase: `{context['base']}`\n")
     print("## Core Bootstrap\n- Read base and workspace `CLAUDE.md` / `AGENTS.md` files and both knowledge briefs.")
     print("- Shared and local anti-patterns, routes, and risk cards are loaded cumulatively.\n")
+    if context.get("task_routes"):
+        print("## Task Routes\n" + "\n".join(f"- `{row['id']}` ({row['origin']}; source: task)" for row in context["task_routes"]) + "\n")
     print("## Files\n" + ("\n".join(f"- `{path}`" for path in context["files"]) or "- none") + "\n")
     print("## Knowledge Counts\n- Shared: {shared_anti_patterns}\n- Workspace: {workspace_anti_patterns}\n- Merged: {merged_anti_patterns}\n".format(**context["counts"]))
     for heading, key in (("Immediate Risk Alerts", "alerts"), ("Domains", "domains"), ("Context Routes", "cards"), ("Required Reads", "reads"), ("Relevant Anti-Patterns", "anti_patterns")):
@@ -236,6 +255,7 @@ def print_markdown(context: dict[str, Any], full: bool = False) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", type=Path, help="workspace root; defaults to the current directory")
+    parser.add_argument("--task", default="", help="inert task description used for keyword routing")
     parser.add_argument("--changed", action="store_true")
     parser.add_argument("--files", nargs="*", default=[])
     parser.add_argument("--full", action="store_true", help="inline full routed risk-card text")
@@ -243,7 +263,7 @@ def main() -> None:
     args = parser.parse_args()
     configure_workspace(args.workspace)
     files = changed_files() if args.changed else args.files
-    context = build_context(files)
+    context = build_context(files, task=args.task)
     if args.json:
         print(json.dumps(context, ensure_ascii=False, indent=2))
     else:
