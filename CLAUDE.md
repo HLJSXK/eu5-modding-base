@@ -18,6 +18,11 @@ workspace mounts this repository, use its `.eu5-base/` junction as written.
 
 If `.eu5-base` is missing, stop and run the workspace `scripts/bootstrap_base.py` (or follow its printed repair command), then restart the startup sequence. Never silently continue with only local knowledge.
 
+## Live EU5 Verification Policy (MANDATORY)
+
+- **Default: do NOT launch EU5.** Never start `eu5.exe` / the Europa Universalis V game client for live in-game verification by default — the user performs in-game verification themselves. Use `.eu5-base` references, static validators (`scripts/validate.py`), offline unit/regression tests, and the offline GUI renderer instead.
+- **Exception (explicit strong-automation request):** If and only if the user explicitly asks for strong/full automated task execution (e.g., “强自动化执行任务”), the agent **should** launch `eu5.exe` to run live verification. When doing so, always isolate the run via `-userdir` inside a disposable workspace `tmp/` directory and never mutate the user's real Paradox Documents folder, `playsets.json`, or Steam `game/mod/` test directories.
+
 ## Generic action registration
 
 Before adding, renaming, moving or generating a generic action, complete its

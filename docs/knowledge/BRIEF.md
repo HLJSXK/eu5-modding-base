@@ -1,7 +1,7 @@
 # EU5 Shared Knowledge Brief
 
 > Generated from this base checkout. Do not edit directly.
-> Last updated: 2026-11-30
+> Last updated: 2026-12-08
 
 ## Startup
 
@@ -9,6 +9,11 @@
 - Read this brief and the workspace's own `docs/knowledge/BRIEF.md`.
 - Consult `.eu5-base/reference_official_defines/`, `.eu5-base/reference_game_files/`, and the workspace-appropriate community snapshot.
 - For GUI work, read `.eu5-base/docs/guides/EU5_GUI_Modding_Guide.md`; the renderer accepts explicit workspace and game paths.
+
+## Live EU5 Verification Policy (MANDATORY)
+
+- **Default:** Do NOT launch `eu5.exe` / EU5 for live in-game verification; the user performs in-game verification themselves.
+- **Exception:** Only when the user explicitly requests strong/full automated execution (e.g., “强自动化执行任务”), the agent **should** launch `eu5.exe` for live verification using an isolated `-userdir` inside a disposable workspace `tmp/` directory.
 
 ## Secrets & credentials (MANDATORY)
 

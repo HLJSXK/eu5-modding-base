@@ -78,6 +78,17 @@ workspace's local registry and risk cards.
 Use the direct EU5 interpreter for validation. Do not use `conda run` in managed
 sandboxes. Run the workspace validator and routing tests after workflow or
 knowledge changes.
+
+## Live EU5 Verification Policy
+
+By default, do **not** launch `eu5.exe` / Europa Universalis V for live in-game
+verification; the user runs in-game verification themselves. Use static validation,
+offline tests, reference lookups, and the offline GUI renderer instead.
+**Exception:** when the user explicitly requests strong/full automated task execution
+(e.g., “强自动化执行任务”), the agent **should** launch `eu5.exe` for live
+verification, isolating it with `-userdir` under a disposable workspace `tmp/` directory
+so the user's real Paradox Documents directory, `playsets.json`, and `game/mod/` remain
+untouched.
 ## Verified GUI findings (2026-10-24)
 
 | Date | Pitfall | Verified behavior |
