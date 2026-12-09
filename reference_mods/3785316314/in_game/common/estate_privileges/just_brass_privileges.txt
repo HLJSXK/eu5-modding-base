@@ -1,0 +1,170 @@
+﻿# Noble Privileges
+sumptuary_exemption = {
+	estate = nobles_estate
+
+	potential = {
+		government_type = government_type:monarchy
+	}
+
+	country_modifier = {
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_nobles_estate_power = 0.15
+
+		monthly_prestige = 0.02
+		global_silverware_pop_demand = -0.20
+		global_ornaments_pop_demand = -0.20
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+		monthly_towards_aristocracy = societal_value_minor_monthly_move
+	}
+}
+
+plate_exempt_from_melting = {
+	estate = nobles_estate
+
+	potential = {
+		current_age_or_later = { age = age_2_renaissance }
+	}
+
+	country_modifier = {
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_nobles_estate_power = 0.15
+		noble_plate_smelting_banned = yes
+
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+		global_silverware_pop_demand = 0.05
+		monthly_towards_aristocracy = societal_value_minor_monthly_move
+	}
+}
+
+seigneurial_coinage = {
+	estate = nobles_estate
+
+	allow = {
+		NOT = { has_estate_privilege = estate_privilege:control_over_the_coinage }
+		NOT = { has_estate_privilege = estate_privilege:episcopal_mints }
+	}
+
+	country_modifier = {
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_nobles_estate_power = 0.5
+
+		monthly_inflation = 0.0003
+		monthly_political_influence_gain_modifier = -0.05
+		monthly_prestige = 0.02
+
+		global_silver_output_modifier = 0.05
+		global_goods_gold_output_modifier = 0.05
+		monthly_towards_aristocracy = societal_value_minor_monthly_move
+	}
+}
+
+# Clergy Privileges
+church_plate_exempt = {
+	estate = clergy_estate
+
+	potential = {
+		current_age_or_later = { age = age_2_renaissance }
+	}
+
+	country_modifier = {
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+		clergy_estate_target_satisfaction = small_privilege_target_satisfaction
+		monthly_towards_spiritualist = societal_value_minor_monthly_move
+		clergy_plate_smelting_banned = yes
+
+		global_clergy_estate_power = 0.15
+		global_bells_pop_demand = 0.05
+	}
+}
+
+episcopal_mints = {
+	estate = clergy_estate
+
+	allow = {
+		NOT = { has_estate_privilege = estate_privilege:control_over_the_coinage }
+		NOT = { has_estate_privilege = estate_privilege:seigneurial_coinage }
+	}
+
+	country_modifier = {
+		clergy_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_clergy_estate_power = 0.5
+
+		monthly_inflation = 0.0002
+		monthly_political_influence_gain_modifier = -0.05
+		global_pop_conversion_speed = 0.005
+
+		global_silver_output_modifier = 0.05
+		global_goods_gold_output_modifier = 0.05
+		monthly_towards_spiritualist = societal_value_minor_monthly_move
+	}
+}
+
+# Burgher Privileges
+right_of_search = {
+	estate = burghers_estate
+
+	potential = {
+		has_advance = metalcrafting_advance
+	}
+
+	country_modifier = {
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_burghers_estate_power = 0.20
+
+		global_pewterware_output_modifier = 0.05
+		global_silverware_output_modifier = 0.05
+		global_brassware_output_modifier = 0.05
+		max_tariff = 0.025
+		tax_income_efficiency = tiny_tax_income_efficiency_penalty
+		monthly_towards_traditionalist = societal_value_minor_monthly_move
+		monthly_towards_mercantilism = societal_value_tiny_monthly_move
+	}
+}
+
+# Peasant Privileges
+miners_immunity = {
+	estate = peasants_estate
+
+	potential = {
+		has_advance = calamine_extracting_advance
+	}
+
+	country_modifier = {
+		peasants_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_peasants_estate_power = 0.50
+
+		global_copper_output_modifier = 0.05
+		global_tin_output_modifier = 0.05
+		global_iron_output_modifier = 0.05
+		global_silver_output_modifier = 0.05
+		global_goods_gold_output_modifier = 0.05
+		monthly_towards_free_subjects = societal_value_minor_monthly_move
+		
+		global_manpower_modifier = -0.25
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+	}
+}
+
+# Injection
+REPLACE_OR_CREATE:control_over_the_coinage = {
+	estate = burghers_estate
+
+	allow = {
+		trigger_if = {
+			limit = { has_or_had_tag = ZAN }
+			NOT = { has_reform = government_reform:control_of_the_mahdali_coinage_reform }
+		}
+		NOT = { has_estate_privilege = estate_privilege:seigneurial_coinage }
+		NOT = { has_estate_privilege = estate_privilege:episcopal_mints }
+	}
+
+	country_modifier = {
+		minting_inflation_threshold = 0.01
+		monthly_political_influence_gain_modifier = -0.10
+		global_goods_gold_output_modifier = 0.05
+		global_silver_output_modifier = 0.05
+		global_copper_output_modifier = 0.05
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_burghers_estate_power = 0.5
+	}
+}

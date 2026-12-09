@@ -16,9 +16,13 @@
 	}
 
 	build_time = guild_build_time
+	graphical_tags = { factory_small }
 
 	unique_production_methods = {
 		fine_precision_instruments = { 
+			icon_type = goods
+			icon = brass
+
 			lumber = 0.1667
 			ivory = 0.2500
 			brass = 0.9167
@@ -31,6 +35,9 @@
 			debug_max_profit = guild_profit_margin
 		}
 		modern_instruments = { 
+			icon_type = goods
+			icon = steel
+			
 			steel = 0.6000
 			brass = 1.0000
 			tools = 0.5000

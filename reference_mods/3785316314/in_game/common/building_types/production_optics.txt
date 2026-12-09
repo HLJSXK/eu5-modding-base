@@ -16,9 +16,13 @@
 	}
 
 	build_time = guild_build_time
+	graphical_tags = { factory_small }
 
 	unique_production_methods = {
 		ground_lenses = { 
+			icon_type = goods
+			icon = glass
+
 			glass = 0.8750
 			sand = 0.2500
 			brass = 0.4167
@@ -31,6 +35,9 @@
 			debug_max_profit = guild_profit_margin
 		}
 		achromatic_lenses = { 
+			icon_type = goods
+			icon = tools
+			
 			glass = 1.2500
 			lead = 0.5625
 			brass = 0.3125

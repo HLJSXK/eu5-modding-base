@@ -1,0 +1,26 @@
+﻿royal_pastoral_market_rights = {
+	is_specialization = yes
+
+	location_modifier = {
+		local_cheese_output_modifier = 0.20
+		local_meat_output_modifier = 0.20
+
+		local_production_efficiency = town_right_efficiency_penalty
+	}
+
+	color = goods_meat
+}
+
+pastoral_market_rights = {
+	is_specialization = yes
+
+	location_modifier = {
+		local_cheese_output_modifier = 0.10
+		local_meat_output_modifier = 0.10
+
+		local_production_efficiency = town_right_charter_efficiency_penalty
+	}
+
+	upgrades_to = royal_pastoral_market_rights
+	color = goods_cheese
+}

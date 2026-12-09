@@ -1,0 +1,366 @@
+﻿spices_india_fleet_trade_stop_effect = {
+	random_list = {
+		10 = {	# The pepper market
+			trigger_event_non_silently = just_goods_fleet.20
+		}
+		10 = {	# The Zamorin's court (once)
+			trigger = {
+				scope:fleet_stop = { has_owner = yes NOT = { owner = root } NOT = { owner = { is_subject_of = root } } }
+				scope:expedition = { NOT = { has_variable = fleet_done_21 } }
+			}
+			scope:expedition = { set_variable = fleet_done_21 }
+			trigger_event_non_silently = just_goods_fleet.21
+		}
+		10 = {	# Gujarati brokers (once)
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_22 } }
+			}
+			scope:expedition = { set_variable = fleet_done_22 }
+			trigger_event_non_silently = just_goods_fleet.22
+		}
+		15 = {	# The pearl season
+			trigger = {
+				scope:fleet_stop = { raw_material = goods:pearls }
+			}
+			trigger_event_non_silently = just_goods_fleet.23
+		}
+		15 = {	# The cinnamon king
+			trigger = {
+				scope:fleet_stop = { raw_material = goods:cinnamon }
+			}
+			trigger_event_non_silently = just_goods_fleet.24
+		}
+		10 = {	# Rival bidders (once)
+			trigger = {
+				any_country = { just_goods_fleet_cartaz_power_trigger = yes }
+				scope:expedition = { NOT = { has_variable = fleet_done_25 } }
+			}
+			scope:expedition = { set_variable = fleet_done_25 }
+			trigger_event_non_silently = just_goods_fleet.25
+		}
+	}
+}
+
+spices_east_indies_fleet_trade_stop_effect = {
+	random_list = {
+		10 = {	# The pepper of Banten
+			trigger_event_non_silently = just_goods_fleet.30
+		}
+		15 = {	# The sultan of the clove islands
+			trigger = {
+				scope:fleet_stop = { raw_material = goods:cloves }
+			}
+			trigger_event_non_silently = just_goods_fleet.31
+		}
+		15 = {	# The Banda growers
+			trigger = {
+				scope:fleet_stop = { raw_material = goods:nutmeg }
+			}
+			trigger_event_non_silently = just_goods_fleet.32
+		}
+		10 = {	# Smugglers' cloves (once)
+			trigger = {
+				any_country = { just_goods_fleet_moluccas_monopoly_trigger = yes }
+				NOT = { scope:fleet_stop = { raw_material = goods:cloves } }
+				scope:expedition = { NOT = { has_variable = fleet_done_33 } }
+			}
+			scope:expedition = { set_variable = fleet_done_33 }
+			trigger_event_non_silently = just_goods_fleet.33
+		}
+		10 = {	# Chinese junks in port (once)
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_34 } }
+			}
+			scope:expedition = { set_variable = fleet_done_34 }
+			trigger_event_non_silently = just_goods_fleet.34
+		}
+		15 = {	# Sumatran benzoin
+			trigger = {
+				scope:fleet_stop = { raw_material = goods:incense }
+			}
+			trigger_event_non_silently = just_goods_fleet.35
+		}
+	}
+}
+
+spices_cathay_fleet_trade_stop_effect = {
+	random_list = {
+		10 = {	# Bribing the officials
+			trigger = {
+				scope:fleet_stop = { NOT = { just_goods_fleet_our_port_trigger = yes } }
+			}
+			trigger_event_non_silently = just_goods_fleet.40
+		}
+		10 = {	# Smugglers among the islands
+			trigger = {
+				scope:fleet_stop = { NOT = { just_goods_fleet_our_port_trigger = yes } }
+			}
+			trigger_event_non_silently = just_goods_fleet.41
+		}
+		15 = {	# The Canton fair
+			trigger = {
+				scope:fleet_stop = { area = area:guangdong_area }
+			}
+			trigger_event_non_silently = just_goods_fleet.42
+		}
+		15 = {	# Export porcelain
+			trigger = {
+				scope:fleet_stop = { OR = { has_building = building_type:porcelain_guild has_building = building_type:porcelain_manufactory } }
+			}
+			trigger_event_non_silently = just_goods_fleet.43
+		}
+		15 = {	# The lacquer workshops
+			trigger = {
+				scope:fleet_stop = { OR = { has_building = building_type:lacquerware_guild has_building = building_type:lacquerware_manufactory } }
+			}
+			trigger_event_non_silently = just_goods_fleet.44
+		}
+		15 = {	# Through our own post
+			trigger = {
+				scope:fleet_stop = { just_goods_fleet_our_port_trigger = yes }
+			}
+			trigger_event_non_silently = just_goods_fleet.45
+		}
+	}
+}
+
+spices_west_indies_fleet_trade_stop_effect = {
+	random_list = {
+		10 = {	# Our planters
+			trigger = {
+				scope:fleet_stop = { just_goods_fleet_our_port_trigger = yes }
+			}
+			trigger_event_non_silently = just_goods_fleet.50
+		}
+		10 = {	# Contraband
+			trigger = {
+				scope:fleet_stop = { NOT = { just_goods_fleet_our_port_trigger = yes } }
+			}
+			trigger_event_non_silently = just_goods_fleet.51
+		}
+		15 = {	# Maroon traders
+			trigger = {
+				scope:fleet_stop = { OR = { raw_material = goods:cocoa raw_material = goods:vanilla } }
+			}
+			trigger_event_non_silently = just_goods_fleet.52
+		}
+		15 = {	# The tobacco harvest
+			trigger = {
+				scope:fleet_stop = { raw_material = goods:tobacco }
+			}
+			trigger_event_non_silently = just_goods_fleet.53
+		}
+		15 = {	# Maya jade traders
+			trigger = {
+				scope:fleet_stop = { raw_material = goods:jade }
+			}
+			trigger_event_non_silently = just_goods_fleet.54
+		}
+		10 = {	# A planter's feast (once)
+			trigger = {
+				scope:fleet_stop = { OR = { just_goods_fleet_our_port_trigger = yes just_goods_fleet_friendly_port_trigger = yes } }
+				scope:expedition = { NOT = { has_variable = fleet_done_55 } }
+			}
+			scope:expedition = { set_variable = fleet_done_55 }
+			trigger_event_non_silently = just_goods_fleet.55
+		}
+	}
+}
+
+# The port's own good if it is one of the fleet's, otherwise the fleet's staple.
+spices_india_fleet_buy_local_effect = {
+	if = {
+		limit = { scope:fleet_stop = { raw_material = goods:pepper } }
+		just_goods_fleet_buy_effect = { GOOD = pepper AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { raw_material = goods:cinnamon } }
+		just_goods_fleet_buy_effect = { GOOD = cinnamon AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { raw_material = goods:ginger } }
+		just_goods_fleet_buy_effect = { GOOD = ginger AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { raw_material = goods:turmeric } }
+		just_goods_fleet_buy_effect = { GOOD = turmeric AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { raw_material = goods:pearls } }
+		just_goods_fleet_buy_effect = { GOOD = pearls AMOUNT = $AMOUNT$ }
+	}
+	else = {
+		just_goods_fleet_buy_effect = { GOOD = pepper AMOUNT = $AMOUNT$ }
+	}
+}
+
+spices_east_indies_fleet_buy_local_effect = {
+	if = {
+		limit = { scope:fleet_stop = { raw_material = goods:pepper } }
+		just_goods_fleet_buy_effect = { GOOD = pepper AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { raw_material = goods:cloves } }
+		just_goods_fleet_buy_effect = { GOOD = cloves AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { raw_material = goods:nutmeg } }
+		just_goods_fleet_buy_effect = { GOOD = nutmeg AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { raw_material = goods:turmeric } }
+		just_goods_fleet_buy_effect = { GOOD = turmeric AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { raw_material = goods:incense } }
+		just_goods_fleet_buy_effect = { GOOD = incense AMOUNT = $AMOUNT$ }
+	}
+	else = {
+		just_goods_fleet_buy_effect = { GOOD = pepper AMOUNT = $AMOUNT$ }
+	}
+}
+
+spices_cathay_fleet_buy_local_effect = {
+	if = {
+		limit = { scope:fleet_stop = { raw_material = goods:star_anise } }
+		just_goods_fleet_buy_effect = { GOOD = star_anise AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { raw_material = goods:pepper } }
+		just_goods_fleet_buy_effect = { GOOD = pepper AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { raw_material = goods:ginger } }
+		just_goods_fleet_buy_effect = { GOOD = ginger AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { OR = { has_building = building_type:porcelain_guild has_building = building_type:porcelain_manufactory } } }
+		just_goods_fleet_buy_effect = { GOOD = porcelain AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { OR = { has_building = building_type:lacquerware_guild has_building = building_type:lacquerware_manufactory } } }
+		just_goods_fleet_buy_effect = { GOOD = lacquerware AMOUNT = $AMOUNT$ }
+	}
+	else = {
+		just_goods_fleet_buy_effect = { GOOD = porcelain AMOUNT = $AMOUNT$ }
+	}
+}
+
+spices_west_indies_fleet_buy_local_effect = {
+	if = {
+		limit = { scope:fleet_stop = { raw_material = goods:tobacco } }
+		just_goods_fleet_buy_effect = { GOOD = tobacco AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { raw_material = goods:cocoa } }
+		just_goods_fleet_buy_effect = { GOOD = cocoa AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { raw_material = goods:vanilla } }
+		just_goods_fleet_buy_effect = { GOOD = vanilla AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { raw_material = goods:chili } }
+		just_goods_fleet_buy_effect = { GOOD = chili AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { raw_material = goods:jade } }
+		just_goods_fleet_buy_effect = { GOOD = jade AMOUNT = $AMOUNT$ }
+	}
+	else = {
+		just_goods_fleet_buy_effect = { GOOD = tobacco AMOUNT = $AMOUNT$ }
+	}
+}
+
+spices_west_indies_fleet_buy_maroon_effect = {
+	if = {
+		limit = { scope:fleet_stop = { raw_material = goods:vanilla } }
+		just_goods_fleet_buy_effect = { GOOD = vanilla AMOUNT = $AMOUNT$ }
+	}
+	else = {
+		just_goods_fleet_buy_effect = { GOOD = cocoa AMOUNT = $AMOUNT$ }
+	}
+}
+
+
+# West Indies fleet: an African stop (just_goods_fleet_arrive_effect).
+# Enemy port or a hostile shore: event .13. Otherwise one event from the pool.
+spices_west_indies_fleet_african_stop_effect = {
+	if = {
+		limit = { scope:fleet_stop = { owner ?= { is_enemy_of = root } } }
+		trigger_event_non_silently = just_goods_fleet.13
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { has_owner = no } }
+		random_list = {
+			50 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { dip >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { dip >= 75 } }
+				spices_west_indies_fleet_african_pool_effect = yes
+			}
+			50 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { dip >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { dip >= 75 } }
+				trigger_event_non_silently = just_goods_fleet.13	# a hostile shore
+			}
+		}
+	}
+	else = {
+		spices_west_indies_fleet_african_pool_effect = yes
+	}
+}
+
+spices_west_indies_fleet_african_pool_effect = {
+	random_list = {
+		15 = {	# The slave fort
+			trigger = {
+				scope:fleet_stop = { has_building = building_type:slave_center }
+			}
+			trigger_event_non_silently = just_goods_fleet.60
+		}
+		10 = {	# Gold for cloth (once)
+			trigger = {
+				scope:fleet_stop = { OR = { area = area:akan_area area = area:gold_coast_area } }
+				scope:expedition = { NOT = { has_variable = fleet_done_61 } }
+			}
+			scope:expedition = { set_variable = fleet_done_61 }
+			trigger_event_non_silently = just_goods_fleet.61
+		}
+		10 = {	# Grains of paradise (once)
+			trigger = {
+				scope:fleet_stop = { OR = { area = area:upper_guinea_area area = area:kru_area } }
+				scope:expedition = { NOT = { has_variable = fleet_grains_of_paradise } }
+				scope:expedition = { NOT = { has_variable = fleet_done_62 } }
+			}
+			scope:expedition = { set_variable = fleet_done_62 }
+			trigger_event_non_silently = just_goods_fleet.62
+		}
+		10 = {	# The surf boats
+			trigger_event_non_silently = just_goods_fleet.63
+		}
+		10 = {	# Lancados (once)
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_64 } }
+			}
+			scope:expedition = { set_variable = fleet_done_64 }
+			trigger_event_non_silently = just_goods_fleet.64
+		}
+		15 = {	# The king's letter (once)
+			trigger = {
+				scope:fleet_stop = { OR = { area = area:west_kongo_area area = area:kongo_area area = area:south_kongo_area } }
+				scope:fleet_stop = { has_owner = yes NOT = { owner = root } NOT = { owner = { is_subject_of = root } } }
+				scope:expedition = { NOT = { has_variable = fleet_done_65 } }
+			}
+			scope:expedition = { set_variable = fleet_done_65 }
+			trigger_event_non_silently = just_goods_fleet.65
+		}
+		10 = {	# The fever coast (once)
+			trigger = {
+				scope:fleet_stop = { OR = { area = area:gulf_of_guinea_area area = area:benin_area area = area:lower_niger_area area = area:yoruba_area } }
+				scope:expedition = { NOT = { has_variable = fleet_done_66 } }
+			}
+			scope:expedition = { set_variable = fleet_done_66 }
+			trigger_event_non_silently = just_goods_fleet.66
+		}
+	}
+}

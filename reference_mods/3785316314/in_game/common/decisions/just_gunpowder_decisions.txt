@@ -1,0 +1,89 @@
+﻿gunpowder_artillery_school_decision = { # Found an Artillery School
+	decision_category = government_decisions
+	hide_repeatable_tag = yes
+ 
+	potential = {
+		current_age_or_later = { age = age_5_absolutism }
+		capital = {
+			NOT = { has_building_with_at_least_one_level = artillery_school }
+		}
+	}
+ 
+	allow = {
+		at_war = no
+		army_tradition > 40
+		gold >= {
+			value = country_tax_base
+			multiply = 8
+		}
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	option = {
+		name = gunpowder_artillery_school_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_gold = {
+				value = country_tax_base
+				multiply = -8
+			}
+			capital = {
+				construct_building = {
+					building_type = building_type:artillery_school
+					owner = root
+					cost_multiplier = 0
+					cost_multiplier_reason = "gunpowder_event"
+				}
+			}
+ 
+			add_army_tradition = army_tradition_mild_bonus
+			change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		}
+	}
+}
+
+gunpowder_royal_fireworks_decision = { # Hold a Royal Fireworks
+	decision_category = government_decisions
+	hide_repeatable_tag = yes
+ 
+	potential = {
+		current_age_or_later = { age = age_2_renaissance }
+		has_ruler = yes
+		has_variable = gunpowder_coronation_window
+		capital = { 
+			market = { 
+				is_traded_in_market = goods:gunpowder
+			}
+		}
+	}
+ 
+	allow = {
+		at_war = no
+		gold >= {
+			value = country_tax_base
+			multiply = 2
+		}
+	}
+ 
+	ai_will_do = { value = 50 }
+ 
+	option = {
+		name = gunpowder_royal_fireworks_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_gold = {
+				value = country_tax_base
+				multiply = -2
+			}
+			remove_variable = gunpowder_coronation_window # Can only do this once per ruler >:#
+ 
+			add_prestige = prestige_mild_bonus
+			add_legitimacy = legitimacy_mild_bonus
+
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		}
+	}
+}

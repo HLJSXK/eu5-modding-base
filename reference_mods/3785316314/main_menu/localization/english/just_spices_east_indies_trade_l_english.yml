@@ -1,0 +1,39 @@
+﻿l_english:
+
+ just_goods_fleet.30.title: "The Pepper Port"
+ just_goods_fleet.30.desc: "[fleet_stop.GetName] is crowded with ships from every corner of the Indies: Javanese junks, Gujarati merchantmen, Chinese traders waiting out the monsoon. Pepper is heaped in the market, and so are the goods of a hundred other islands."
+ just_goods_fleet.30.a: "Buy a full load."
+ just_goods_fleet.30.b: "Buy a modest load."
+ just_goods_fleet.30.c: "Haggle."
+ just_goods_fleet.30.c.success_tt: "The merchants give way, and the price is good"
+ just_goods_fleet.30.c.fail_tt: "The merchants hold out, and we pay full price"
+
+ just_goods_fleet.31.title: "The Sultan of the Clove Islands"
+ just_goods_fleet.31.desc: "The clove trees of [fleet_stop.GetName] belong to the sultan, and he sells only to those he favours. He is at war with the sultan of the next island, and he makes it clear that a foreign captain who helped him would find the cloves very cheap."
+ just_goods_fleet.31.a: "Pay in gold."
+ just_goods_fleet.31.b: "Leave a ship to fight for him."
+
+ just_goods_fleet.32.title: "The Banda Growers"
+ just_goods_fleet.32.desc: "Nutmeg grows nowhere in the world but on a handful of tiny islands, and [fleet_stop.GetName] is one of them. The growers are not ruled by any king but by a council of elders, who argue every price among themselves before giving an answer."
+ just_goods_fleet.32.a: "Buy nutmeg and mace."
+ just_goods_fleet.32.b: "Bargain with the council."
+ just_goods_fleet.32.b.success_tt: "The council agrees to a good price"
+ just_goods_fleet.32.b.fail_tt: "The council cannot agree, and the price stays high"
+
+ just_goods_fleet.33.title: "Smugglers' Cloves"
+ just_goods_fleet.33.desc: "A local trader at [fleet_stop.GetName] takes [fleet_leader.GetName] aside. He has cloves, smuggled out from under the noses of those who claim the monopoly, and he will sell them for a fraction of the official price. If the monopoly's patrols find them in our hold, though, they will take them."
+ just_goods_fleet.33.a: "Buy the cloves."
+ just_goods_fleet.33.a.success_tt: "The cloves are stowed, and no one is the wiser"
+ just_goods_fleet.33.a.fail_tt: "A patrol finds the cloves, seizes half and fines us"
+ just_goods_fleet.33.b: "Buy only honest goods."
+
+ just_goods_fleet.34.title: "Chinese Junks in Port"
+ just_goods_fleet.34.desc: "Great junks from China lie in the harbour of [fleet_stop.GetName], loaded with porcelain and silk. Their merchants have silver to spend and are looking for pepper to take home."
+ just_goods_fleet.34.a: "Sell them pepper for silver."
+ just_goods_fleet.34.b: "Buy their porcelain."
+ just_goods_fleet.34.c: "Keep to our own trade."
+
+ just_goods_fleet.35.title: "Sumatran Benzoin"
+ just_goods_fleet.35.desc: "Traders from the interior have brought benzoin down to [fleet_stop.GetName]: lumps of fragrant resin, tapped from trees deep in the forest, that the temples and churches of half the world burn as incense. It is cheap here."
+ just_goods_fleet.35.a: "Buy a full load."
+ just_goods_fleet.35.b: "Buy a little."

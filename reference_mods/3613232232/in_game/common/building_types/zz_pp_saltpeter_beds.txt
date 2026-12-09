@@ -4,7 +4,7 @@ is_foreign = no
 increase_per_level_cost = 0.14
 max_levels = rural_building_cap
 pop_type = laborers
-employment_size = 1
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
 icon = saltpeter_beds
 rural_settlement = yes
@@ -28,6 +28,9 @@ can_close = yes
 
 unique_production_methods = {
     pp_saltpeter_beds_base_saltpeter = {
+        icon_type = building_type
+        icon = saltpeter_beds
+        manual_labor = 0.04
         produced = saltpeter
         output = 0.100
         category = building_maintenance
@@ -35,20 +38,33 @@ unique_production_methods = {
 }
 unique_production_methods = {
     pp_saltpeter_beds_natural_crusts = {
+        icon_type = building_type
+        icon = saltpeter_beds
         category = building_maintenance
     }
     pp_saltpeter_beds_leaching_vats = {
-        livestock = 0.167 # manure beds
-        pottery = 0.083 # leaching vats
-        fiber_crops = 0.025 # straw bedding
+        icon_type = building_type
+        icon = saltpeter_beds
+        livestock = 0.14 # manure beds
+        pottery = 0.068 # leaching vats
+        fiber_crops = 0.021 # straw bedding
+        manual_labor = 0.064
         produced = saltpeter
         output = 0.222
         category = building_maintenance
     }
 }
-
-raw_modifier = {
+unique_production_methods = {
+    pp_saltpeter_beds_market_sales = {
+        icon_type = goods
+        icon = saltpeter
+        offset = 0.01
+        produced = saltpeter
+        output = 0.005
+        category = building_maintenance
+    }
 }
+
 
 modifier = {
     local_migration_attraction = 0.003

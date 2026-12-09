@@ -1,0 +1,264 @@
+﻿gunpowder_guild = {
+	is_foreign = no
+	pop_type = burghers
+	max_levels = guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+	
+	category = consumer_goods_category
+	
+	employment_size = guild_employment
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+	
+	unique_production_methods = {
+		gunpowder_guild_serpentine_maintenance = {
+			icon_type = goods
+			icon = saltpeter
+
+			saltpeter = 0.5729
+			sulfur = 0.2083
+			coal = 0.2604
+			
+			produced = gunpowder
+			output = 1
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		gunpowder_guild_corned_w_maintenance = {
+			icon_type = goods
+			icon = wine
+
+			saltpeter = 0.5729
+			sulfur = 0.2292
+			coal = 0.2865
+			wine = 0.0573
+			
+			produced = gunpowder
+			output = 1.1
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		gunpowder_guild_corned_l_maintenance = {
+			icon_type = goods
+			icon = liquor
+
+			saltpeter = 0.5729
+			sulfur = 0.2292
+			coal = 0.2865
+			liquor = 0.0458
+			
+			produced = gunpowder
+			output = 1.1
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+
+	custom_tags = { guild }
+	construction_demand = guild_construction
+	modifier = { 
+		local_fire_risk = 0.0004
+	}
+}
+
+gunpowder_workshop = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = workshop_max_level
+	startup_ramp_target = workshop_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = workshop_employment
+	obsolete = gunpowder_guild
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = workshop_build_time
+	graphical_tags = { factory_medium }
+	
+	unique_production_methods = {
+			gunpowder_workshop_serpentine_maintenance = {
+			icon_type = goods
+			icon = saltpeter
+
+			saltpeter = 0.7150
+			sulfur = 0.1650
+			coal = 0.2200
+			
+			produced = gunpowder
+			output = 1.1
+
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+		gunpowder_workshop_corned_w_maintenance = {
+			icon_type = goods
+			icon = wine
+
+			saltpeter = 0.7260
+			sulfur = 0.1815
+			coal = 0.2420
+			wine = 0.0605
+			
+			produced = gunpowder
+			output = 1.21
+
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+		gunpowder_workshop_corned_l_maintenance = {
+			icon_type = goods
+			icon = liquor
+
+			saltpeter = 0.7260
+			sulfur = 0.1815
+			coal = 0.2420
+			liquor = 0.0484
+			
+			produced = gunpowder
+			output = 1.21
+
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+	}
+
+	custom_tags = { workshop }
+	construction_demand = workshop_construction
+
+	modifier = { 
+		local_fire_risk = 0.0003
+	}
+}
+
+gunpowder_manufactory = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = burghers
+	max_levels = manufactory_max_level
+	startup_ramp_target = manufactory_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = manufactory_employment
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	obsolete = gunpowder_workshop
+	build_time = manufactory_build_time
+	graphical_tags = { factory_large }
+	
+	unique_production_methods = {
+		gunpowder_manufactory_glazed_maintenance = {
+			icon_type = goods
+			icon = tools
+
+			saltpeter = 1.3462
+			sulfur = 0.1923
+			coal = 0.2885
+			tools = 0.0641
+
+			produced = gunpowder
+			output = 2
+
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+		gunpowder_manufactory_blasting_maintenance = {
+			icon_type = goods
+			icon = sulfur
+
+			saltpeter = 0.8653
+			sulfur = 0.1731
+			coal = 0.4038
+
+			produced = gunpowder
+			output = 1.5
+
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+	}
+
+	modifier = { 
+		local_fire_risk = 0.0002
+	}
+
+	custom_tags = { midgame_manufactory }
+	construction_demand = manufactory_construction
+}
+
+gunpowder_mill = {
+	audio_tier = 5
+	is_foreign = no
+	is_mill = yes
+	pop_type = laborers
+	max_levels = mills_max_level
+	startup_ramp_target = mills_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = mills_employment
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	obsolete = gunpowder_manufactory
+	build_time = mills_build_time
+	graphical_tags = { factory_large }
+	
+	unique_production_methods = {
+		gunpowder_mill_cylinder_maintenance = {
+			icon_type = goods
+			icon = tools
+
+			saltpeter = 2.0833
+			sulfur = 0.2222
+			coal = 0.3333
+			tools = 0.0926
+
+			produced = gunpowder
+			output = 3
+
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+		gunpowder_mill_blasting_maintenance = {
+			icon_type = goods
+			icon = sulfur
+
+			saltpeter = 1.2037
+			sulfur = 0.1852
+			coal = 0.4630
+
+			produced = gunpowder
+			output = 2
+
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+	}
+
+	custom_tags = { lategame_manufactory }
+	construction_demand = mill_construction
+
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+
+	raw_modifier = {
+		local_burghers_desired_pop = 0.05
+	}
+}

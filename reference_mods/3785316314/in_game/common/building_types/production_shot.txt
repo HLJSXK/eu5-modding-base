@@ -1,0 +1,292 @@
+﻿shot_guild = {
+	is_foreign = no
+	pop_type = burghers
+	max_levels = guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+	
+	category = consumer_goods_category
+	
+	employment_size = guild_employment
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+	
+	unique_production_methods = {
+		shot_guild_stone_maintenance = {
+			icon_type = goods
+			icon = stone
+
+			stone = 0.8333
+			
+			produced = shot
+			output = 0.4
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		shot_guild_iron_maintenance = { 
+			icon_type = goods
+			icon = iron
+
+			iron = 0.5625
+			coal = 0.0938
+
+			produced = shot
+			output = 0.9
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+
+	unique_production_methods = { 
+		shot_guild_stone_pellets = { 
+			icon_type = goods
+			icon = stone
+
+			stone = 0.2083
+
+			produced = shot
+			output = 0.1
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		shot_guild_iron_pellets = { 
+			icon_type = goods
+			icon = iron
+
+			iron = 0.0938
+			coal = 0.0156
+
+			produced = shot
+			output = 0.15
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		shot_guild_lead_pellets = { 
+			icon_type = goods
+			icon = lead
+
+			lead = 0.1875
+			coal = 0.0208
+
+			produced = shot
+			output = 0.20
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+
+	custom_tags = { guild }
+	construction_demand = guild_construction
+	modifier = { }
+}
+
+shot_workshop = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = workshop_max_level
+	startup_ramp_target = workshop_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = workshop_employment
+	obsolete = shot_guild
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = workshop_build_time
+	graphical_tags = { factory_medium }
+	
+	unique_production_methods = {
+		shot_workshop_iron_maintenance = {
+			icon_type = goods
+			icon = iron
+
+			iron = 0.5100
+			coal = 0.0850
+
+			produced = shot
+			output = 0.85
+
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+		shot_workshop_lead_maintenance = {
+			icon_type = goods
+			icon = lead
+
+			iron = 0.3200
+			coal = 0.0960
+			lead = 0.3840
+
+			produced = shot
+			output = 0.96
+
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+	}
+
+	unique_production_methods = { 
+		shot_workshop_lead_pellets = { 
+			icon_type = goods
+			icon = lead
+
+			lead = 0.2250
+			coal = 0.0250
+
+			produced = shot
+			output = 0.25
+
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+	}
+
+	custom_tags = { workshop }
+	construction_demand = workshop_construction
+	modifier = { }
+}
+
+shot_manufactory = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = burghers
+	max_levels = manufactory_max_level
+	startup_ramp_target = manufactory_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = manufactory_employment
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	obsolete = shot_workshop
+	build_time = manufactory_build_time
+	graphical_tags = { factory_large }
+	
+	unique_production_methods = {
+		shot_manufactory_lead_maintenance = {
+			icon_type = goods
+			icon = lead
+
+			iron = 0.5449
+			coal = 0.1635
+			lead = 0.6538
+
+			produced = shot
+			output = 1.7
+
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+		shot_manufactory_cast_maintenance = { 
+			icon_type = goods
+			icon = iron
+
+			iron = 0.9744
+			coal = 0.1827
+			sand = 0.7308
+
+			produced = shot
+			output = 1.9 
+
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+	}
+
+	unique_production_methods = { 
+		shot_manufactory_lead_pellets = { 
+			icon_type = goods
+			icon = lead
+
+			lead = 0.2596
+			coal = 0.0288
+
+			produced = shot
+			output = 0.3
+
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+	}
+
+	custom_tags = { midgame_manufactory }
+	construction_demand = manufactory_construction
+}
+
+shot_mill = {
+	audio_tier = 5
+	is_foreign = no
+	is_mill = yes
+	pop_type = laborers
+	max_levels = mills_max_level
+	startup_ramp_target = mills_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = mills_employment
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	obsolete = shot_manufactory
+	build_time = mills_build_time
+	graphical_tags = { factory_large }
+	
+	unique_production_methods = {
+		shot_mill_cast_maintenance = {
+			icon_type = goods
+			icon = iron
+
+			iron = 1.2840
+			coal = 0.2407
+			sand = 0.9630
+
+			produced = shot
+			output = 2.6
+
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+	}
+
+	unique_production_methods = { 
+		shot_mill_lead_pellets = { 
+			icon_type = goods
+			icon = lead
+
+			lead = 0.3333
+			coal = 0.0370
+
+			produced = shot
+			output = 0.4
+
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+	}
+
+	custom_tags = { lategame_manufactory }
+	construction_demand = mill_construction
+
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+	
+	raw_modifier = {
+		local_burghers_desired_pop = 0.05
+	}
+}

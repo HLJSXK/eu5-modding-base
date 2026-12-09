@@ -1,0 +1,33 @@
+﻿l_english:
+
+ just_goods_fleet.831.title: "The Kris Smith"
+ just_goods_fleet.831.desc: "A smith at [fleet_prize_place.GetName] forges kris blades from layers of iron and meteoric nickel, folded until the steel shows patterns like water. Every blade has a soul of its own, he says, and he will not hurry one. He offers to make a kris fit for a king."
+ just_goods_fleet.831.a: "Wait for the blade."
+ just_goods_fleet.831.b: "Buy cloves instead."
+
+ just_goods_fleet.832.title: "The Isle of Gold"
+ just_goods_fleet.832.desc: "Gold from the Minangkabau highlands has come down to [fleet_prize_place.GetName]. The ancients called Sumatra the Isle of Gold, and the traders here say the name is still deserved. They are ready to sell, but they will not be rushed."
+ just_goods_fleet.832.a: "Stay and buy the gold."
+ just_goods_fleet.832.b: "Buy food and sail on."
+
+ just_goods_fleet.833.title: "Birds of Paradise"
+ just_goods_fleet.833.desc: "Traders at [fleet_prize_place.GetName] sell the skins of birds with plumes like golden smoke. They have no feet, the traders say, and spend their whole lives in the air. [fleet_leader.GetName] would like to know whether that is true, and so would the scholars at home."
+ just_goods_fleet.833.a: "Buy skins and live birds for study."
+ just_goods_fleet.833.b: "Buy provisions instead."
+
+ just_goods_fleet.834.title: "A Javanese Chart"
+ just_goods_fleet.834.desc: "A pilot at [fleet_prize_place.GetName] owns a chart drawn by Javanese navigators, showing the islands all the way to the Moluccas, with the routes the junks take between them. It is the best map of these waters that [fleet_leader.GetName] has ever seen."
+ just_goods_fleet.834.a: "Have it copied, island by island."
+ just_goods_fleet.834.b: "Buy food and cloves instead."
+
+ just_goods_fleet.835.title: "The Wreck of the Flor de la Mar"
+ just_goods_fleet.835.desc: "Off the coast near [fleet_prize_place.GetName], the local fishermen point out where a great carrack went down in a storm, loaded with the treasure of Malacca. Her wreck lies in deep water, in a channel with treacherous currents. Divers have tried before. Some of them came back."
+ just_goods_fleet.835.a: "Send down the divers."
+ just_goods_fleet.835.a.success_tt: "The divers come up with chests of gold and jewels"
+ just_goods_fleet.835.a.fail_tt: "A ship is caught by the current and wrecked on the reef"
+ just_goods_fleet.835.b: "Leave the dead in peace."
+
+ just_goods_fleet.836.title: "A Rich Junk"
+ just_goods_fleet.836.desc: "A great junk and her consort are beating out of [fleet_prize_place.GetName], both low in the water and with too few men on deck. [fleet_leader.GetName] knows a prize when one sails past."
+ just_goods_fleet.836.a: "Take her and her consort."
+ just_goods_fleet.836.b: "Leave her, and buy cloves in port."

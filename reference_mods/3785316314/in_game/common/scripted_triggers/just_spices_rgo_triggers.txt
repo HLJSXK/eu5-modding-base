@@ -1,0 +1,189 @@
+﻿# Location scope. Where random Asian spices may go: Asia, plus Africa and Oceania
+# when their own resource rule is also set to Random. Never Europe or the Americas.
+just_spices_asian_pool = {
+	OR = {
+		continent = continent:asia
+		AND = {
+			continent = continent:africa
+			has_game_rule = tt_goods_africa_random
+		}
+		AND = {
+			continent = continent:oceania
+			has_game_rule = tt_goods_oceania_random
+		}
+	}
+}
+
+# Location scope. Vanilla stays in the Americas.
+just_spices_vanilla_pool = {
+	continent = continent:america
+}
+
+# Strict: heartland spots
+just_spices_nutmeg_heartland_spot = {
+	just_spices_asian_pool = yes
+	just_goods_can_replace_raw_material = yes
+	climate = tropical
+	OR = {
+		topography = flatland
+		topography = hills
+	}
+	OR = {
+		vegetation = jungle
+		vegetation = forest
+	}
+}
+
+# Loose: scattered spots (climate only)
+just_spices_nutmeg_scatter_spot = {
+	just_spices_asian_pool = yes
+	just_goods_can_replace_raw_material = yes
+	climate = tropical
+}
+
+# Strict: heartland spots
+just_spices_cinnamon_heartland_spot = {
+	just_spices_asian_pool = yes
+	just_goods_can_replace_raw_material = yes
+	climate = tropical
+	OR = {
+		topography = flatland
+		topography = hills
+	}
+	OR = {
+		vegetation = jungle
+		vegetation = forest
+		vegetation = woods
+	}
+}
+
+# Loose: scattered spots (climate only)
+just_spices_cinnamon_scatter_spot = {
+	just_spices_asian_pool = yes
+	just_goods_can_replace_raw_material = yes
+	climate = tropical
+}
+
+# Strict: heartland spots
+just_spices_turmeric_heartland_spot = {
+	just_spices_asian_pool = yes
+	just_goods_can_replace_raw_material = yes
+	OR = {
+		climate = tropical
+		climate = subtropical
+	}
+	OR = {
+		topography = flatland
+		topography = hills
+	}
+	OR = {
+		vegetation = farmland
+		vegetation = grasslands
+		vegetation = woods
+	}
+}
+
+# Loose: scattered spots (climate only)
+just_spices_turmeric_scatter_spot = {
+	just_spices_asian_pool = yes
+	just_goods_can_replace_raw_material = yes
+	OR = {
+		climate = tropical
+		climate = subtropical
+	}
+}
+
+# Strict: heartland spots
+just_spices_ginger_heartland_spot = {
+	just_spices_asian_pool = yes
+	just_goods_can_replace_raw_material = yes
+	OR = {
+		climate = tropical
+		climate = subtropical
+	}
+	OR = {
+		topography = flatland
+		topography = hills
+	}
+	OR = {
+		vegetation = farmland
+		vegetation = woods
+		vegetation = jungle
+	}
+}
+
+# Loose: scattered spots (climate only)
+just_spices_ginger_scatter_spot = {
+	just_spices_asian_pool = yes
+	just_goods_can_replace_raw_material = yes
+	OR = {
+		climate = tropical
+		climate = subtropical
+	}
+}
+
+# Strict: heartland spots
+just_spices_cardamom_heartland_spot = {
+	just_spices_asian_pool = yes
+	just_goods_can_replace_raw_material = yes
+	climate = tropical
+	OR = {
+		topography = hills
+		topography = mountains
+	}
+	OR = {
+		vegetation = forest
+		vegetation = jungle
+	}
+}
+
+# Loose: scattered spots (climate only)
+just_spices_cardamom_scatter_spot = {
+	just_spices_asian_pool = yes
+	just_goods_can_replace_raw_material = yes
+	climate = tropical
+}
+
+# Strict: heartland spots
+just_spices_star_anise_heartland_spot = {
+	just_spices_asian_pool = yes
+	just_goods_can_replace_raw_material = yes
+	climate = subtropical
+	OR = {
+		topography = hills
+		topography = mountains
+	}
+	OR = {
+		vegetation = forest
+		vegetation = woods
+	}
+}
+
+# Loose: scattered spots (climate only)
+just_spices_star_anise_scatter_spot = {
+	just_spices_asian_pool = yes
+	just_goods_can_replace_raw_material = yes
+	climate = subtropical
+}
+
+# Strict: heartland spots
+just_spices_vanilla_heartland_spot = {
+	just_spices_vanilla_pool = yes
+	just_goods_can_replace_raw_material = yes
+	climate = tropical
+	OR = {
+		topography = flatland
+		topography = hills
+	}
+	OR = {
+		vegetation = jungle
+		vegetation = forest
+	}
+}
+
+# Loose: scattered spots (climate only)
+just_spices_vanilla_scatter_spot = {
+	just_spices_vanilla_pool = yes
+	just_goods_can_replace_raw_material = yes
+	climate = tropical
+}

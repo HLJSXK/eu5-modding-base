@@ -1,0 +1,12 @@
+﻿bison_hunt_furs_landed = {
+	game_data = {
+		category = location
+		decaying = yes
+	}
+	local_monthly_prosperity = 0.0001
+	local_merchant_power = 0.5
+	local_merchant_capacity = 0.5
+
+	local_leather_output_modifier = 0.1
+	local_meat_output_modifier = 0.1
+}

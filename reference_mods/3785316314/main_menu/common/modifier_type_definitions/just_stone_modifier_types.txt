@@ -1,0 +1,502 @@
+﻿can_extract_obsidian={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+ban_exports_of_obsidian={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+ban_imports_of_obsidian={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+local_obsidian_output_modifier={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_obsidian_output_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+global_obsidian_pop_demand={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+obsidian_impacts_inflation={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+obsidian_used_for_minting={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+local_obsidian_establishment_speed={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_obsidian_establishment_speed={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+can_extract_jade={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+ban_exports_of_jade={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+ban_imports_of_jade={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+local_jade_output_modifier={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_jade_output_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+global_jade_pop_demand={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+jade_impacts_inflation={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+jade_used_for_minting={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+local_jade_establishment_speed={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_jade_establishment_speed={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+can_extract_limestone={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+ban_exports_of_limestone={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+ban_imports_of_limestone={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+local_limestone_output_modifier={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_limestone_output_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+global_limestone_pop_demand={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+limestone_impacts_inflation={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+limestone_used_for_minting={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+local_limestone_establishment_speed={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_limestone_establishment_speed={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+can_extract_lime={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+ban_exports_of_lime={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+ban_imports_of_lime={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+local_lime_output_modifier={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_lime_output_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+global_lime_pop_demand={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+lime_impacts_inflation={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+lime_used_for_minting={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+local_lime_establishment_speed={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_lime_establishment_speed={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+can_extract_plaster={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+ban_exports_of_plaster={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+ban_imports_of_plaster={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+local_plaster_output_modifier={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_plaster_output_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+global_plaster_pop_demand={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+plaster_impacts_inflation={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+plaster_used_for_minting={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+local_plaster_establishment_speed={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_plaster_establishment_speed={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+can_extract_gunflint={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+ban_exports_of_gunflint={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+ban_imports_of_gunflint={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+local_gunflint_output_modifier={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_gunflint_output_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+global_gunflint_pop_demand={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+gunflint_impacts_inflation={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+gunflint_used_for_minting={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+local_gunflint_establishment_speed={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_gunflint_establishment_speed={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+can_extract_diamonds={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+ban_exports_of_diamonds={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+ban_imports_of_diamonds={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+local_diamonds_output_modifier={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_diamonds_output_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+global_diamonds_pop_demand={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+diamonds_impacts_inflation={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+diamonds_used_for_minting={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+local_diamonds_establishment_speed={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_diamonds_establishment_speed={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+rock_quarries_max_level = {
+	decimals=0
+	game_data={
+		category=country
+	}
+}
+field_kilns_max_level = {
+	decimals=0
+	game_data={
+		category=country
+	}
+}

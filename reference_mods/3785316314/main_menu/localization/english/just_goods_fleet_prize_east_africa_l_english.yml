@@ -1,0 +1,33 @@
+﻿l_english:
+
+ just_goods_fleet.811.title: "A Chair of State"
+ just_goods_fleet.811.desc: "In a carver's workshop at [fleet_prize_place.GetName], a chair of state is taking shape in ebony inlaid with ivory and bone, of the kind the Swahili merchant princes sit on to receive guests. The carver says he can finish one for a foreign king, given time."
+ just_goods_fleet.811.a: "Wait for the chair."
+ just_goods_fleet.811.b: "Buy his trade goods instead."
+
+ just_goods_fleet.812.title: "Gold of Mutapa"
+ just_goods_fleet.812.desc: "Gold from the kingdom of Mutapa comes down the rivers to [fleet_prize_place.GetName], to be traded for cloth and beads. A caravan has just arrived, and the merchants are willing to deal, if we have the patience for their long negotiations."
+ just_goods_fleet.812.a: "Stay and trade for the gold."
+ just_goods_fleet.812.b: "Buy food and sail on."
+
+ just_goods_fleet.813.title: "A Giraffe"
+ just_goods_fleet.813.desc: "The ruler at [fleet_prize_place.GetName] offers [fleet_leader.GetName] a giraffe, a beast taller than a house, with the neck of a camel and the spots of a leopard. When one was sent to the Emperor of China, the court called it a qilin and wrote poems about it. Getting it home alive will mean building a pen on deck and feeding it all the way."
+ just_goods_fleet.813.a: "Build the pen."
+ just_goods_fleet.813.b: "It would feed the crew for a week."
+
+ just_goods_fleet.814.title: "A Roc's Egg"
+ just_goods_fleet.814.desc: "On the coast near [fleet_prize_place.GetName], the crew are shown an egg so large that a man can barely lift it, with a shell as thick as a finger. The locals say the birds that laid them are long gone. The sailors say it is the egg of the roc, which carried off elephants in the tales of Sindbad."
+ just_goods_fleet.814.a: "Pack it in straw and bring it home."
+ just_goods_fleet.814.b: "Make an omelette for the whole crew."
+
+ just_goods_fleet.815.title: "The Mines of Ophir"
+ just_goods_fleet.815.desc: "Inland from [fleet_prize_place.GetName], the traders say, are great walls of stone built by no one knows who, and gold mines older than memory. [fleet_leader.GetName] is convinced: this is Ophir, where King Solomon's ships fetched gold, ivory and apes. The crew are less sure, but they are willing to dig."
+ just_goods_fleet.815.a: "Go inland and find Ophir."
+ just_goods_fleet.815.b: "Buy the stones the traders already have."
+
+ just_goods_fleet.816.title: "A Dhow Convoy"
+ just_goods_fleet.816.desc: "A convoy of heavy dhows is working up the coast from [fleet_prize_place.GetName], loaded with gold, ivory and cloth, and escorted by nothing more than a few archers. [fleet_leader.GetName] could take them before the monsoon turns."
+ just_goods_fleet.816.a: "Run them down."
+ just_goods_fleet.816.a.success_tt: "The convoy is taken, and its best dhow joins the fleet"
+ just_goods_fleet.816.a.fail_tt: "The convoy fights back, and we lose a ship"
+ just_goods_fleet.816.b: "Let them pass."

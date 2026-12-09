@@ -1,0 +1,108 @@
+﻿# common/scripted_effects/just_meat_bison_hunt_scripted_effects.txt
+
+bison_hunt_cleanup_effect = {
+	scope:expedition = {
+		remove_variable = bison_hunt_furs
+		remove_variable = bison_hunt_hunters
+		remove_variable = bison_hunt_provisions
+		remove_variable = bison_hunt_origin
+		remove_variable = bison_hunt_departed
+		remove_variable = bison_hunt_cahokia_done
+		remove_variable = bison_hunt_herd_done
+		remove_variable = bison_hunt_small_hunt_done
+		remove_variable = bison_hunt_wolves_done
+		remove_variable = bison_hunt_spoiled_done
+		remove_variable = bison_hunt_trade_party_done
+		remove_variable = bison_hunt_village_done
+		remove_variable = bison_hunt_rivals_done
+		remove_variable = bison_hunt_coureur_done
+		remove_variable = bison_hunt_war_party_done
+		remove_variable = bison_hunt_raid_done
+		remove_variable = bison_hunt_fire_done
+		remove_variable = bison_hunt_river_done
+		remove_variable = bison_hunt_blizzard_done
+		remove_variable = bison_hunt_fever_done
+		remove_variable = bison_hunt_horses_done
+		remove_variable = bison_hunt_desert_done
+		remove_variable = bison_hunt_bear_done
+		remove_variable = bison_hunt_valley_done
+		remove_variable = bison_hunt_jump_done
+		remove_variable = bison_hunt_disputed_done
+		remove_variable = bison_hunt_boatmen_done
+		remove_variable = bison_hunt_storm_done
+		remove_variable = bison_hunt_flood_done
+		remove_variable = bison_hunt_heat_done
+	}
+}
+
+# Gauge changes, wrapped so the event option shows a readable line.
+# Each AMOUNT used needs its own loc key (see just_meat_bison_hunt_l_english.yml).
+bison_hunt_gain_furs_effect = {
+	custom_tooltip = {
+		text = bison_hunt_furs_up_$AMOUNT$_tt
+		scope:expedition = {
+			change_variable = { name = bison_hunt_furs add = $AMOUNT$ }
+			clamp_variable = { name = bison_hunt_furs max = 200 }
+		}
+	}
+}
+
+bison_hunt_gain_hunters_effect = {
+	custom_tooltip = {
+		text = bison_hunt_hunters_up_$AMOUNT$_tt
+		scope:expedition = {
+			change_variable = { name = bison_hunt_hunters add = $AMOUNT$ }
+			clamp_variable = { name = bison_hunt_hunters max = 50 }
+		}
+	}
+}
+
+bison_hunt_gain_provisions_effect = {
+	custom_tooltip = {
+		text = bison_hunt_provisions_up_$AMOUNT$_tt
+		scope:expedition = {
+			change_variable = { name = bison_hunt_provisions add = $AMOUNT$ }
+			clamp_variable = { name = bison_hunt_provisions max = 120 }
+		}
+	}
+}
+
+# GAUGE = furs / hunters / provisions
+bison_hunt_lose_effect = {
+	custom_tooltip = {
+		text = bison_hunt_$GAUGE$_down_$AMOUNT$_tt
+		scope:expedition = {
+			change_variable = { name = bison_hunt_$GAUGE$ subtract = $AMOUNT$ }
+			clamp_variable = { name = bison_hunt_$GAUGE$ min = 0 max = 200 }
+		}
+	}
+}
+
+# Furs lost as a share of the haul (rounded): a big haul loses more, a small one less.
+bison_hunt_lose_furs_pct_effect = {
+	custom_tooltip = {
+		text = bison_hunt_furs_down_$PERCENT$_pct_tt
+		scope:expedition = {
+			change_variable = {
+				name = bison_hunt_furs
+				subtract = {
+					value = var:bison_hunt_furs
+					multiply = $PERCENT$
+					divide = 100
+					round = yes
+				}
+			}
+		}
+	}
+}
+
+# Buying at Cahokia when it is not ours: the gold goes to whoever owns it.
+bison_hunt_pay_cahokia_effect = {
+	if = {
+		limit = { exists = scope:bison_hunt_cahokia_owner }
+		transfer_gold_effect_bounded = { target = scope:bison_hunt_cahokia_owner scale = -3 min = 1 max = 1500 }
+	}
+	else = {
+		change_gold_effect = { scale = -3 }
+	}
+}

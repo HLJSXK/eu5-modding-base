@@ -100,7 +100,7 @@ pulse_academic_influence = {
 				name = agt
 				add = {
 					value = var:academic_tradition_value
-					multiply = 0.0005
+					multiply = 0.0005 # THIS IS ACADEMIC INFLUENCE GAIN!
 				}
 			}
 		}

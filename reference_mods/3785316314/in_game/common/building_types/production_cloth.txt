@@ -16,9 +16,12 @@
 	
 
 	build_time = guild_build_time
+	graphical_tags = { factory_small }
 	
 	unique_production_methods = {
 		cotton_cloth_guild_maintenance = {
+			icon_type = goods
+			icon = cotton
 			cotton = 0.7500
 			potash = 0.1250
 
@@ -30,6 +33,8 @@
 		}
 
 		wool_cloth_guild_maintenance = {
+			icon_type = goods
+			icon = wool
 			wool = 0.9000
 			potash = 0.1250
 
@@ -41,6 +46,8 @@
 		}
 
 		fiber_crops_cloth_guild_maintenance = {
+			icon_type = goods
+			icon = fiber_crops
 			fiber_crops = 0.9000
 			potash = 0.1000
 
@@ -80,9 +87,12 @@ cloth_workshop = {
 	
 
 	build_time = workshop_build_time
+	graphical_tags = { factory_medium }
 	
 	unique_production_methods = {
 		cotton_cloth_workshop_maintenance = {
+			icon_type = goods
+			icon = cotton
 			cotton = 0.7920
 			potash = 0.1320
 
@@ -95,6 +105,8 @@ cloth_workshop = {
 		}
 		
 		wool_cloth_workshop_maintenance = {
+			icon_type = goods
+			icon = wool
 			wool = 0.9504
 			potash = 0.1320
 
@@ -106,6 +118,8 @@ cloth_workshop = {
 		}
 
 		fiber_crops_cloth_workshop_maintenance = {
+			icon_type = goods
+			icon = fiber_crops
 			fiber_crops = 0.9720
 			potash = 0.1080
 
@@ -146,9 +160,12 @@ cloth_manufactory = {
 	obsolete = cloth_workshop
 
 	build_time = manufactory_build_time
+	graphical_tags = { factory_large }
 	
 	unique_production_methods = {
 		wool_cloth_manufactory_maintenance = {
+			icon_type = goods
+			icon = wool
 			wool = 1.4769
 			dyes = 0.1154
 			potash = 0.2308
@@ -160,6 +177,8 @@ cloth_manufactory = {
 		}
 
 		cotton_cloth_manufactory_maintenance = {
+			icon_type = goods
+			icon = cotton
 			produced = cloth
 			output = 2
 			cotton = 1.2308
@@ -171,6 +190,8 @@ cloth_manufactory = {
 		}
 
 		fiber_crops_cloth_manufactory_maintenance = {
+			icon_type = goods
+			icon = fiber_crops
 			produced = cloth
 			fiber_crops = 1.8462
 			dyes = 0.1154
@@ -208,9 +229,12 @@ textile_mill = {
 	obsolete = cloth_manufactory
 
 	build_time = mills_build_time
+	graphical_tags = { factory_large }
 	
 	unique_production_methods = {
 		cotton_mill_maintenance = {
+			icon_type = goods
+			icon = cotton
 			cotton = 1.7778
 			dyes = 0.1667
 			potash = 0.3333
@@ -223,6 +247,8 @@ textile_mill = {
 		}
 
 		wool_mill_maintenance = {
+			icon_type = goods
+			icon = wool
 			wool = 1.7778
 			dyes = 0.1389
 			potash = 0.2778
@@ -235,6 +261,8 @@ textile_mill = {
 		}
 
 		fiber_crops_mill_maintenance = {
+			icon_type = goods
+			icon = fiber_crops
 			fiber_crops = 2.2222
 			dyes = 0.1389
 			potash = 0.2778

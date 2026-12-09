@@ -114,6 +114,19 @@ brass_used_for_minting={
 		category=country
 	}
 }
+local_brass_establishment_speed={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_brass_establishment_speed={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
 
 can_extract_clocks={
 	boolean=yes
@@ -159,6 +172,19 @@ clocks_impacts_inflation={
 }
 clocks_used_for_minting={
 	boolean=yes
+	game_data={
+		category=country
+	}
+}
+local_clocks_establishment_speed={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_clocks_establishment_speed={
+	percent=yes
 	game_data={
 		category=country
 	}
@@ -212,6 +238,19 @@ precision_instruments_used_for_minting={
 		category=country
 	}
 }
+local_precision_instruments_establishment_speed={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_precision_instruments_establishment_speed={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
 
 can_extract_mirrors={
 	boolean=yes
@@ -261,6 +300,19 @@ mirrors_used_for_minting={
 		category=country
 	}
 }
+local_mirrors_establishment_speed={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_mirrors_establishment_speed={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
 
 can_extract_optics={
 	boolean=yes
@@ -306,6 +358,19 @@ optics_impacts_inflation={
 }
 optics_used_for_minting={
 	boolean=yes
+	game_data={
+		category=country
+	}
+}
+local_optics_establishment_speed={
+	percent=yes
+	game_data={
+		category=location
+	}
+}
+
+global_optics_establishment_speed={
+	percent=yes
 	game_data={
 		category=country
 	}

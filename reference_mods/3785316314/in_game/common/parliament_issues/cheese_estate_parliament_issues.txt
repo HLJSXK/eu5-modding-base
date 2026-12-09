@@ -1,0 +1,54 @@
+﻿
+organize_cheese_fests = {
+	estate = peasants_estate
+
+	modifier_when_in_debate = {
+		global_pop_promotion_speed_modifier = 1
+		global_livestock_output_modifier = 0.25
+	}
+
+	allow = {
+		any_owned_location = {
+			OR = {
+				has_building = building_type:cheese_guild
+				has_building = building_type:cheese_workshop
+				has_building = building_type:cheese_manufactory
+				has_building = building_type:cheese_mill
+			}
+		}
+	}
+
+	chance = {
+		add = 1
+	}
+
+	on_debate_passed = {
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_country_modifier = { 
+			modifier = national_cheese_festivals
+			years = 25
+			mode = replace
+		}
+		ordered_owned_location = {
+			order_by = population
+			max = 5
+			check_range_bounds = no
+			limit = {
+				OR = {
+					has_building = building_type:cheese_guild
+					has_building = building_type:cheese_workshop
+					has_building = building_type:cheese_manufactory
+					has_building = building_type:cheese_mill
+				}
+			}
+			every_pop = {
+				limit = { owner = root  pop_type = pop_type:peasants }
+				add_pop_satisfaction = pop_satisfaction_severe_bonus
+			}
+		}
+	}
+
+	on_debate_failed = {
+		parliament_debate_failed_effect = yes
+	}
+}

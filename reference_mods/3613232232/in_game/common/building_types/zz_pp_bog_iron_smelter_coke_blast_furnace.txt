@@ -4,7 +4,7 @@ is_foreign = no
 increase_per_level_cost = 0.19
 max_levels = rural_building_cap
 pop_type = laborers
-employment_size = 1
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
 icon = bog_iron_smelter_coke_blast_furnace
 rural_settlement = yes
@@ -37,25 +37,41 @@ location_potential = {
 }
 unique_production_methods = {
     pp_bog_iron_smelter_coke_blast_furnace_maintenance = {
-        coal = 0.40 # coke fuel, furnace heat
-        tools = 0.08 # tuyere, bellows upkeep
-        lumber = 0.08 # racks, furnace frames
+        icon_type = building_type
+        icon = bog_iron_smelter_coke_blast_furnace
+        coal = 0.37 # coke fuel, furnace heat
+        tools = 0.05 # tuyere, bellows upkeep
+        lumber = 0.074 # racks, furnace frames
+        stone = 0.08 # limestone flux
+        manual_labor = 0.09
         produced = iron
         output = 0.41
         category = building_maintenance
     }
     pp_bog_iron_smelter_hot_blast_refining_maintenance = {
-        coal = 0.45 # coke fuel, hot blast
-        tools = 0.10 # blast gear, repairs
-        lumber = 0.09 # drying racks, staging
+        icon_type = building_type
+        icon = bog_iron_smelter_coke_blast_furnace
+        coal = 0.41 # coke fuel, hot blast
+        tools = 0.064 # blast gear, repairs
+        lumber = 0.083 # drying racks, staging
+        stone = 0.09 # limestone flux
+        manual_labor = 0.12
         produced = iron
         output = 0.46
         category = building_maintenance
     }
 }
+unique_production_methods = {
+    pp_bog_iron_smelter_coke_blast_furnace_market_sales = {
+        icon_type = goods
+        icon = iron
+        offset = 0.014
+        produced = iron
+        output = 0.004
+        category = building_maintenance
+    }
+}
 
 construction_demand = manufactory_construction
-raw_modifier = {
-}
 }
 # <<< eu5-building-pipeline:bog_iron_smelter_coke_blast_furnace:building

@@ -1,0 +1,11 @@
+﻿gunpowder_fire_risk = { 
+	default = tt_fire_risk_on
+
+	tt_fire_risk_on = { 
+		flag = flavour_rule
+	}
+
+	tt_fire_risk_off = { 
+		flag = flavour_rule
+	}
+}

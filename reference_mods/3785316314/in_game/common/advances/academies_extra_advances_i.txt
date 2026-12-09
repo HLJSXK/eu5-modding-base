@@ -13,6 +13,8 @@ textual_traditionalism_advance = {
     global_academic_tradition_modifier = 0.20
 
     requires = scholasticism
+
+    ai_weight = { add = 1 }
 }
 
 reject_philosophical_excess_advance = { 
@@ -44,8 +46,7 @@ observational_astronomy_advance = {
         }
     }
 
-    trade_range = 50
-    naval_range = 50
+    navy_tradition_decay = -0.001
 
     requires = scholasticism
 }
@@ -66,6 +67,8 @@ scriptural_jurisprudence_advance = {
     maximum_academic_influence = 20
 
     requires = scholasticism
+
+    ai_weight = { add = 1 }
 }
 
 fatwa_literature_advance = { 
@@ -133,8 +136,7 @@ planetary_reform_advance = {
         }
     }
 
-    trade_range = 50
-    naval_range = 50
+    global_maritime_presence_decay = -0.001
 
     requires = decimal_computation_advance
 }

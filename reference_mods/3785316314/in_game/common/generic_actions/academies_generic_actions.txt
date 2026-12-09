@@ -395,7 +395,7 @@ promote_center_learning = {
                 }
                 scope:target_location ?= {  
                     add_location_modifier = { modifier = clocks_academy_site years = -1 } 
-                    add_variable = { name = cademy_cooldown value = yes days = { 100 360 } }
+                    set_variable = { name = academy_cooldown value = yes days = { 100 360 } }
                 }
                 scope:actor = { refresh_national_academy_list = yes }
             }

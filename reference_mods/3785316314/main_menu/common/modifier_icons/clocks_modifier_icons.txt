@@ -41,6 +41,12 @@ brass_impacts_inflation= {
 brass_used_for_minting= {
 	positive = "gfx/interface/icons/modifier_types/brass_impacts_inflation.dds" 
 }
+local_brass_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/brass_positive.dds"
+}
+global_brass_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/brass_positive.dds"
+}
 
 can_extract_clocks = {
 	positive = "gfx/interface/icons/modifier_types/clocks_positive.dds"
@@ -65,6 +71,12 @@ clocks_impacts_inflation= {
 }
 clocks_used_for_minting= {
 	positive = "gfx/interface/icons/modifier_types/clocks_impacts_inflation.dds" 
+}
+local_clocks_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/clocks_positive.dds"
+}
+global_clocks_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/clocks_positive.dds"
 }
 
 can_extract_precision_instruments = {
@@ -91,6 +103,12 @@ precision_instruments_impacts_inflation= {
 precision_instruments_used_for_minting= {
 	positive = "gfx/interface/icons/modifier_types/precision_instruments_impacts_inflation.dds" 
 }
+local_precision_instruments_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/precision_instruments_positive.dds"
+}
+global_precision_instruments_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/precision_instruments_positive.dds"
+}
 
 can_extract_mirrors = {
 	positive = "gfx/interface/icons/modifier_types/mirrors_positive.dds"
@@ -116,6 +134,12 @@ mirrors_impacts_inflation= {
 mirrors_used_for_minting= {
 	positive = "gfx/interface/icons/modifier_types/mirrors_impacts_inflation.dds" 
 }
+local_mirrors_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/mirrors_positive.dds"
+}
+global_mirrors_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/mirrors_positive.dds"
+}
 
 can_extract_optics = {
 	positive = "gfx/interface/icons/modifier_types/optics_positive.dds"
@@ -140,6 +164,12 @@ optics_impacts_inflation= {
 }
 optics_used_for_minting= {
 	positive = "gfx/interface/icons/modifier_types/optics_impacts_inflation.dds" 
+}
+local_optics_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/optics_positive.dds"
+}
+global_optics_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/optics_positive.dds"
 }
 
 local_clocks_guild_building_levels = { 

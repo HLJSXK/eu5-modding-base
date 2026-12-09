@@ -1,0 +1,9 @@
+﻿colors = {
+	goods_obsidian  = rgb { 40 32 48 }
+	goods_jade      = rgb { 72 152 104 }
+	goods_limestone = rgb { 204 190 150 }
+	goods_lime      = rgb { 242 244 236 }
+	goods_plaster   = rgb { 222 204 192 }
+	goods_gunflint     = rgb { 116 104 92 }
+	goods_diamonds  = rgb { 186 226 242 }
+}

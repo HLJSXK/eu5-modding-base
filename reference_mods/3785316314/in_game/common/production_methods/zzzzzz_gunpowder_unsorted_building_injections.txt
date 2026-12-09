@@ -1,0 +1,54 @@
+﻿INJECT:soldier_building_maintenance = {
+	gunpowder = 0.10
+	shot = 0.05
+}
+
+INJECT:korean_gunnery_maintenance = {
+	gunpowder = 0.1
+	shot = 0.05
+}
+
+INJECT:janissary_barracks_maintenance = {
+	gunpowder = 0.3
+	shot = 0.15
+}
+
+INJECT:ghilman_barracks_maintenance = {
+	gunpowder = 0.15
+	shot = 0.08
+}
+
+INJECT:pirate_stronghold_maintenance = {
+	gunpowder = 0.05
+	shot = 0.02
+}
+
+INJECT:kurmina_headquarter_maintenance = {
+	gunpowder = 0.15
+	shot = 0.08
+}
+
+INJECT:hre_imperial_armory_own_maintenance = {
+	gunpowder = 0.04
+	shot = 0.02
+}
+
+INJECT:hre_imperial_armory_foreign_maintenance = {
+	gunpowder = 0.08
+	shot = 0.05
+}
+
+INJECT:korean_barracks_maintenance = {
+	gunpowder = 0.04
+	shot = 0.02
+}
+
+INJECT:provincial_garrison_maintenance = {
+	gunpowder = 0.02
+	shot = 0.01
+}
+
+INJECT:segovia_artillery_academy_maintenance = {
+	gunpowder = 0.15
+	shot = 0.05
+}

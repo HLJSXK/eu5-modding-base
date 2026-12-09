@@ -1,0 +1,31 @@
+﻿l_english:
+
+ just_goods_fleet.821.title: "The Miniature Painters"
+ just_goods_fleet.821.desc: "At [fleet_prize_place.GetName], [fleet_leader.GetName] is shown into a workshop where painters bend over pages with brushes of a single squirrel hair, painting hunts, battles and lovers in colours ground from lapis and gold. The master will paint a page for a foreign prince, if we give him the time."
+ just_goods_fleet.821.a: "Commission a painting."
+ just_goods_fleet.821.b: "Fill the hold with spice instead."
+
+ just_goods_fleet.822.title: "A White Elephant"
+ just_goods_fleet.822.desc: "The ruler at [fleet_prize_place.GetName] keeps a young white elephant, and he is willing to send it to our sovereign as a token of friendship. When a king of Portugal sent such an elephant to the Pope, all of Rome came out to watch it kneel. It will need a ship of its own."
+ just_goods_fleet.822.a: "Clear a ship for the elephant."
+ just_goods_fleet.822.b: "We need the space for cargo."
+
+ just_goods_fleet.823.title: "Golconda Diamonds"
+ just_goods_fleet.823.desc: "A merchant at [fleet_prize_place.GetName] has come from the mines of Golconda, the only place in the world where diamonds are dug from the earth. He unwraps a cloth to show stones as big as a thumbnail, and names a price that is almost reasonable."
+ just_goods_fleet.823.a: "Buy the stones."
+ just_goods_fleet.823.b: "Spend the money on spice instead."
+
+ just_goods_fleet.824.title: "The Sultan's Rhinoceros"
+ just_goods_fleet.824.desc: "The ruler at [fleet_prize_place.GetName] wishes to honour our sovereign with a rhinoceros: an armoured beast with a horn on its nose, said to be the elephant's deadliest enemy. No one in Europe has seen one alive since the days of Rome. Getting it there will not be easy."
+ just_goods_fleet.824.a: "Accept the gift."
+ just_goods_fleet.824.b: "Politely decline, and fill the hold."
+
+ just_goods_fleet.825.title: "The Book of an Arab Pilot"
+ just_goods_fleet.825.desc: "An old pilot at [fleet_prize_place.GetName] owns a book of sailing directions handed down from the masters of his trade: the coasts, the shoals, the stars to steer by and the winds of every season. He will let [fleet_leader.GetName] copy it, if our cartographer can keep up."
+ just_goods_fleet.825.a: "Copy every page."
+ just_goods_fleet.825.b: "Buy food and spice instead."
+
+ just_goods_fleet.826.title: "The Herb Gardens"
+ just_goods_fleet.826.desc: "Near [fleet_prize_place.GetName], a physician keeps a garden of every medicinal plant in India, and he has written down what each one cures. [fleet_leader.GetName] could spend weeks here collecting seeds, cuttings and notes for the learned men at home."
+ just_goods_fleet.826.a: "Collect specimens."
+ just_goods_fleet.826.b: "Buy his vegetables instead."

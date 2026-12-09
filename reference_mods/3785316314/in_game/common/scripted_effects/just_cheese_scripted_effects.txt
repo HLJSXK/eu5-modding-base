@@ -1,0 +1,36 @@
+﻿cheese_found_tradition_effect = {
+	location:$LOCATION$ = {
+		set_variable = cheese_tradition_founded
+ 
+		construct_building = {
+			building_type = building_type:cheese_market
+			instant = yes
+			owner = root
+		}
+ 
+		if = {
+			limit = { is_city = yes }
+			construct_building = {
+				building_type = building_type:cheese_workshop
+				instant = yes
+				owner = root
+				cost_multiplier = 0.5
+				cost_multiplier_reason = "cheese_event"
+			}
+		}
+		else = {
+			construct_building = {
+				building_type = building_type:rural_cheesemaker
+				instant = yes
+				owner = root
+				cost_multiplier = 0.5
+				cost_multiplier_reason = "cheese_event"
+			}
+		}
+ 
+		dominant_culture = {
+			add_cultural_influence = cultural_influence_weak_bonus
+			add_cultural_tradition = cultural_tradition_mild_bonus
+		}
+	}
+}

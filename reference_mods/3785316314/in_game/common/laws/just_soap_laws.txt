@@ -1,0 +1,112 @@
+﻿# Forest Use
+forest_use_law = {
+	law_category = socioeconomic
+
+	allow = {
+		any_owned_location = {
+			OR = {
+				vegetation = woods
+				vegetation = forest
+			}
+		}
+	}
+
+	common_woods_policy = {
+		allow = {
+			NOT = { has_estate_privilege = estate_privilege:forest_ash_rights }
+		}
+
+		country_modifier = {
+			global_lumber_output_modifier = 0.05
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_free_subjects = societal_value_tiny_monthly_move
+		}
+		estate_preferences = {
+			peasants_estate
+		}
+		years = 2
+	}
+
+	royal_forests_policy = {
+		country_modifier = {
+			global_crown_estate_power = 0.05
+			global_lumber_output_modifier = -0.05
+			global_wild_game_output_modifier = 0.05
+
+			monthly_towards_centralization = societal_value_tiny_monthly_move
+		}
+		years = 2
+	}
+
+	ash_burning_policy = {
+		country_modifier = {
+			global_potash_output_modifier = 0.10
+			monthly_towards_traditional_economy = societal_value_tiny_monthly_move
+			monthly_towards_mercantilism = societal_value_tiny_monthly_move
+		}
+
+		years = 2
+	}
+
+	ironworks_charcoal_policy = {
+		country_modifier = {
+			global_iron_output_modifier = 0.025
+			global_coal_output_modifier = 0.025
+
+			global_lumber_output_modifier = -0.05
+			global_potash_output_modifier = -0.05
+
+			monthly_towards_traditional_economy = societal_value_tiny_monthly_move
+		}
+		estate_preferences = {
+			burghers_estate
+		}
+		years = 2
+	}
+
+	naval_timber_reserves_policy = {
+		potential = {
+			num_of_ports > 0
+		}
+		country_modifier = {
+			global_naval_supplies_output_modifier = 0.10
+			
+			navy_heavy_ship_build_cost_modifier = -0.025
+			navy_light_ship_build_cost_modifier = -0.025
+			navy_galley_build_cost_modifier = -0.025
+
+			global_potash_output_modifier = -0.05
+			global_coal_output_modifier = -0.05
+			
+			monthly_towards_naval = societal_value_minor_monthly_move
+		}
+		years = 2
+	}
+
+	sustained_yield_forestry_policy = {
+		potential = {
+			current_age_or_later = { age = age_5_absolutism }
+		}
+		country_modifier = {
+			global_lumber_output_modifier = 0.10
+			global_potash_output_modifier = 0.05
+
+			monthly_towards_innovative = societal_value_tiny_monthly_move
+		}
+		years = 2
+	}
+
+	forest_magistrates_policy = {
+		potential = {
+			religion = religion:shinto
+		}
+		country_modifier = {
+			global_lumber_output_modifier = 0.10
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+
+			monthly_towards_traditionalist = societal_value_minor_monthly_move
+		}
+		years = 2
+	}
+}

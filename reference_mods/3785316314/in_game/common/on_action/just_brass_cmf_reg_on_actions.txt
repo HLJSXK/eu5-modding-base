@@ -1,0 +1,11 @@
+﻿cmf_on_mod_registration = {
+    on_actions = {
+        brass_on_register_cmf_mod
+    }
+}
+
+brass_on_register_cmf_mod = {
+    effect = {
+        brass_register_cmf_mod = yes
+    }
+}

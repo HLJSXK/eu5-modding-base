@@ -1,0 +1,109 @@
+﻿yearly_country_pulse = {
+	random_events =
+	{
+		10 = brass_events.101
+		10 = brass_events.102
+		10 = brass_events.103
+		10 = brass_events.104
+		10 = brass_events.105
+		10 = brass_events.106
+		10 = brass_events.107
+
+		chance_to_happen = 50
+	}
+}
+
+on_game_start = {
+	on_actions = { 
+		add_brass_rgos
+		add_yunan_tin_belt
+		add_malay_tin
+	}
+}
+
+add_yunan_tin_belt = { 
+	effect = { 
+		location:xie = { 
+			change_raw_material = goods:tin
+			just_goods_clear_village = yes
+		}
+		location:bazhai = { 
+			change_raw_material = goods:tin
+			just_goods_clear_village = yes
+		}
+		location:kunming = { 
+			add_location_modifier = yunnan_pewterware
+		}
+	}
+}
+
+add_malay_tin = { 
+	effect = { 
+		location:kraburi = { 
+			add_location_modifier = alluvial_tin
+		}
+		location:thalang = { 
+			add_location_modifier = alluvial_tin
+		}
+		location:manjung = { 
+			add_location_modifier = alluvial_tin
+		}
+		location:bera = { 
+			add_location_modifier = alluvial_tin
+		}
+	}
+}
+
+add_brass_rgos = { 
+	effect = { 
+		if = { 
+			limit = { has_game_rule = tt_goods_europe_standard }
+			add_zinc_europe = yes
+			add_antimony_europe = yes
+		}
+		else = {
+			add_zinc_europe_random = yes
+			add_antimony_europe_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_asia_standard }
+			add_zinc_asia = yes
+			add_antimony_asia = yes
+		}
+		else = { 
+			add_zinc_asia_random = yes
+			add_antimony_asia_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_africa_standard }
+			add_zinc_africa = yes
+			add_antimony_africa = yes
+		}
+		else = { 
+			add_zinc_africa_random = yes
+			add_antimony_africa_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_americas_standard }
+			add_zinc_americas = yes
+			add_antimony_americas = yes
+		}
+		else = { 
+			add_zinc_americas_random = yes
+			add_antimony_americas_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_oceania_standard }
+			add_zinc_oceania = yes
+			add_antimony_oceania = yes
+		}
+		else = { 
+			add_zinc_oceania_random = yes
+			add_antimony_oceania_random = yes
+		}
+	}
+}

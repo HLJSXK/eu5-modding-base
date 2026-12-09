@@ -1,0 +1,101 @@
+﻿clocks_guild_max_level = {
+	add = guild_max_level
+
+	if = {
+		limit = {
+			modifier:local_clocks_guild_building_levels > 0
+		}
+		add = {
+			desc = "royal_artificer_rights"
+			value = modifier:local_clocks_guild_building_levels
+		}
+	}
+}
+
+mirrors_guild_max_level = {
+	add = guild_max_level
+
+	if = {
+		limit = {
+			modifier:local_mirrors_guild_building_levels > 0
+		}
+		add = {
+			desc = "royal_grinder_rights"
+			value = modifier:local_mirrors_guild_building_levels
+		}
+	}
+}
+
+precision_instruments_guild_max_level = {
+	add = guild_max_level
+
+	if = {
+		limit = {
+			modifier:local_precision_instruments_guild_building_levels > 0
+		}
+		add = {
+			desc = "royal_artificer_rights"
+			value = modifier:local_precision_instruments_guild_building_levels
+		}
+	}
+}
+
+optics_guild_max_level = { 
+	add = guild_max_level
+
+	if = {
+		limit = {
+			modifier:local_optics_guild_building_levels > 0
+		}
+		add = {
+			desc = "royal_grinder_rights"
+			value = modifier:local_optics_guild_building_levels
+		}
+	}
+}
+
+academy_count = {
+    value = 0
+    every_owned_location = {
+        limit = {
+            has_location_modifier = clocks_academy_site
+        }
+        add = 1
+    }
+}
+
+total_research_bonus = { 
+	value = 0
+	every_in_list = {
+        variable = national_academies_list
+		if = { 
+			limit = { has_variable = local_research_speed_bonus }
+			add = var:local_research_speed_bonus
+		}
+	}
+}
+
+clocks_astronomical_clock_cost = {
+	value = country_tax_base
+	multiply = 2
+
+	# Missing an engineer OR a clockmakers' guild: x6
+	if = {
+		limit = {
+			OR = {
+				NOT = { any_character = { artist_type = mechanical_engineer } }
+				NOT = { any_owned_location = { has_building_with_at_least_one_level = clocks_guild } }
+			}
+		}
+		multiply = 3
+	}
+
+	# Missing both: x12
+	if = {
+		limit = {
+			NOT = { any_character = { artist_type = mechanical_engineer } }
+			NOT = { any_owned_location = { has_building_with_at_least_one_level = clocks_guild } }
+		}
+		multiply = 2
+	}
+}

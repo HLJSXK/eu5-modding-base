@@ -4,7 +4,7 @@ is_foreign = no
 increase_per_level_cost = 0.19
 max_levels = rural_building_cap
 pop_type = laborers
-employment_size = 1
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
 custom_tags = { pp_mine_building }
 icon = tin_streamworks
@@ -25,50 +25,86 @@ can_close = yes
 
 unique_production_methods = {
     pp_tin_streamworks_base_tin = {
+        icon_type = building_type
+        icon = tin_streamworks
+        manual_labor = 0.04
         produced = tin
         output = 0.1
         category = building_maintenance
     }
 }
 unique_production_methods = {
+    pp_tin_streamworks_no_secondary = {
+        icon_type = building_type
+        icon = tin_streamworks
+        category = building_maintenance
+    }
+    pp_tin_streamworks_lead = {
+        icon_type = building_type
+        icon = tin_streamworks
+        lumber = 0.065 # streaming boards, troughs
+        tools = 0.007 # shovels, sieves
+        coal = 0.014 # lead smelting fuel
+        manual_labor = 0.034
+        produced = lead
+        output = 0.1
+        category = building_maintenance
+    }
+    pp_tin_streamworks_copper = {
+        icon_type = building_type
+        icon = tin_streamworks
+        lumber = 0.065 # streaming boards, troughs
+        tools = 0.007 # shovels, sieves
+        coal = 0.014 # copper smelting fuel
+        manual_labor = 0.034
+        produced = copper
+        output = 0.075
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
     pp_tin_streamworks_no_primary = {
+        icon_type = building_type
+        icon = tin_streamworks
+        category = building_maintenance
+    }
+    pp_tin_streamworks_hand_streaming = {
+        icon_type = building_type
+        icon = tin_streamworks
+        lumber = 0.32
+        manual_labor = 0.45
+        produced = tin
+        output = 0.505
         category = building_maintenance
     }
     pp_tin_streamworks_tin = {
-        lumber = 0.328
-        tools = 0.19
+        icon_type = building_type
+        icon = tin_streamworks
+        lumber = 0.37 # leats, streaming boards
+        tools = 0.045 # shovels, picks, sieves
+        coal = 0.1 # charcoal for the blowing house
+        manual_labor = 0.2
         produced = tin
         output = 0.631
         category = building_maintenance
     }
 }
 unique_production_methods = {
-    pp_tin_streamworks_no_secondary = {
-        category = building_maintenance
-    }
-    pp_tin_streamworks_copper = {
-        lumber = 0.058
-        tools = 0.03
-        produced = copper
-        output = 0.075
-        category = building_maintenance
-    }
-    pp_tin_streamworks_lead = {
-        lumber = 0.058
-        tools = 0.03
-        produced = lead
-        output = 0.1
+    pp_tin_streamworks_market_sales = {
+        icon_type = goods
+        icon = tin
+        offset = 0.01
+        produced = tin
+        output = 0.005
         category = building_maintenance
     }
 }
 
-raw_modifier = {
-}
 
 modifier = {
-    local_population_growth = -0.0002
+    local_population_growth = -0.00015
     local_migration_attraction = 0.010
-    local_tin_output_modifier = 0.025
+    local_tin_output_modifier = 0.015
 }
 }
 # <<< eu5-building-pipeline:tin_streamworks:building

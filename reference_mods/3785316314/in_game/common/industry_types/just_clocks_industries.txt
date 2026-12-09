@@ -1,0 +1,9 @@
+﻿artificery = {
+	color = hsv { 0.72 0.45 0.65 }
+
+	potential = { num_locations > 0 }
+
+	goods = { precision_instruments clocks mirrors optics }
+	output = industry_promotion_output
+	pop_demand = industry_promotion_pop_demand
+}

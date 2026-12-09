@@ -1,0 +1,146 @@
+﻿# Noble Privileges
+right_of_dovecote =  {
+	estate = nobles_estate
+
+	potential = {
+		government_type = government_type:monarchy
+		has_embraced_institution = institution:feudalism
+	}
+	country_modifier = {
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_nobles_estate_power = 0.20
+
+		monthly_towards_serfdom = societal_value_tiny_monthly_move
+		global_nobles_food_consumption = -0.05
+		global_saltpeter_output_modifier = 0.05
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+	}
+}
+
+right_of_tongue = {
+	estate = nobles_estate
+
+	potential = {
+		government_type = government_type:monarchy
+		has_embraced_institution = institution:feudalism
+	}
+	country_modifier = {
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_nobles_estate_power = 0.10
+		monthly_prestige = 0.02
+		global_meat_output_modifier = -0.05
+		monthly_towards_aristocracy = societal_value_tiny_monthly_move
+	}
+}
+
+heriot_rights = {
+	estate = nobles_estate
+
+	potential = {
+		government_type = government_type:monarchy
+		has_embraced_institution = institution:feudalism
+	}
+	country_modifier = {
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_nobles_estate_power = 0.25
+
+		monthly_towards_serfdom = societal_value_minor_monthly_move
+		global_livestock_output_modifier = -0.05
+		global_peasant_enfranchisment = -0.02
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+		monthly_towards_aristocracy = societal_value_tiny_monthly_move
+	}
+}
+
+pannage_rights = {
+	estate = nobles_estate
+
+	potential = {
+		government_type = government_type:monarchy
+		has_embraced_institution = institution:feudalism
+	}
+	country_modifier = {
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_nobles_estate_power = 0.15
+
+		global_meat_output_modifier = 0.05
+		global_peasant_enfranchisment = -0.02
+		monthly_towards_serfdom = societal_value_tiny_monthly_move
+		monthly_towards_aristocracy = societal_value_tiny_monthly_move
+	}
+}
+
+qopchur = {
+	estate = nobles_estate
+
+	potential = {
+		government_type = government_type:steppe_horde
+	}
+
+	country_modifier = {
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_nobles_estate_power = 0.25
+
+		tax_income_efficiency = small_tax_income_efficiency_bonus
+		global_livestock_output_modifier = -0.05
+		global_horses_output_modifier = -0.05
+		monthly_towards_centralization = societal_value_tiny_monthly_move
+	}
+}
+
+# Clergy Privileges
+mortuary_fees = {
+	estate = clergy_estate
+
+	potential = {
+		religion ?= religion:catholic 
+		has_embraced_institution = institution:feudalism
+	}
+
+	country_modifier = {
+		clergy_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_clergy_estate_power = 0.10
+
+		monthly_towards_serfdom = societal_value_minor_monthly_move
+		global_livestock_output_modifier = -0.02
+		global_peasant_enfranchisment = -0.02
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+	}
+}
+
+perpetual_lamp_endowments = {
+	estate = clergy_estate
+
+	potential = {
+		religion ?= religion:hindu
+	}
+
+	country_modifier = {
+		clergy_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_clergy_estate_power = 0.20
+
+		tax_income_efficiency = tiny_tax_income_efficiency_penalty
+		global_livestock_output_modifier = 0.05
+		tolerance_own = 0.1
+		monthly_towards_spiritualist = societal_value_tiny_monthly_move
+	}
+}
+
+# Burghers
+butchers_monopolies = {
+	estate = burghers_estate
+
+	potential = {
+	}
+
+	country_modifier = {
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_burghers_estate_power = 0.20
+		global_meat_output_modifier = 0.1
+		global_meat_pop_demand = -0.1
+		burghers_estate_max_tax = 0.02
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+		monthly_towards_traditionalist = societal_value_tiny_monthly_move
+		ban_rural_butchers = yes
+	}
+}

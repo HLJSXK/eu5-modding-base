@@ -13,31 +13,74 @@
 	megalopolis = yes
 
 	build_time = guild_build_time
+	graphical_tags = { factory_small }
 	
 	unique_production_methods = {
-	
 		cheese_guild_maintenance = {
-			livestock = 1.25
-			salt = 0.0521
+			icon_type = goods
+			icon = livestock
+
+			livestock = 1.1111
 			
 			produced = cheese
-			output = 1.00
+			output = 0.8000
 
 			debug_max_profit = guild_profit_margin
-			
 			category = guild_input
 		}
+		cheese_guild_brine_maintenance = { 
+			icon_type = goods
+			icon = salt
 
-		cheese_wax_guild_maintenance = {
-			livestock = 1.4167
-			salt = 0.0625
-			beeswax = 0.0625
+			livestock = 1.1111
+			salt = 0.1042
 
 			produced = cheese
-			output = 1.20
+			output = 1.0000
 
 			debug_max_profit = guild_profit_margin
-			
+			category = guild_input
+		}
+		cheese_guild_smoke_maintenance = {
+			icon_type = goods
+			icon = lumber
+
+			livestock = 1.2222
+			salt = 0.0573
+			lumber = 0.1528
+
+			produced = cheese
+			output = 1.1000
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		cheese_guild_leather_maintenance = {
+			icon_type = goods
+			icon = leather
+
+			livestock = 1.2222
+			salt = 0.0573
+			leather = 0.0764
+
+			produced = cheese
+			output = 1.1000
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		cheese_guild_dye_maintenance = { 
+			icon_type = goods
+			icon = dyes
+
+			livestock = 1.2222
+			salt = 0.0573
+			dyes = 0.0573
+
+			produced = cheese
+			output = 1.1000
+
+			debug_max_profit = guild_profit_margin
 			category = guild_input
 		}
 	}
@@ -63,31 +106,75 @@ cheese_workshop = {
 	megalopolis = yes
 
 	build_time = workshop_build_time
+	graphical_tags = { factory_medium }
 	
 	unique_production_methods = {
 		cheese_workshop_maintenance = {
-			livestock = 1.32
-			salt = 0.055
+			icon_type = goods
+			icon = livestock
+
+			livestock = 1.2000
 			
 			produced = cheese
-			output = 1.10
+			output = 0.9000
 
 			debug_max_profit = workshop_profit_margin
-			
 			category = workshop_input
 		}
+		cheese_workshop_brine_maintenance = { 
+			icon_type = goods
+			icon = salt
 
-		cheese_wax_workshop_maintenance = {
-			livestock = 1.496
-			salt = 0.066
-			beeswax = 0.066
-			
-			
+			livestock = 1.1733
+			salt = 0.1100
+
 			produced = cheese
-			output = 1.32
+			output = 1.1000
 
 			debug_max_profit = workshop_profit_margin
-			
+			category = workshop_input
+		}
+		cheese_workshop_smoke_maintenance = {
+			icon_type = goods
+			icon = lumber
+
+			livestock = 1.2907
+			salt = 0.0605
+			lumber = 0.1613
+
+			produced = cheese
+			output = 1.2100
+
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+		cheese_workshop_leather_maintenance = {
+			icon_type = goods
+			icon = leather
+
+			livestock = 1.2907
+			salt = 0.0605
+			leather = 0.0807
+
+			produced = cheese
+			output = 1.2100
+
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+		cheese_workshop_dye_maintenance = {
+			icon_type = goods
+			icon = dyes
+
+			livestock = 1.2907
+			salt = 0.0605
+			dyes = 0.0605
+
+
+			produced = cheese
+			output = 1.2100
+
+			debug_max_profit = workshop_profit_margin
 			category = workshop_input
 		}
 	}
@@ -113,18 +200,62 @@ cheese_manufactory = {
 
 	obsolete = cheese_workshop
 	build_time = manufactory_build_time
+	graphical_tags = { factory_large }
 	
 	unique_production_methods = {
-		cheese_manufactory_maintenance = {
+		cheese_manufactory_brine_maintenance = {
+			icon_type = goods
+			icon = salt
+
+			livestock = 1.8462
+			salt = 0.1731
+
+			produced = cheese
+			output = 1.8000
+
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+		cheese_manufactory_wax_maintenance = {
+			icon_type = goods
+			icon = beeswax
+
 			livestock = 2.1795
 			salt = 0.0962
 			beeswax = 0.0962
 
 			produced = cheese
-			output = 2.00
+			output = 2.0000
 
 			debug_max_profit = manufactory_profit_margin
-			
+			category = manufactory_input
+		}
+		cheese_manufactory_smoke_maintenance = { 
+			icon_type = goods
+			icon = lumber
+
+			livestock = 2.0513
+			salt = 0.0962
+			lumber = 0.2564
+
+			produced = cheese
+			output = 2.0000
+
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+		cheese_manufactory_cloth_maintenance = {
+			icon_type = goods
+			icon = cloth
+
+			livestock = 2.0513
+			salt = 0.0962
+			cloth = 0.1282
+
+			produced = cheese
+			output = 2.0000
+
+			debug_max_profit = manufactory_profit_margin
 			category = manufactory_input
 		}
 	}
@@ -136,6 +267,7 @@ cheese_manufactory = {
 cheese_mill = {
 	audio_tier = 5
 	is_foreign = no
+	is_mill = yes
 	pop_type = laborers
 	max_levels = mills_max_level
 	startup_ramp_target = mills_startup_ramp_target
@@ -148,11 +280,27 @@ cheese_mill = {
 	megalopolis = yes
 
 	obsolete = cheese_manufactory
-
 	build_time = mills_build_time
+	graphical_tags = { factory_large }
 	
 	unique_production_methods = {
-		cheese_mill_maintenance = {
+		cheese_mill_brine_maintenance = { 
+			icon_type = goods
+			icon = salt
+
+			livestock = 2.4691
+			salt = 0.2315
+
+			produced = cheese
+			output = 2.5
+
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+		cheese_mill_wax_maintenance = {
+			icon_type = goods
+			icon = beeswax
+
 			livestock = 3.1481
 			salt = 0.1389
 			beeswax = 0.1389
@@ -161,13 +309,44 @@ cheese_mill = {
 			output = 3
 			
 			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+		cheese_mill_smoke_maintenance = { 
+			icon_type = goods
+			icon = lumber
 
-			category = manufactory_input
+			livestock = 2.9630
+			salt = 0.1389
+			lumber = 0.3704
+
+			produced = cheese
+			output = 3
+
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+		cheese_mill_cloth_maintenance = { 
+			icon_type = goods
+			icon = cloth
+
+			livestock = 2.9630
+			salt = 0.1389
+			cloth = 0.1852
+
+			produced = cheese
+			output = 3
+
+			debug_max_profit = mills_profit_margin
+			category = mills_input
 		}
 	}
 
 	custom_tags = { lategame_manufactory }
 	construction_demand = mill_construction
+
+	raw_modifier = {
+		local_burghers_desired_pop = 0.05
+	}
 }
 
 rural_cheesemaker = {
@@ -187,8 +366,10 @@ rural_cheesemaker = {
 	
 	unique_production_methods = {
 		rural_cheesemaker_maintenance = {
-			livestock = 0.6250
-			salt = 0.0260
+			icon_type = goods
+			icon = livestock
+
+			livestock = 0.6944
 
 			produced = cheese
 			output = 0.50
@@ -196,78 +377,7 @@ rural_cheesemaker = {
 			debug_max_profit = rural_profit_margin
 			category = guild_input
 		}
-
-		rural_waxing_cheesemaker_maintenance = {
-			livestock = 0.7083
-			salt = 0.0313
-			beeswax = 0.0313
-
-			produced = cheese
-			output = 0.6
-			
-			debug_max_profit = rural_profit_margin
-			category = guild_input
-		}
-
-		cheese_alpine_pastures_maintenance = { 
-			livestock = 0.9375
-			salt = 0.0391
-
-			produced = cheese
-			output = 0.75
-			
-			debug_max_profit = rural_profit_margin
-			category = guild_input
-		}
 	}
 
 	construction_demand = village_construction
-}
-
-weighing_house = {
-	audio_tier = 1
-	is_foreign = no
-	pop_type = burghers
-	max_levels = 1
-
-	category = trade_category
-	employment_size = trade_employment
-	
-	town = yes
-	city = yes
-	megalopolis = yes
-	
-	expensive = yes
-	build_time = merchant_build_time
-	
-	location_potential = {
-		has_town_rights = town_rights_type:cheese_market_rights
-	}
-
-	remove_if = {
-		location = {
-			NOT = { has_town_rights = town_rights_type:cheese_market_rights }
-		}
-	}
-
-	unique_production_methods = { 
-		weighing_house_maintenance = {
-			cloth = 0.1
-			jewelry = 0.1
-			paper = 0.1
-			salt = 0.1
-			beeswax = 0.04
-			category = building_maintenance
-		}
-	}
-
-	modifier = {
-		local_burghers_estate_power = 0.1
-		local_monthly_prosperity = 0.001
-		local_merchant_power = 1.0
-		local_merchant_capacity = 1.0
-		local_merchant_capacity_modifier = 0.05
-	}
-	
-	construction_demand =  town_building_construction
 }

@@ -1,0 +1,23 @@
+﻿livestock_estate_production = {
+	icon_type = goods
+	icon = livestock
+
+	tools = 0.2083
+
+	produced = livestock
+	output = 0.5
+	
+	category = guild_input
+}
+
+wild_game_estate_production = {
+	icon_type = goods
+	icon = wild_game
+	
+	tools = 0.0694
+
+	produced = wild_game
+	output = 0.25
+	
+	category = guild_input
+}

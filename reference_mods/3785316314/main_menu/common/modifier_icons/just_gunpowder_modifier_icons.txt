@@ -1,0 +1,100 @@
+﻿can_extract_gunpowder = {
+	positive = "gfx/interface/icons/modifier_types/gunpowder_positive.dds"
+}
+ban_exports_of_gunpowder = {
+	positive = "gfx/interface/icons/modifier_types/gunpowder_negative.dds" 
+}
+ban_imports_of_gunpowder = {
+	positive = "gfx/interface/icons/modifier_types/gunpowder_negative.dds" 
+}
+local_gunpowder_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/gunpowder_positive.dds" 
+}
+global_gunpowder_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/gunpowder_positive.dds" 
+}
+global_gunpowder_pop_demand = {
+	positive = "gfx/interface/icons/modifier_types/global_gunpowder_pop_demand.dds"
+}
+gunpowder_impacts_inflation= {
+	positive = "gfx/interface/icons/modifier_types/gunpowder_impacts_inflation.dds" 
+}
+gunpowder_used_for_minting= {
+	positive = "gfx/interface/icons/modifier_types/gunpowder_impacts_inflation.dds" 
+}
+local_gunpowder_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/gunpowder_positive.dds"
+}
+global_gunpowder_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/gunpowder_positive.dds"
+}
+
+can_extract_sulfur = {
+	positive = "gfx/interface/icons/modifier_types/sulfur_positive.dds"
+}
+ban_exports_of_sulfur = {
+	positive = "gfx/interface/icons/modifier_types/sulfur_negative.dds" 
+}
+ban_imports_of_sulfur = {
+	positive = "gfx/interface/icons/modifier_types/sulfur_negative.dds" 
+}
+local_sulfur_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/sulfur_positive.dds" 
+}
+global_sulfur_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/sulfur_positive.dds" 
+}
+global_sulfur_pop_demand = {
+	positive = "gfx/interface/icons/modifier_types/global_sulfur_pop_demand.dds"
+}
+sulfur_impacts_inflation= {
+	positive = "gfx/interface/icons/modifier_types/sulfur_impacts_inflation.dds" 
+}
+sulfur_used_for_minting= {
+	positive = "gfx/interface/icons/modifier_types/sulfur_impacts_inflation.dds" 
+}
+local_sulfur_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/sulfur_positive.dds"
+}
+global_sulfur_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/sulfur_positive.dds"
+}
+
+can_extract_shot = {
+	positive = "gfx/interface/icons/modifier_types/shot_positive.dds"
+}
+ban_exports_of_shot = {
+	positive = "gfx/interface/icons/modifier_types/shot_negative.dds" 
+}
+ban_imports_of_shot = {
+	positive = "gfx/interface/icons/modifier_types/shot_negative.dds" 
+}
+local_shot_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/shot_positive.dds" 
+}
+global_shot_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/shot_positive.dds" 
+}
+global_shot_pop_demand = {
+	positive = "gfx/interface/icons/modifier_types/global_shot_pop_demand.dds"
+}
+shot_impacts_inflation= {
+	positive = "gfx/interface/icons/modifier_types/shot_impacts_inflation.dds" 
+}
+shot_used_for_minting= {
+	positive = "gfx/interface/icons/modifier_types/shot_impacts_inflation.dds" 
+}
+local_shot_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/shot_positive.dds"
+}
+global_shot_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/shot_positive.dds"
+}
+
+local_fire_risk = { 
+	positive = "gfx/interface/icons/modifier_types/local_fire_risk.dds"
+}
+
+global_fire_risk = { 
+	positive = "gfx/interface/icons/modifier_types/global_fire_risk.dds"
+}

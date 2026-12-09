@@ -1,0 +1,22 @@
+﻿gunpowder_fire_burned_town = {
+	game_data = {
+		category = location
+		decaying = yes
+	}
+	local_migration_attraction = -1
+	local_unrest = 0.25
+}
+ 
+gunpowder_rebuilt_in_stone = {
+	game_data = {
+		category = location
+	}
+	local_fire_risk = -0.01
+}
+
+gunpowder_rich_sulfur_deposit = {
+	game_data = {
+		category = location
+	}
+	local_sulfur_output_modifier = 0.5
+}

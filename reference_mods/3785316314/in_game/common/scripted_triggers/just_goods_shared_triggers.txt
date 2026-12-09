@@ -1,0 +1,27 @@
+﻿just_goods_can_replace_raw_material = {
+	OR = {
+		raw_material ?= goods:camels
+		raw_material ?= goods:horses
+		raw_material ?= goods:livestock
+		raw_material ?= goods:elephants
+		raw_material ?= goods:wild_game
+ 
+		raw_material ?= goods:clay
+		raw_material ?= goods:stone
+		raw_material ?= goods:lumber
+		raw_material ?= goods:sand
+ 
+		raw_material ?= goods:medicaments
+		raw_material ?= goods:wine
+ 
+		raw_material ?= goods:fish
+		raw_material ?= goods:fruit
+		raw_material ?= goods:fur
+		raw_material ?= goods:legumes
+		raw_material ?= goods:maize
+		raw_material ?= goods:olives
+		raw_material ?= goods:potato
+		raw_material ?= goods:rice
+		raw_material ?= goods:wheat
+	}
+}

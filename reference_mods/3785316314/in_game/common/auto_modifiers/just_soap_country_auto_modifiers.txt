@@ -1,0 +1,24 @@
+﻿INJECT:country_base_values = {
+	can_extract_whaleoil = yes
+	can_extract_palmoil = yes
+	can_extract_aromatics = yes
+	can_extract_potash = yes
+}
+
+country_whaleoil_demands = { 
+	potential_trigger = { 
+		capital ?= { 
+			OR = { 
+				continent = continent:europe
+				continent = continent:america
+			}
+		}
+	}
+
+	scales_with = {
+		value = soap_current_age_oil_multiplier
+	}
+
+	global_whaleoil_pop_demand = 1
+	global_candles_pop_demand = -0.05
+}

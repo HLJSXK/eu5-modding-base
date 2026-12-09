@@ -1,0 +1,341 @@
+﻿meat_parma_ham_decision = { # Parma Ham
+	decision_category = country_specific_decisions
+	historical_info = meat_parma_ham_decision.historical_info
+	only_once = yes
+
+	tags = { PAR MLO GEN }
+ 
+	potential = {
+		current_age_or_later = { age = age_2_renaissance }
+		owns = location:parma
+		NOT = { location:parma = { has_variable = meat_tradition_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_meat.dds"
+ 
+	option = {
+		name = meat_parma_ham_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			meat_found_tradition_effect = { LOCATION = parma }
+		}
+	}
+}
+ 
+meat_nuremberg_sausage_decision = { # Nuremberg Sausage
+	decision_category = country_specific_decisions
+	historical_info = meat_nuremberg_sausage_decision.historical_info
+	only_once = yes
+
+	tags = { NUR PAL WBG }
+ 
+	potential = {
+		current_age_or_later = { age = age_2_renaissance }
+		owns = location:nuremberg
+		NOT = { location:nuremberg = { has_variable = meat_tradition_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_meat.dds"
+ 
+	option = {
+		name = meat_nuremberg_sausage_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			meat_found_tradition_effect = { LOCATION = nuremberg }
+		}
+	}
+}
+ 
+meat_bayonne_ham_decision = { # Bayonne Ham
+	decision_category = country_specific_decisions
+	historical_info = meat_bayonne_ham_decision.historical_info
+	only_once = yes
+
+	tags = { AQN FRA }
+ 
+	potential = {
+		current_age_or_later = { age = age_2_renaissance }
+		owns = location:bayonne
+		NOT = { location:bayonne = { has_variable = meat_tradition_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_meat.dds"
+ 
+	option = {
+		name = meat_bayonne_ham_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			meat_found_tradition_effect = { LOCATION = bayonne }
+		}
+	}
+}
+ 
+meat_jamon_decision = { # Jamon Serrano
+	decision_category = country_specific_decisions
+	historical_info = meat_jamon_decision.historical_info
+	only_once = yes
+
+	tags = { SPA CAS ARA }
+ 
+	potential = {
+		current_age_or_later = { age = age_3_discovery }
+		owns = location:teruel
+		NOT = { location:teruel = { has_variable = meat_tradition_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_meat.dds"
+ 
+	option = {
+		name = meat_jamon_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			meat_found_tradition_effect = { LOCATION = teruel }
+		}
+	}
+}
+ 
+meat_mortadella_decision = { # Mortadella
+	decision_category = country_specific_decisions
+	historical_info = meat_mortadella_decision.historical_info
+	only_once = yes
+
+	tags = { BLG FLO VEN }
+ 
+	potential = {
+		current_age_or_later = { age = age_3_discovery }
+		owns = location:bologna
+		NOT = { location:bologna = { has_variable = meat_tradition_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_meat.dds"
+ 
+	option = {
+		name = meat_mortadella_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			meat_found_tradition_effect = { LOCATION = bologna }
+		}
+	}
+}
+ 
+meat_westphalian_ham_decision = { # Westphalian Ham
+	decision_category = country_specific_decisions
+	historical_info = meat_westphalian_ham_decision.historical_info
+	only_once = yes
+
+	tags = { MUN KOL HES }
+ 
+	potential = {
+		current_age_or_later = { age = age_4_reformation }
+		owns = location:munster
+		NOT = { location:munster = { has_variable = meat_tradition_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_meat.dds"
+ 
+	option = {
+		name = meat_westphalian_ham_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			meat_found_tradition_effect = { LOCATION = munster }
+		}
+	}
+}
+
+meat_les_halles_decision = { # Les Halles
+	decision_category = country_specific_decisions
+	historical_info = meat_les_halles_decision.historical_info
+	only_once = yes
+
+	tags = { FRA }
+ 
+	potential = {
+		current_age_or_later = { age = age_4_reformation }
+		owns = location:paris
+		location:paris = {
+			NOT = { has_building = building_type:les_halles }
+		}
+	}
+ 
+	allow = {
+		at_war = no
+		gold >= {
+			value = country_tax_base
+			multiply = 2
+		}
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
+ 
+	option = {
+		name = meat_les_halles_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_gold = {
+				value = country_tax_base
+				multiply = -2
+			}
+			location:paris = {
+				construct_building = {
+					building_type = building_type:les_halles
+					owner = root
+					cost_multiplier = 0
+					cost_multiplier_reason = "meat_event"
+				}
+				change_development = development_severe_bonus
+			}
+		}
+	}
+}
+ 
+meat_smithfield_decision = { # Smithfield Market
+	decision_category = country_specific_decisions
+	historical_info = meat_smithfield_decision.historical_info
+	only_once = yes
+
+	tags = { ENG GBR }
+ 
+	potential = {
+		current_age_or_later = { age = age_5_absolutism }
+		owns = location:london
+		location:london = {
+			NOT = { has_building = building_type:smithfield_market }
+		}
+	}
+ 
+	allow = {
+		at_war = no
+		gold >= {
+			value = country_tax_base
+			multiply = 2
+		}
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
+ 
+	option = {
+		name = meat_smithfield_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_gold = {
+				value = country_tax_base
+				multiply = -2
+			}
+			location:london = {
+				construct_building = {
+					building_type = building_type:smithfield_market
+					owner = root
+					cost_multiplier = 0
+					cost_multiplier_reason = "meat_event"
+				}
+				change_development = development_severe_bonus
+			}
+		}
+	}
+}
+
+meat_found_ox_market_decision = {
+	decision_category = economy_decisions
+	hide_repeatable_tag = yes
+ 
+	potential = {
+		current_age_or_later = { age = age_2_renaissance }
+		NOT = { has_variable = ox_market_cooldown }
+		any_owned_location = {
+			has_road_to_capital = yes
+			NOT = { has_building = building_type:ox_market }
+			market = { is_traded_in_market = goods:livestock }
+		}
+	}
+ 
+	allow = {
+		at_war = no
+		any_owned_location = {
+			is_market_center = yes
+			has_road_to_capital = yes
+			NOT = { has_building = building_type:ox_market }
+			market = {
+				market_possible_goods_trade_surplus = {
+					goods = goods:livestock
+					country = root
+					value > 20
+				}
+			}
+		}
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
+ 
+	option = {
+		name = meat_found_ox_market_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = {
+				name = ox_market_cooldown
+				years = 25
+			}
+			ordered_owned_location = {
+				limit = {
+					is_market_center = yes
+					has_road_to_capital = yes
+					NOT = { has_building = building_type:ox_market }
+					market = {
+						market_possible_goods_trade_surplus = {
+							goods = goods:livestock
+							country = root
+							value > 20
+						}
+					}
+				}
+				order_by = population
+				max = 1
+				construct_building = {
+					building_type = building_type:ox_market
+					owner = root
+				}
+			}
+		}
+	}
+}

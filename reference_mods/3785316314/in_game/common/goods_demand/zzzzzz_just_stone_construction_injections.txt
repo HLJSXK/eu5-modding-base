@@ -1,0 +1,161 @@
+﻿INJECT:soldier_building_construction = {
+	plaster = 1
+}
+
+INJECT:mercury_patio_construction = {
+	plaster = 0.5
+}
+
+INJECT:school_construction = {
+	plaster = 1
+}
+
+INJECT:academy_construction = {
+	plaster = 2
+}
+
+INJECT:university_construction = {
+	plaster = 2
+}
+
+INJECT:opera_house_construction = {
+	plaster = 2
+}
+
+INJECT:library_construction = {
+	plaster = 2
+}
+
+INJECT:theater_construction = {
+	plaster = 2
+}
+
+INJECT:venetian_palaces_construction = {
+	plaster = 2
+}
+
+INJECT:art_school_construction = {
+	plaster = 1
+}
+
+INJECT:workshop_construction = {
+	plaster = 1
+}
+
+INJECT:manufactory_construction = {
+	plaster = 1
+}
+
+INJECT:hippodrome_construction = {
+	plaster = 0.5
+}
+
+INJECT:mill_construction = {
+	plaster = 2
+}
+
+INJECT:cathedral_construction = {
+	plaster = 0.25
+}
+
+INJECT:minting_office_construction = {
+	plaster = 0.25
+}
+
+INJECT:town_building_construction = {
+	plaster = 0.5
+}
+
+INJECT:fortress_church_construction = {
+	plaster = 1
+}
+
+INJECT:merchant_guild_chapel_construction = {
+	plaster = 1
+}
+
+INJECT:port_building_construction = {
+	plaster = 0.1
+}
+
+INJECT:plantation_construction = {
+	plaster = 0.1
+}
+
+INJECT:kontor_construction = {
+	plaster = 0.2
+}
+
+INJECT:fondaco_construction = {
+	plaster = 0.2
+}
+
+INJECT:market_center_building_construction = {
+	plaster = 0.2
+}
+
+INJECT:funduq_building_construction = {
+	plaster = 0.1
+}
+
+INJECT:admiralty_construction = {
+	plaster = 4
+}
+
+INJECT:important_building_construction = {
+	plaster = 4
+}
+
+INJECT:capital_building_construction = {
+	plaster = 2
+}
+
+INJECT:local_governor_construction = {
+	plaster = 4
+}
+
+INJECT:prestige_building_construction = {
+	plaster = 2
+}
+
+INJECT:grand_apartment_construction = {
+	plaster = 1
+}
+
+INJECT:cardinal_construction = {
+	plaster = 0.25
+}
+
+INJECT:bank_construction = {
+	plaster = 0.2
+}
+
+INJECT:globe_construction = {
+	plaster = 0.5
+}
+
+INJECT:kremlin_building_construction = {
+	plaster = 0.1
+}
+
+INJECT:bolshoi_construction = {
+	plaster = 2
+}
+
+INJECT:hanseatic_town_hall_construction = {
+	plaster = 2
+}
+
+INJECT:college_of_poets_construction = {
+	plaster = 2
+}
+
+INJECT:swi_collegium_helveticum_construction = {
+	plaster = 2
+}
+
+INJECT:herrenchiemsee_abbey_construction = {
+	plaster = 2
+}
+
+

@@ -1,11 +1,4 @@
-﻿# Variable Harvests - pp_variable_harvests for section links; harvest_situation shadows situation tooltip
-pp_variable_harvests = {
-	texture = "alerts_icons/weather_system"
-}
-harvest_situation = {
-	texture = "alerts_icons/weather_system"
-}
-# Harvest concepts for mapmode legend - enables blue link styling like [starving|e]
+﻿# Harvest concepts for mapmode legend - enables blue link styling like [starving|e]
 abysmal_harvest = {
 	texture = "modifiers/locations"
 }
@@ -13,6 +6,10 @@ very_poor_harvest = {
 	texture = "modifiers/locations"
 }
 poor_harvest = {
+	texture = "modifiers/locations"
+}
+# no modifier in average years; the Europedia's harvest scale links it like the others
+average_harvest = {
 	texture = "modifiers/locations"
 }
 good_harvest = {

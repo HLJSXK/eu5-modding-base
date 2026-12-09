@@ -1,0 +1,12 @@
+﻿country_metalware_demands = { 
+	potential_trigger = { 
+		has_embraced_institution = institution:global_trade
+	}
+
+	scales_with = {
+		value = brass_current_age_multiplier
+	}
+
+	global_brassware_pop_demand = -0.1
+	global_pewterware_pop_demand = -0.1
+}

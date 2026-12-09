@@ -1,0 +1,81 @@
+﻿l_english:
+
+ #  The corsairs 
+ just_goods_fleet.521.title: "The Salé Rovers"
+ just_goods_fleet.521.desc: "Low, fast ships come out from the Moroccan coast under the green flags of Salé. The Rovers take cargo, but what they really want are men, to be sold in the slave markets or held for ransom. [fleet_leader.GetName] orders the guns run out and watches them close."
+ just_goods_fleet.521.a: "Clear for action."
+ just_goods_fleet.521.a.success_tt: "The Rovers find the fleet too well armed and sheer off"
+ just_goods_fleet.521.a.fail_tt: "A ship is boarded, and she and her crew are carried off to Salé"
+ just_goods_fleet.521.b: "Run for open water."
+ just_goods_fleet.521.b.success_tt: "The fleet outsails them and loses them in the night"
+ just_goods_fleet.521.b.fail_tt: "They catch the stragglers and strip them of stores and cargo"
+ just_goods_fleet.521.c: "Pay them off."
+
+ just_goods_fleet.522.title: "Galleys in a Calm"
+ just_goods_fleet.522.desc: "The wind has died, and the sails hang slack. Then the lookouts see them: long galleys pulling out from the coast, oars flashing, closing on ships that cannot move. In a calm, a galley is master of the sea. [fleet_leader.GetName] has little time."
+ just_goods_fleet.522.a: "Fight them from the decks."
+ just_goods_fleet.522.a.success_tt: "The galleys are beaten off with grapeshot and musketry"
+ just_goods_fleet.522.a.fail_tt: "The galleys swarm one ship and tow her away"
+ just_goods_fleet.522.b: "Leave them the slowest ship."
+ just_goods_fleet.522.c: "Buy them off."
+
+ just_goods_fleet.523.title: "False Colours"
+ just_goods_fleet.523.desc: "A ship flying friendly colours closes with the fleet, her master hailing that he has stores to sell. Something about her is not quite right. She is too fast for a merchantman, and her deck is too crowded. [fleet_leader.GetName] looks at her through the glass."
+ just_goods_fleet.523.a: "Keep her at a distance."
+ just_goods_fleet.523.b: "Let her come alongside."
+ just_goods_fleet.523.b.success_tt: "She is an honest merchant, and glad to sell us her stores"
+ just_goods_fleet.523.b.fail_tt: "Her colours come down, the corsair flag goes up, and she boards our nearest ship"
+
+ just_goods_fleet.524.title: "A Renegade Pilot"
+ just_goods_fleet.524.desc: "A small boat brings a man who speaks our language like a native, because he was one. He was taken by the corsairs years ago, turned Turk, and now sails with them. For a price, he says, he can make sure the fleet is left alone. [fleet_leader.GetName] does not know whether to trust him."
+ just_goods_fleet.524.a: "Pay for his protection."
+ just_goods_fleet.524.a.success_tt: "He keeps his word: the corsairs will leave the fleet alone this voyage"
+ just_goods_fleet.524.a.fail_tt: "He sells the fleet to his old friends, and a ship is taken"
+ just_goods_fleet.524.b: "Send him away."
+
+ just_goods_fleet.525.title: "The Sultan's Passport"
+ just_goods_fleet.525.desc: "An envoy of the Sultan of Morocco comes aboard with a document bearing the royal seal: a safe-conduct that the corsairs of his ports are bound to respect. It is for sale, of course. [fleet_leader.GetName] reads it carefully."
+ just_goods_fleet.525.a: "Buy the passport."
+ just_goods_fleet.525.a.tt: "The corsairs will leave the fleet alone this voyage"
+ just_goods_fleet.525.b: "We'll take our chances."
+
+ #  The coast
+ just_goods_fleet.526.title: "Escaped Captives"
+ just_goods_fleet.526.desc: "A battered boat is sighted, crowded with men waving shirts on oars. They are Christian captives who escaped from Salé, stole a boat and put to sea with nothing. They beg to be taken home. [fleet_leader.GetName] counts them, and thinks of the stores."
+ just_goods_fleet.526.a: "Take them aboard."
+ just_goods_fleet.526.b: "We can't feed them."
+
+ just_goods_fleet.527.title: "The Redemptionist Friars"
+ just_goods_fleet.527.desc: "A ship carrying Trinitarian friars hails the fleet. They are bound for the corsair ports with money to ransom Christian captives, and they are collecting from every ship they meet. [fleet_leader.GetName] knows any of our sailors might one day be among those captives."
+ just_goods_fleet.527.a: "Give to the ransom fund."
+ just_goods_fleet.527.b: "Every coin is spoken for."
+
+ just_goods_fleet.528.title: "The Arguin Bank"
+ just_goods_fleet.528.desc: "Off Cape Blanc the sea turns pale green and the lead line comes up short. These are the shoals of the Arguin Bank, which reach far out to sea and have wrecked more ships than anyone has counted. [fleet_leader.GetName] can feel a way through slowly, or stand far out and trust the charts."
+ just_goods_fleet.528.a: "Sound every fathom."
+ just_goods_fleet.528.b: "Stand out to sea and trust the charts."
+ just_goods_fleet.528.b.success_tt: "The fleet clears the bank in deep water"
+ just_goods_fleet.528.b.fail_tt: "A ship runs onto the bank and breaks up in the swell"
+
+ just_goods_fleet.529.title: "The Fishing Grounds"
+ just_goods_fleet.529.desc: "The water off the Saharan coast is crowded with Canarian fishing boats, their holds full of salted fish. Their masters are happy to sell, and the fish here are so thick that the crew could catch their own."
+ just_goods_fleet.529.a: "Buy their catch."
+ just_goods_fleet.529.b: "Put out our own lines."
+ just_goods_fleet.529.c: "Sail on."
+
+ just_goods_fleet.530.title: "Madeira Wine"
+ just_goods_fleet.530.desc: "The fleet passes close by Madeira, and boats come out with casks of the island's wine. The merchants swear it improves with every week at sea, as the heat of the tropics works on it. Wine that has crossed the line twice sells for a fortune."
+ just_goods_fleet.530.a: "Take on some casks."
+ just_goods_fleet.530.a.tt: "The cargo will sell for #G 5%#! more"
+ just_goods_fleet.530.b: "No room for wine."
+
+ #  Homeward 
+ just_goods_fleet.531.title: "Laden and Slow"
+ just_goods_fleet.531.desc: "The corsairs know when the fleets come home, and they know which ships are worth taking. Sails have been shadowing us for a day, and now they close in. Our ships ride low with cargo and cannot outrun them. [fleet_leader.GetName] must choose."
+ just_goods_fleet.531.a: "Stand and fight."
+ just_goods_fleet.531.a.success_tt: "The corsairs are beaten off and the cargo is safe"
+ just_goods_fleet.531.a.fail_tt: "A ship is taken with everything in her hold"
+ just_goods_fleet.531.b: "Throw cargo overboard and run."
+ just_goods_fleet.531.b.success_tt: "Lightened, the fleet pulls away"
+ just_goods_fleet.531.b.fail_tt: "Even lightened, we are too slow, and they take more"
+ just_goods_fleet.531.c: "Pay them off."

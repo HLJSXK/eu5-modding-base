@@ -1,0 +1,42 @@
+﻿l_english:
+
+ just_goods_fleet.60.title: "The Slave Fort"
+ just_goods_fleet.60.desc: "The fort at [fleet_stop.GetName] is whitewashed and handsome from the sea, with guns on its walls and a flag above the gate. The factor who runs it is glad of company and has stores to sell. The crew who go ashore come back quiet. Below the courtyard are the cells where the captives wait for the ships, and the smell carries a long way."
+ just_goods_fleet.60.a: "Deal with the factor."
+ just_goods_fleet.60.b: "Buy from the town outside the walls."
+
+ just_goods_fleet.61.title: "Gold for Cloth"
+ just_goods_fleet.61.desc: "Akan traders at [fleet_stop.GetName] have gold dust to sell, weighed out on little brass scales. What they want is cloth, brass basins and copper rings, and the fleet carries some of each."
+ just_goods_fleet.61.a: "Trade our cloth and brass."
+ just_goods_fleet.61.b: "Water only."
+
+ just_goods_fleet.62.title: "Grains of Paradise"
+ just_goods_fleet.62.desc: "Along this stretch of coast near [fleet_stop.GetName] grows malaguetta, the grains of paradise, a hot little seed that cooks in Europe use in place of pepper. The people here gather it by the basket and will sell it cheap."
+ just_goods_fleet.62.a: "Buy a load of malaguetta."
+ just_goods_fleet.62.a.tt: "The cargo will sell for #G 5%#! more"
+ just_goods_fleet.62.b: "Water only."
+
+ just_goods_fleet.63.title: "The Surf Boats"
+ just_goods_fleet.63.desc: "The surf breaks so heavily on the beach at [fleet_stop.GetName] that no ship's boat can land safely. Fante canoemen paddle out to meet us in long dugouts, ready to ferry water and stores through the breakers, for a fee."
+ just_goods_fleet.63.a: "Hire the canoemen."
+ just_goods_fleet.63.b: "Risk our own boats."
+ just_goods_fleet.63.b.success_tt: "The boats get through the surf"
+ just_goods_fleet.63.b.fail_tt: "A boat overturns in the breakers, and its stores are lost"
+
+ just_goods_fleet.64.title: "Go-Betweens"
+ just_goods_fleet.64.desc: "Men of mixed Portuguese and African descent come out to the fleet at [fleet_stop.GetName]. They live between both worlds, speak every language on the coast and know every trader and chief. For a price, they will find us stores, guides and hands."
+ just_goods_fleet.64.a: "Pay for their help."
+ just_goods_fleet.64.a.tt: "Spare hands for when sickness or unrest strikes"
+ just_goods_fleet.64.b: "Do without."
+
+ just_goods_fleet.65.title: "The King's Letter"
+ just_goods_fleet.65.desc: "An envoy of the ruler of [fleet_stop_owner.GetName] comes aboard with a letter for our sovereign. The king writes that foreign traders are seizing his subjects, even his own nobles and kinsmen, and carrying them off across the sea. He asks that it be stopped. He asks [fleet_leader.GetName] to deliver the letter by hand."
+ just_goods_fleet.65.a: "Carry the letter home."
+ just_goods_fleet.65.b: "Promise, and forget."
+
+ just_goods_fleet.66.title: "The Fever Coast"
+ just_goods_fleet.66.desc: "Within a week of reaching [fleet_stop.GetName], half the crew are down with fever. The old hands say this coast is the white man's grave, and they mean it literally. [fleet_leader.GetName] can wait for the sick to recover, or put to sea and hope the clean wind helps."
+ just_goods_fleet.66.a: "Wait it out ashore."
+ just_goods_fleet.66.b: "Sail on."
+ just_goods_fleet.66.b.success_tt: "The sea air does its work, and the sick recover"
+ just_goods_fleet.66.b.fail_tt: "So many die that a ship has to be abandoned"

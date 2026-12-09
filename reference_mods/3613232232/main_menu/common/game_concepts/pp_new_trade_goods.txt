@@ -1,10 +1,5 @@
-﻿# Prosper or Perish — New trade good Victuals (Rations)
+﻿# Prosper or Perish — the New Trade Goods card (victuals, labor and the bookkeeping goods)
 pp_victuals = {
-	family = food
-	texture = "flat_icons/trade_market/food_stockpile"
-}
-
-pp_food_revenue = {
 	family = food
 	texture = "flat_icons/trade_market/food_stockpile"
 }

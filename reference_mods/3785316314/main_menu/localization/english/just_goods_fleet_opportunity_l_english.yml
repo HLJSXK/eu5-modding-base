@@ -1,0 +1,58 @@
+﻿l_english:
+
+ just_goods_fleet.721.title: "Fair Winds"
+ just_goods_fleet.721.desc: "For days on end the wind holds steady from astern. The ships run before it with every sail set, and the log shows more distance each day than anyone hoped. Every day saved is a day's rations still in the hold."
+ just_goods_fleet.721.a: "Crowd on sail."
+
+ just_goods_fleet.722.title: "A Good Catch"
+ just_goods_fleet.722.desc: "The sea around the fleet is boiling with fish. Men line the rails with hooks and lines, and the cooks are already sharpening their knives. A proper haul would take the boats and a few hours."
+ just_goods_fleet.722.a: "Lines over the side."
+ just_goods_fleet.722.b: "Heave to and lower the boats with nets."
+ just_goods_fleet.722.b.success_tt: "The nets come up full"
+ just_goods_fleet.722.b.fail_tt: "The shoal moves off before the nets are in the water"
+
+ just_goods_fleet.723.title: "Rain Squall"
+ just_goods_fleet.723.desc: "A dark squall sweeps over the fleet, and for a quarter of an hour the rain comes down in sheets. Water that does not taste of the cask is worth more than gold out here."
+ just_goods_fleet.723.a: "Spread the sails and fill the casks."
+
+ just_goods_fleet.724.title: "A Passing Merchantman"
+ just_goods_fleet.724.desc: "A merchant ship heading the other way comes within hail. Her captain is friendly and curious, and willing to do business: he has fresh stores to spare, and his eye has fallen on our cargo."
+ just_goods_fleet.724.a: "Buy provisions."
+ just_goods_fleet.724.b: "Sell them some of our cargo."
+ just_goods_fleet.724.b.success_tt: "[fleet_leader.GetName] drives a hard bargain"
+ just_goods_fleet.724.b.fail_tt: "The other captain gets the better of the deal"
+ just_goods_fleet.724.c: "Exchange news and part ways."
+
+ just_goods_fleet.725.title: "Flotsam"
+ just_goods_fleet.725.desc: "Wreckage is drifting across the fleet's path: spars, planks, a broken boat, and among them several crates and barrels that still look sealed. Whatever ship they came from, she will not be needing them."
+ just_goods_fleet.725.a: "Haul it aboard."
+ just_goods_fleet.725.a.success_tt: "The crates hold goods that will fetch a good price"
+ just_goods_fleet.725.a.fail_tt: "The crates are full of seawater and rot"
+ just_goods_fleet.725.b: "Leave it."
+
+ just_goods_fleet.726.title: "A Castaway"
+ just_goods_fleet.726.desc: "The lookout spots a figure waving from a raft lashed together out of wreckage. He is pulled aboard half-dead from thirst, but in a few days he is on his feet, and he turns out to be an able seaman who knows his work."
+ just_goods_fleet.726.a: "Sign him on."
+ just_goods_fleet.726.a.tt: "Spare hands for when sickness or unrest strikes"
+
+ just_goods_fleet.727.title: "St. Elmo's Fire"
+ just_goods_fleet.727.desc: "In the middle of the night, pale blue flames appear at the mastheads and along the yards, burning without heat. The older sailors cross themselves: it is St. Elmo, who watches over seamen, come to show that the fleet is under his protection."
+ just_goods_fleet.727.a: "The saint is with us."
+ just_goods_fleet.727.a.tt: "The crews will remember this sign when times are hard"
+
+ just_goods_fleet.728.title: "News from a Passing Ship"
+ just_goods_fleet.728.desc: "A ship coming from the waters ahead hails the fleet. Her captain warns of foul weather further on: he lost a topmast to it and was lucky to keep his ship."
+ just_goods_fleet.728.a: "Make the ships ready."
+ just_goods_fleet.728.a.tt: "The fleet will be prepared for the next storm"
+
+ just_goods_fleet.729.title: "The Commander's Log"
+ just_goods_fleet.729.desc: "The long weeks at sea leave [fleet_leader.GetName] plenty of time to think. Reading back through the log, a pattern appears in what has gone well and what has not, and there are lessons in it."
+ just_goods_fleet.729.a: "Study the charts and the stores."
+ just_goods_fleet.729.b: "Drill the crews at the guns."
+
+ just_goods_fleet.730.title: "A Prize"
+ just_goods_fleet.730.desc: "At dawn the lookouts spot a lone pirate ship, low in the water with stolen cargo and apparently short of crew. She has seen us too, and is trying to claw away to windward."
+ just_goods_fleet.730.a: "Take her."
+ just_goods_fleet.730.a.success_tt: "The pirates strike their colours, and the ship and her cargo are ours"
+ just_goods_fleet.730.a.fail_tt: "The pirates fight harder than expected, and one of our ships is lost"
+ just_goods_fleet.730.b: "We are merchants, not hunters."

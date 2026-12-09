@@ -21,11 +21,40 @@ scriptorium = {
 	
 	unique_production_methods = {
 		scriptorium_maintenance = {
+			icon_type = building_type
+			icon = scriptorium
 			dyes = 0.0503
 			paper = 0.1995
 			lumber = 0.0998
 			produced = books
 			output = 0.3
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+
+		scriptorium_leather_maintenance = {
+			icon_type = goods
+			icon = leather
+			dyes = 0.0503
+			paper = 0.1995
+			leather = 0.0499
+			produced = books
+			output = 0.3
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+
+		scriptorium_woodblock_printing = {
+			icon_type = goods
+			icon = printing_type
+			paper = 0.3750
+			tools = 0.0104
+			lumber = 0.0833
+			printing_type = 0.0688
+			produced = books
+			output = 0.5
 
 			debug_max_profit = guild_profit_margin
 			category = guild_input
@@ -57,19 +86,38 @@ printing_press_shop = {
 	obsolete = scriptorium
 
 	build_time = workshop_build_time
+	graphical_tags = { factory_medium }
 	
 	unique_production_methods = {
 		printing_press_maintenance = {
+			icon_type = building_type
+			icon = printing_press_shop
 			printing_type = 0.1320
 			paper = 0.7200
 			tools = 0.0200
 			lumber = 0.1600
-			
+
 			produced = books
 			output = 1
-			
+
 			debug_max_profit = workshop_profit_margin
-			
+
+			category = workshop_input
+		}
+
+		printing_press_leather_maintenance = {
+			icon_type = goods
+			icon = leather
+			printing_type = 0.1320
+			paper = 0.7200
+			tools = 0.0200
+			leather = 0.0800
+
+			produced = books
+			output = 1
+
+			debug_max_profit = workshop_profit_margin
+
 			category = workshop_input
 		}
 
@@ -100,20 +148,39 @@ printing_manufactory = {
 	obsolete = printing_press_shop
 
 	build_time = manufactory_build_time
+	graphical_tags = { factory_large }
 	
 	unique_production_methods = {
 		printing_manufactory_maintenance = {
+			icon_type = building_type
+			icon = printing_manufactory
 		
 			printing_type = 0.2538
 			paper = 1.3846
 			tools = 0.0385
 			lumber = 0.3077
-			
+
 			produced = books
 			output = 2
-			
+
 			debug_max_profit = manufactory_profit_margin
-			
+
+			category = manufactory_input
+		}
+
+		printing_manufactory_leather_maintenance = {
+			icon_type = goods
+			icon = leather
+			printing_type = 0.2538
+			paper = 1.3846
+			tools = 0.0385
+			leather = 0.1538
+
+			produced = books
+			output = 2
+
+			debug_max_profit = manufactory_profit_margin
+
 			category = manufactory_input
 		}
 
@@ -145,21 +212,40 @@ printing_mill = {
 	obsolete = printing_manufactory
 
 	build_time = mills_build_time
+	graphical_tags = { factory_large }
 	
 	unique_production_methods = {
 		printing_mill_maintenance = {
+			icon_type = building_type
+			icon = printing_mill
 		
 			printing_type = 0.4889
 			paper = 2.6667
 			tools = 0.0741
 			lumber = 0.5926
-		
-			
+
+
 			produced = books
 			output = 4
-			
+
 			debug_max_profit = mills_profit_margin
-			
+
+			category = mills_input
+		}
+
+		printing_mill_leather_maintenance = {
+			icon_type = goods
+			icon = leather
+			printing_type = 0.4889
+			paper = 2.6667
+			tools = 0.0741
+			leather = 0.2963
+
+			produced = books
+			output = 4
+
+			debug_max_profit = mills_profit_margin
+
 			category = mills_input
 		}
 

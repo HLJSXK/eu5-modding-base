@@ -1,0 +1,754 @@
+﻿# Potash
+ashery = {
+	audio_tier = 1
+	is_foreign = no
+	pop_type = laborers
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+
+	employment_size = advanced_peasant_building_employment
+	category = basic_industry_category
+	
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	unique_production_methods = {	
+		ashery_maintenance = {
+			icon_type = goods
+			icon = lumber
+
+			produced = potash
+			output = 1.0
+			lumber = 1.1111
+			category = guild_input
+
+			debug_max_profit = rural_profit_margin
+		}
+	}
+
+	build_time = rural_build_time
+
+	construction_demand = guild_construction
+}
+
+#JUST GOODS
+alkali_works = { 
+	audio_tier = 1
+	is_foreign = no
+	pop_type = laborers
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+
+	employment_size = advanced_peasant_building_employment
+	category = basic_industry_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	unique_production_methods = {	
+		alkali_works_maintenance = { 
+			icon_type = goods
+			icon = lumber
+
+			produced = potash
+			output = 2.0
+			lumber = 2.2222
+			category = guild_input
+
+			debug_max_profit = rural_profit_margin
+		}
+		soda_ash_maintenance = {
+			icon_type = goods
+			icon = salt
+
+			coal = 1.0000
+			salt = 0.3750
+			limestone = 1.2500
+			sulfur = 0.1250
+
+			produced = potash
+			output = 3
+
+			category = guild_input
+			debug_max_profit = rural_profit_margin
+		}
+	}
+
+	obsolete = ashery
+}
+
+# Tallow
+rendering_works = {
+	audio_tier = 1
+	is_foreign = no
+	pop_type = laborers
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+
+	employment_size = advanced_peasant_building_employment
+	category = basic_industry_category
+	
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	unique_production_methods = {	
+		rendering_works_cattle_maintenance = {
+			icon_type = goods
+			icon = livestock
+
+			livestock = 1.1111
+			produced = tallow
+			output = 1.0
+
+			category = guild_input
+
+			debug_max_profit = rural_profit_margin
+		}
+
+		rendering_works_game_maintenance = { 
+			icon_type = goods
+			icon = wild_game
+
+			wild_game = 1.6667
+			produced = tallow
+			output = 1.0
+
+			category = guild_input
+
+			debug_max_profit = rural_profit_margin
+		}
+	}
+
+	build_time = rural_build_time
+
+	construction_demand = guild_construction
+}
+
+rendering_plant = { 
+	audio_tier = 1
+	is_foreign = no
+	pop_type = laborers
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+
+	employment_size = advanced_peasant_building_employment
+	category = basic_industry_category
+	
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	unique_production_methods = {	
+		rendering_plant_cattle_maintenance = {
+			icon_type = goods
+			icon = livestock
+
+			livestock = 2.2222
+			produced = tallow
+			output = 2.0
+			category = guild_input
+
+			debug_max_profit = rural_profit_margin
+		}
+
+		rendering_plant_game_maintenance = { 
+			icon_type = goods
+			icon = wild_game
+
+			wild_game = 3.3333
+			produced = tallow
+			output = 2.0
+
+			category = guild_input
+
+			debug_max_profit = rural_profit_margin
+		}
+	}
+
+	obsolete = rendering_works
+
+	build_time = rural_build_time
+
+	construction_demand = guild_construction
+}
+
+# Aromatics
+walled_gardens = { 
+	is_foreign = no
+	pop_type = clergy
+	max_levels = 1
+	
+	category = basic_industry_category
+	
+	employment_size = clergy_medical_employment 
+	forbidden_for_estates = yes
+	
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+	
+	build_time = religious_building_time
+
+	location_potential = {
+		OR = {
+			has_building = building_type:monastery
+			has_building = building_type:orthodox_monastery
+		}
+	}
+	remove_if = {
+		location = {
+			NOR = { 
+				has_building = building_type:monastery 
+				has_building = building_type:orthodox_monastery
+			}
+		}
+	}
+	graphical_tags = { medium_religious }
+
+	modifier = {
+		local_clergy_food_consumption = 0.05
+		local_clergy_max_literacy = 2.5
+		local_clergy_estate_power = 0.1
+	}
+
+	unique_production_methods = {
+		walled_garden_herbs = {
+			icon_type = goods
+			icon = medicaments
+
+			clay = 0.2083
+			tools = 0.0347
+			
+			produced = medicaments
+			output = 0.25
+			
+			debug_max_profit = guild_profit_margin
+
+			category = guild_input
+		}
+
+		walled_garden_flowers = {
+			icon_type = goods
+			icon = aromatics
+
+			clay = 0.3333
+			tools = 0.0556
+
+			produced = aromatics
+			output = 0.15
+
+			debug_max_profit = mills_profit_margin
+			
+			category = guild_input
+		}
+	}
+
+	construction_demand = guild_construction
+}
+
+floral_works = { 
+	audio_tier = 5
+	is_foreign = no
+	pop_type = burghers
+	max_levels = guild_max_level
+	startup_ramp_target = mills_startup_ramp_target
+	
+	category = consumer_goods_category
+	employment_size = guild_employment
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = guild_build_time
+
+	unique_production_methods = {
+		enfleurage_maintenance = {
+			icon_type = goods
+			icon = aromatics
+
+			clay = 2.2222
+			tallow = 0.3333
+			tools = 0.1481
+
+			produced = aromatics
+			output = 1
+
+			debug_max_profit = mills_profit_margin
+			category = guild_input
+		}
+	}
+
+	custom_tags = { guild }
+	construction_demand = guild_construction
+}
+
+# City Lighting
+city_lighting_early = { 
+	is_foreign = no
+	max_levels = 4
+	pop_type = laborers
+
+	category = infrastructure_category
+	employment_size = advanced_peasant_building_employment
+	
+	city = yes
+	megalopolis = yes
+	
+	forbidden_for_estates = yes
+	
+	location_potential = {
+		development > 60
+	}
+	
+	build_time = infrastructure_build_time
+	
+	unique_production_methods = {
+		city_lights_candles = {
+			icon_type = goods
+			icon = candles
+
+			tools = 0.5
+			candles = 2.5
+			
+			category = building_maintenance
+		}
+	}
+
+	expensive = yes
+	construction_demand = city_lighting_construction
+
+	modifier = {
+		local_monthly_development_modifier = 0.025
+		local_population_capacity_modifier = 0.025
+		free_building_levels = 8
+		local_max_control = 0.025
+	}
+}
+
+city_lighting_oil = { 
+	is_foreign = no
+	max_levels = 4
+	pop_type = laborers
+
+	category = infrastructure_category
+	employment_size = advanced_peasant_building_employment
+	forbidden_for_estates = yes
+	
+	city = yes
+	megalopolis = yes
+	
+	location_potential = {
+		development > 75
+	}
+	
+	build_time = infrastructure_build_time
+	
+	unique_production_methods = {
+		city_lights_whaleoil = {
+			icon_type = goods
+			icon = whaleoil
+
+			tools = 0.5
+			whaleoil = 2.5
+			
+			category = building_maintenance
+		}
+		city_lights_palmoil = { 
+			icon_type = goods
+			icon = palmoil
+
+			tools = 0.5
+			palmoil = 2.5
+
+			category = building_maintenance
+		}
+	}
+
+	expensive = yes
+	construction_demand = city_lighting_construction
+
+	obsolete = city_lighting_early
+
+	modifier = {
+		local_monthly_development_modifier = 0.05
+		local_population_capacity_modifier = 0.05
+		free_building_levels = 12
+		local_max_control = 0.05
+	}
+}
+
+# Cosmetics 
+cosmetics_guild = { 
+	audio_tier = 1
+	is_foreign = no
+	pop_type = burghers
+	max_levels = cosmetics_guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = guild_employment
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+
+	unique_production_methods = {
+		cosmetics_guild_maintenance = {
+			icon_type = goods
+			icon = cosmetics
+
+			tallow = 1
+			aromatics = 0.1111
+			dyes = 0.0833
+			clay = 0.6667
+			alum = 0.0556
+			lead = 0.0833
+
+			produced = cosmetics
+			output = 1
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+
+	custom_tags = { guild }
+	construction_demand = guild_construction
+}
+
+# Whale Oil
+basque_vigias = { 
+	audio_tier = 1
+	is_foreign = no
+	pop_type = laborers
+	max_levels = rural_building_cap
+	startup_ramp_target = guild_startup_ramp_target
+	
+	employment_size = tiny_rural_peasant_enhance_employment
+	category = basic_industry_category
+	
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+	
+	location_potential = {
+		is_coastal = yes
+		dominant_culture = culture:basque
+	}
+
+	remove_if = {
+		NOT = { 
+			location = { dominant_culture = culture:basque }
+		}
+	}
+
+	unique_production_methods = {	
+		coastal_whale_hunting = {
+			icon_type = building_type
+			icon = basque_vigias
+
+			lumber = 0.1250
+			naval_supplies = 0.1458
+
+			produced = whaleoil
+			output = 0.5
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+
+	build_time = small_fort_building
+
+	construction_demand = peel_towers_construction
+}
+
+whaling_station = { 
+	audio_tier = 2
+	is_foreign = no
+	max_levels = workshop_max_level
+	pop_type = laborers
+	startup_ramp_target = workshop_startup_ramp_target
+
+	employment_size = advanced_peasant_building_employment
+	category = basic_industry_category
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		is_coastal = yes
+		OR = { 
+			climate = oceanic
+			climate = arctic
+		}
+	}
+
+	build_time = medium_port_building_time
+	
+	unique_production_methods = {
+		whaling_station_maintenance = {
+			icon_type = goods
+			icon = whaleoil
+
+			naval_supplies = 0.5600
+			lumber = 0.4800
+
+			produced = whaleoil
+			output = 2
+
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+	}
+
+	construction_demand = port_building_construction
+}
+
+whaling_port = {
+	audio_tier = 3 
+	is_foreign = no
+	max_levels = manufactory_max_level
+	pop_type = laborers
+	startup_ramp_target = manufactory_startup_ramp_target
+
+	employment_size = advanced_peasant_building_employment
+	category = basic_industry_category
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		is_coastal = yes
+	}
+
+	build_time = medium_port_building_time
+	
+	unique_production_methods = {
+		whaling_port_maintenance = { 
+			icon_type = goods
+			icon = whaleoil
+
+			naval_supplies = 1.0769
+			lumber = 0.9231
+
+			produced = whaleoil
+			output = 4
+
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+	}
+
+	obsolete = whaling_station
+	construction_demand = port_building_construction
+}
+
+# Lighthouses
+lighthouse_early = { 
+	is_foreign = no
+	max_levels = 1
+	pop_type = laborers
+	category = naval_category
+	forbidden_for_estates = yes
+	
+	employment_size = mills_employment
+	
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+	
+	location_potential = {
+		is_coastal = yes
+	}
+	
+	build_time = medium_port_building_time
+	
+	unique_production_methods = {
+		early_lighthouse_maintenance = {
+			icon_type = building_type
+			icon = lighthouse_early
+
+			tar = 0.1
+			tools = 0.1
+			lumber = 0.1
+			stone = 0.1
+			category = building_maintenance
+		}
+
+	}
+
+	construction_demand = port_building_construction	
+
+	expensive = yes
+	modifier = {
+		local_navy_attrition = -2
+		harbor_suitability = 0.1
+	}
+}
+
+lighthouse_modern = { 
+	is_foreign = no
+	max_levels = 1
+	pop_type = laborers
+	category = naval_category
+	forbidden_for_estates = yes
+	
+	employment_size = mills_employment
+	
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+	
+	location_potential = {
+		is_coastal = yes
+	}
+	
+	build_time = medium_port_building_time
+	
+	unique_production_methods = {
+		modern_lighthouse_maintenance = {
+			icon_type = building_type
+			icon = lighthouse_modern
+
+			tar = 0.25
+			tools = 0.25
+			lumber = 0.25
+			stone = 0.25
+			whaleoil = 2
+			category = building_maintenance
+		}
+
+	}
+
+	obsolete = lighthouse_early
+
+	construction_demand = port_building_construction	
+
+	expensive = yes
+	modifier = {
+		local_navy_attrition = -5
+		harbor_suitability = 0.25
+	}
+}
+
+palm_plantation = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = slaves
+	max_levels = plantation_cap
+	startup_ramp_target = rural_startup_ramp_target
+	
+	employment_size = plantation_employment
+	
+	category = colonial_category
+	
+	location_potential = {
+		raw_material = goods:palmoil
+		OR = {
+			is_overseas_for_owner = yes
+			owner ?= { is_colonial_subject = yes }
+		}
+	}
+	
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	price = expand_rgo_farming
+
+	always_add_demands = yes
+
+	build_time = plantation_build_time
+	
+	unique_production_methods = {
+		palmoil_plantation_maintenance = {
+			produced = palmoil
+			output = 2
+		
+			slaves_goods = 0.2667
+			leather = 0.1333
+			tools = 0.1333
+			lumber = 0.2667
+			debug_max_profit = 0.50  
+			category = building_maintenance
+		}
+	}
+	
+	modifier = {
+		local_palmoil_output_modifier = 0.1
+		local_slave_pop_satisfaction = -0.005
+		building_enslavement_power = 0.01
+	}
+
+	construction_demand = plantation_construction
+}
+
+palm_estate = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = peasants
+	max_levels = plantation_cap
+	startup_ramp_target = rural_startup_ramp_target
+	
+	employment_size = slave_soldier_barracks
+	
+	category = colonial_category
+	
+	location_potential = {
+		raw_material = goods:palmoil
+		OR = {
+			is_overseas_for_owner = yes
+			owner ?= { is_colonial_subject = yes }
+		}
+	}
+	
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	price = expand_rgo_farming
+
+	always_add_demands = yes
+
+	build_time = plantation_build_time
+	
+	unique_production_methods = {
+		palmoil_estate_maintenance = {
+			produced = palmoil
+			output = 2
+		
+			leather = 0.2400
+			tools = 0.3200
+			cloth = 0.2400
+
+			debug_max_profit = 0.25
+			category = building_maintenance
+		}
+	}
+	
+	modifier = {
+		local_palmoil_output_modifier = 0.1
+	}
+
+	construction_demand = plantation_construction
+}

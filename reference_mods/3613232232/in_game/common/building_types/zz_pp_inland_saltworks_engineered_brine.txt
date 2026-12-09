@@ -4,7 +4,7 @@ is_foreign = no
 increase_per_level_cost = 0.16
 max_levels = rural_building_cap
 pop_type = laborers
-employment_size = 1
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
 icon = engineered_brine_saltworks
 rural_settlement = yes
@@ -16,7 +16,7 @@ build_time = workshop_build_time
 
 location_potential = {
     raw_material = goods:salt
-    NOT = { is_coastal = yes }
+    NOT = { pp_is_sea_coast = yes }
     NOT = {
         OR = {
             has_location_modifier = sahara_salt_mines_base
@@ -37,14 +37,14 @@ location_potential = {
                     topography = plateau
                 }
                 OR = {
-                    climate = continental
-                    climate = oceanic
+                    OR = { climate = continental climate = ha1300_climate_dry_summer_continental climate = ha1300_climate_continental_monsoon climate = subpolar }
+                    OR = { climate = oceanic climate = ha1300_climate_highland_monsoon climate = ha1300_climate_subpolar_oceanic }
                     climate = mediterranean
                 }
                 OR = {
-                    vegetation = forest
-                    vegetation = woods
-                    vegetation = grasslands
+                    OR = { vegetation = forest vegetation = ha1300_veg_coniferous_forest vegetation = ha1300_veg_mixed_forest vegetation = ha1300_veg_swamp }
+                    OR = { vegetation = woods vegetation = ha1300_veg_thicket vegetation = ha1300_veg_dry_forest }
+                    OR = { vegetation = grasslands vegetation = ha1300_veg_savanna vegetation = ha1300_veg_marsh }
                     vegetation = farmland
                 }
                 NOT = {
@@ -71,6 +71,9 @@ can_close = yes
 
 unique_production_methods = {
     pp_engineered_brine_saltworks_base_salt = {
+        icon_type = building_type
+        icon = engineered_brine_saltworks
+        manual_labor = 0.07
         produced = salt
         output = 0.070
         category = building_maintenance
@@ -78,12 +81,18 @@ unique_production_methods = {
 }
 unique_production_methods = {
     pp_engineered_brine_saltworks_no_concentration = {
+        icon_type = building_type
+        icon = engineered_brine_saltworks
         category = building_maintenance
     }
     pp_engineered_brine_saltworks_pumped_brine_channels = {
-        lumber = 0.400 # brine pipes
-        tools = 0.250 # pumps and valves
-        pottery = 0.150 # storage jars
+        icon_type = building_type
+        icon = engineered_brine_saltworks
+        lumber = 0.55 # bored log brine pipes, pump rods
+        tools = 0.075 # pump valves, fittings
+        pottery = 0.23 # storage jars, pipe joints
+        clay = 0.2 # puddled channel linings
+        manual_labor = 0.13
         produced = salt
         output = 0.330
         category = building_maintenance
@@ -91,24 +100,37 @@ unique_production_methods = {
 }
 unique_production_methods = {
     pp_engineered_brine_saltworks_wood_fired_pans = {
+        icon_type = building_type
+        icon = engineered_brine_saltworks
         category = building_maintenance
     }
     pp_engineered_brine_saltworks_mineral_fired_pans = {
-        coal = 0.375 # pan fuel
-        clay = 0.250 # furnace linings
-        pottery = 0.250 # brine vessels
-        tools = 0.150 # iron pans
+        icon_type = building_type
+        icon = engineered_brine_saltworks
+        coal = 0.42 # pan fuel
+        clay = 0.4 # furnace linings, pan seals
+        pottery = 0.23 # brine vessels
+        tools = 0.07 # iron pans
+        manual_labor = 0.11
         produced = salt
         output = 0.363
         category = building_maintenance
     }
 }
-
-raw_modifier = {
+unique_production_methods = {
+    pp_engineered_brine_saltworks_market_sales = {
+        icon_type = goods
+        icon = salt
+        offset = 0.01
+        produced = salt
+        output = 0.002
+        category = building_maintenance
+    }
 }
 
+
 modifier = {
-    local_population_growth = -0.0001
+    local_population_growth = -0.00008
     local_migration_attraction = 0.005
 }
 }

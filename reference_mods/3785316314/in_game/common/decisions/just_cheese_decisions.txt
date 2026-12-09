@@ -1,0 +1,326 @@
+﻿cheese_parmigiano_decision = {
+	decision_category = country_specific_decisions
+	historical_info = cheese_parmigiano_decision.historical_info
+	only_once = yes
+
+	tags = { PAR MLO MAN GEN FER ITA }
+ 
+	potential = {
+		current_age_or_later = { age = age_2_renaissance }
+		owns = location:parma
+		NOT = { location:parma = { has_variable = cheese_tradition_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
+ 
+	illustration_scope = {
+		goods:cheese = { save_scope_as = cheese }
+		location:parma = { save_scope_as = target_location }
+	}
+ 
+	option = {
+		name = cheese_parmigiano_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			cheese_found_tradition_effect = { LOCATION = parma }
+		}
+	}
+}
+ 
+cheese_gouda_decision = {
+	decision_category = country_specific_decisions
+	historical_info = cheese_gouda_decision.historical_info
+	only_once = yes
+
+	tags = { HOL NED BRB UTR GEL }
+ 
+	potential = {
+		current_age_or_later = { age = age_3_discovery }
+		owns = location:leiden
+		NOT = { location:leiden = { has_variable = cheese_tradition_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
+ 
+	illustration_scope = {
+		goods:cheese = { save_scope_as = cheese }
+		location:leiden = { save_scope_as = target_location }
+	}
+ 
+	option = {
+		name = cheese_gouda_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			cheese_found_tradition_effect = { LOCATION = leiden }
+		}
+	}
+}
+ 
+cheese_cheddar_decision = {
+	decision_category = country_specific_decisions
+	historical_info = cheese_cheddar_decision.historical_info
+	only_once = yes
+
+	tags = { ENG GBR }
+ 
+	potential = {
+		current_age_or_later = { age = age_3_discovery }
+		owns = location:bristol
+		NOT = { location:bristol = { has_variable = cheese_tradition_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
+ 
+	illustration_scope = {
+		goods:cheese = { save_scope_as = cheese }
+		location:bristol = { save_scope_as = target_location }
+	}
+ 
+	option = {
+		name = cheese_cheddar_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			cheese_found_tradition_effect = { LOCATION = bristol }
+		}
+	}
+}
+ 
+cheese_roquefort_decision = {
+	decision_category = country_specific_decisions
+	historical_info = cheese_roquefort_decision.historical_info
+	only_once = yes
+
+	tags = { FRA VDM VLN AMG }
+ 
+	potential = {
+		current_age_or_later = { age = age_3_discovery }
+		owns = location:st_affrique
+		NOT = { location:st_affrique = { has_variable = cheese_tradition_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
+ 
+	illustration_scope = {
+		goods:cheese = { save_scope_as = cheese }
+		location:st_affrique = { save_scope_as = target_location }
+	}
+ 
+	option = {
+		name = cheese_roquefort_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			cheese_found_tradition_effect = { LOCATION = st_affrique }
+			location:st_affrique = { change_development = development_weak_bonus } # the old Roquefort Monopoly
+		}
+	}
+}
+ 
+cheese_gruyere_decision = {
+	decision_category = country_specific_decisions
+	historical_info = cheese_gruyere_decision.historical_info
+	only_once = yes
+
+	tags = { GRY HAB FRA SAV SWI BAS VUD BRN }
+ 
+	potential = {
+		current_age_or_later = { age = age_4_reformation }
+		owns = location:gruyere
+		NOT = { location:gruyere = { has_variable = cheese_tradition_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
+ 
+	illustration_scope = {
+		goods:cheese = { save_scope_as = cheese }
+		location:gruyere = { save_scope_as = target_location }
+	}
+ 
+	option = {
+		name = cheese_gruyere_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			cheese_found_tradition_effect = { LOCATION = gruyere }
+		}
+	}
+}
+ 
+cheese_emmental_decision = {
+	decision_category = country_specific_decisions
+	historical_info = cheese_emmental_decision.historical_info
+	only_once = yes
+
+	tags = { GRY HAB FRA SAV SWI BAS VUD BRN }
+ 
+	potential = {
+		current_age_or_later = { age = age_4_reformation }
+		owns = location:bern
+		NOT = { location:bern = { has_variable = cheese_tradition_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
+ 
+	illustration_scope = {
+		goods:cheese = { save_scope_as = cheese }
+		location:bern = { save_scope_as = target_location }
+	}
+ 
+	option = {
+		name = cheese_emmental_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			cheese_found_tradition_effect = { LOCATION = bern }
+		}
+	}
+}
+ 
+cheese_edam_decision = {
+	decision_category = country_specific_decisions
+	historical_info = cheese_edam_decision.historical_info
+	only_once = yes
+
+	tags = { HOL NED BRB UTR GEL }
+ 
+	potential = {
+		current_age_or_later = { age = age_4_reformation }
+		owns = location:alkmaar
+		NOT = { location:alkmaar = { has_variable = cheese_tradition_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
+ 
+	illustration_scope = {
+		goods:cheese = { save_scope_as = cheese }
+		location:alkmaar = { save_scope_as = target_location }
+	}
+ 
+	option = {
+		name = cheese_edam_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			cheese_found_tradition_effect = { LOCATION = alkmaar }
+		}
+	}
+}
+ 
+cheese_manchego_decision = {
+	decision_category = country_specific_decisions
+	historical_info = cheese_manchego_decision.historical_info
+	only_once = yes
+
+	tags = { CAS ARA SPA POR }
+ 
+	potential = {
+		current_age_or_later = { age = age_5_absolutism }
+		owns = location:toledo
+		NOT = { location:toledo = { has_variable = cheese_tradition_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
+ 
+	illustration_scope = {
+		goods:cheese = { save_scope_as = cheese }
+		location:toledo = { save_scope_as = target_location }
+	}
+ 
+	option = {
+		name = cheese_manchego_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			cheese_found_tradition_effect = { LOCATION = toledo }
+		}
+	}
+}
+
+cheese_alkmaar_market_decision = {
+	decision_category = country_specific_decisions
+	historical_info = cheese_alkmaar_market_decision.historical_info
+	only_once = yes
+
+	tags = { HOL NED BRB UTR GEL FRI }
+ 
+	potential = {
+		current_age_or_later = { age = age_4_reformation }
+		owns = location:alkmaar
+		NOT = { location:alkmaar = { has_variable = alkmaar_cheese_market_founded } }
+	}
+ 
+	allow = {
+		at_war = no
+		location:alkmaar = {
+			has_building = building_type:weighing_house
+			has_building = building_type:cheese_market
+		}
+		gold >= {
+			value = country_tax_base
+			multiply = 2
+		}
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
+ 
+	option = {
+		name = cheese_alkmaar_market_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_gold = {
+				value = country_tax_base
+				multiply = -2
+			}
+			location:alkmaar = {
+				set_variable = alkmaar_cheese_market_founded
+				change_development = development_extreme_bonus
+			}
+			add_prestige = prestige_extreme_bonus
+		}
+	}
+}

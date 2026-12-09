@@ -26,6 +26,11 @@ pp_books_output_raw = {
 	multiply = market_access
 }
 
+pp_camels_output_raw = {
+	value = "goods_output(goods:camels)"
+	multiply = market_access
+}
+
 pp_cannons_output_raw = {
 	value = "goods_output(goods:cannons)"
 	multiply = market_access
@@ -188,6 +193,11 @@ pp_liquor_output_raw = {
 
 pp_livestock_output_raw = {
 	value = "goods_output(goods:livestock)"
+	multiply = market_access
+}
+
+pp_local_food_output_raw = {
+	value = "goods_output(goods:local_food)"
 	multiply = market_access
 }
 

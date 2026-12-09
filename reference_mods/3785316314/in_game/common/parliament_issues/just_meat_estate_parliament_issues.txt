@@ -1,0 +1,141 @@
+﻿stock_castle_larders = {
+	estate = nobles_estate
+
+	modifier_when_in_debate = {
+		global_meat_output_modifier = 0.25
+		monthly_towards_defensive = societal_value_huge_monthly_move
+	}
+	on_debate_passed = {
+		add_country_modifier = {
+			modifier = castle_larders_modifier
+			years = 10
+			mode = replace
+		}
+	}
+	on_debate_failed = {
+		parliament_debate_failed_effect = yes
+	}
+	chance = {
+		add = 0
+		add = {
+			if = {
+				limit = { 
+					capital.market = {
+						market_possible_goods_trade_surplus = {
+							goods = goods:meat
+							country = root
+							value < 1
+						}
+					}
+				}
+				value = 2
+			}
+		}
+	}
+}
+
+provision_the_pilgrims = {
+	estate = clergy_estate
+
+	modifier_when_in_debate = {
+		monthly_religious_influence = 1
+		monthly_towards_spiritualist = societal_value_huge_monthly_move
+	}
+
+	allow = {
+		root.religion = {
+			has_religious_influence = yes
+		}
+	}
+
+	chance = {
+		add = 0
+		add = {
+			if = {
+				limit = {
+					any_owned_location = {
+						has_building = building_type:pilgrims_hostel
+						NOT = { 
+							has_location_modifier = popular_pilgrims_hostel
+						}
+					}
+				}
+				value = 2
+			}
+		}
+	}
+	
+	on_debate_passed = {
+		random_owned_location = { 
+			limit = { 
+				has_building = building_type:pilgrims_hostel
+			}
+			add_location_modifier = { 
+				modifier = popular_pilgrims_hostel
+				years = 25
+				mode = replace
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_extreme_bonus }
+	}
+	on_debate_failed = {
+		parliament_debate_failed_effect = yes
+	}
+}
+
+build_a_meat_hall = {
+	estate = burghers_estate
+
+	modifier_when_in_debate = {
+		global_trades_per_burgher = 0.5
+		global_meat_output_modifier = 0.25
+	}
+
+	chance = {
+		add = 0
+		add = {
+			if = {
+				limit = {
+					any_owned_location = {
+						NOT = { 
+							has_building = building_type:meat_hall
+						}
+						OR = { 
+							has_building = building_type:meat_guild
+							has_building = building_type:meat_workshop
+							has_building = building_type:meat_manufactory
+							has_building = building_type:meat_mill
+						}
+					}
+				}
+				value = 2
+			}
+		}
+	}
+	
+	on_debate_passed = {
+		random_owned_location = { 
+			limit = { 
+				NOT = { 
+					has_building = building_type:meat_hall
+				}
+				OR = { 
+					has_building = building_type:meat_guild
+					has_building = building_type:meat_workshop
+					has_building = building_type:meat_manufactory
+					has_building = building_type:meat_mill
+				}
+			}
+			construct_building = {
+				building_type = building_type:meat_hall
+				cost_multiplier = 0
+				cost_multiplier_reason = "game_concept_parliament_issue"
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_bonus }
+	}
+
+	on_debate_failed = {
+		parliament_debate_failed_effect = yes
+	}
+}

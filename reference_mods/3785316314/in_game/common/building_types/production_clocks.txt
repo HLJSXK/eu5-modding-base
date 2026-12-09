@@ -16,9 +16,13 @@
 	}
 
 	build_time = guild_build_time
+	graphical_tags = { factory_small }
 
 	unique_production_methods = {
 		early_clocks = { 
+			icon_type = goods
+			icon = iron
+
 			iron = 0.3333
 			brass = 0.2917
 			precision_instruments = 0.0417
@@ -31,6 +35,9 @@
 			debug_max_profit = guild_profit_margin
 		}
 		fine_clocks = { 
+			icon_type = goods
+			icon = brass
+
 			iron = 0.5833
 			brass = 0.5833
 			precision_instruments = 0.1667
@@ -42,6 +49,9 @@
 			debug_max_profit = guild_profit_margin
 		}
 		modern_clocks = { 
+			icon_type = goods
+			icon = precision_instruments
+			
 			steel = 0.4500
 			brass = 0.8750
 			precision_instruments = 0.3750

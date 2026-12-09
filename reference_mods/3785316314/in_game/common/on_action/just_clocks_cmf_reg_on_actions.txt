@@ -1,0 +1,11 @@
+﻿cmf_on_mod_registration = {
+    on_actions = {
+        clocks_on_register_cmf_mod
+    }
+}
+
+clocks_on_register_cmf_mod = {
+    effect = {
+        clocks_register_cmf_mod = yes
+    }
+}

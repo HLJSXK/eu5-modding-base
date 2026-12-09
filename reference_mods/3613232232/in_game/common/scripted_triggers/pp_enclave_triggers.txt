@@ -1,0 +1,83 @@
+﻿# PP (2026-10-13, docs/peace_deal_rulebook.md "Enclaves"), country scope: the country may not create subjects, so its
+# enclaves go through pp_release_enclave_independence instead of create_province_subject. Same rule as vanilla
+# create_province_subject: a subject (no subject type allows subject creation), or a union member under another
+# country's seniority (create_province_subject_union_tt).
+pp_cannot_create_subjects = {
+	OR = {
+		is_subject = yes
+		AND = {
+			exists = union
+			union ?= {
+				has_active_senior_partner = yes
+				NOT = { country_is_senior_partner = { country = prev } }
+			}
+		}
+	}
+}
+
+# PP (2026-10-15), country scope: no enclave release while the country fights a civil war or is a rebel state. A revolt
+# country is born as scattered pieces with low control far from its capital, and the loyalist side is cut apart by the
+# rebels' land, so both would let their heartland go; the winner then keeps those subjects (run 4b42459e: the rebel
+# Castile of 1378 released Madrid, Avila, Granada and Valencia as vassals, which Castile inherited in 1380).
+# 2026-10-15, Jan: no release in any war (a player cannot release land at war either). An independence war is no civil
+# war: run 4b90876a, the Celali rebels broke away as Hudavendigar in 1608, holding half the Ottoman land as a
+# checkerboard, and the Ottomans released 15 tributaries while still fighting them.
+pp_enclave_release_paused = {
+	OR = {
+		at_war = yes
+		in_civil_war = yes
+		is_rebel_country = yes
+	}
+}
+
+# PP (2026-10-19, Jan), country scope: the country never lets enclaves go. Colonial nations hold scattered islands and
+# coasts by design, and their pieces became new vassals of the overlord: Jan's Portugal (1492) had 16 one-location
+# vassals in the Caribbean released by its colonial nations. No subject of a player either: the released land would
+# become the player's subjects without the player choosing it.
+pp_enclave_release_exempt = {
+	OR = {
+		AND = {
+			is_subject = yes
+			subject_type = subject_type:colonial_nation
+		}
+		overlord ?= { is_ai = no }
+	}
+}
+
+# PP (2026-10-13), country scope: the government allows tributaries (vanilla subject_types/tributary.txt
+# creation_visible without its Battle for the Strait case, whose check errors on a situation missing from the save).
+pp_can_hold_tributary = {
+	OR = {
+		government_type = government_type:steppe_horde
+		government_type = government_type:tribe
+		modifier:allow_tributary_subject = yes
+	}
+}
+
+# PP (2026-10-13), location scope of a location of scope:actor, after scope:actor = { pp_enclave_mark_capital_piece =
+# yes }: the location is NOT in a piece the actor lets go. A piece goes when the nation can never govern it: cut off
+# from the capital by land and strait, max_control under 0.5 in every location (control can never rise above it, so
+# land that has stayed ungoverned this long stays so). Kept: the capital's piece; colonies still being settled; a
+# piece where the nation can reach control 0.5 anywhere; a foothold reached by sea that reaches outside the capital's
+# region (river channels and lakes are not sea); a piece of which an enemy holds any location. Cheap checks first, the
+# floods over the piece (any_connected_location counts the location itself) last.
+pp_enclave_kept_location = {
+	OR = {
+		is_in_list = pp_connected_to_capital
+		integration_level = colonized
+		max_control >= 0.5
+		NOT = { controller ?= scope:actor }
+		any_connected_location = { max_control >= 0.5 }
+		any_connected_location = { NOT = { controller ?= scope:actor } }
+		AND = {
+			OR = {
+				NOT = { region ?= { this = scope:pp_home_region } }
+				any_connected_location = { NOT = { region ?= { this = scope:pp_home_region } } }
+			}
+			OR = {
+				pp_is_sea_coast = yes
+				any_connected_location = { pp_is_sea_coast = yes }
+			}
+		}
+	}
+}

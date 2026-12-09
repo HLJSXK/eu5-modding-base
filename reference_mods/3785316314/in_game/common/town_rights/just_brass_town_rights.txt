@@ -1,0 +1,165 @@
+﻿royal_battery_works_rights = {
+	is_specialization = yes
+
+	potential = {
+		has_variable = brass_battery_works_unlocked
+	}
+
+	location_modifier = {
+		local_brassware_output_modifier = 0.30
+		local_pewterware_output_modifier = 0.30
+		local_ornaments_output_modifier = 0.30
+		local_ornaments_guild_building_levels = 15
+
+		local_monthly_prosperity = 0.0005
+		local_burghers_estate_power = 0.25
+
+		local_production_efficiency = town_right_efficiency_penalty
+	}
+
+	color = goods_brassware
+}
+
+hallmarking_rights = {
+	is_specialization = yes
+
+	potential = {
+		has_variable = brass_silversmith_rights_unlocked
+	}
+
+	location_modifier = {
+		local_silverware_output_modifier = 0.30
+		local_silverware_guild_building_levels = 15
+		local_jewelry_output_modifier = 0.30
+		local_jewelry_guild_building_levels = 15
+		local_merchant_capacity_modifier = 0.05
+		local_burghers_estate_power = 0.25
+
+		local_production_efficiency = town_right_charter_efficiency_penalty
+	}
+
+	color = goods_silverware
+}
+
+# Pewterware, Brassware, Ornaments
+royal_hammermens_rights = { 
+	is_specialization = yes
+	upgrades_to = royal_battery_works_rights
+
+	location_modifier = {
+		local_brassware_output_modifier = 0.2
+		local_pewterware_output_modifier = 0.2
+		local_ornaments_output_modifier = 0.2
+		local_ornaments_guild_building_levels = 10
+
+		local_production_efficiency = town_right_efficiency_penalty
+	}
+	
+	color = goods_pewterware
+}
+
+hammermens_rights = { 
+	is_specialization = yes
+	upgrades_to = royal_hammermens_rights
+
+	location_modifier = {
+		local_brassware_output_modifier = 0.1
+		local_pewterware_output_modifier = 0.1
+		local_ornaments_output_modifier = 0.1
+		local_ornaments_guild_building_levels = 5
+
+		local_production_efficiency = town_right_charter_efficiency_penalty
+	}
+	
+	color = goods_ornaments
+}
+
+
+
+# Printing Type
+INJECT:royal_book_rights = {
+	location_modifier = {
+		local_printing_type_output_modifier = 0.20
+	}
+}
+
+# Silverware
+INJECT:jewelry_charter = { 
+	location_modifier = {
+		local_silverware_output_modifier = 0.1
+		local_silverware_guild_building_levels = 5
+	}
+}
+
+INJECT:royal_jewelry_rights = {
+	upgrades_to = hallmarking_rights
+	location_modifier = {
+		local_silverware_output_modifier = 0.2
+		local_silverware_guild_building_levels = 10
+	}
+}
+
+# Bells
+INJECT:weaponry_charter = {
+	location_modifier = {
+		local_bells_output_modifier = 0.10
+		local_bells_guild_building_levels = 5
+	}
+}
+
+INJECT:royal_weaponry_rights = {
+	location_modifier = {
+		local_bells_output_modifier = 0.20
+		local_bells_guild_building_levels = 10
+	}
+}
+
+# Overwrites
+REPLACE_OR_CREATE:lower_bergregal = {
+	kept_at_conquest = no
+
+	location_modifier = {
+		local_max_rgo_size_modifier = 1.0
+		local_migration_attraction = 0.1
+
+		local_peasant_enfranchisment = -0.2
+		local_nobles_estate_power =  0.5
+	}
+	country_modifier = {
+		expand_rgo_mining_cost_modifier = 0.05
+	}
+
+	potential = {
+		has_policy = german_mining_law
+	}
+
+
+	allow = {
+		scope:target = {
+			NOT = { has_town_rights = town_rights_type:mining_charter }
+			OR = { 
+				custom_tooltip = {
+					text = lower_bergregal_raw_material_tt
+					OR = {
+   						raw_material = goods:iron
+   						raw_material = goods:copper
+   						raw_material = goods:lead
+   						raw_material = goods:tin
+   						raw_material = goods:alum
+   						raw_material = goods:marble
+   						raw_material = goods:mercury
+   						raw_material = goods:coal
+   						raw_material = goods:stone
+   						raw_material = goods:saltpeter
+   					}
+				}
+				raw_material = goods:zinc
+				raw_material = goods:antimony
+				raw_material = goods:limestone
+				raw_material = goods:gunflint
+			}
+		}
+	}
+
+	color = goods_iron
+}

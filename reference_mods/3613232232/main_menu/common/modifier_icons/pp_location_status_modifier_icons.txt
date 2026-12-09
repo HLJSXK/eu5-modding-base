@@ -1,0 +1,11 @@
+﻿# Icons for the location-status marker modifiers (pp_location_status_modifier_types.txt): each arable land state's own
+# icons (tools/build_arable_land_icons.py). Without one the engine logs "Missing Icon for Modifier".
+pp_land_abundant = {
+	positive = "gfx/interface/icons/pp_arable_land/abundant.dds"
+}
+pp_land_available = {
+	positive = "gfx/interface/icons/pp_arable_land/available.dds"
+}
+pp_land_overpopulation = {
+	positive = "gfx/interface/icons/pp_arable_land/overused.dds"
+}

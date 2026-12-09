@@ -57,7 +57,7 @@
  MODIFIER_TYPE_NAME_clergy_academic_authority: "$clergy_estate$ Control of Academies"
  MODIFIER_TYPE_DESC_clergy_academic_authority: "The [ShowEstateTypeName('clergy_estate')] hold authority over the nation's academic institutions."
  MODIFIER_TYPE_NAME_nobles_academic_authority: "$nobles_estate$ Control of Academies"
- MODIFIER_TYPE_DESC_nobles_academic_authority: "The [ShowEstateTypeName('nobility_estate')] hold authority over the nation's academic institutions."
+ MODIFIER_TYPE_DESC_nobles_academic_authority: "The [ShowEstateTypeName('nobles_estate')] hold authority over the nation's academic institutions."
  MODIFIER_TYPE_NAME_burghers_academic_authority: "$burghers_estate$ Control of Academies"
  MODIFIER_TYPE_DESC_burghers_academic_authority: "The [ShowEstateTypeName('burghers_estate')] hold authority over the nation's academic institutions."
  MODIFIER_TYPE_NAME_crown_academic_authority: "$crown_estate$ Control of Academies"
@@ -75,7 +75,7 @@
  # Game Concepts
  game_concept_academy: "Academy"
  game_concept_academy_i: "@academy!"
- game_concept_academy_desc: "An Academy is a location dedicated to advanced learning and [research|e]. As its [academic_tradition|e] grows, it contributes more to its [country|e]'s [academic_influence|e] and [research_progress|e]."
+ game_concept_academy_desc: "An Academy is a location dedicated to advanced learning and [research|e]. As its [academic_tradition|e] grows, it contributes more to its [country|e]'s [academic_influence|e] and [research_progress|e].\n\nAny [country|e] that is a [regional_power|e] or [great_power|e] may establish an [academy|e]. Alternatively, some [advances|e] also grant the right to found one or may raise the cap further."
  game_concept_academic_influence: "Academic Influence"
  game_concept_academic_influence_i: "@academic_influence!"
  game_concept_academic_influence_desc: "Academic Influence is a resource a [country|e] accumulates from [locations|e] with an [academy|e] and may be spent on scholarly endeavors, such as inviting foreign scholars."
@@ -100,7 +100,7 @@
  appoint_scholar: "Appoint Scholar"
  appoint_scholar_desc: "Learning flourishes when guided by capable minds. By appointing a distinguished scholar to one of our centers of learning, we shall ensure that knowledge continues to prosper."
  promote_center_learning: "Promote Center of Learning"
- promote_center_learning_desc: "A center of learning flourishes under enlightened patronage. By extending our support to one of our foremost institutions, it may attract scholars from far and wide and be capable of breakthroughs never thought possible."
+ promote_center_learning_desc: "A center of learning flourishes under enlightened patronage. By extending our support to one of our foremost institutions, it may attract scholars from far and wide and be capable of breakthroughs never thought possible.\n\nAny [country|e] that is a [regional_power|e] or [great_power|e] may establish an [academy|e]. Alternatively, some [advances|e] also grant the right to found one or may raise the cap further."
  seat_of_rector_clergy: "Rectorate Seat"
  seat_of_rector_nobility: "Rectorate Seat"
  seat_of_rector_burghers: "Rectorate Seat"
@@ -150,9 +150,10 @@
  ACADEMIC_TRADITION_ACADEMIC_MOMENTUM: "Academic Momentum"
  PROMOTE_CENTER_OF_LEARNING_COST: "[Player.GetEconomicalBase|2]"
  ACADEMIC_TRADITION_LANGUAGE_STRENGTH: "[liturgical_language|e] Power"
- TRADITION_TO_RESEARCH: "Tradition to Research Multiplier\n(Min: 0.01, Max: 0.20):"
+ TRADITION_TO_RESEARCH: "Tradition to Research Multiplier\n(Min: 0.01, Max: 0.30):"
  ACADEMY_RESEARCH_SPEED_BONUS: "Academy Research Speed Contribution"
-
+ ACADEMIES_TAB_TT: "The greatest academies of the world, and the actions we can take to raise our own."
+ 
  # Map Modes
  mapmode_academic_tradition_name: "Academies"
  MAPMODE_ACADEMIC_TRADITION: "#T $mapmode_academic_tradition_name$#!\nThis colours [location|e]s on the map that have an [academy|e] and applies a gradient based on the site's [cultural_tradition|e]."
@@ -179,11 +180,15 @@
  MODIFIER_TYPE_NAME_global_brass_output_modifier: "$brass$ Output"
  MODIFIER_TYPE_DESC_global_brass_output_modifier: "This modifies the [output|e] of [ShowGoodsName('brass')] in the entire [country|e]."
  MODIFIER_TYPE_NAME_global_brass_pop_demand: "Global [ShowGoodsNameWithNoTooltip('brass')] Demand"
- MODIFIER_TYPE_DESC_global_brass_pop_demand: "This modifies the [pop_needs|e] of the [ShowGoodsName('brass')] [raw_material|e]."
+ MODIFIER_TYPE_DESC_global_brass_pop_demand: "This modifies the [pop_needs|e] of the [ShowGoodsName('brass')] [produced_good|e]."
  MODIFIER_TYPE_NAME_brass_impacts_inflation: "Brass Sheet Impacts Inflation"
  MODIFIER_TYPE_DESC_brass_impacts_inflation: "This determines how the production of [ShowGoodsName('brass')] impacts [inflation|e] in the [country|e]."
  MODIFIER_TYPE_NAME_local_brass_guild_building_levels: "Clockmakers Guild Building Levels"
- MODIFIER_TYPE_DESC_local_brass_guild_building_levels: "This increases the Max Level of the [ShowBuildingTypeName('clockmakers_guild')] in this [location|e]."
+ MODIFIER_TYPE_DESC_local_brass_guild_building_levels: "This increases the Max Level of the [ShowBuildingTypeName('brass_foundry')] in this [location|e]."
+ MODIFIER_TYPE_NAME_local_brass_establishment_speed: "Local $brass$ Establishment Speed"
+ MODIFIER_TYPE_DESC_local_brass_establishment_speed: "How quickly newly constructed [buildings|e] producing [ShowGoodsName('brass')] in this [location|e] reach their full [production_efficiency|e]."
+ MODIFIER_TYPE_NAME_global_brass_establishment_speed: "$brass$ Establishment Speed"
+ MODIFIER_TYPE_DESC_global_brass_establishment_speed: "How quickly newly constructed [buildings|e] producing [ShowGoodsName('brass')] in the entire [country|e] reach their full [production_efficiency|e]."
 
  clocks: "Clocks"
  clocks_desc: "The question of measuring time has inspired countless inventions, from sundials and water clocks to candles and hourglasses. Yet it was the invention of precision mechanical clocks, with their intricate escapements and gear trains, that transformed timekeeping into a reliable science."
@@ -200,11 +205,15 @@
  MODIFIER_TYPE_NAME_global_clocks_output_modifier: "$clocks$ Output"
  MODIFIER_TYPE_DESC_global_clocks_output_modifier: "This modifies the [output|e] of [ShowGoodsName('clocks')] in the entire [country|e]."
  MODIFIER_TYPE_NAME_global_clocks_pop_demand: "Global [ShowGoodsNameWithNoTooltip('clocks')] Demand"
- MODIFIER_TYPE_DESC_global_clocks_pop_demand: "This modifies the [pop_needs|e] of the [ShowGoodsName('clocks')] [raw_material|e]."
+ MODIFIER_TYPE_DESC_global_clocks_pop_demand: "This modifies the [pop_needs|e] of the [ShowGoodsName('clocks')] [produced_good|e]."
  MODIFIER_TYPE_NAME_clocks_impacts_inflation: "Clocks Impacts Inflation"
  MODIFIER_TYPE_DESC_clocks_impacts_inflation: "This determines how the production of [ShowGoodsName('clocks')] impacts [inflation|e] in the [country|e]."
  MODIFIER_TYPE_NAME_local_clocks_guild_building_levels: "Clockmakers Guild Building Levels"
- MODIFIER_TYPE_DESC_local_clocks_guild_building_levels: "This increases the Max Level of the [ShowBuildingTypeName('clockmakers_guild')] in this [location|e]."
+ MODIFIER_TYPE_DESC_local_clocks_guild_building_levels: "This increases the Max Level of the [ShowBuildingTypeName('clocks_guild')] in this [location|e]."
+ MODIFIER_TYPE_NAME_local_clocks_establishment_speed: "Local $clocks$ Establishment Speed"
+ MODIFIER_TYPE_DESC_local_clocks_establishment_speed: "How quickly newly constructed [buildings|e] producing [ShowGoodsName('clocks')] in this [location|e] reach their full [production_efficiency|e]."
+ MODIFIER_TYPE_NAME_global_clocks_establishment_speed: "$clocks$ Establishment Speed"
+ MODIFIER_TYPE_DESC_global_clocks_establishment_speed: "How quickly newly constructed [buildings|e] producing [ShowGoodsName('clocks')] in the entire [country|e] reach their full [production_efficiency|e]."
 
  optics: "Optics"
  optics_desc: "The study of light stretches back to antiquity, but only with advances in glassmaking and the art of grinding lenses did optics become a practical science. Precision lenses gave rise first to spectacles then microscopes and finally telescopes, forever expanding humanity's vision."
@@ -221,11 +230,15 @@
  MODIFIER_TYPE_NAME_global_optics_output_modifier: "$optics$ Output"
  MODIFIER_TYPE_DESC_global_optics_output_modifier: "This modifies the [output|e] of [ShowGoodsName('optics')] in the entire [country|e]."
  MODIFIER_TYPE_NAME_global_optics_pop_demand: "Global [ShowGoodsNameWithNoTooltip('optics')] Demand"
- MODIFIER_TYPE_DESC_global_optics_pop_demand: "This modifies the [pop_needs|e] of the [ShowGoodsName('optics')] [raw_material|e]."
+ MODIFIER_TYPE_DESC_global_optics_pop_demand: "This modifies the [pop_needs|e] of the [ShowGoodsName('optics')] [produced_good|e]."
  MODIFIER_TYPE_NAME_optics_impacts_inflation: "Optics Impacts Inflation"
  MODIFIER_TYPE_DESC_optics_impacts_inflation: "This determines how the production of [ShowGoodsName('optics')] impacts [inflation|e] in the [country|e]."
  MODIFIER_TYPE_NAME_local_optics_guild_building_levels: "Clockmakers Guild Building Levels"
- MODIFIER_TYPE_DESC_local_optics_guild_building_levels: "This increases the Max Level of the [ShowBuildingTypeName('clockmakers_guild')] in this [location|e]."
+ MODIFIER_TYPE_DESC_local_optics_guild_building_levels: "This increases the Max Level of the [ShowBuildingTypeName('optics_guild')] in this [location|e]."
+ MODIFIER_TYPE_NAME_local_optics_establishment_speed: "Local $optics$ Establishment Speed"
+ MODIFIER_TYPE_DESC_local_optics_establishment_speed: "How quickly newly constructed [buildings|e] producing [ShowGoodsName('optics')] in this [location|e] reach their full [production_efficiency|e]."
+ MODIFIER_TYPE_NAME_global_optics_establishment_speed: "$optics$ Establishment Speed"
+ MODIFIER_TYPE_DESC_global_optics_establishment_speed: "How quickly newly constructed [buildings|e] producing [ShowGoodsName('optics')] in the entire [country|e] reach their full [production_efficiency|e]."
 
  precision_instruments: "Precision Instruments"
  precision_instruments_desc: "The ability to produce finely machined and accurately graduated instruments marked a turning point in science and engineering. Sextants, theodolites, balances, and other mathematical instruments enabled more accurate navigation, surveying, astronomy, and experimentation, laying the foundations of the modern scientific age."
@@ -242,11 +255,15 @@
  MODIFIER_TYPE_NAME_global_precision_instruments_output_modifier: "$precision_instruments$ Output"
  MODIFIER_TYPE_DESC_global_precision_instruments_output_modifier: "This modifies the [output|e] of [ShowGoodsName('precision_instruments')] in the entire [country|e]."
  MODIFIER_TYPE_NAME_global_precision_instruments_pop_demand: "Global [ShowGoodsNameWithNoTooltip('precision_instruments')] Demand"
- MODIFIER_TYPE_DESC_global_precision_instruments_pop_demand: "This modifies the [pop_needs|e] of the [ShowGoodsName('precision_instruments')] [raw_material|e]."
+ MODIFIER_TYPE_DESC_global_precision_instruments_pop_demand: "This modifies the [pop_needs|e] of the [ShowGoodsName('precision_instruments')] [produced_good|e]."
  MODIFIER_TYPE_NAME_precision_instruments_impacts_inflation: "Precision Instruments Impacts Inflation"
  MODIFIER_TYPE_DESC_precision_instruments_impacts_inflation: "This determines how the production of [ShowGoodsName('precision_instruments')] impacts [inflation|e] in the [country|e]."
  MODIFIER_TYPE_NAME_local_precision_instruments_guild_building_levels: "Artificer Guild Building Levels"
  MODIFIER_TYPE_DESC_local_precision_instruments_guild_building_levels: "This increases the Max Level of the [ShowBuildingTypeName('precision_instruments_guild')] in this [location|e]."
+ MODIFIER_TYPE_NAME_local_precision_instruments_establishment_speed: "Local $precision_instruments$ Establishment Speed"
+ MODIFIER_TYPE_DESC_local_precision_instruments_establishment_speed: "How quickly newly constructed [buildings|e] producing [ShowGoodsName('precision_instruments')] in this [location|e] reach their full [production_efficiency|e]."
+ MODIFIER_TYPE_NAME_global_precision_instruments_establishment_speed: "$precision_instruments$ Establishment Speed"
+ MODIFIER_TYPE_DESC_global_precision_instruments_establishment_speed: "How quickly newly constructed [buildings|e] producing [ShowGoodsName('precision_instruments')] in the entire [country|e] reach their full [production_efficiency|e]."
 
  mirrors: "Mirrors"
  mirrors_desc: "From polished stone and bronze to finely silvered glass, mirrors have long reflected humanity's image. It was the perfection of flat glass however, and the introduction of reflective coatings that transformed the mirror from a mere decoration to a unique product."
@@ -263,12 +280,16 @@
  MODIFIER_TYPE_NAME_global_mirrors_output_modifier: "$mirrors$ Output"
  MODIFIER_TYPE_DESC_global_mirrors_output_modifier: "This modifies the [output|e] of [ShowGoodsName('mirrors')] in the entire [country|e]."
  MODIFIER_TYPE_NAME_global_mirrors_pop_demand: "Global [ShowGoodsNameWithNoTooltip('mirrors')] Demand"
- MODIFIER_TYPE_DESC_global_mirrors_pop_demand: "This modifies the [pop_needs|e] of the [ShowGoodsName('mirrors')] [raw_material|e]."
+ MODIFIER_TYPE_DESC_global_mirrors_pop_demand: "This modifies the [pop_needs|e] of the [ShowGoodsName('mirrors')] [produced_good|e]."
  MODIFIER_TYPE_NAME_mirrors_impacts_inflation: "Mirrors Impacts Inflation"
  MODIFIER_TYPE_DESC_mirrors_impacts_inflation: "This determines how the production of [ShowGoodsName('mirrors')] impacts [inflation|e] in the [country|e]."
  MODIFIER_TYPE_NAME_local_mirrors_guild_building_levels: "Mirrormaker Guild Building Levels"
  MODIFIER_TYPE_DESC_local_mirrors_guild_building_levels: "This increases the Max Level of the [ShowBuildingTypeName('mirrors_guild')] in this [location|e]."
- 
+ MODIFIER_TYPE_NAME_local_mirrors_establishment_speed: "Local $mirrors$ Establishment Speed"
+ MODIFIER_TYPE_DESC_local_mirrors_establishment_speed: "How quickly newly constructed [buildings|e] producing [ShowGoodsName('mirrors')] in this [location|e] reach their full [production_efficiency|e]."
+ MODIFIER_TYPE_NAME_global_mirrors_establishment_speed: "$mirrors$ Establishment Speed"
+ MODIFIER_TYPE_DESC_global_mirrors_establishment_speed: "How quickly newly constructed [buildings|e] producing [ShowGoodsName('mirrors')] in the entire [country|e] reach their full [production_efficiency|e]."
+
  # Rector Seats
  rectorate_chair_clergy: "Academic Seat"
  rectorate_chair_clergy_desc: "The seat of a chartered academy. Each Academic Seat represents a center of higher learning whose influence depends upon its governing authority."
@@ -297,7 +318,13 @@
  brass_foundry_advance: "$brass_foundry$"
  brass_foundry_advance_desc: "$brass_foundry_desc$"
  brass_foundry_shruff_maintenance: "Brass Shruff Casting"
- brass_foundry_maintenance: "Brass Casting"
+ brass_foundry_maintenance: "Brass Calamine Casting"
+ brass_foundry_spelter_maintenance: "Brass Spelter Casting"
+
+ brassware_guild_hammering: "Brassware Guilds"
+ brassware_workshop_hammering: "Brassware Workshops"
+ brassware_manufactory_hammering: "Brassware Manufactories"
+ brassware_mill_hammering: "Brassware Factories"
 
  # Age 1 Extra Technologies
  nominalism_advance: "Nominalism"
@@ -519,8 +546,9 @@
  brass_mill_advance: "$brass_mill$"
  brass_mill_advance_desc: "$brass_mill_desc$"
  brass_mill_shruff_maintenance: "Brass Shruff Casting"
- brass_mill_maintenance: "Brass Casting"
- 
+ brass_mill_maintenance: "Brass Calamine Casting"
+ brass_mill_spelter_maintenance: "Brass Spelter Casting"
+
  # Age 5 Extra Technologies
  early_enlightenment_advance: "Early Enlightenment"
  early_enlightenment_advance_desc: "Building upon the Scientific Revolution and the legacy of humanism, the Early Enlightenment champions reason as the foundation of knowledge and government. Philosophers and scholars seek to apply rational inquiry to society, religion, and the natural world, laying the intellectual foundations of the modern age."
@@ -1583,9 +1611,6 @@
  armillary_sphere_name_18: "$LASTNAME|U$'s Celestial Rings"
  armillary_sphere_name_19: "The $ADJECTIVE|U$ Armillary Sphere of $ORIGIN|U$"
 
- royal_glassworking_rights: "Glassworking Rights"
- royal_glassworking_rights_desc: "This [location|e] has been granted legal privileges over the production and distribution of [ShowGoodsName('glass')], conferring a significant competitive advantage."
-
  clocks_events.100.title: "A Clock for the Court"
  clocks_events.100.desc: "Word has reached the court of extraordinary [clocks.GetName] made by a clockmaker named [target_character.GetName] from [target_location.GetName] and commissioned by wealthy members of the nobility. The clocks' brass wheels and hidden springs mark the hours with uncanny precision, while their gilded cases are works of art in their own right."
  clocks_events.100.a: "We must have one of our own!"
@@ -1640,119 +1665,144 @@
  academic_events.80.desc: "Our academies have grown beyond what our coffers and scholars can properly support. Chairs sit unfilled, funding is stretched thin across too many halls, and it is plain that something must give. One of our academies will have to close."
  academic_events.80.a: "Close one immediately."
  academic_events.80.b: "We'll close one as soon as possible."
- 
- # Blue Vitriol -> Pigments/Copper Mining
- # White Vitriol -> Zinc Mining / Health?
 
- # ORRERIES
- # John of Sacrobosco
- # Nicole Oresme
- # Jean Buridan
- # Roger Bacon
- # Albertus Magnus
- # Albert of Saxony (Maybe that is Albertus Magnus?)
- # Avicenna
- # Galen
- # Thomas Aquinas
- # James of Venice
- # William of Moerbeke
- # Duns Scotus
- # William of Ockham
- # Filippo Brunelleschi 
- # Marsilius of Padua
- # William of Ockham
- # Mondino de Luzzi
- # Thomas Bradwardine
- # John Wycliffe
- # Catherine of Sienna
- # Christine de Pizan
- # Jean Gerson
- # Gabriel Biel
- # Pierre d'Ailly
- # Nicholas of Cusa
- # Francis of Assasi
- # Bonaventure
- # Peter Auriol
- # Averroes -> monopsychism
- # The Oxford Calculators
- # Schools of Translation 
- # Mondino de Luzzi
- # Levi ben Gerson -> Jacob's Staff
- # Konrad von Megenberg
- # Guy de Chauliac
- # Astrarium ---> Event when De Dondi's COuntry has the Alfonsine Tables
- # Jacob's Staff
+ # 1.4
+ # Israelite
+ talmudic_academies_advance: "Talmudic Academies"
+ talmudic_academies_advance_desc: "In the yeshivot of Ashkenaz and Sepharad, students spend years debating the Talmud line by line under the guidance of renowned masters. Their learning binds scattered communities together and gives every congregation its rabbis and judges."
+ arbaah_turim_advance: "Arba'ah Turim"
+ arbaah_turim_advance_desc: "Jacob ben Asher has arranged the whole of Jewish law into four great 'rows', from daily prayer to civil disputes. For the first time, a scholar can find the ruling on any question without searching through centuries of commentary."
+ shulchan_aruch_advance: "Shulchan Aruch"
+ shulchan_aruch_advance_desc: "In Safed, Joseph Karo has set out the law as a 'prepared table', concise enough for every community to follow. Printed and annotated across the diaspora, it becomes the authority by which rabbis and courts decide."
+ council_of_four_lands_advance: "Council of Four Lands"
+ council_of_four_lands_advance_desc: "Twice a year, delegates from the communities of Poland and Lithuania meet at the great fairs to apportion taxes, settle disputes and license books. Under their protection, the yeshivot of the east flourish as never before."
+ haskalah_advance: "Haskalah"
+ haskalah_advance_desc: "Following Moses Mendelssohn, a new generation of scholars reads Kant and Locke alongside the Torah. They call for secular learning, modern schools and a Jewish place in European society, to the dismay of traditional rabbis."
+ maimonidean_rationalism_philosophy: "Maimonidean Rationalism"
+ maimonidean_rationalism_philosophy_desc: "Following the Guide for the Perplexed, scholars hold that faith and reason cannot truly conflict. Philosophy, astronomy and medicine are studied as paths to understanding the Creator."
+ lurianic_kabbalah_philosophy: "Lurianic Kabbalah"
+ lurianic_kabbalah_philosophy_desc: "The mystics of Safed teach that every prayer and good deed helps mend a broken world. Their teachings spread through every community, filling daily life with hidden meaning."
+ haskalah_philosophy: "Haskalah"
+ haskalah_philosophy_desc: "The Jewish Enlightenment embraces secular learning, the vernacular and the ideals of the age of reason, opening the community to the wider world."
 
- # William Heytesbury
- # Richard Swineshead
- # Ibn al Shatir
- # John of Gmunden
+ # Folk European
+ keepers_of_the_old_lore_advance: "Keepers of the Old Lore"
+ keepers_of_the_old_lore_advance_desc: "Priests, poets and wise elders carry the memory of our people in their heads: the deeds of heroes, the names of the gods and the customs of the land. Those who keep this knowledge are honoured above all others."
+ folk_assemblies_advance: "Folk Assemblies"
+ folk_assemblies_advance_desc: "When the free folk gather to settle disputes and make law, the learned speak first. Their knowledge of old judgements and customs guides the decisions of the assembly and the ruler alike."
+ sacred_priesthoods_advance: "Sacred Priesthoods"
+ sacred_priesthoods_advance_desc: "The keepers of the sacred places have become an ordered priesthood, with masters and pupils, ranks and duties. They decide who may learn the old mysteries, and they answer only to the gods and the ruler."
+ sacred_calendars_advance: "Sacred Calendars"
+ sacred_calendars_advance_desc: "By carving the feasts, seasons and phases of the moon onto staffs and stones, the learned can foretell the turning of the year. Every household now knows when to sow, when to harvest and when to honour the gods."
+ folk_revival_advance: "Folk Revival"
+ folk_revival_advance_desc: "Scholars have begun to collect the old songs, tales and customs of the countryside, believing that the true spirit of a people lives in its folklore. What was once dismissed as peasant superstition is now studied with pride."
+ ancestral_ways_philosophy: "Ancestral Ways"
+ ancestral_ways_philosophy_desc: "The customs of the ancestors are the foundation of all order. The wise do not invent new laws, but remember and uphold the old ones."
+ sacred_nature_philosophy: "Sacred Nature"
+ sacred_nature_philosophy_desc: "Every grove, river and stone is alive with spirits. The learned study the natural world as a sacred whole, in which people must live in balance with the powers around them."
+ folk_revival_philosophy: "Folk Revival"
+ folk_revival_philosophy_desc: "The songs, tales and customs of the common folk are the soul of the nation. Collecting and preserving them has become a learned pursuit of its own."
 
- # Mertonian School -> Mean Speed Theorem
- # Leon Battista Alberti
- # Florence Cathedral
- # Filippo Brunelleschi
- # Trace italienne fortifications
- # School of Salamanca
- # Luca Paciolii
- # Andreas Vesalius
- # Scipione del Ferro
- # Niccolo Tartaglia
- # Gerolamo Cardano
+ # Tonal
+ priestly_schools_advance: "Priestly Schools"
+ priestly_schools_advance_desc: "In the temple schools, the sons of nobles are taught by priests to read the painted books, reckon the calendar, speak with eloquence and perform the rites. Few leave without the discipline and learning expected of future leaders."
+ the_wise_ones_advance: "The Wise Ones"
+ the_wise_ones_advance_desc: "The tlamatinime, 'those who know things', are honoured as philosophers, teachers and counsellors. Rulers seek their advice on law, ritual and the nature of the world, and their words are written down and studied."
+ schools_for_all_advance: "Schools for All"
+ schools_for_all_advance_desc: "Every boy, whether noble or commoner, must attend school. In the houses of youth and the houses of song, children learn discipline, history, songs and the duties owed to their community and the gods."
+ painted_books_advance: "Painted Books"
+ painted_books_advance_desc: "Scribe-painters record histories, tribute lists, laws and the sacred calendar in folding books of bark paper and deerskin. Libraries of these codices are guarded in temples and palaces as treasures of the state."
+ toltec_heritage_advance: "Toltec Heritage"
+ toltec_heritage_advance_desc: "The Toltecs are remembered as the founders of civilisation, the masters of every art and craft. To be called a 'Toltec' is the highest praise a craftsman can earn, and their legacy is studied as a model of perfection."
+ flower_and_song_philosophy: "Flower and Song"
+ flower_and_song_philosophy_desc: "Truth cannot be grasped directly, but it can be glimpsed through poetry. Following the poet-kings of Texcoco, the learned seek wisdom in verse, music and beauty."
+ sacred_duty_philosophy: "Sacred Duty"
+ sacred_duty_philosophy_desc: "The gods sacrificed themselves to create the world, and humanity must repay that debt. Only by faithfully performing the rites can the sun keep rising and the world endure."
+ toltec_heritage_philosophy: "Toltec Heritage"
+ toltec_heritage_philosophy_desc: "Excellence in every craft is the mark of true civilisation. Artisans, builders and scholars strive to equal the legendary skill of the Toltecs."
 
- # Mosul Inlay School
- # Aquamanile Casting
- # Mamluk Inlaid Brassware
- # Buncheong // Dongjong 
- # Bonsho
+ # Zaroastrian
+ fire_temple_schools_advance: "Fire Temple Schools"
+ fire_temple_schools_advance_desc: "Beside the eternal flames of the fire temples, young priests memorise the Avesta and learn the rites, the calendar and the law. Their training takes years, and their learning is passed down from father to son."
+ the_dasturs_advance: "The Dasturs"
+ the_dasturs_advance_desc: "The high priests are respected far beyond the fire temple. Rulers invite them to court to debate with the learned of other faiths and to advise on law and ethics."
+ rivayat_letters_advance: "Rivayat Letters"
+ rivayat_letters_advance_desc: "Communities far from the homeland send their questions on law and ritual to the priests of Yazd and Kerman. The answers, carried back across the sea, become the authority by which disputes are settled."
+ avestan_manuscripts_advance: "Avestan Manuscripts"
+ avestan_manuscripts_advance_desc: "Scribes carefully copy the ancient texts and their commentaries, preserving prayers, laws and histories that might otherwise have been lost. Libraries of manuscripts become the pride of every community."
+ school_of_azar_kayvan_advance: "School of Azar Kayvan"
+ school_of_azar_kayvan_advance_desc: "Followers of the sage Azar Kayvan blend the old faith with the philosophy of illumination. Their circle draws seekers of many religions, who see in light the true nature of the divine."
+ good_thoughts_words_deeds_philosophy: "Good Thoughts, Good Words, Good Deeds"
+ good_thoughts_words_deeds_philosophy_desc: "Humata, Hukhta, Hvarshta. A righteous life rests on three pillars, and a righteous state on the same. Rulers and subjects alike are judged by their thoughts, their words and their deeds."
+ asha_philosophy: "Asha"
+ asha_philosophy_desc: "The world is a struggle between Asha, truth and order, and Druj, deceit and chaos. A just ruler upholds order in the realm as the gods uphold it in the heavens."
+ azar_kayvani_mysticism_philosophy: "Azar Kayvani Mysticism"
+ azar_kayvani_mysticism_philosophy_desc: "The divine is light, and all faiths are reflections of the same truth. Seekers of every creed are welcome to study and meditate together."
 
- # Water Clock
- # Astrolabe
- # Navicula de Venetiis
- # Sundial
+ # Generic
+ generic_academic_tree_religion_tt: "Our [religion|e] does not use a dedicated academic tree"
+ oral_traditions_advance: "Oral Traditions"
+ oral_traditions_advance_desc: "Histories, laws and sacred knowledge pass from mouth to ear, generation after generation. Those who have learned them by heart are the living libraries of our people."
+ council_of_elders_advance: "Council of Elders"
+ council_of_elders_advance_desc: "The ruler no longer decides alone. The oldest and wisest are called to court to give counsel, and their judgement on law, custom and the will of the spirits shapes the life of the realm."
+ guardians_of_knowledge_advance: "Guardians of Knowledge"
+ guardians_of_knowledge_advance_desc: "Sacred and practical knowledge is now taught in an orderly way, by recognised masters to chosen pupils. Who may learn, and what they may learn, has become a matter for the state."
+ recorded_wisdom_advance: "Recorded Wisdom"
+ recorded_wisdom_advance_desc: "For the first time, our traditions are being written down, whether in our own script or in that of our neighbours. What once lived only in memory can now be preserved, copied and studied."
+ exchange_of_learning_advance: "Exchange of Learning"
+ exchange_of_learning_advance_desc: "Contact with distant lands brings new ideas, instruments and books. Our learned compare foreign knowledge with their own, taking what is useful and keeping what is ours."
+ elders_counsel_philosophy: "Elders' Counsel"
+ elders_counsel_philosophy_desc: "Age brings wisdom. The ruler governs best who listens to those who have seen the most and remember the old ways."
+ harmony_with_the_world_philosophy: "Harmony with the World"
+ harmony_with_the_world_philosophy_desc: "People, ancestors and spirits share one world. Wisdom lies in keeping the balance between them, so that the land remains fertile and the spirits content."
+ syncretic_learning_philosophy: "Syncretic Learning"
+ syncretic_learning_philosophy_desc: "No people holds all wisdom. The learned gather knowledge from every land and faith, and weave it into something new."
 
- # Celestial Observation
- # Giovannia PIco Della Mirandola
- # Leonardo Bruni
- # Marsillio Ficino
- # Pico
- # e Lorenzo Valla
- # Marsilio Ficino
- # Desiderius Erasmus
- # Johannes Reuchlin
+ # Industry Types & Town Rights
+ artificery: "Artificery"
+ artificery_desc: "The craft of clever devices: clocks, mirrors, lenses and precision instruments, made by skilled hands to measure time, reflect light and reveal the hidden workings of the world."
+ artificer_rights: "Artificers' Charter"  
+ artificer_rights_desc: "The clockmakers, instrument makers and opticians of this [location|e] have been granted a charter of their own. They may train apprentices, set standards for their work and protect the secrets of their craft from outsiders."
+ royal_artificer_rights: "Royal Artificers' Rights"
+ royal_artificer_rights_desc: "By royal decree, the artificers of this [location|e] work under the crown's protection. Their clocks, instruments and lenses are prized at court and abroad, and the finest of them are appointed masters to the king himself."
+ grinder_rights: "Lensmakers' Charter"
+ grinder_rights_desc: "The glassworkers and lens grinders of this [location|e] have been granted a charter to regulate their trade. Only sworn masters may grind lenses or silver mirrors, and their marks guarantee the quality of every piece."
+ royal_grinder_rights: "Royal Lensmakers' Rights"
+ royal_grinder_rights_desc: "The crown has taken the glassworks and lens grinders of this [location|e] under its protection. Their mirrors grace palaces, and their lenses sharpen the eyes of astronomers, navigators and generals alike."
 
+ # Decisions
+ clocks_astronomical_clock_decision.title: "Commission an Astronomical Clock"
+ clocks_astronomical_clock_decision.desc: "A great clock for the cathedral, showing not only the hours but the course of the sun, the phases of the moon and the feasts of the year. Such a marvel would draw pilgrims and scholars alike, and proclaim the glory of God and of our realm to all who see it."
+ clocks_astronomical_clock_decision.a: "Let it mark the hours of the heavens."
+ clocks_no_astronomical_clock_tt: "Has no [ShowWorkOfArtTypeName('astronomical_clock')] yet"
+ clocks_astronomical_clock_cost_tt: "This cost of this project is greatly increased if there is no [ShowArtistTypeName('mechanical_engineer')] at our court, and no [ShowBuildingTypeName('clocks_guild')] in our realm."
 
+ clocks_royal_observatory_decision.title: "Found a Royal Observatory"
+ clocks_royal_observatory_decision.desc: "The finest minds of our realm ask for an observatory worthy of the crown: a house of instruments where the heavens can be measured night after night, for the benefit of navigators, calendar-makers and scholars alike. Such an institution would make our name known in every learned society of the world."
+ clocks_royal_observatory_decision.a: "To the stars."
+ clocks_royal_observatory_tradition_tt: "Has a [location|e] with more than #V 100#! [academic_tradition|e]"
+ clocks_royal_observatory_location_tt: "A [ShowBuildingTypeName('royal_observatory')] is built in our [location|e] with the highest [academic_tradition|e]"
 
+ # Estate Privileges
+ patronage_of_chairs: "Patronage of Chairs"
+ patronage_of_chairs_desc: "The great lords may endow chairs at our universities and name the masters who fill them. Learning flourishes under their purses, but the professors answer to their patrons rather than to the Church."
+ licence_in_mortmain: "Endowed Chairs"
+ licence_in_mortmain_desc: "The Crown permits lands to pass into the dead hand of the Church to endow its colleges and schools. Such land is lost to the tax rolls forever, but its rents keep the colleges standing long after their founders are gone."
+ scholars_toll_exemption: "Scholars' Toll Exemption"
+ scholars_toll_exemption_desc: "Masters and students of our universities may travel and trade free of tolls, market dues and local levies. Books, scholars and ideas move freely across the realm, to the grumbling of the merchants who would otherwise collect their due."
+ licensed_chartmakers: "Licensed Chartmakers"
+ licensed_chartmakers_desc: "Only cosmographers examined and licensed by the Crown may draw sea charts and make the instruments of navigation. The monopoly keeps the trade in few hands, but every astrolabe and chart that leaves their workshops can be trusted."
 
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+ # Estate Buildings
+ private_observatory: "Private Observatory"
+ private_observatory_desc: "A tower of instruments raised on a noble estate, where the lord and his household chart the heavens. Few things mark a learned house so clearly as its own view of the stars."
+ small_clock_tower: "Small Clock Tower"
+ small_clock_tower_desc: "A modest clock set in the church tower, striking the hours for all to hear. The parish now rises, works and rests by the same bell."
+ town_clock: "Town Clock"
+ town_clock_desc: "A great clock on the town hall or gate tower, kept by the city at its own expense. Markets open and close by its hands, and every merchant keeps the same hours."
+ peddlers_lodge: "Peddlers' Lodge"
+ peddlers_lodge_desc: "A rural depot where peddlers gather their wares before setting out on the road. The countryside grows richer and calmer for it, though the peddlers answer to no one once they are on their way."
+ private_observatory_maintenance: "Private Observatories"
+ clock_tower_maintenance: "Small Clock Towers"
+ town_clock_tower_maintenance: "Town Clocks"
+ peddlers_lodge_maintenance: "Peddlers' Lodges"

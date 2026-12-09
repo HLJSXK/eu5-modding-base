@@ -1,0 +1,33 @@
+﻿# Location scope: native land - not ours, not a colony's, and with people living on it
+bison_hunt_native_land_trigger = {
+	exists = dominant_culture
+	NOT = { top_owner ?= root }
+	OR = {
+		has_owner = no
+		owner = {
+			NOT = { is_subject_type = colonial_nation }
+			NOT = { any_subject = { is_subject_type = colonial_nation } }
+		}
+	}
+}
+
+# Just Meat
+# A herd that can walk to any ox market in its own market and region
+cattle_run_herd_trigger = {
+	raw_material ?= goods:livestock
+	is_market_center = no
+	market.location ?= {
+		has_building = building_type:ox_market
+		region = prev.region
+		is_connected_to = prev
+	}
+}
+
+# A herd that can walk to this particular ox market
+cattle_run_herd_for_market_trigger = {
+	raw_material ?= goods:livestock
+	is_market_center = no
+	market.location ?= $MARKET$
+	region = $MARKET$.region
+	is_connected_to = $MARKET$
+}

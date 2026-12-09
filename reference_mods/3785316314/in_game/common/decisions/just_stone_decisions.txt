@@ -1,0 +1,134 @@
+﻿stone_great_bridge_decision = { # Build a Great Stone Bridge
+	decision_category = economy_decisions
+ 
+	potential = {
+		current_age_or_later = { age = age_3_discovery }
+		NOT = { has_variable = stone_great_bridge_cooldown }
+	}
+ 
+	allow = {
+		at_war = no
+		gold >= {
+			value = country_tax_base
+			multiply = 10
+		}
+		any_owned_location = {
+			has_river = yes
+			has_building_with_at_least_one_level = bridge_infrastructure
+		}
+	}
+ 
+	ai_will_do = { value = 100 }
+ 
+	option = {
+		name = stone_great_bridge_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_gold = {
+				value = country_tax_base
+				multiply = -10
+			}
+			set_variable = {
+				name = stone_great_bridge_cooldown
+				years = 35
+			}
+ 
+			# The most populous river location
+			ordered_owned_location = {
+				limit = {
+					has_river = yes
+					has_building_with_at_least_one_level = bridge_infrastructure
+				}
+				order_by = population
+				max = 1
+				construct_building = {
+					building_type = building_type:royal_bridge
+					owner = root
+					cost_multiplier = 0
+					cost_multiplier_reason = "stone_event"
+				}
+				change_prosperity = prosperity_severe_bonus
+			}
+ 
+			add_prestige = prestige_severe_bonus
+		}
+	}
+}
+
+stone_revoke_diamond_quarters_decision = { # Revoke the Diamond Quarters
+	decision_category = economy_decisions
+	hide_repeatable_tag = yes
+ 
+	potential = {
+		any_owned_location = {
+			has_building = building_type:diamond_quarter
+		}
+	}
+ 
+	allow = {
+		at_war = no
+	}
+ 
+	ai_will_do = { value = 0 }
+ 
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_diamonds.dds"
+ 
+	option = {
+		name = stone_revoke_diamond_quarters_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			every_owned_location = {
+				limit = { has_building = building_type:diamond_quarter }
+				destroy_building = "building(building_type:diamond_quarter|owner)"
+			}
+ 
+			# No new quarters for 50 years
+			set_variable = {
+				name = stone_diamond_quarters_revoked
+				years = 50
+			}
+ 
+			add_gold = {
+				value = country_tax_base
+				multiply = 1
+			}
+			add_prestige = prestige_mild_penalty
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		}
+	}
+}
+
+stone_expand_gunflint_mines_decision = { # Expand the Flint Mines
+	decision_category = economy_decisions
+
+	potential = {
+		current_age_or_later = { age = age_4_reformation }
+		any_owned_location = {
+			raw_material ?= goods:gunflint
+			NOT = { has_location_modifier = stone_gunflint_mines_expanded }
+		}
+	}
+
+	allow = {
+		gold >= stone_gunflint_mines_cost
+	}
+
+	ai_will_do = { value = 100 }
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_gunflint.dds"
+
+	option = {
+		name = stone_expand_gunflint_mines_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_gold = { value = stone_gunflint_mines_cost multiply = -1 }
+			every_owned_location = {
+				limit = {
+					raw_material ?= goods:gunflint
+					NOT = { has_location_modifier = stone_gunflint_mines_expanded }
+				}
+				add_location_modifier = stone_gunflint_mines_expanded
+			}
+		}
+	}
+}

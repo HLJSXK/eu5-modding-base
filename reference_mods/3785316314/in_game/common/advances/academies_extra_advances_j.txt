@@ -1,0 +1,100 @@
+﻿# Age 1
+talmudic_academies_advance = {
+    age = age_1_traditions
+ 
+    potential = {
+        religion.group = religion_group:israelite_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    monthly_academic_influence = 0.10
+    maximum_academic_influence = 20
+ 
+    requires = organized_religion
+ 
+    ai_weight = { add = 1 }
+}
+ 
+# Age 2
+arbaah_turim_advance = {
+    age = age_2_renaissance
+    icon = utilitarianism_advance
+ 
+    potential = {
+        religion.group = religion_group:israelite_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    unlock_law = court_philosophy_law
+ 
+    requires = global_clergy_max_literacy_advance
+ 
+    ai_weight = { add = 200 }
+}
+ 
+# Age 3
+shulchan_aruch_advance = {
+    age = age_3_discovery
+    icon = legal_humanism_advance
+ 
+    potential = {
+        religion.group = religion_group:israelite_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    unlock_law = academic_authority_law
+ 
+    requires = government_size_discovery
+ 
+    ai_weight = { add = 50 }
+}
+ 
+# Age 4
+council_of_four_lands_advance = {
+    age = age_4_reformation
+    icon = scholarly_networks_advance
+ 
+    potential = {
+        religion.group = religion_group:israelite_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    monthly_academic_influence = 0.10
+    maximum_academic_influence = 20
+ 
+    requires = pop_promotion_speed_age_4
+ 
+    ai_weight = { add = 1 }
+}
+ 
+# Age 6
+haskalah_advance = {
+    age = age_6_revolutions
+    icon = print_networks_advance
+ 
+    potential = {
+        religion.group = religion_group:israelite_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    unlock_policy = haskalah_philosophy
+ 
+    requires = enlightenment_advance
+ 
+    ai_weight = { add = 2 }
+}

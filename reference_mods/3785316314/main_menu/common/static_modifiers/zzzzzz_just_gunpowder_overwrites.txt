@@ -1,0 +1,17 @@
+﻿INJECT:sicily_sulfur_mines = {
+	game_data = {
+		category = location
+	}
+	local_saltpeter_output_modifier = -0.5
+	local_sulfur_output_modifier = 1
+}
+
+INJECT:approaching_capacity = {
+	local_fire_risk = 0.0005
+}
+INJECT:overpopulation_growth = {
+	local_fire_risk = 0.001
+}
+INJECT:overpopulation = {
+	local_fire_risk = 0.002
+}

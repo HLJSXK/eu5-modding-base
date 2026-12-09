@@ -1,0 +1,122 @@
+﻿# Noble Privileges
+propination = {
+	estate = nobles_estate
+
+	potential = {
+		
+	}
+
+	country_modifier = {
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_nobles_estate_power = 0.25
+
+		nobles_estate_max_tax = -0.02
+		peasants_estate_max_tax = -0.02
+
+		global_liquor_pop_demand = 0.10
+		global_beer_pop_demand = 0.10
+		global_wine_pop_demand = 0.10
+
+		monthly_towards_aristocracy = societal_value_minor_monthly_move
+	}
+}
+
+forest_ash_rights = {
+	estate = nobles_estate
+
+	allow = {
+		NOT = { has_policy = common_woods_policy }
+	}	
+
+	country_modifier = {
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_nobles_estate_power = 0.33
+
+		nobles_estate_max_tax = 0.01
+		global_potash_output_modifier = 0.10
+		global_lumber_output_modifier = -0.10
+
+		peasants_estate_target_satisfaction = tiny_privilege_target_satisfaction_penalty
+		monthly_towards_aristocracy = societal_value_tiny_monthly_move
+	}
+}
+
+wax_rents = {
+	estate = nobles_estate
+
+	country_modifier = {
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_nobles_estate_power = 0.15
+
+		global_beeswax_output_modifier = 0.10
+
+		global_peasant_enfranchisment = -0.01
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+		monthly_towards_serfdom = societal_value_tiny_monthly_move
+	}
+}
+
+# Clergy Privileges
+wax_scot = {
+	estate = clergy_estate
+
+	potential = {
+		religion.group = religion_group:christian
+	}
+
+	country_modifier = {
+		clergy_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_clergy_estate_power = 0.25
+
+		global_candles_pop_demand = 0.10
+		global_beeswax_output_modifier = 0.05
+
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+		peasants_estate_max_tax = -0.02
+		monthly_towards_spiritualist = societal_value_minor_monthly_move
+		monthly_towards_serfdom = societal_value_tiny_monthly_move
+	}
+}
+
+# Burgher Privileges
+soapmakers_monopoly = {
+	estate = burghers_estate
+
+	country_modifier = {
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_burghers_estate_power = 0.25
+
+		global_soap_output_modifier = 0.10
+		global_soap_pop_demand = -0.10
+
+		burghers_estate_max_tax = 0.02
+
+		nobles_estate_target_satisfaction = tiny_privilege_target_satisfaction_penalty
+		monthly_towards_mercantilism = societal_value_minor_monthly_move
+	}
+}
+
+# Peasant Privileges
+hvalreki = {
+	estate = peasants_estate
+
+	potential = {
+		capital ?= {
+			OR = { 
+				region = region:north_atlantic_islands_region
+				region = region:scandinavian_region
+			}
+		}
+	}
+
+	country_modifier = {
+		peasants_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_peasants_estate_power = 0.25
+
+		global_whaleoil_output_modifier = 0.10
+		global_fish_output_modifier = 0.10
+
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+		monthly_towards_free_subjects = societal_value_minor_monthly_move
+	}
+}

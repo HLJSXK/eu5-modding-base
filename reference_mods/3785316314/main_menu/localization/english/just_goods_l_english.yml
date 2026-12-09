@@ -1,0 +1,101 @@
+﻿l_english:
+ # Game Rules
+ rule_goods_extra_estate_buildings: "#color_gold Just Goods:#! Extra Estate Buildings"
+ setting_tt_extra_estate_buildings_on: "Enabled"
+ setting_tt_extra_estate_buildings_on_desc: "Allows [estates|e] to build a wide range of new types of [estate_buildings|e]."
+ setting_tt_extra_estate_buildings_off: "Disabled"
+ setting_tt_extra_estate_buildings_off_desc: "Forbids [estates|e] from building new types of [estate_buildings|e]."
+
+ rule_goods_resources_europe: "#color_gold Just Goods:#! Resources in Europe"
+ setting_tt_goods_europe_standard: "Standard"
+ setting_tt_goods_europe_standard_desc: "New [rgo|e]s appear in fixed, hand-picked locations in Europe."
+ setting_tt_goods_europe_random: "Random"
+ setting_tt_goods_europe_random_desc: "New [rgo|e]s appear in random locations in Europe with suitable terrain and climate. They only replace less important goods."
+
+ rule_goods_resources_asia: "#color_gold Just Goods:#! Resources in Asia"
+ setting_tt_goods_asia_standard: "Standard"
+ setting_tt_goods_asia_standard_desc: "New [rgo|e]s appear in fixed, hand-picked locations in Asia."
+ setting_tt_goods_asia_random: "Random"
+ setting_tt_goods_asia_random_desc: "New [rgo|e]s appear in random locations in Asia with suitable terrain and climate. They only replace less important goods."
+
+ rule_goods_resources_africa: "#color_gold Just Goods:#! Resources in Africa"
+ setting_tt_goods_africa_standard: "Standard"
+ setting_tt_goods_africa_standard_desc: "New [rgo|e]s appear in fixed, hand-picked locations in Africa."
+ setting_tt_goods_africa_random: "Random"
+ setting_tt_goods_africa_random_desc: "New [rgo|e]s appear in random locations in Africa with suitable terrain and climate. They only replace less important goods."
+
+ rule_goods_resources_americas: "#color_gold Just Goods:#! Resources in the Americas"
+ setting_tt_goods_americas_standard: "Standard"
+ setting_tt_goods_americas_standard_desc: "New [rgo|e]s appear in fixed, hand-picked locations in the Americas."
+ setting_tt_goods_americas_random: "Random"
+ setting_tt_goods_americas_random_desc: "New [rgo|e]s appear in random locations in the Americas with suitable terrain and climate. They only replace less important goods."
+
+ rule_goods_resources_oceania: "#color_gold Just Goods:#! Resources in Oceania"
+ setting_tt_goods_oceania_standard: "Standard"
+ setting_tt_goods_oceania_standard_desc: "New [rgo|e]s appear in fixed, hand-picked locations in Oceania."
+ setting_tt_goods_oceania_random: "Random"
+ setting_tt_goods_oceania_random_desc: "New [rgo|e]s appear in random locations in Oceania with suitable terrain and climate. They only replace less important goods."
+
+ # Shared Strings
+ husbandry: "Husbandry"
+ husbandry_desc: "Livestock raised for meat and milk. Feeds the towns and supplies the dairies and butchers that turn herds into trade."
+ royal_pastoral_market_rights: "Royal Pastoral Rights"
+ royal_pastoral_market_rights_desc: "This [location|e] has been granted legal privileges over the production and distribution of goods derived from [ShowGoodsName('livestock')] conferring a significant competitive advantage."
+ pastoral_market_rights: "Pastoral Rights"
+ pastoral_market_rights_desc: "This [location|e] has been granted legal privileges over the production and distribution of goods derived from [ShowGoodsName('livestock')] conferring a significant competitive advantage."
+
+ # Shared Production Methods
+ livestock_estate_production: "Estate Livestock Production"
+ livestock_estate_production_desc: "Cattle raised on the lands of the Estates and by their own people. What is not eaten at their own table is sent to market."
+ wild_game_estate_production: "Estate Game Production"
+ wild_game_estate_production_desc: "Wild Game hunted on the lands of the Estates and by their own people. What is not eaten at their own table is sent to the market."
+ 
+ # Modifiers
+ MODIFIER_TYPE_NAME_allow_banalities: "Allows Banalities"
+ MODIFIER_TYPE_DESC_allow_banalities: "Allows [estates|e] to astablish unique Banal [estate_buildings|e]."
+
+ # Decisions
+ army_rations_start_decision.title: "Issue Extra Rations to the Army"
+ army_rations_start_decision.desc: "Our commanders have requested a steady supply of [ShowGoodsName('beer')], cheese and salted meat for our regiments, citing their nutritional value and long shelf life. Well-fed soldiers march further, fight harder and recover faster, in garrison as well as on campaign. Officials warn, however, that feeding a standing army this well will raise the cost of keeping it, and that the extra demand will be felt in the markets."
+ army_rations_start_decision.desc.entry: "Watery beer, hard cheese and salted meat for every regiment, in war and in peace."
+ army_rations_start_decision.a: "Let's support our troops with proper rations."
+ 
+ army_rations_end_decision.title: "End Extra Army Rations"
+ army_rations_end_decision.desc: "The extra provisions for our regiments have become a heavy burden on the treasury and on the markets. Our officials suggest returning the soldiers to their ordinary supplies."
+ army_rations_end_decision.desc.entry: "Return our regiments to their ordinary supplies."
+ army_rations_end_decision.a: "Back to bread and water."
+ 
+ navy_rations_start_decision.title: "Issue Extra Rations to the Navy"
+ navy_rations_start_decision.desc: "Naval officials have requested large quantities of [ShowGoodsName('beer')], hard cheese and salted meat for our fleets, arguing that both keep well on long voyages and give our sailors reliable nourishment at sea. Healthy crews sail further and fight harder, whether on patrol or in battle. Merchants welcome the contracts, though some warn that supplying the navy on such a scale will raise the cost of keeping our ships at sea and the price of provisions ashore."
+ navy_rations_start_decision.desc.entry: "Watery Beer, hard cheese and salted meat in every hold, in war and in peace."
+ navy_rations_start_decision.a: "Let's support our navy with proper rations."
+ 
+ navy_rations_end_decision.title: "End Extra Naval Rations"
+ navy_rations_end_decision.desc: "The extra provisions for our fleets have become a heavy burden on the treasury and on the markets. Our officials suggest returning the crews to their ordinary stores."
+ navy_rations_end_decision.desc.entry: "Return our crews to their ordinary stores."
+ navy_rations_end_decision.a: "Back to hardtack."
+ 
+ STATIC_MODIFIER_NAME_extra_rations_for_armies: "Extra Army Rations"
+ STATIC_MODIFIER_DESC_extra_rations_for_armies: "Our armies are being provisioned with extra rations of beer, meat and cheese, providing them with a reliable source of nourishment during campaigns."
+ STATIC_MODIFIER_NAME_extra_rations_for_navies: "Extra Navy Rations"
+ STATIC_MODIFIER_DESC_extra_rations_for_navies: "Our navies are being provisioned with extra rations of beer, meat and cheese, providing sailors with a reliable source of nourishment during long voyages at sea."
+
+ glassworks_broad_glass: "Broad Glass"
+ glassworks_lead_crystal: "Lead Crystal"
+ glassworks_bohemian: "Bohemian Crystal"
+ glassmill_broad_glass: "Broad Glass"
+ glassmill_lead_crystal: "Lead Crystal"
+ glassmill_bohemian: "Bohemian Crystal"
+ pottery_manufactory_creamware: "Creamware"
+ pottery_mill_creamware: "Creamware"
+ ornaments_guild_obsidian: "Obsidian Carving"
+ ornaments_guild_jade: "Jade Carving"
+ ornaments_guild_diamonds: "Diamond Setting"
+ blasting_works_maintenance1: "Blasting Works"
+
+ alkali_works: "Alkali Works"
+ alkali_works_desc: "Salt is treated with vitriol, then roasted with limestone and coal in great furnaces. The black ash that comes out is leached into soda ash, which glassmakers and soapboilers buy in place of potash."
+ alkali_works_maintenance: "Alkali Works Upkeep"
+ soda_ash_maintenance: "Soda Ash Upkeep"
+ alkali_works_advance: "$alkali_works$"
+ alkali_works_advance_desc: "$alkali_works_desc$"

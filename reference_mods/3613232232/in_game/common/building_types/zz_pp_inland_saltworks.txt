@@ -4,7 +4,7 @@ is_foreign = no
 increase_per_level_cost = 0.16
 max_levels = rural_building_cap
 pop_type = laborers
-employment_size = 1
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
 icon = inland_saltworks
 rural_settlement = yes
@@ -15,7 +15,7 @@ build_time = village_build_time
 
 location_potential = {
     raw_material = goods:salt
-    NOT = { is_coastal = yes }
+    NOT = { pp_is_sea_coast = yes }
     NOT = {
         OR = {
             has_location_modifier = sahara_salt_mines_base
@@ -36,14 +36,14 @@ location_potential = {
                     topography = plateau
                 }
                 OR = {
-                    climate = continental
-                    climate = oceanic
+                    OR = { climate = continental climate = ha1300_climate_dry_summer_continental climate = ha1300_climate_continental_monsoon climate = subpolar }
+                    OR = { climate = oceanic climate = ha1300_climate_highland_monsoon climate = ha1300_climate_subpolar_oceanic }
                     climate = mediterranean
                 }
                 OR = {
-                    vegetation = forest
-                    vegetation = woods
-                    vegetation = grasslands
+                    OR = { vegetation = forest vegetation = ha1300_veg_coniferous_forest vegetation = ha1300_veg_mixed_forest vegetation = ha1300_veg_swamp }
+                    OR = { vegetation = woods vegetation = ha1300_veg_thicket vegetation = ha1300_veg_dry_forest }
+                    OR = { vegetation = grasslands vegetation = ha1300_veg_savanna vegetation = ha1300_veg_marsh }
                     vegetation = farmland
                 }
                 NOT = {
@@ -70,6 +70,9 @@ can_close = yes
 
 unique_production_methods = {
     pp_inland_saltworks_base_salt = {
+        icon_type = building_type
+        icon = inland_saltworks
+        manual_labor = 0.08
         produced = salt
         output = 0.080
         category = building_maintenance
@@ -77,20 +80,33 @@ unique_production_methods = {
 }
 unique_production_methods = {
     pp_inland_saltworks_salt_flat_scraping = {
+        icon_type = building_type
+        icon = inland_saltworks
         category = building_maintenance
     }
     pp_inland_saltworks_open_pan_boiling = {
-        lumber = 0.467 # pan fuel
-        clay = 0.200 # hearth linings
-        pottery = 0.267 # brine vessels
+        icon_type = building_type
+        icon = inland_saltworks
+        lumber = 0.38 # pan fuel
+        clay = 0.16 # hearth linings
+        pottery = 0.22 # brine vessels
+        manual_labor = 0.22
         produced = salt
         output = 0.233
         category = building_maintenance
     }
 }
-
-raw_modifier = {
+unique_production_methods = {
+    pp_inland_saltworks_market_sales = {
+        icon_type = goods
+        icon = salt
+        offset = 0.01
+        produced = salt
+        output = 0.002
+        category = building_maintenance
+    }
 }
+
 
 modifier = {
     local_population_growth = -0.0000

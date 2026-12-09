@@ -1,0 +1,13 @@
+﻿INJECT:royal_masonry_rights = { 
+	location_modifier = { 
+		local_plaster_output_modifier = 0.20
+		local_lime_output_modifier = 0.20
+	}
+}
+
+INJECT:masonry_charter = {
+	location_modifier = {
+		local_plaster_output_modifier = 0.10
+		local_lime_output_modifier = 0.10
+	}
+}

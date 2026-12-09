@@ -1,0 +1,127 @@
+﻿#Nobles
+liberty_chests = {
+	estate = nobles_estate
+
+	potential = {
+		current_age_or_later = { age = age_3_discovery }
+		num_of_ports > 0
+	}
+
+	country_modifier = {
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_nobles_estate_power = 0.25
+
+		global_maritime_presence_modifier = 0.05
+		trade_income = -0.05
+		global_sailors_modifier = 0.10
+
+		monthly_towards_naval = societal_value_minor_monthly_move
+	}
+}
+
+donatary_rights = { # Capitanias hereditárias
+	estate = nobles_estate
+
+	potential = {
+		current_age_or_later = { age = age_3_discovery }
+		culture ?= { has_culture_group = culture_group:iberian_group }
+	}
+
+	allow = { 
+		num_of_ports > 0
+	}
+
+	country_modifier = {
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_nobles_estate_power = 0.33
+		colonial_maintenance_efficiency = 0.10
+		colonial_migration_size_modifier = 0.1
+		monthly_towards_decentralization = societal_value_monthly_move
+	}
+}
+
+naduvazhi_pepper_dues = {
+	estate = nobles_estate
+
+	potential = {
+		capital ?= {
+			sub_continent = sub_continent:south_asia
+		}
+		religion ?= { group = religion_group:dharmic }
+		produced_in_country:pepper > 0
+	}
+
+	country_modifier = {
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+		global_nobles_estate_power = 0.33
+
+		global_pepper_output_modifier = 0.2
+		monthly_towards_decentralization = societal_value_minor_monthly_move
+	}
+}
+
+#Clergy
+temple_markets = {
+	estate = clergy_estate
+
+	potential = {
+		religion ?= { group = religion_group:dharmic }
+	}
+
+	country_modifier = {
+		clergy_estate_target_satisfaction = medium_privilege_target_satisfaction
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+		global_clergy_estate_power = 0.50
+		
+		global_clergy_city_desired_pop = 0.05
+		global_monthly_prosperity = 0.001
+	}
+}
+
+#Burghers
+grocers_monopoly = {
+	estate = burghers_estate
+
+	potential = {
+		current_age_or_later = { age = age_3_discovery }
+		capital ?= { sub_continent = sub_continent:western_europe }
+	}
+
+	country_modifier = {
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_burghers_estate_power = 0.33
+		
+		global_merchant_power = 0.05
+		selling_efficiency = tiny_selling_efficiency_bonus
+		global_trades_per_burgher = 0.10
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+
+		monthly_towards_plutocracy = societal_value_tiny_monthly_move
+		monthly_towards_mercantilism = societal_value_minor_monthly_move
+	}
+}
+
+voyage_shares = {
+	estate = burghers_estate
+
+	potential = {
+		num_of_ports > 0
+	}
+
+	allow = { 
+		num_of_markets_with_merchants > 5
+	}
+
+	country_modifier = {
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_burghers_estate_power = 0.25
+
+		navy_light_ship_build_cost_modifier = -0.10
+		merchant_power_from_maritime = 0.05
+		global_merchant_capacity_modifier = 0.05
+		trade_income = -0.05
+
+		monthly_towards_capital_economy = societal_value_minor_monthly_move
+	}
+}

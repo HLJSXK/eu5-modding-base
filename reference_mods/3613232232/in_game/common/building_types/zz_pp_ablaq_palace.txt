@@ -7,7 +7,7 @@ pop_type = burghers
 max_levels = 5
 startup_ramp_target = rural_startup_ramp_target
 category = government_category
-employment_size = 0.3
+employment_size = 0.25   # [building_scaling.employment_cut] reference 0.3
 town = yes
 city = yes
 megalopolis = yes
@@ -19,8 +19,11 @@ country_potential = {
     }
 }
 location_potential = {
-    is_capital = yes
+    counts_as_capital = yes
     this = location:cairo
+}
+allow = {
+    is_capital = yes
 }
 construction_demand = guild_construction
 capital_country_modifier = {
@@ -33,14 +36,29 @@ modifier = {
 custom_tags = {
     unique_palace
 }
-increase_per_level_cost = 0.14
+# Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
+increase_per_level_cost = 0.41
+price = pp_ablaq_palace_price
 unique_production_methods = {
     pp_ablaq_palace_ablaq_palace_maintenance = {
-        lumber = 0.149
-        marble = 0.213
+        icon_type = building_type
+        icon = ablaq_palace
+        lumber = 0.13
+        marble = 0.18
+        manual_labor = 0.2
         produced = silk
         output = 0.35
         debug_max_profit = rural_profit_margin
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_ablaq_palace_market_sales = {
+        icon_type = goods
+        icon = silk
+        offset = 0.012
+        produced = silk
+        output = 0.003
         category = building_maintenance
     }
 }

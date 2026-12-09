@@ -1,0 +1,322 @@
+﻿#Nobles
+banal_slaughterhouse = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = nobles
+	
+	category = estate_category
+	employment_size = tiny_estate_noble_employment
+	estate = nobles_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+	megalopolis = no
+	
+	country_potential = {
+		modifier:allow_banalities = yes
+	}
+
+	location_potential = {
+		raw_material ?= goods:livestock
+		market = { 
+			is_traded_in_market = goods:meat
+		}
+	}
+
+	possible_production_methods = { 
+		meat_estate_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_nobles_estate_power = 0.25
+		local_peasants_estate_power = -0.10
+		local_peasant_enfranchisment = -0.02
+		local_meat_output_modifier = 0.05
+		local_food_production_mult = -0.05
+	}
+}
+
+hunting_lodge = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = nobles
+	
+	category = estate_category
+	employment_size = tiny_estate_noble_employment
+	estate = nobles_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+	megalopolis = no
+
+	country_potential = { 
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		raw_material ?= goods:wild_game
+	}
+
+	possible_production_methods = { 
+		wild_game_estate_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_nobles_estate_power = 0.25
+		local_nobles_food_consumption = -0.05
+		local_wild_game_output_modifier = 0.05
+	}
+}
+
+#Clergy
+pilgrims_hostel = { 
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = clergy
+	
+	employment_size = estate_clergy_employment
+	category = estate_category
+	build_time = estate_build_time
+	estate = clergy_estate
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+	
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = { 
+		has_building = building_type:cathedral
+	}
+
+	possible_production_methods = { 
+		pilgrims_hostel_maintenance
+	}
+	
+	construction_demand = estate_construct_building
+	
+	modifier = {
+		local_clergy_estate_power = 0.20
+		local_pop_conversion_speed_modifier = 0.1
+	}
+}
+
+tithe_barn = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = clergy
+
+	category = estate_category
+	employment_size = estate_clergy_employment
+	estate = clergy_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		raw_material ?= goods:livestock
+		market = { 
+			is_traded_in_market = goods:meat
+		}
+	}
+	
+	possible_production_methods = { 
+		livestock_estate_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_clergy_estate_power = 0.20
+		local_clergy_food_consumption = -0.1
+		local_peasants_estate_power = -0.10
+		local_peasant_enfranchisment = -0.02
+	}
+}
+
+#Burghers
+curing_loft = { 
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = burghers
+	
+	employment_size = estate_burgher_employment
+	category = estate_category
+	build_time = estate_build_time
+	estate = burghers_estate
+
+	town = no
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		has_building = building_type:marketplace
+		OR = { 
+			has_building = building_type:meat_guild
+			has_building = building_type:meat_workshop
+			has_building = building_type:meat_manufactory
+			has_building = building_type:meat_mill
+		}
+	}
+	
+	possible_production_methods = {
+		curing_loft_maintenance
+	}
+
+	
+	construction_demand = estate_construct_building
+	
+	modifier = {
+		local_burghers_estate_power = 0.25
+		local_trades_per_burgher = 0.1
+		local_defensive = 0.1
+	}
+}
+
+shambles = { 
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = burghers
+
+	employment_size = estate_burgher_employment
+	category = estate_category
+	build_time = estate_build_time
+	estate = burghers_estate
+
+	town = no
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		has_building = building_type:marketplace
+		OR = { 
+			has_building = building_type:meat_guild
+			has_building = building_type:meat_workshop
+			has_building = building_type:meat_manufactory
+			has_building = building_type:meat_mill
+		}
+	}
+
+	possible_production_methods = {
+		shambles_maintenance
+	}
+
+	modifier = {
+		local_burghers_estate_power = 0.25
+		local_trades_per_burgher = 0.05
+		local_disease_resistance = -0.005
+	}
+}
+
+#Peasants
+drovers_inn = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_stackable_level
+	pop_type = peasants
+
+	employment_size = estate_peasants_employment
+	category = estate_category
+	estate = peasants_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+
+	country_potential = {
+		has_advance = meat_drover_roads_advance
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		has_road_to_capital = yes
+	}
+
+	possible_production_methods = { 
+		drovers_inn_maintenance
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_peasants_estate_power = 0.1
+		local_pop_promotion_speed = 0.001
+	}
+}
+
+communal_smokehouse = { 
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_stackable_level
+	pop_type = peasants
+
+	employment_size = estate_peasants_employment
+	category = estate_category
+	estate = peasants_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		OR = { 
+			topography = flatland
+			topography = hills
+		}
+		OR = { 
+			vegetation = farmland
+			vegetation = sparse
+		}
+		market = { 
+			is_traded_in_market = goods:meat
+		}
+	}
+
+	possible_production_methods = { 
+		meat_estate_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_peasants_estate_power = 0.2
+		local_peasant_enfranchisment = 0.01
+	}
+}

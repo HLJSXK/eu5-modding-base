@@ -1,4 +1,4 @@
-work_of_art_manager = {
+﻿work_of_art_manager = {
 	great_bell = { location = gyeongju origin = gyeongju quality = 65 creation_date = 771.1.1 key = seongdeok_bell }
 	monument = { location = nara origin = nara quality = 65 creation_date = 738.1.1 key = todaiji }
 	great_bell = { location = nara origin = nara quality = 75 creation_date = 1210.1.1 key = shoro }

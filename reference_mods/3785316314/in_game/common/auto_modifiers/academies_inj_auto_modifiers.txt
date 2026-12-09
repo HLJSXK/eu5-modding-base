@@ -1,7 +1,7 @@
 ﻿TRY_INJECT:country_base_values = { 
 	maximum_academic_influence = 120
 	monthly_academic_influence = 0.10
-	academic_momentum_decay = 0.003
+	academic_momentum_decay = 0.0025
 }
 
 academy_research_boon = { 

@@ -22,6 +22,12 @@ cinnamon_impacts_inflation= {
 cinnamon_used_for_minting= {
 	positive = "gfx/interface/icons/modifier_types/cinnamon_impacts_inflation.dds" 
 }
+local_cinnamon_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/cinnamon_positive.dds"
+}
+global_cinnamon_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/cinnamon_positive.dds"
+}
 
 can_extract_nutmeg = {
 	positive = "gfx/interface/icons/modifier_types/nutmeg_positive.dds"
@@ -46,6 +52,12 @@ nutmeg_impacts_inflation= {
 }
 nutmeg_used_for_minting= {
 	positive = "gfx/interface/icons/modifier_types/nutmeg_impacts_inflation.dds" 
+}
+local_nutmeg_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/nutmeg_positive.dds"
+}
+global_nutmeg_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/nutmeg_positive.dds"
 }
 
 can_extract_cardamom = {
@@ -72,6 +84,12 @@ cardamom_impacts_inflation= {
 cardamom_used_for_minting= {
 	positive = "gfx/interface/icons/modifier_types/cardamom_impacts_inflation.dds" 
 }
+local_cardamom_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/cardamom_positive.dds"
+}
+global_cardamom_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/cardamom_positive.dds"
+}
 
 can_extract_ginger = {
 	positive = "gfx/interface/icons/modifier_types/ginger_positive.dds"
@@ -96,6 +114,12 @@ ginger_impacts_inflation= {
 }
 ginger_used_for_minting= {
 	positive = "gfx/interface/icons/modifier_types/ginger_impacts_inflation.dds" 
+}
+local_ginger_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/ginger_positive.dds"
+}
+global_ginger_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/ginger_positive.dds"
 }
 
 can_extract_turmeric = {
@@ -122,6 +146,12 @@ turmeric_impacts_inflation= {
 turmeric_used_for_minting= {
 	positive = "gfx/interface/icons/modifier_types/turmeric_impacts_inflation.dds" 
 }
+local_turmeric_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/turmeric_positive.dds"
+}
+global_turmeric_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/turmeric_positive.dds"
+}
 
 can_extract_vanilla = {
 	positive = "gfx/interface/icons/modifier_types/vanilla_positive.dds"
@@ -147,6 +177,12 @@ vanilla_impacts_inflation= {
 vanilla_used_for_minting= {
 	positive = "gfx/interface/icons/modifier_types/vanilla_impacts_inflation.dds" 
 }
+local_vanilla_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/vanilla_positive.dds"
+}
+global_vanilla_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/vanilla_positive.dds"
+}
 
 can_extract_star_anise = {
 	positive = "gfx/interface/icons/modifier_types/star_anise_positive.dds"
@@ -171,4 +207,10 @@ star_anise_impacts_inflation= {
 }
 star_anise_used_for_minting= {
 	positive = "gfx/interface/icons/modifier_types/star_anise_impacts_inflation.dds" 
+}
+local_star_anise_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/star_anise_positive.dds"
+}
+global_star_anise_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/star_anise_positive.dds"
 }

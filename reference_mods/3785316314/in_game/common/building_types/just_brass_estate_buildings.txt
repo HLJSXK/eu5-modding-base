@@ -1,0 +1,122 @@
+﻿#Peasants
+gold_washers = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_stackable_level
+	pop_type = peasants
+
+	employment_size = estate_peasants_employment
+	category = estate_category
+	estate = peasants_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		has_river = yes
+		is_city = no
+		OR = {
+			topography = hills
+			topography = mountains
+		}
+		area = {
+			any_location_in_area = { raw_material ?= goods:goods_gold }
+		}
+	}
+
+	possible_production_methods = {
+		gold_washers_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_peasants_estate_power = 0.1
+		local_unrest = 0.025
+	}
+}
+
+#Burghers
+assay_office = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = burghers
+
+	employment_size = estate_burgher_employment
+	category = estate_category
+	build_time = estate_build_time
+	estate = burghers_estate
+
+	town = no
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		OR = {
+			has_building_with_at_least_one_level = silverware_guild
+			has_building_with_at_least_one_level = jewelry_guild
+		}
+	}
+
+	possible_production_methods = {
+		assay_office_maintenance
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_burghers_estate_power = 0.25
+		local_trades_per_burgher = 0.1
+		local_silverware_output_modifier = 0.05
+		local_jewelry_output_modifier = 0.05
+	}
+}
+
+#Nobles
+hammer_mill = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = nobles
+
+	category = estate_category
+	employment_size = tiny_estate_noble_employment
+	estate = nobles_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+	megalopolis = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		has_river = yes
+	}
+
+	possible_production_methods = {
+		hammer_mill_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_nobles_estate_power = 0.25
+		local_tools_output_modifier = 0.05
+		local_brassware_output_modifier = 0.05
+	}
+}

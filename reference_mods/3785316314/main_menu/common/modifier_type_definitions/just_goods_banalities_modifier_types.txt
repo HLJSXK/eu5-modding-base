@@ -1,0 +1,6 @@
+﻿allow_banalities = {
+	boolean = yes
+	game_data = {
+		category = country
+	}
+}

@@ -1,0 +1,17 @@
+﻿metalware = {
+	color = hsv { 0.47 0.45 0.55 }
+
+	potential = { num_locations > 0 }
+
+	goods = { brassware pewterware bells }
+	output = industry_promotion_output
+	pop_demand = industry_promotion_pop_demand
+}
+
+INJECT:paper_goods = {
+	goods = { printing_type }
+}
+
+INJECT:luxury = {
+	goods = { silverware }
+}

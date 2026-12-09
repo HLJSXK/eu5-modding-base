@@ -5,11 +5,11 @@ REPLACE:polders = {
   custom_tags = { pp_food_security_priority pp_water_control_priority }
   is_special = yes
   is_foreign = no
-  max_levels = polders_max_level
-  increase_per_level_cost = 0.30
+  max_levels = pp_wb_cap_polders
+  increase_per_level_cost = 0.05
   pop_type = laborers
   category = infrastructure_category
-  employment_size = village_employment_size # 1000 laborers
+  employment_size = 0
   build_time = infrastructure_build_time
   rural_settlement = yes
   town = yes
@@ -18,40 +18,43 @@ REPLACE:polders = {
 
   location_potential = {
     OR = {
-      is_coastal = yes
-      is_adjacent_to_lake = yes
+      AND = {
+        has_location_modifier = pp_wb_coastal
+        OR = { topography = flatland topography = wetlands topography = ha1300_topo_deltas topography = ha1300_topo_floodplains topography = hills topography = ha1300_topo_valleys }
+      }
+      OR = { topography = wetlands topography = ha1300_topo_deltas }
     }
-    topography = wetlands
   }
     raw_modifier = {
-        farm_capacity_from_polders = 0.60
+      local_monthly_development_modifier = 0.025
+      local_road_building_time = -0.05
+      local_wheat_output_modifier = 0.025
+      local_livestock_output_modifier = 0.025
+      local_maize_output_modifier = 0.02
+      local_rice_output_modifier = 0.025
+      local_millet_output_modifier = 0.02
+      local_fiber_crops_output_modifier = 0.005
+      local_horses_output_modifier = 0.0035
+      local_population_capacity = 5
+      pp_wb_levels_polders = 1
+      free_building_levels = 1
     }
-
-  modifier = {
-    local_population_capacity = 2.5
-    local_monthly_development_modifier = 0.025
-    local_road_building_time = -0.05
-
-    local_wheat_output_modifier = 0.025
-    local_livestock_output_modifier = 0.025
-    local_maize_output_modifier = 0.02
-    local_rice_output_modifier = 0.025
-    local_millet_output_modifier = 0.02
-    local_fiber_crops_output_modifier = 0.005
-    local_horses_output_modifier = 0.0035
-  }
 
   unique_production_methods = {
-    pp_polders_maintenance = {
-      clay = 0.5
-      tools = 0.05
-
-      category = building_maintenance
-    }
+      pp_polders_upkeep = {
+          icon_type = building_type
+          icon = polders
+          category = building_maintenance
+      }
   }
+
+  modifier = {
+  }
+
   construction_demand = polders_construction
 
   ai_forbid_shutdown = yes
   forbidden_for_estates = no
+    can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:polders:building

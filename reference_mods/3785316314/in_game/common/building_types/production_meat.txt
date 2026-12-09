@@ -7,6 +7,7 @@
 	category = consumer_goods_category
 	
 	employment_size = guild_employment
+	graphical_tags = { factory_small }
 	
 	town = yes
 	city = yes
@@ -16,11 +17,14 @@
 	
 	unique_production_methods = {
 		meat_guild_maintenance = {
-			livestock = 1
+			icon_type = goods
+			icon = livestock
+
+			livestock = 1.0000
 			salt = 0.0417
 			
 			produced = meat
-			output = 1.00
+			output = 1.0000
 
 			debug_max_profit = guild_profit_margin
 			
@@ -28,14 +32,32 @@
 		}
 
 		meat_guild_horse_maintenance = {
+			icon_type = goods
+			icon = horses
+
 			horses = 0.5
 			salt = 0.0417
 
 			produced = meat
-			output = 1
+			output = 1.0000
 
 			debug_max_profit = guild_profit_margin
 			
+			category = guild_input
+		}
+
+		meat_guild_camel_maintenance = {
+			icon_type = goods
+			icon = camels
+
+			camels = 0.5000
+			salt = 0.0417
+
+			produced = meat
+			output = 1.0000
+
+			debug_max_profit = guild_profit_margin
+
 			category = guild_input
 		}
 	}
@@ -64,14 +86,18 @@ meat_workshop = {
 	megalopolis = yes
 
 	build_time = workshop_build_time
+	graphical_tags = { factory_medium }
 	
 	unique_production_methods = {
 		meat_workshop_maintenance = {
+			icon_type = goods
+			icon = livestock
+
 			livestock = 1.0560
 			salt = 0.0440
 			
 			produced = meat
-			output = 1.10
+			output = 1.1000
 
 			debug_max_profit = workshop_profit_margin
 			
@@ -79,14 +105,32 @@ meat_workshop = {
 		}
 
 		meat_workshop_horse_maintenance = {
+			icon_type = goods
+			icon = horses
+
 			horses = 0.5280
 			salt = 0.0440
 			
 			produced = meat
-			output = 1.10
+			output = 1.1000
 
 			debug_max_profit = workshop_profit_margin
 			
+			category = workshop_input
+		}
+
+		meat_workshop_camel_maintenance = {
+			icon_type = goods
+			icon = camels
+
+			camels = 0.5280
+			salt = 0.0417
+
+			produced = meat
+			output = 1.1000
+
+			debug_max_profit = workshop_profit_margin
+
 			category = workshop_input
 		}
 	}
@@ -115,9 +159,13 @@ meat_manufactory = {
 
 	obsolete = meat_workshop
 	build_time = manufactory_build_time
+	graphical_tags = { factory_large }
 	
 	unique_production_methods = {
 		meat_manufactory_maintenance = {
+			icon_type = goods
+			icon = livestock
+
 			livestock = 1.8462
 			salt = 0.0769
 			
@@ -141,6 +189,7 @@ meat_manufactory = {
 meat_mill = {
 	audio_tier = 5
 	is_foreign = no
+	is_mill = yes
 	pop_type = laborers
 	max_levels = mills_max_level
 	startup_ramp_target = mills_startup_ramp_target
@@ -154,9 +203,13 @@ meat_mill = {
 
 	obsolete = meat_manufactory
 	build_time = mills_build_time
+	graphical_tags = { factory_large }
 	
 	unique_production_methods = {
 		meat_mill_maintenance = {
+			icon_type = goods
+			icon = livestock
+			
 			livestock = 2.6667
 			salt = 0.1111
 			
@@ -165,7 +218,7 @@ meat_mill = {
 			
 			debug_max_profit = mills_profit_margin
 
-			category = manufactory_input
+			category = mills_input
 		}
 	}
 
@@ -175,6 +228,10 @@ meat_mill = {
 
 	custom_tags = { lategame_manufactory }
 	construction_demand = mill_construction
+
+	raw_modifier = {
+		local_burghers_desired_pop = 0.05
+	}
 }
 
 meat_farm_pigs = { 
@@ -193,6 +250,9 @@ meat_farm_pigs = {
 	
 	unique_production_methods = {
 		meat_farm_pigs_maintenance = {
+			icon_type = building_type
+			icon = meat_farm_pigs
+
 			salt = 0.1667
 			
 			produced = meat
@@ -237,6 +297,9 @@ meat_farm_goats = {
 	
 	unique_production_methods = {
 		meat_farm_goats_maintenance = {
+			icon_type = building_type
+			icon = meat_farm_goats
+
 			salt = 0.1667
 			
 			produced = meat
@@ -281,6 +344,9 @@ meat_farm_reindeer = {
 	
 	unique_production_methods = {
 		meat_farm_reindeer_maintenance = {
+			icon_type = building_type
+			icon = meat_farm_reindeer
+
 			salt = 0.1667
 			
 			produced = meat
@@ -316,13 +382,16 @@ bison_hunting_grounds = {
 	megalopolis = yes
 
 	location_potential = {
-		raw_material = goods:bisons
+		raw_material ?= goods:bisons
 	}
 
 	build_time = rural_build_time
 	
 	unique_production_methods = {
 		bison_hunting_grounds_meat_maintenance = {
+			icon_type = goods
+			icon = meat
+
 			bisons = 0.6231
 			salt = 0.0173
 			
@@ -337,6 +406,9 @@ bison_hunting_grounds = {
 
 	unique_production_methods = {
 		bison_hunting_grounds_leather_maintenance = {
+			icon_type = goods
+			icon = leather
+
 			bisons = 0.6231
 			salt = 0.0173
 			
@@ -351,6 +423,9 @@ bison_hunting_grounds = {
 
 	unique_production_methods = {
 		bison_hunting_grounds_furs_maintenance = {
+			icon_type = goods
+			icon = fur
+
 			bisons = 0.2308
 			
 			produced = fur

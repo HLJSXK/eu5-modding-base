@@ -1,0 +1,450 @@
+﻿# Nobles
+banal_olive_press = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = nobles
+
+	category = estate_category
+	employment_size = tiny_estate_noble_employment
+	estate = nobles_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+	megalopolis = no
+
+	country_potential = {
+		modifier:allow_banalities = yes
+	}
+
+	location_potential = {
+		raw_material = goods:olives
+	}
+
+	possible_production_methods = {
+		olive_press_estate_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_nobles_estate_power = 0.25
+		local_peasant_enfranchisment = -0.02
+		local_olives_output_modifier = 0.05
+	}
+}
+
+forest_glasshouse = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = nobles
+
+	category = estate_category
+	employment_size = tiny_estate_noble_employment
+	estate = nobles_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+	megalopolis = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		OR = {
+			vegetation = woods
+			vegetation = forest
+		}
+		raw_material = goods:lumber
+	}
+
+	possible_production_methods = {
+		forest_glasshouse_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_nobles_estate_power = 0.25
+		local_potash_output_modifier = 0.05
+		local_lumber_output_modifier = 0.05
+	}
+}
+
+rose_garden = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = nobles
+
+	category = estate_category
+	employment_size = tiny_estate_noble_employment
+	estate = nobles_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = yes
+	city = no
+	megalopolis = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		sub_continent = sub_continent:middle_east
+		dominant_religion.group = religion_group:muslim
+	}
+
+	possible_production_methods = {
+		rose_garden_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_nobles_estate_power = 0.20
+		local_aromatics_output_modifier = 0.10
+	}
+}
+
+perfumed_salon = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = nobles
+
+	category = estate_category
+	employment_size = tiny_estate_noble_employment
+	estate = nobles_estate
+	build_time = estate_build_time
+
+	rural_settlement = no
+	town = no
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	possible_production_methods = {
+		perfumed_salon_maintenance
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_nobles_estate_power = 0.20
+		local_nobles_max_literacy = 2.5
+		local_cultural_tradition = 0.10
+	}
+}
+
+spa_lodge = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = nobles
+
+	category = estate_category
+	employment_size = tiny_estate_noble_employment
+	estate = nobles_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = yes
+	city = no
+	megalopolis = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		has_river = yes
+		OR = {
+			topography = hills
+			topography = mountains
+		}
+	}
+
+	possible_production_methods = {
+		spa_lodge_maintenance
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_nobles_estate_power = 0.15
+		local_disease_resistance = 0.01
+		local_migration_attraction = 0.1
+	}
+}
+
+pleasure_garden = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = nobles
+
+	category = estate_category
+	employment_size = tiny_estate_noble_employment
+	estate = nobles_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = yes
+	city = no
+	megalopolis = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	construction_demand = estate_construct_building
+
+	possible_production_methods = {
+		pleasure_garden_maintenance
+	}
+
+	modifier = {
+		local_nobles_estate_power = 0.20
+		local_cultural_tradition = 0.10
+	}
+}
+
+# Clergy
+monastic_apiary = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = clergy
+
+	category = estate_category
+	employment_size = estate_clergy_employment
+	estate = clergy_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = yes
+	city = no
+	megalopolis = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		OR = {
+			has_building_with_at_least_one_level = monastery
+			has_building_with_at_least_one_level = orthodox_monastery
+		}
+	}
+
+	possible_production_methods = {
+		monastic_apiary_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_clergy_estate_power = 0.15
+		local_beeswax_output_modifier = 0.05
+	}
+}
+
+monks_light = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = clergy
+
+	category = estate_category
+	employment_size = estate_clergy_employment
+	estate = clergy_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = yes
+	city = no
+	megalopolis = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		is_coastal = yes
+		OR = {
+			has_building_with_at_least_one_level = monastery
+			has_building_with_at_least_one_level = orthodox_monastery
+		}
+	}
+
+	possible_production_methods = {
+		monks_light_maintenance
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_clergy_estate_power = 0.15
+		harbor_suitability = 0.05
+	}
+}
+
+# Burghers
+hammam = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = burghers
+
+	category = estate_category
+	employment_size = estate_burgher_employment
+	estate = burghers_estate
+	build_time = estate_build_time
+
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		dominant_religion.group = religion_group:muslim
+	}
+
+	possible_production_methods = {
+		hammam_maintenance
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_burghers_estate_power = 0.20
+		local_disease_resistance = 0.01
+		local_migration_attraction = 0.1
+	}
+}
+
+chandlers_hall = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = burghers
+
+	category = estate_category
+	employment_size = estate_burgher_employment
+	estate = burghers_estate
+	build_time = estate_build_time
+
+	rural_settlement = no
+	town = no
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		OR = {
+			has_building_with_at_least_one_level = soap_guild
+			has_building_with_at_least_one_level = candle_guild
+		}
+	}
+
+	construction_demand = estate_construct_building
+
+	possible_production_methods = {
+		estate_building_input
+	}
+
+	modifier = {
+		local_burghers_estate_power = 0.20
+		local_trades_per_burgher = 0.1
+		local_soap_output_modifier = 0.05
+		local_candles_output_modifier = 0.05
+	}
+}
+
+# Peasants
+sauna = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_stackable_level
+	pop_type = peasants
+
+	category = estate_category
+	employment_size = estate_peasants_employment
+	estate = peasants_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = yes
+	city = no
+	megalopolis = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		climate = subpolar
+	}
+
+	possible_production_methods = {
+		sauna_maintenance
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_peasants_estate_power = 0.10
+		local_disease_resistance = 0.01
+		local_unrest = -0.025
+	}
+}
+
+bonfire_ground = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = peasants
+
+	category = estate_category
+	employment_size = estate_peasants_employment
+	estate = peasants_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+	megalopolis = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	construction_demand = estate_construct_building
+
+	possible_production_methods = {
+		bonfire_ground_maintenance
+	}
+
+	modifier = {
+		local_peasants_estate_power = 0.10
+		local_unrest = -0.01
+	}
+}

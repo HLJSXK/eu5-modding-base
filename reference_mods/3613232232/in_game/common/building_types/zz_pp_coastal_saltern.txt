@@ -6,7 +6,7 @@ is_foreign = no
 increase_per_level_cost = 0.16
 pop_type = laborers
 max_levels = rural_building_cap
-employment_size = 1
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
 icon = salt_collector
 rural_settlement = yes
@@ -16,10 +16,13 @@ megalopolis = yes
 
 location_potential = {
     raw_material = goods:salt
-    is_coastal = yes
+    pp_is_sea_coast = yes
 }
 unique_production_methods = {
     pp_coastal_saltern_base_salt = {
+        icon_type = building_type
+        icon = salt_collector
+        manual_labor = 0.08
         produced = salt
         output = 0.080
         category = building_maintenance
@@ -27,19 +30,32 @@ unique_production_methods = {
 }
 unique_production_methods = {
     pp_coastal_saltern_open_salt_marshes = {
+        icon_type = building_type
+        icon = salt_collector
         category = building_maintenance
     }
     pp_coastal_saltern_lined_evaporation_pans = {
-        clay = 1.333 # pan linings
-        pottery = 0.383 # settling vessels
+        icon_type = building_type
+        icon = salt_collector
+        clay = 1.09 # pan linings
+        pottery = 0.31 # settling vessels
+        manual_labor = 0.19
         produced = salt
         output = 0.240
         category = building_maintenance
     }
 }
-
-raw_modifier = {
+unique_production_methods = {
+    pp_salt_collector_market_sales = {
+        icon_type = goods
+        icon = salt
+        offset = 0.01
+        produced = salt
+        output = 0.002
+        category = building_maintenance
+    }
 }
+
 
 modifier = {
     local_migration_attraction = 0.003

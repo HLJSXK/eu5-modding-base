@@ -1,0 +1,507 @@
+﻿tannery = {
+	is_foreign = no
+	pop_type = burghers
+	max_levels = guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+	
+	category = basic_industry_category
+	
+	employment_size = guild_employment
+	
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	
+
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+	
+	unique_production_methods = {
+		leather_guild_maintenance = {
+			icon_type = goods
+			icon = livestock
+			livestock = 1.0873
+			sand = 0.4345
+			tar = 0.0819
+			tools = 0.1627
+			
+			
+			debug_max_profit = guild_profit_margin
+			produced = leather
+			output = 1
+			
+			category = guild_input
+		}
+	
+		tannery_maintenance = {
+			icon_type = goods
+			icon = wild_game
+			wild_game = 1.631
+			sand = 0.4345
+			tar = 0.0819
+			tools = 0.1627
+			
+			produced = leather
+			output = 1
+			
+			debug_max_profit = guild_profit_margin
+			
+			category = guild_input
+		}
+
+		leather_guild_lime_livestock = {
+			icon_type = goods
+			icon = lime
+			livestock = 1.1
+			lime = 0.2750
+			tar = 0.0688
+			tools = 0.1833
+			
+			produced = leather
+			output = 1.1
+			
+			debug_max_profit = guild_profit_margin
+			
+			category = guild_input
+		}
+
+		leather_guild_lime_wild_game = {
+			icon_type = goods
+			icon = lime
+			wild_game = 1.65
+			lime = 0.2750
+			tar = 0.0688
+			tools = 0.1833
+			
+			produced = leather
+			output = 1.1
+			
+			debug_max_profit = guild_profit_margin
+			
+			category = guild_input
+		}
+
+		leather_guild_alum_livestock = {
+			icon_type = goods
+			icon = alum
+			livestock = 1.1
+			alum = 0.1375
+			salt = 0.0344
+			tools = 0.1833
+			
+			produced = leather
+			output = 1.1
+			
+			debug_max_profit = guild_profit_margin
+			
+			category = guild_input
+		}
+
+		leather_guild_alum_wild_game = {
+			icon_type = goods
+			icon = alum
+			wild_game = 1.65
+			alum = 0.1375
+			salt = 0.0344
+			tools = 0.1833
+			
+			produced = leather
+			output = 1.1
+			
+			debug_max_profit = guild_profit_margin
+			
+			category = guild_input
+		}
+
+	}
+
+
+	custom_tags = { guild }
+	construction_demand = guild_construction
+}
+
+tanning_workshop = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = workshop_max_level
+	startup_ramp_target = workshop_startup_ramp_target
+	
+	category = basic_industry_category
+	
+	employment_size = workshop_employment
+	
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	
+
+	build_time = workshop_build_time
+	graphical_tags = { factory_medium }
+	
+	unique_production_methods = {
+		leather_livestock_workshop_maintenance = {
+			icon_type = goods
+			icon = livestock
+			livestock = 1.145
+			sand = 0.4452
+			tar = 0.064
+			tools = 0.1906
+			
+			produced = leather
+			output = 1.1
+			
+			debug_max_profit = workshop_profit_margin
+			
+			category = workshop_input
+		}
+	
+		leather_wildgame_workshop_maintenance = {
+			icon_type = goods
+			icon = wild_game
+			wild_game = 1.7374
+			sand = 0.4347
+			tar = 0.0626
+			tools = 0.1867
+			
+			produced = leather
+			output = 1.1
+			
+			debug_max_profit = workshop_profit_margin
+			
+			category = workshop_input
+		}
+
+		leather_workshop_lime_livestock = {
+			icon_type = goods
+			icon = lime
+			livestock = 1.1616
+			lime = 0.2904
+			tar = 0.0726
+			tools = 0.1936
+			
+			produced = leather
+			output = 1.21
+			
+			debug_max_profit = workshop_profit_margin
+			
+			category = workshop_input
+		}
+
+		leather_workshop_lime_wild_game = {
+			icon_type = goods
+			icon = lime
+			wild_game = 1.7424
+			lime = 0.2904
+			tar = 0.0726
+			tools = 0.1936
+			
+			produced = leather
+			output = 1.21
+			
+			debug_max_profit = workshop_profit_margin
+			
+			category = workshop_input
+		}
+
+		leather_workshop_alum_livestock = {
+			icon_type = goods
+			icon = alum
+			livestock = 1.1616
+			alum = 0.1452
+			salt = 0.0363
+			tools = 0.1936
+			
+			produced = leather
+			output = 1.21
+			
+			debug_max_profit = workshop_profit_margin
+			
+			category = workshop_input
+		}
+
+		leather_workshop_alum_wild_game = {
+			icon_type = goods
+			icon = alum
+			wild_game = 1.7424
+			alum = 0.1452
+			salt = 0.0363
+			tools = 0.1936
+			
+			produced = leather
+			output = 1.21
+			
+			debug_max_profit = workshop_profit_margin
+			
+			category = workshop_input
+		}
+
+	}
+	
+	obsolete = tannery
+
+
+	custom_tags = { workshop }
+	construction_demand = workshop_construction
+}
+
+tannery_manufactory = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = burghers
+	max_levels = manufactory_max_level
+	startup_ramp_target = manufactory_startup_ramp_target
+	
+	category = basic_industry_category
+	
+	employment_size = manufactory_employment
+	
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	
+
+	build_time = manufactory_build_time
+	graphical_tags = { factory_large }
+	
+	unique_production_methods = {
+		leather_manufactory_maintenance = {
+			icon_type = goods
+			icon = livestock
+			livestock = 2.065
+			sand = 0.9679
+			tar = 0.1292
+			tools = 0.2585
+			
+			
+			
+			produced = leather
+			output = 2
+			debug_max_profit = manufactory_profit_margin
+			
+			category = manufactory_input
+		}
+	
+		tannery_manufactory_maintenance = {
+			icon_type = goods
+			icon = wild_game
+			wild_game = 3.0549
+			sand = 0.9963
+			tar = 0.1333
+			tools = 0.2652
+			
+			produced = leather
+			output = 2
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+
+		leather_manufactory_lime_livestock = {
+			icon_type = goods
+			icon = lime
+			livestock = 2.0308
+			lime = 0.5077
+			tar = 0.1269
+			tools = 0.3385
+			
+			produced = leather
+			output = 2.2
+			
+			debug_max_profit = manufactory_profit_margin
+			
+			category = manufactory_input
+		}
+
+		leather_manufactory_lime_wild_game = {
+			icon_type = goods
+			icon = lime
+			wild_game = 3.0462
+			lime = 0.5077
+			tar = 0.1269
+			tools = 0.3385
+			
+			produced = leather
+			output = 2.2
+			
+			debug_max_profit = manufactory_profit_margin
+			
+			category = manufactory_input
+		}
+
+		leather_manufactory_alum_livestock = {
+			icon_type = goods
+			icon = alum
+			livestock = 2.0308
+			alum = 0.2538
+			salt = 0.0635
+			tools = 0.3385
+			
+			produced = leather
+			output = 2.2
+			
+			debug_max_profit = manufactory_profit_margin
+			
+			category = manufactory_input
+		}
+
+		leather_manufactory_alum_wild_game = {
+			icon_type = goods
+			icon = alum
+			wild_game = 3.0462
+			alum = 0.2538
+			salt = 0.0635
+			tools = 0.3385
+			
+			produced = leather
+			output = 2.2
+			
+			debug_max_profit = manufactory_profit_margin
+			
+			category = manufactory_input
+		}
+
+	}
+	
+	obsolete = tanning_workshop
+	
+
+	custom_tags = { midgame_manufactory }
+	construction_demand = manufactory_construction
+}
+
+tannery_mill = {
+	audio_tier = 5
+	is_foreign = no
+	pop_type = laborers
+	is_mill = yes
+	max_levels = mills_max_level
+	startup_ramp_target = mills_startup_ramp_target
+	
+	category = basic_industry_category
+	
+	employment_size = mills_employment
+	
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	
+
+	build_time = mills_build_time
+	graphical_tags = { factory_large }
+	
+	unique_production_methods = {
+		leather_mill_maintenance = {
+			icon_type = goods
+			icon = livestock
+			livestock = 4.2156
+			sand = 1.7567
+			tar = 0.2103
+			tools = 0.4222
+			
+			
+			
+			produced = leather
+			output = 4
+			debug_max_profit = mills_profit_margin
+			
+			category = mills_input
+		}
+	
+		tannery_mill_maintenance = {
+			icon_type = goods
+			icon = wild_game
+			wild_game = 6.511
+			sand = 1.6277
+			tar = 0.1955
+			tools = 0.391
+			
+			produced = leather
+			output = 4
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+
+		leather_mill_lime_livestock = {
+			icon_type = goods
+			icon = lime
+			livestock = 3.9111
+			lime = 0.9778
+			tar = 0.2444
+			tools = 0.6519
+			
+			produced = leather
+			output = 4.4
+			
+			debug_max_profit = mills_profit_margin
+			
+			category = mills_input
+		}
+
+		leather_mill_lime_wild_game = {
+			icon_type = goods
+			icon = lime
+			wild_game = 5.8667
+			lime = 0.9778
+			tar = 0.2444
+			tools = 0.6519
+			
+			produced = leather
+			output = 4.4
+			
+			debug_max_profit = mills_profit_margin
+			
+			category = mills_input
+		}
+
+		leather_mill_alum_livestock = {
+			icon_type = goods
+			icon = alum
+			livestock = 3.9111
+			alum = 0.4889
+			salt = 0.1222
+			tools = 0.6519
+			
+			produced = leather
+			output = 4.4
+			
+			debug_max_profit = mills_profit_margin
+			
+			category = mills_input
+		}
+
+		leather_mill_alum_wild_game = {
+			icon_type = goods
+			icon = alum
+			wild_game = 5.8667
+			alum = 0.4889
+			salt = 0.1222
+			tools = 0.6519
+			
+			produced = leather
+			output = 4.4
+			
+			debug_max_profit = mills_profit_margin
+			
+			category = mills_input
+		}
+
+	}
+	
+	obsolete = tannery_manufactory
+	
+
+	custom_tags = { lategame_manufactory }
+	construction_demand = mill_construction
+
+	raw_modifier = {
+		local_burghers_desired_pop = 0.05
+	}
+}

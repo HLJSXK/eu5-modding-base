@@ -1,0 +1,46 @@
+﻿hungarian_cattle = { 
+	game_data = { 
+		category = location
+	}
+	local_livestock_output_modifier = 0.4
+}
+
+the_prize_bull = { 
+	game_data = { 
+		category = location
+	}
+	local_livestock_output_modifier = 0.2
+	local_cultural_tradition = 0.1
+}
+
+meat_surplus_meat = { 
+	game_data = { 
+		category = country
+	}
+	global_meat_output_modifier = 0.2
+}
+
+meat_surplus_livestock = { 
+	game_data = { 
+		category = country
+	}
+	global_livestock_output_modifier = 0.2
+}
+
+castle_larders_modifier = {
+	game_data = { 
+		category = country
+	}
+	global_meat_output_modifier = 0.05
+	global_defensive = 0.2
+}
+
+popular_pilgrims_hostel = {
+	game_data = {
+		category = location
+	}
+	local_clergy_desired_pop = 0.1
+	local_clergy_max_literacy = 10
+	local_clergy_pop_growth = 0.25
+	local_unrest = -0.05
+}

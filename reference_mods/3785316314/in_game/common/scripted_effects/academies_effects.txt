@@ -82,6 +82,8 @@ set_academic_tradition = {
         name = academic_tradition_value
         value = {
             value = average_location_literacy
+            multiply = 0.67
+            
             add = {
                 value = var:academic_momentum
             }
@@ -96,9 +98,9 @@ set_academic_tradition = {
         name = local_research_speed_bonus
         value = { 
             value = var:academic_tradition_value
-            multiply = 0.0005
+            multiply = 0.001 # THIS IS RESEARCH GAIN
             min = 0.01
-            max = 0.20
+            max = 0.30
         }
     }
 }
@@ -142,7 +144,10 @@ add_academic_influence = {
             }
             change_variable = { name = academic_influence add = local_var:infl_t }
             if = {
-                limit = { var:academic_influence > modifier:maximum_academic_influence }
+                limit = {
+                    has_variable = academic_influence
+                    var:academic_influence > modifier:maximum_academic_influence
+                }
                 set_variable = { name = academic_influence value = modifier:maximum_academic_influence }
             }
         }
@@ -156,7 +161,10 @@ add_academic_influence = {
             }
             change_variable = { name = academic_influence add = local_var:infl_t }
             if = {
-                limit = { var:academic_influence > modifier:maximum_academic_influence }
+                limit = {
+                    has_variable = academic_influence
+                    var:academic_influence > modifier:maximum_academic_influence
+                }
                 set_variable = { name = academic_influence value = modifier:maximum_academic_influence }
             }
         }

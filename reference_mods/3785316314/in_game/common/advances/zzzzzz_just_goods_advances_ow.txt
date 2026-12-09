@@ -1,0 +1,4 @@
+﻿# Age 6 Revolutions
+INJECT:sulfuric_acid_advance = { 
+    global_soap_output_modifier = 0.10
+}

@@ -13,9 +13,13 @@
 	megalopolis = yes
 
 	build_time = guild_build_time
+	graphical_tags = { factory_small }
 
 	unique_production_methods = {
-		ornaments_guild_maintenance = { 
+		ornaments_guild_brass_ornaments = { 
+			icon_type = goods
+			icon = brass
+
 			brass = 0.8889
 			tools = 0.2222
 			
@@ -23,9 +27,173 @@
 			output = 1
 			
 			debug_max_profit = guild_profit_margin
-			
 			category = guild_input
-		}	
+		}
+		ornaments_guild_bronze_statuary = { 
+			icon_type = goods
+			icon = tin
+
+			copper = 0.7778
+			tin = 0.2500
+			coal = 0.2500
+			
+			produced = ornaments
+			output = 1
+			
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		#Just Goods: Obsidian
+		ornaments_guild_obsidian = { 
+			icon_type = goods
+			icon = obsidian
+
+			obsidian = 1.5000
+			tools = 0.1111
+
+			produced = ornaments
+			output = 1
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+
+		#Just Goods: Jade
+		ornaments_guild_jade = { 
+			icon_type = goods
+			icon = jade
+
+			jade = 1.0000
+			tools = 0.1111
+
+			produced = ornaments
+			output = 1
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+
+		ornaments_guild_stone_carving = { 
+			icon_type = goods
+			icon = marble
+
+			marble = 0.4267
+			tools = 0.1778
+			
+			produced = ornaments
+			output = 0.8
+			
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		ornaments_guild_bidriware = { 
+			icon_type = goods
+			icon = zinc
+
+			copper = 0.2667
+			zinc = 0.7333
+			silver = 0.0667
+			coal = 0.3000
+			
+			produced = ornaments
+			output = 1.2
+			
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		ornaments_guild_cloisonne = { 
+			icon_type = goods
+			icon = glass
+
+			copper = 0.6667
+			glass = 0.4667
+			coal = 0.3000
+			
+			produced = ornaments
+			output = 1.2
+			
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		ornaments_guild_cut_steel = { 
+			icon_type = goods
+			icon = steel
+
+			steel = 0.8000
+			tools = 0.4103
+			coal = 0.4615
+			
+			produced = ornaments
+			output = 2
+			
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+	}
+
+	unique_production_methods = {
+		ornaments_guild_gilding = { 
+			icon_type = goods
+			icon = goods_gold
+
+			goods_gold = 0.0833
+
+			produced = ornaments
+			output = 0.2
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		ornaments_guild_polychrome = { 
+			icon_type = goods
+			icon = dyes
+
+			dyes = 0.1667
+
+			produced = ornaments
+			output = 0.2
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		ornaments_guild_silver_inlay = { 
+			icon_type = goods
+			icon = silver
+
+			silver = 0.1111
+
+			produced = ornaments
+			output = 0.2
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		ornaments_guild_gems = { 
+			icon_type = goods
+			icon = gems
+			
+			gems = 0.1667
+
+			produced = ornaments
+			output = 0.2
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+
+		#Just Goods: Diamonds
+		ornaments_guild_diamonds = { 
+			icon_type = goods
+			icon = diamonds
+
+			diamonds = 0.2083
+
+			produced = ornaments
+			output = 0.5
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
 	}
 
 	custom_tags = { guild }

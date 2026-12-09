@@ -1,0 +1,329 @@
+﻿#Nobles
+banal_dairy = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = nobles
+	
+	category = estate_category
+	employment_size = tiny_estate_noble_employment
+	estate = nobles_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+	megalopolis = no
+	
+	country_potential = {
+		modifier:allow_banalities = yes
+	}
+
+	location_potential = {
+		raw_material = goods:livestock
+		market = { 
+			is_traded_in_market = goods:cheese
+		}
+	}
+
+	possible_production_methods = { 
+		cheese_estate_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_nobles_estate_power = 0.25
+		local_peasants_estate_power = -0.10
+		local_peasant_enfranchisment = -0.02
+		local_cheese_output_modifier = 0.05
+		local_food_production_mult = -0.05
+	}
+}
+
+manorial_dairy = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = nobles
+	
+	category = estate_category
+	employment_size = tiny_estate_noble_employment
+	estate = nobles_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+	megalopolis = no
+
+	country_potential = { 
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		OR = { 
+			topography = flatland
+			topography = hills
+		}
+		OR = { 
+			vegetation = farmland
+			vegetation = sparse
+		}
+		market = { 
+			is_traded_in_market = goods:cheese
+		}
+	}
+
+	possible_production_methods = { 
+		cheese_estate_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_nobles_estate_power = 0.25
+		local_nobles_food_consumption = -0.05
+		local_peasant_enfranchisment = -0.02
+	}
+}
+
+#Clergy
+almonry = { 
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = clergy
+	
+	employment_size = estate_clergy_employment
+	category = estate_category
+	build_time = estate_build_time
+	estate = clergy_estate
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+	
+	country_potential = {
+		religion.group = religion_group:christian
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = { 
+		market = { 
+			is_traded_in_market = goods:cheese
+		}
+	}
+
+	possible_production_methods = { 
+		almonry_maintenance
+	}
+	
+	construction_demand = estate_construct_building
+	
+	modifier = {
+		local_clergy_estate_power = 0.20
+		local_peasants_food_consumption = -0.01
+		local_laborers_food_consumption = -0.01
+	}
+}
+
+monastic_dairy = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = clergy
+
+	category = estate_category
+	employment_size = estate_clergy_employment
+	estate = clergy_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+
+	country_potential = {
+		modifier:can_have_monasteries = yes
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+	
+	possible_production_methods = { 
+		cheese_estate_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_clergy_estate_power = 0.25
+		local_clergy_food_consumption = -0.1
+		local_unrest = -0.01
+	}
+}
+
+#Burghers
+ripening_house = { 
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = burghers
+	
+	employment_size = estate_burgher_employment
+	category = estate_category
+	build_time = estate_build_time
+	estate = burghers_estate
+
+	town = no
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		has_building = building_type:marketplace
+		OR = { 
+			has_building = building_type:cheese_guild
+			has_building = building_type:cheese_workshop
+			has_building = building_type:cheese_manufactory
+			has_building = building_type:cheese_mill
+		}
+	}
+	
+	possible_production_methods = {
+		ripening_house_maintenance
+	}
+
+	
+	construction_demand = estate_construct_building
+	
+	modifier = {
+		local_burghers_estate_power = 0.25
+		local_trades_per_burgher = 0.1
+		local_defensive = 0.1
+	}
+}
+
+cheesemongers_hall = { 
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = burghers
+
+	employment_size = estate_burgher_employment
+	category = estate_category
+	build_time = estate_build_time
+	estate = burghers_estate
+
+	town = no
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		modifier:allow_guild_hall = yes
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		OR = { 
+			has_building = building_type:cheese_guild
+			has_building = building_type:cheese_workshop
+			has_building = building_type:cheese_manufactory
+			has_building = building_type:cheese_mill
+		}
+	}
+
+	possible_production_methods = {
+		estate_building_input
+	}
+
+	modifier = {
+		local_burghers_estate_power = 0.25
+		local_cheese_output_modifier = 0.05
+		local_monthly_prosperity = 0.0001
+	}
+}
+
+#Peasants
+village_fruitiere = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_stackable_level
+	pop_type = peasants
+
+	employment_size = estate_peasants_employment
+	category = estate_category
+	estate = peasants_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+
+	country_potential = {
+		societal_value:serfdom_vs_free_subjects > 0
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		OR = { 
+			region = region:france_region
+			region = region:south_german_region
+			region = region:italy_region
+		}
+		OR = {
+			topography = hills
+			topography = mountains  
+		}
+	}
+
+	possible_production_methods = { 
+		cheese_estate_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_peasants_estate_power = 0.2
+		local_peasant_enfranchisment = 0.01
+		local_cheese_output_modifier = 0.05
+	}
+}
+
+summer_farm = { 
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_stackable_level
+	pop_type = peasants
+
+	employment_size = estate_peasants_employment
+	category = estate_category
+	estate = peasants_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		continent = continent:europe
+		topography = mountains
+	}
+
+	possible_production_methods = { 
+		cheese_estate_production
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_peasants_estate_power = 0.2
+		local_peasant_enfranchisment = 0.01
+	}
+}

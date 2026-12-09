@@ -1,0 +1,14 @@
+﻿on_game_start = {
+	on_actions = { 
+		add_livestock_rgos
+	}
+}
+
+add_livestock_rgos = { 
+	effect = { 
+		location:adony = { add_location_modifier = hungarian_cattle }
+		location:carei = { add_location_modifier = hungarian_cattle }
+		location:bodrog = { add_location_modifier = hungarian_cattle }
+		location:titel = { add_location_modifier = hungarian_cattle }
+	}
+}

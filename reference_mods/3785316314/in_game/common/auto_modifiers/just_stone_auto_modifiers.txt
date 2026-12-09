@@ -1,0 +1,7 @@
+﻿INJECT:country_base_values = {
+	can_extract_limestone = yes
+	can_extract_obsidian = yes
+	can_extract_jade = yes
+	can_extract_gunflint = yes
+	can_extract_diamonds = yes
+}

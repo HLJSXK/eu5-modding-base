@@ -1,0 +1,33 @@
+﻿l_english:
+
+ just_goods_fleet.40.title: "Bribing the Officials"
+ just_goods_fleet.40.desc: "By the laws of [fleet_stop_owner.GetName], foreigners are not allowed to trade at [fleet_stop.GetName] at all. In practice, [fleet_leader.GetName] is told, the law can be persuaded. The harbour master, the customs officer, the magistrate and his secretary all have their price."
+ just_goods_fleet.40.a: "Grease every palm."
+ just_goods_fleet.40.b: "Only the harbour master."
+
+ just_goods_fleet.41.title: "Smugglers Among the Islands"
+ just_goods_fleet.41.desc: "Off [fleet_stop.GetName], among the small islands where no official ever goes, the smugglers come out to meet us in fast boats. Their goods are cheap and their questions few, but the coast guard knows these islands too."
+ just_goods_fleet.41.a: "Buy a full load."
+ just_goods_fleet.41.a.success_tt: "The deal is done before the coast guard arrives"
+ just_goods_fleet.41.a.fail_tt: "The coast guard surprises us, seizes part of the cargo and demands a fine"
+ just_goods_fleet.41.b: "A small, quiet deal."
+
+ just_goods_fleet.42.title: "The Canton Fair"
+ just_goods_fleet.42.desc: "Twice a year, the merchants of all the southern provinces bring their goods to the great fair at [fleet_stop.GetName]. The next fair is weeks away. Until then, there is only what the local warehouses have left."
+ just_goods_fleet.42.a: "Wait for the fair."
+ just_goods_fleet.42.b: "Buy now."
+
+ just_goods_fleet.43.title: "Export Porcelain"
+ just_goods_fleet.43.desc: "The porcelain merchants of [fleet_stop.GetName] will take orders for a whole cargo, painted to the buyer's taste, with flowers, dragons, or even a European coat of arms. The kilns will need weeks to fill it."
+ just_goods_fleet.43.a: "Commission a cargo."
+ just_goods_fleet.43.b: "Buy from stock."
+
+ just_goods_fleet.44.title: "The Lacquer Workshops"
+ just_goods_fleet.44.desc: "Whole streets of [fleet_stop.GetName] are given over to lacquer workshops, where boxes, trays, cabinets and screens are built up layer by layer and polished until they shine like dark water."
+ just_goods_fleet.44.a: "Buy a full load."
+ just_goods_fleet.44.b: "Buy a little."
+
+ just_goods_fleet.45.title: "Through Our Own Post"
+ just_goods_fleet.45.desc: "At [fleet_stop.GetName], our own factors have been buying all season, and the warehouses are ready. No bribes, no smugglers and no questions."
+ just_goods_fleet.45.a: "Buy a full load."
+ just_goods_fleet.45.b: "Buy a modest load."

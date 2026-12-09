@@ -1,0 +1,269 @@
+﻿INJECT:brewery = {
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:beer_workshop = {
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:brewery_manufactory = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:brewery_mill = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:tools_guild = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:tools_workshop = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:iron_foundry = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:iron_mill = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:glass_guild = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:glass_workshop = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:glassworks = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:glass_mill = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:pottery_guild = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:pottery_workshop = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:pottery_manufactory = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:pottery_mill = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:distillers_guild = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:distillers_workshop = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:distiller_manufactory = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:distiller_mill = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:dyes_guild = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:dyes_workshop = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:dyesworks = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:dyes_mill = {
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:printing_mill = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:textile_mill = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:fine_cloth_mill = {
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:furniture_mill = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:tannery_mill = {
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:naval_supplies_mill = {
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:paper_mill = {
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:putrefaction_mill = {
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:steel_mill = {
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:weapon_factory = {
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:cannons_factory = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+TRY_INJECT:cheese_mill = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}	
+
+TRY_INJECT:meat_mill = {
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+TRY_INJECT:brassware_mill =  {
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+TRY_INJECT:pewterware_mill = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+TRY_INJECT:printing_type_mill = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:dock = { 
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:dry_dock = { 
+	modifier = { 
+		local_fire_risk = 0.0002
+	}
+}
+
+INJECT:shipyard = {
+	modifier = { 
+		local_fire_risk = 0.0001
+	}
+}
+
+INJECT:grand_shipyard = { 
+	modifier = { 
+		local_fire_risk = 0.0002
+	}
+}
+
+INJECT:naval_base = { 
+	modifier = { 
+		local_fire_risk = 0.0002
+	}
+}

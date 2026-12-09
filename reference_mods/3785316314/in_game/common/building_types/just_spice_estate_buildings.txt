@@ -1,0 +1,307 @@
+﻿#Nobles
+plantation_manor = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = nobles
+
+	category = estate_category
+	employment_size = tiny_estate_noble_employment
+	estate = nobles_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = no
+	city = no
+	megalopolis = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		OR = {
+			is_overseas_for_owner = yes
+			owner ?= { is_colonial_subject = yes }
+		}
+		OR = {
+			raw_material = goods:cinnamon
+			raw_material = goods:nutmeg
+			raw_material = goods:cardamom
+			raw_material = goods:ginger
+			raw_material = goods:turmeric
+			raw_material = goods:vanilla
+			raw_material = goods:star_anise
+			raw_material = goods:pepper
+			raw_material = goods:cloves
+			raw_material = goods:saffron
+			raw_material = goods:chili
+			raw_material = goods:cocoa
+			raw_material = goods:coffee
+			raw_material = goods:tea
+			raw_material = goods:sugar
+			raw_material = goods:tobacco
+		}
+	}
+
+	possible_production_methods = {
+		plantation_manor_maintenance
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_nobles_estate_power = 0.25
+		local_peasant_enfranchisment = -0.01
+
+		local_cinnamon_output_modifier = 0.05
+		local_nutmeg_output_modifier = 0.05
+		local_cardamom_output_modifier = 0.05
+		local_ginger_output_modifier = 0.05
+		local_turmeric_output_modifier = 0.05
+		local_vanilla_output_modifier = 0.05
+		local_star_anise_output_modifier = 0.05
+		local_pepper_output_modifier = 0.05
+		local_cloves_output_modifier = 0.05
+		local_saffron_output_modifier = 0.05
+		local_chili_output_modifier = 0.05
+		local_cocoa_output_modifier = 0.05
+		local_coffee_output_modifier = 0.05
+		local_tea_output_modifier = 0.05
+		local_sugar_output_modifier = 0.05
+		local_tobacco_output_modifier = 0.05
+	}
+}
+
+pavilion = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = nobles
+
+	category = estate_category
+	employment_size = tiny_estate_noble_employment
+	estate = nobles_estate
+	build_time = estate_build_time
+
+	rural_settlement = no
+	town = no
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		market = {
+			is_traded_in_market = goods:tea
+		}
+	}
+
+	possible_production_methods = {
+		pavilion_maintenance
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_nobles_estate_power = 0.20
+		local_nobles_max_literacy = 2.5
+		local_unrest = -0.01
+	}
+}
+
+exotic_garden = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = nobles
+
+	category = estate_category
+	employment_size = tiny_estate_noble_employment
+	estate = nobles_estate
+	build_time = estate_build_time
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = no
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	possible_production_methods = {
+		exotic_garden_maintenance
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_nobles_estate_power = 0.15
+
+		local_cultural_tradition = 0.10
+	}
+}
+
+#Clergy
+offering_hall = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = clergy
+
+	employment_size = estate_clergy_employment
+	category = estate_category
+	build_time = estate_build_time
+	estate = clergy_estate
+
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		market = {
+			is_traded_in_market = goods:incense
+		}
+        sub_continent ?= sub_continent:east_asia
+	}
+
+	possible_production_methods = {
+		offering_hall_maintenance
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_clergy_estate_power = 0.20
+		local_unrest = -0.01
+		local_pop_conversion_speed_modifier = 0.05
+	}
+}
+
+#Burghers
+factors_house = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = burghers
+
+	employment_size = estate_burgher_employment
+	category = estate_category
+	build_time = estate_build_time
+	estate = burghers_estate
+
+	town = no
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		is_coastal = yes
+		market = {
+			is_traded_in_market = goods:pepper
+		}
+	}
+
+	possible_production_methods = {
+		factors_house_maintenance
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_burghers_estate_power = 0.25
+		local_trades_per_burgher = 0.1
+		local_migration_attraction = 0.05
+	}
+}
+
+garbling_house = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = burghers
+
+	employment_size = estate_burgher_employment
+	category = estate_category
+	build_time = estate_build_time
+	estate = burghers_estate
+
+	town = no
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		has_building = building_type:marketplace
+		market = {
+			is_traded_in_market = goods:pepper
+		}
+	}
+
+	possible_production_methods = {
+		garbling_house_maintenance
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_burghers_estate_power = 0.25
+		local_trades_per_burgher = 0.05
+		local_monthly_prosperity = 0.0001
+	}
+}
+
+#Peasants
+porter_house = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = peasants
+
+	employment_size = estate_peasants_employment
+	category = estate_category
+	estate = peasants_estate
+	build_time = estate_build_time
+
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_game_rule = tt_extra_estate_buildings_on
+	}
+
+	location_potential = {
+		is_coastal = yes
+		market = {
+			is_traded_in_market = goods:pepper
+		}
+	}
+
+	possible_production_methods = {
+		porter_house_maintenance
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_peasants_estate_power = 0.20
+		local_peasant_enfranchisment = 0.01
+		local_migration_attraction = 0.05
+	}
+}

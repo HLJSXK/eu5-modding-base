@@ -1,0 +1,248 @@
+﻿candle_guild = {
+	is_foreign = no
+	pop_type = burghers
+	max_levels = guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = guild_employment
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+	
+	unique_production_methods = {
+		candle_guild_tallow_maintenance = { 
+			icon_type = goods
+			icon = tallow
+
+			tallow = 0.9896
+			tools = 0.0347
+
+			produced = candles
+			output = 1
+		
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		candle_guild_beeswax_maintenance = { 
+			icon_type = goods
+			icon = beeswax
+
+			beeswax = 1.0885
+			tools = 0.0382
+
+			produced = candles
+			output = 1.1
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+
+	custom_tags = { guild }
+	construction_demand = guild_construction
+}
+
+candle_workshop = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = workshop_max_level
+	startup_ramp_target = workshop_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = workshop_employment
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = workshop_build_time
+	graphical_tags = { factory_medium }
+	
+	unique_production_methods = { 
+		candle_workshop_tallow_maintenance = { 
+			icon_type = goods
+			icon = tallow
+
+			tallow = 1.0450
+			tools = 0.0367
+
+			produced = candles
+			output = 1.1
+		
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+		candle_workshop_beeswax_maintenance = { 
+			icon_type = goods
+			icon = beeswax
+
+			beeswax = 1.1495
+			tools = 0.0367
+
+			produced = candles
+			output = 1.21
+
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+	}
+	
+	obsolete = candle_guild
+
+	custom_tags = { workshop }
+	construction_demand = workshop_construction
+}
+
+candle_manufactory = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = burghers
+	max_levels = manufactory_max_level
+	startup_ramp_target = manufactory_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = manufactory_employment
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = manufactory_build_time
+	graphical_tags = { factory_large }
+
+	unique_production_methods = {
+		candle_manufactory_tallow_maintenance = { 
+			icon_type = goods
+			icon = tallow
+
+			tallow = 1.8269
+			tools = 0.0641
+
+			produced = candles
+			output = 2
+		
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+		candle_manufactory_beeswax_maintenance = { 
+			icon_type = goods
+			icon = beeswax
+
+			beeswax = 2.0096
+			tools = 0.0705
+
+			produced = candles
+			output = 2.2
+
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+		candle_manufactory_whaleoil_maintenance = { 
+			icon_type = goods
+			icon = whaleoil
+
+			whaleoil = 2.6795
+			tools = 0.0705
+
+			produced = candles
+			output = 2.2
+
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+	}
+	
+	obsolete = candle_workshop
+
+	custom_tags = { midgame_manufactory }
+	construction_demand = manufactory_construction
+}
+
+candle_mill = {
+	audio_tier = 5
+	is_foreign = no
+	is_mill = yes
+	pop_type = laborers
+	max_levels = mills_max_level
+	startup_ramp_target = mills_startup_ramp_target
+	
+	category = consumer_goods_category
+	employment_size = mills_employment
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = mills_build_time
+	graphical_tags = { factory_large }
+	
+	unique_production_methods = {
+		candle_mill_tallow_maintenance = { 
+			icon_type = goods
+			icon = tallow
+
+			tallow = 2.6389
+			tools = 0.0925
+
+			produced = candles
+			output = 3
+		
+			debug_max_profit =mills_profit_margin
+			category = mills_input
+		}
+		candle_mill_beeswax_maintenance = { 
+			icon_type = goods
+			icon = beeswax
+
+			beeswax = 2.9028
+			tools = 0.1019
+
+			produced = candles
+			output = 3.3
+
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+		candle_mill_palm_stearine_maintenance = {
+			icon_type = goods
+			icon = palmoil
+
+			palmoil = 3.8704
+			tools = 0.1019
+
+			produced = candles
+			output = 3.3
+
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+		candle_mill_whaleoil_maintenance = { 
+			icon_type = goods
+			icon = whaleoil
+			
+			whaleoil = 3.8704
+			tools = 0.1019
+
+			produced = candles
+			output = 3.3
+
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+	}
+
+	obsolete = candle_manufactory
+	
+	custom_tags = { lategame_manufactory }
+	construction_demand = mill_construction
+
+	raw_modifier = {
+		local_burghers_desired_pop = 0.05
+	}
+}

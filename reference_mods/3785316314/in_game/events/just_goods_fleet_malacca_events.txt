@@ -1,0 +1,456 @@
+﻿namespace = just_goods_fleet
+
+just_goods_fleet.641 = { # The Orang Laut
+	type = country_event
+	title = just_goods_fleet.641.title
+	desc = just_goods_fleet.641.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_at_sea }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Hire them as guides
+		name = just_goods_fleet.641.a
+		just_goods_fleet_pay_effect = { SCALE = 1 }
+		custom_tooltip = {
+			text = just_goods_fleet.641.a.tt		# no raiders in the strait
+			scope:expedition = { set_variable = fleet_done_644 }
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0  gold <= just_goods_fleet_cost_1 }
+		}
+	}
+
+	option = { # Keep them at a distance
+		name = just_goods_fleet.641.b
+		random_list = {
+			60 = {
+				custom_tooltip = just_goods_fleet.641.b.success_tt
+			}
+			40 = {
+				custom_tooltip = just_goods_fleet.641.b.fail_tt		# they come back at night
+				if = {
+					limit = { scope:expedition = { var:fleet_cargo > 0 } }
+					just_goods_fleet_lose_cargo_pct_effect = { PERCENT = 10 }
+				}
+				else = {
+					just_goods_fleet_lose_provisions_effect = { AMOUNT = 15 }
+				}
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.642 = { # Malacca's harbour master
+	type = country_event
+	title = just_goods_fleet.642.title
+	desc = just_goods_fleet.642.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		location:malacca.owner ?= { save_scope_as = fleet_toll_lord }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Pay the duties
+		name = just_goods_fleet.642.a
+		just_goods_fleet_pay_effect = { SCALE = 2 }
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 0  gold <= just_goods_fleet_cost_2 }
+		}
+	}
+
+	option = { # A gift for the shahbandar
+		name = just_goods_fleet.642.b
+		just_goods_fleet_pay_effect = { SCALE = 1 }
+		random_list = {
+			60 = {
+				custom_tooltip = just_goods_fleet.642.b.success_tt
+			}
+			40 = {
+				custom_tooltip = just_goods_fleet.642.b.fail_tt
+				just_goods_fleet_pay_effect = { SCALE = 2 }
+				add_prestige = prestige_weak_penalty
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = { # Argue that we only pass through
+		name = just_goods_fleet.642.c
+		random_list = {
+			50 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { dip >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { dip >= 75 } }
+				custom_tooltip = just_goods_fleet.642.c.success_tt
+			}
+			50 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { dip >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { dip >= 75 } }
+				custom_tooltip = just_goods_fleet.642.c.fail_tt
+				just_goods_fleet_pay_effect = { SCALE = 3 }
+			}
+		}
+		ai_chance = { base = 20 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.643 = { # The Acehnese fleet
+	type = country_event
+	title = just_goods_fleet.643.title
+	desc = just_goods_fleet.643.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_at_sea }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		random_country = {
+			limit = { just_goods_fleet_aceh_power_trigger = yes }
+			save_scope_as = fleet_raider
+		}
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Give battle
+		name = just_goods_fleet.643.a
+		random_list = {
+			40 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { mil >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { mil >= 75 } }
+				custom_tooltip = just_goods_fleet.643.a.success_tt
+				add_prestige = prestige_weak_bonus
+			}
+			60 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { mil >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { mil >= 75 } }
+				custom_tooltip = just_goods_fleet.643.a.fail_tt
+				just_goods_fleet_lose_two_ships_effect = yes
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = { # Flee into the open sea
+		name = just_goods_fleet.643.b
+		random_list = {
+			50 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { adm >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { adm >= 75 } }
+				custom_tooltip = just_goods_fleet.643.b.success_tt
+			}
+			50 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { adm >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { adm >= 75 } }
+				custom_tooltip = just_goods_fleet.643.b.fail_tt
+				just_goods_fleet_lose_ship_effect = yes
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Pay what they demand
+		name = just_goods_fleet.643.c
+		just_goods_fleet_pay_effect = { SCALE = 3 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 0  gold <= just_goods_fleet_cost_3 }
+		}
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.644 = { # Bugis raiders
+	type = country_event
+	title = just_goods_fleet.644.title
+	desc = just_goods_fleet.644.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_at_sea }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Fight them
+		name = just_goods_fleet.644.a
+		random_list = {
+			50 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { mil >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { mil >= 75 } }
+				custom_tooltip = just_goods_fleet.644.a.success_tt
+				add_prestige = prestige_weak_bonus
+			}
+			50 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { mil >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { mil >= 75 } }
+				custom_tooltip = just_goods_fleet.644.a.fail_tt
+				just_goods_fleet_lose_ship_effect = yes
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = { # Flee
+		name = just_goods_fleet.644.b
+		random_list = {
+			50 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { adm >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { adm >= 75 } }
+				custom_tooltip = just_goods_fleet.644.b.success_tt
+			}
+			50 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { adm >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { adm >= 75 } }
+				custom_tooltip = just_goods_fleet.644.b.fail_tt
+				if = {
+					limit = { scope:expedition = { var:fleet_cargo > 0 } }
+					just_goods_fleet_lose_cargo_pct_effect = { PERCENT = 20 }
+				}
+				else = {
+					just_goods_fleet_lose_provisions_effect = { AMOUNT = 20 }
+				}
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = { # Hire them as an escort
+		name = just_goods_fleet.644.c
+		just_goods_fleet_pay_effect = { SCALE = 2 }
+		custom_tooltip = {
+			text = just_goods_fleet.644.c.tt		# no more trouble in the strait
+			scope:expedition = { set_variable = fleet_done_641 }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0  gold <= just_goods_fleet_cost_2 }
+		}
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.645 = { # A Sumatra
+	type = country_event
+	title = just_goods_fleet.645.title
+	desc = just_goods_fleet.645.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_at_sea }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Shorten sail before it hits
+		name = just_goods_fleet.645.a
+		random_list = {
+			60 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { adm >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { adm >= 75 } }
+				custom_tooltip = just_goods_fleet.645.a.success_tt
+			}
+			40 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { adm >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { adm >= 75 } }
+				custom_tooltip = just_goods_fleet.645.a.fail_tt
+				scope:expedition = { pause_expedition = 20 }
+				just_goods_fleet_lose_provisions_effect = { AMOUNT = 10 }
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Ride it out
+		name = just_goods_fleet.645.b
+		random_list = {
+			50 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { mil >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { mil >= 75 } }
+				custom_tooltip = just_goods_fleet.645.b.success_tt
+			}
+			50 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { mil >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { mil >= 75 } }
+				custom_tooltip = just_goods_fleet.645.b.fail_tt
+				just_goods_fleet_lose_ship_effect = yes
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.646 = { # The One Fathom Bank
+	type = country_event
+	title = just_goods_fleet.646.title
+	desc = just_goods_fleet.646.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_at_sea }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Sound every fathom
+		name = just_goods_fleet.646.a
+		scope:expedition = { pause_expedition = 25 }
+		just_goods_fleet_lose_provisions_effect = { AMOUNT = 10 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Trust the channel
+		name = just_goods_fleet.646.b
+		random_list = {
+			60 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { adm >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { adm >= 75 } }
+				custom_tooltip = just_goods_fleet.646.b.success_tt
+			}
+			40 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { adm >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { adm >= 75 } }
+				custom_tooltip = just_goods_fleet.646.b.fail_tt
+				just_goods_fleet_lose_ship_effect = yes
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.647 = { # Smoke over the water
+	type = country_event
+	title = just_goods_fleet.647.title
+	desc = just_goods_fleet.647.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_at_sea }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Anchor and wait for it to clear
+		name = just_goods_fleet.647.a
+		scope:expedition = { pause_expedition = 25 }
+		just_goods_fleet_lose_provisions_effect = { AMOUNT = 10 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Sail on through the haze
+		name = just_goods_fleet.647.b
+		random_list = {
+			60 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { adm >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { adm >= 75 } }
+				custom_tooltip = just_goods_fleet.647.b.success_tt
+			}
+			40 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { adm >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { adm >= 75 } }
+				custom_tooltip = just_goods_fleet.647.b.fail_tt
+				just_goods_fleet_lose_ship_effect = yes
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.648 = { # Chinese junks
+	type = country_event
+	title = just_goods_fleet.648.title
+	desc = just_goods_fleet.648.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_at_sea }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Trade for food
+		name = just_goods_fleet.648.a
+		just_goods_fleet_pay_effect = { SCALE = 1 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 30 }
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 0  gold <= just_goods_fleet_cost_1 }
+		}
+	}
+
+	option = { # Trade news and charts
+		name = just_goods_fleet.648.b
+		discover_area = scope:fleet_road_location.area
+		scope:fleet_road_location = {
+			every_neighbor_location = { discover_location = root }
+		}
+		ai_chance = { base = 50 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.649 = { # Waiting for the winds
+	type = country_event
+	title = just_goods_fleet.649.title
+	desc = just_goods_fleet.649.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_at_sea }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Wait for the monsoon to change
+		name = just_goods_fleet.649.a
+		scope:expedition = { pause_expedition = 50 }
+		just_goods_fleet_lose_provisions_effect = { AMOUNT = 25 }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Press on against it
+		name = just_goods_fleet.649.b
+		random_list = {
+			50 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { adm >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { adm >= 75 } }
+				custom_tooltip = just_goods_fleet.649.b.success_tt
+				just_goods_fleet_lose_provisions_effect = { AMOUNT = 10 }
+			}
+			50 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { adm >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { adm >= 75 } }
+				custom_tooltip = just_goods_fleet.649.b.fail_tt
+				scope:expedition = { pause_expedition = 50 }
+				just_goods_fleet_lose_provisions_effect = { AMOUNT = 30 }
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}

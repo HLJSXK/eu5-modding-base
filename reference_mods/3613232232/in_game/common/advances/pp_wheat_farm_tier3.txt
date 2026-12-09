@@ -1,0 +1,24 @@
+﻿# >>> eu5-building-pipeline:wheat_model_farm:advancement
+pp_model_farm = {
+icon = model_farm
+age = age_5_absolutism
+requires = scientific_revolution_advance
+unlock_building = wheat_model_farm
+unlock_building = rice_model_farm
+unlock_building = millet_model_farm
+unlock_building = maize_model_farm
+unlock_building = legume_model_farm
+unlock_building = potato_model_farm
+unlock_building = olive_model_farm
+unlock_building = cattle_model_farm
+global_wheat_output_modifier = 0.05
+global_rice_output_modifier = 0.05
+global_millet_output_modifier = 0.05
+global_maize_output_modifier = 0.05
+global_legumes_output_modifier = 0.05
+global_potato_output_modifier = 0.05
+global_olives_output_modifier = 0.05
+global_livestock_output_modifier = 0.05
+ai_weight = { add = 125 }
+}
+# <<< eu5-building-pipeline:wheat_model_farm:advancement

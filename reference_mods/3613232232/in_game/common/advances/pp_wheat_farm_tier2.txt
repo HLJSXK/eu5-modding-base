@@ -1,0 +1,43 @@
+﻿# >>> eu5-building-pipeline:wheat_rotations:advancement
+pp_farming_village_rotations = {
+icon = farming_village_rotations
+age = age_4_reformation
+requires = global_trade_advance
+unlock_building = wheat_rotations
+unlock_building = rice_rotations
+unlock_building = millet_rotations
+unlock_building = maize_rotations
+unlock_building = legume_rotations
+unlock_building = potato_rotations
+unlock_building = olive_rotations
+unlock_building = cattle_rotations
+global_wheat_output_modifier = 0.05
+global_rice_output_modifier = 0.05
+global_millet_output_modifier = 0.05
+global_maize_output_modifier = 0.05
+global_legumes_output_modifier = 0.05
+global_potato_output_modifier = 0.05
+global_olives_output_modifier = 0.05
+global_livestock_output_modifier = 0.05
+ai_weight = { add = 125 }
+}
+
+pp_improved_rotations = {
+age = age_4_reformation
+requires = pp_farming_village_rotations
+unlock_production_method = pp_wheat_rotations_marled_fields
+unlock_production_method = pp_millet_rotations_sorghum_cowpea
+unlock_production_method = pp_maize_rotations_maize_bean_rotation
+unlock_production_method = pp_legume_rotations_vetch_lentil
+unlock_production_method = pp_potato_rotations_seed_selection
+ai_weight = { add = 50 }
+}
+
+pp_water_lifting = {
+age = age_4_reformation
+requires = pp_farming_village_rotations
+unlock_production_method = pp_rice_rotations_chain_pump
+unlock_production_method = pp_olive_rotations_irrigated_grove
+ai_weight = { add = 50 }
+}
+# <<< eu5-building-pipeline:wheat_rotations:advancement

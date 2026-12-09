@@ -4,7 +4,7 @@ is_foreign = no
 increase_per_level_cost = 0.20
 max_levels = rural_building_cap
 pop_type = laborers
-employment_size = 1
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
 icon = ivory_hunting_camp
 rural_settlement = yes
@@ -24,6 +24,9 @@ can_close = yes
 
 unique_production_methods = {
     pp_ivory_hunting_camp_base_ivory = {
+        icon_type = building_type
+        icon = ivory_hunting_camp
+        manual_labor = 0.08
         produced = ivory
         output = 0.100
         category = building_maintenance
@@ -31,20 +34,33 @@ unique_production_methods = {
 }
 unique_production_methods = {
     pp_ivory_hunting_camp_scavenged_tusks = {
+        icon_type = building_type
+        icon = ivory_hunting_camp
         category = building_maintenance
     }
     pp_ivory_hunting_camp_caravan_hunts = {
-        weaponry = 0.150 # hunting arms
-        livestock = 0.133 # pack animals
-        tools = 0.032 # tusk extraction gear
+        icon_type = building_type
+        icon = ivory_hunting_camp
+        weaponry = 0.12 # hunting arms
+        livestock = 0.11 # pack animals
+        tools = 0.026 # tusk extraction gear
+        manual_labor = 0.14
         produced = ivory
         output = 0.222
         category = building_maintenance
     }
 }
-
-raw_modifier = {
+unique_production_methods = {
+    pp_ivory_hunting_camp_market_sales = {
+        icon_type = goods
+        icon = ivory
+        offset = 0.012
+        produced = ivory
+        output = 0.003
+        category = building_maintenance
+    }
 }
+
 
 modifier = {
     local_migration_attraction = 0.003

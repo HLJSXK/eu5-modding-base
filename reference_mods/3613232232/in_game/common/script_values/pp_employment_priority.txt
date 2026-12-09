@@ -1,0 +1,72 @@
+﻿# Prosper or Perish - employment priority bonus, building scope. Every employment system adds it to its own value
+# (pp_food_security_priorities.txt).
+# The engine sorts a location's short-staffed buildings by priority once a month and fills them in that order; only the
+# order counts (equal values share the workers). The systems' own values are small (building_index 0..~53, monthly
+# building profit ~0..40), so the tiers sit 1000 apart: the tier always decides, the system's own rule only orders
+# buildings within a tier.
+# Each building carries at most one group tag and one tag within a group.
+# Logistics come first of all (2026-10-01): a short-staffed logistics building loses its market access, and without
+# market access the location buys no inputs at all. Their tiers sit above education plus the largest category bonus
+# of the capitalism variants, so no other building outranks them in any employment system.
+pp_employment_priority_bonus = {
+	value = 0
+	if = {
+		limit = { has_tag = pp_logistics }
+
+		# River freight is the strongest logistics option.
+		if = {
+			limit = { has_tag = pp_river_logistics_priority }
+			add = 80000000
+		}
+		# Coastal logistics follow river freight.
+		else_if = {
+			limit = { has_tag = pp_coastal_logistics_priority }
+			add = 70000000
+		}
+		# Urban transport offices serve dense city logistics.
+		else_if = {
+			limit = { has_tag = pp_city_logistics_priority }
+			add = 60000000
+		}
+		# Rural carrier inns and their regional variants come after the denser freight options.
+		else_if = {
+			limit = { has_tag = pp_rural_logistics_priority }
+			add = 50000000
+		}
+	}
+	else_if = {
+		limit = { has_tag = pp_food_security_priority }
+
+		# Irrigation and other water-control buildings need high priority so food production or capacity are not destroyed through underemployment.
+		if = {
+			limit = { has_tag = pp_water_control_priority }
+			add = 95000
+		}
+		# Food storage remains a high priority to limit food fluctuations for AI.
+		else_if = {
+			limit = { has_tag = pp_food_storage_priority }
+			add = 85000
+		}
+		# Direct food production needs second highest priority so we do not enter starvation loops.
+		else_if = {
+			limit = { has_tag = pp_direct_food_priority }
+			add = 110000
+		}
+		# Staple-food producer buildings need to be manned first to avoid being outcompeted by non-food-related buildings.
+		else_if = {
+			limit = { has_tag = pp_staple_food_priority }
+			add = 90000
+		}
+		# Taverns and Victualling Yards receive the highest food-security priority so prepared food is distributed reliably.
+		else_if = {
+			limit = { has_tag = pp_food_distribution_priority }
+			add = 120000
+		}
+	}
+	else_if = {
+		limit = { has_tag = pp_education_priority }
+
+		# Libraries and universities should claim burghers and clergy before ordinary economy jobs.
+		add = 20000000
+	}
+}

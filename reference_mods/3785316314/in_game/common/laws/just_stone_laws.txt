@@ -1,0 +1,117 @@
+﻿urban_expansion_law = {
+	law_category = administrative
+
+	within_the_walls = {
+		country_modifier = {
+			global_free_building_levels_modifier = 0.05
+			global_disease_resistance = -0.025
+
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_towards_traditionalist = societal_value_tiny_monthly_move
+		}
+		estate_preferences = {
+			nobles_estate
+		}
+		years = 2
+	}
+
+	suburbs_outside_the_walls = {
+		country_modifier = {
+			global_free_building_levels_modifier = 0.15
+			global_defensive = -0.25
+			global_build_buildings_efficiency = 0.05
+			global_construction_speed = 0.15
+			
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+
+			monthly_towards_decentralization = societal_value_tiny_monthly_move
+		}
+		estate_preferences = {
+			peasants_estate
+		}
+		years = 2
+	}
+
+	height_limits = {
+		country_modifier = {
+			global_population_capacity_modifier = -0.10
+			global_fire_risk = -0.001
+
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_towards_centralization = societal_value_tiny_monthly_move
+		}
+		years = 2
+	}
+
+	planned_extension = {
+		potential = {
+			current_age_or_later = { age = age_4_reformation }
+		}
+		country_modifier = {
+			global_build_buildings_efficiency = -0.10
+			global_construction_speed = -0.10
+
+			monthly_prestige = 0.02
+			global_crown_estate_power = 0.1
+			cultural_tradition_modifier = 0.10
+			global_plaster_pop_demand = 0.20
+
+			monthly_towards_centralization = societal_value_minor_monthly_move
+			monthly_towards_innovative = societal_value_tiny_monthly_move
+		}
+		estate_preferences = {
+			burghers_estate
+		}
+		years = 2
+	}
+
+	burgage_plots = {
+		country_modifier = {
+			global_free_building_levels_modifier = 0.1
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+
+			nobles_estate_max_tax = 0.01
+			global_nobles_estate_power = 0.10
+			global_burghers_estate_power = 0.10
+
+			monthly_towards_plutocracy = societal_value_tiny_monthly_move
+		}
+		estate_preferences = {
+			burghers_estate
+		}
+		years = 2
+	}
+
+	ward_system = {
+		potential = {
+			culture = { has_culture_group = culture_group:chinese_group }
+		}
+		country_modifier = {
+			global_free_building_levels_modifier = -0.1
+			global_max_urban_control = 0.05
+
+			monthly_towards_centralization = societal_value_minor_monthly_move
+		}
+		years = 2
+	}
+
+	mahalla_quarters = {
+		potential = {
+			religion.group = religion_group:muslim
+		}
+		country_modifier = {
+			global_free_building_levels_modifier = 0.05
+			tolerance_heathen = 0.5
+			tolerance_own = 0.5
+
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_towards_decentralization = societal_value_tiny_monthly_move
+		}
+		estate_preferences = {
+			clergy_estate
+		}
+		years = 2
+	}
+}

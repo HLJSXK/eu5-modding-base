@@ -1,0 +1,139 @@
+﻿# ARMY
+army_rations_start_decision = {
+	decision_category = government_decisions
+	hide_repeatable_tag = yes
+
+	potential = {
+		NOT = { has_country_modifier = extra_rations_for_armies }
+		has_embraced_institution = institution:professional_armies
+	}
+
+	allow = {
+		regular_army_size > 0
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				at_war = yes
+				monthly_balance >= 0
+			}
+			add = 100
+		}
+	}
+
+	image = "gfx/interface/illustrations/army/army_full_flip.dds"
+
+	option = {
+		name = army_rations_start_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_country_modifier = { modifier = extra_rations_for_armies months = -1 mode = add }
+		}
+	}
+}
+
+army_rations_end_decision = {
+	decision_category = government_decisions
+	hide_repeatable_tag = yes
+
+	potential = {
+		has_country_modifier = extra_rations_for_armies
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				at_war = no
+				monthly_balance < 0
+			}
+			add = 100
+		}
+	}
+
+	image = "gfx/interface/illustrations/army/army_full_flip.dds"
+
+	option = {
+		name = army_rations_end_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			remove_country_modifier = extra_rations_for_armies
+		}
+	}
+}
+
+# NAVY
+navy_rations_start_decision = {
+	decision_category = government_decisions
+	hide_repeatable_tag = yes
+
+	potential = {
+		NOT = { has_country_modifier = extra_rations_for_navies }
+		has_embraced_institution = institution:professional_armies
+	}
+
+	allow = {
+		regular_navy_size > 0
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				at_war = yes
+				monthly_balance >= 0
+			}
+			add = 100
+		}
+	}
+
+	image = "gfx/interface/illustrations/government/geopolitics_illustration.dds"
+
+	option = {
+		name = navy_rations_start_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_country_modifier = { modifier = extra_rations_for_navies months = -1 mode = add }
+		}
+	}
+}
+
+navy_rations_end_decision = {
+	decision_category = government_decisions
+	hide_repeatable_tag = yes
+
+	potential = {
+		has_country_modifier = extra_rations_for_navies
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				at_war = no
+				monthly_balance < 0
+			}
+			add = 100
+		}
+	}
+
+	image = "gfx/interface/illustrations/government/geopolitics_illustration.dds"
+
+	option = {
+		name = navy_rations_end_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			remove_country_modifier = extra_rations_for_navies
+		}
+	}
+}

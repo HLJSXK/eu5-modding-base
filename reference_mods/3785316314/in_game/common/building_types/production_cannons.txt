@@ -1,0 +1,231 @@
+﻿cannon_maker = {
+	is_foreign = no
+	pop_type = burghers
+	max_levels = guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+	
+	category = weapons_industry_category
+	
+	employment_size = guild_employment
+	
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	
+
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+	
+	unique_production_methods = {
+		
+		cannon_maker_lumber_maintenance = {			
+			icon_type = goods
+			icon = lumber
+			# Wood
+			lumber = 0.1065
+			iron = 0.0404
+			tools = 0.0174
+			
+			produced = cannons
+			output = 0.1
+			
+			category = guild_input
+
+			
+			debug_max_profit = guild_profit_margin
+		}
+		
+		cannon_maker_bronze_maintenance = {
+			icon_type = goods
+			icon = copper
+			# Bronze
+			copper = 0.5207
+			tin = 0.1045
+			tools = 0.5207
+
+			produced = cannons
+			output = 1
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+
+		cannon_maker_iron_maintenance = {
+			icon_type = goods
+			icon = iron
+			# Wrought Iron
+			iron = 0.606
+			tools = 0.5051
+
+			produced = cannons
+			output = 1
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+	
+	construction_demand = guild_construction
+	
+}
+
+cannon_workshop = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = workshop_max_level
+	startup_ramp_target = workshop_startup_ramp_target
+	
+	category = weapons_industry_category
+	
+	employment_size = workshop_employment
+	
+	obsolete = cannon_maker
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	
+
+	build_time = workshop_build_time
+	graphical_tags = { factory_medium }
+	
+	unique_production_methods = {
+		cannon_workshop_bronze_maintenance = {			
+			icon_type = goods
+			icon = copper
+			# Bronze
+			copper = 0.9082
+			tin = 0.2267
+			tools = 0.114
+			
+			produced = cannons
+			output = 1.1
+			
+			debug_max_profit = workshop_profit_margin
+			
+			category = workshop_input
+		}
+		
+		cannon_workshop_iron_maintenance = {			
+			icon_type = goods
+			icon = iron
+			# Wrought Iron
+			iron = 1.0558
+			tools = 0.1176
+			
+			
+			
+			
+			produced = cannons
+			output = 1.1
+			
+			debug_max_profit = workshop_profit_margin
+			
+			category = workshop_input
+		}
+	}
+
+	
+	custom_tags = { workshop }
+	construction_demand = workshop_construction
+	
+}
+
+cannon_foundry = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = burghers
+	max_levels = manufactory_max_level #Mass Production
+	startup_ramp_target = manufactory_startup_ramp_target
+	
+	category = weapons_industry_category
+	
+	employment_size = manufactory_employment
+	
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	
+
+	build_time = manufactory_build_time
+	graphical_tags = { factory_large }
+	
+	obsolete = cannon_workshop
+
+	unique_production_methods = {
+		cannon_foundry_maintenance = {
+			icon_type = building_type
+			icon = cannon_foundry
+			tools = 0.6154
+			
+			#Bronze
+			copper = 1.0256
+			tin = 0.6154
+			
+			produced = cannons
+			output = 2.0
+			
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+	}
+
+	custom_tags = { midgame_manufactory }
+	construction_demand = mill_construction
+}
+
+cannons_factory = {
+	audio_tier = 6
+	is_foreign = no
+	pop_type = laborers
+	is_mill = yes
+	max_levels = mills_max_level
+	startup_ramp_target = mills_startup_ramp_target
+
+	category = weapons_industry_category
+	employment_size = mills_employment
+
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	
+
+	build_time = mills_build_time
+	graphical_tags = { factory_large }
+	
+	obsolete = cannon_foundry
+	
+	unique_production_methods = {
+		
+		gun_factory_maintenance = {
+			icon_type = building_type
+			icon = cannons_factory
+			steel = 1.8963
+			tools = 0.7901
+	
+			
+			produced = cannons
+			output = 4
+			
+			debug_max_profit = mills_profit_margin
+			
+			category = mills_input
+		}
+
+	}
+
+	custom_tags = { lategame_manufactory }
+	construction_demand = mill_construction
+
+	raw_modifier = {
+		local_burghers_desired_pop = 0.05
+	}
+}

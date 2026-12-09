@@ -1,0 +1,8 @@
+﻿# Age 1
+INJECT:town_rights_enable = {
+	unlock_town_rights = royal_pastoral_market_rights
+}
+
+INJECT:city_building_advance = { 
+    unlock_town_rights = pastoral_market_rights
+}

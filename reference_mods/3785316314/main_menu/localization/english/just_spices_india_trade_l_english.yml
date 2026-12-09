@@ -1,0 +1,36 @@
+﻿l_english:
+
+ just_goods_fleet.20.title: "The Pepper Market"
+ just_goods_fleet.20.desc: "The market at [fleet_stop.GetName] smells of pepper from a mile out to sea. Sacks are piled to the rafters of the warehouses, and the merchants are already crowding the quay to see what the strangers will pay."
+ just_goods_fleet.20.a: "Buy a full load."
+ just_goods_fleet.20.b: "Buy a modest load."
+ just_goods_fleet.20.c: "Haggle."
+ just_goods_fleet.20.c.success_tt: "The merchants give way, and the price is good"
+ just_goods_fleet.20.c.fail_tt: "The merchants hold out, and we pay full price"
+
+ just_goods_fleet.21.title: "The Ruler's Court"
+ just_goods_fleet.21.desc: "Before anyone at [fleet_stop.GetName] will trade with us, [fleet_leader.GetName] is told, the ruler of [fleet_stop_owner.GetName] must receive the strangers at court. Visitors who come with fine gifts are treated as friends. Those who come with cheap ones are remembered."
+ just_goods_fleet.21.a: "Present a worthy gift."
+ just_goods_fleet.21.b: "Trade without ceremony."
+
+ just_goods_fleet.22.title: "Gujarati Brokers"
+ just_goods_fleet.22.desc: "A group of Gujarati brokers at [fleet_stop.GetName] offers to fill our holds on credit, with no silver changing hands now. They will take their share when the cargo is sold at home. Their agents are everywhere, and they always collect."
+ just_goods_fleet.22.a: "Take their credit."
+ just_goods_fleet.22.a.tt: "The brokers take a share of the sale at home"
+ just_goods_fleet.22.b: "Pay in cash."
+
+ just_goods_fleet.23.title: "The Pearl Season"
+ just_goods_fleet.23.desc: "The pearl fishing season has begun at [fleet_stop.GetName]. Hundreds of boats are out on the banks, and every evening the divers' catch is opened on the beach. In a few weeks the best pearls of the year will come to market."
+ just_goods_fleet.23.a: "Wait for the divers."
+ just_goods_fleet.23.b: "Buy what is on offer now."
+
+ just_goods_fleet.24.title: "The Cinnamon King"
+ just_goods_fleet.24.desc: "All the cinnamon of [fleet_stop.GetName] belongs to the king, whose peelers strip the bark from the trees in the forests behind the coast. His officials set the price, and they set it high. They also mention, quietly, that the king has enemies and would value good guns."
+ just_goods_fleet.24.a: "Pay the king's price."
+ just_goods_fleet.24.b: "Offer him guns."
+
+ just_goods_fleet.25.title: "Rival Bidders"
+ just_goods_fleet.25.desc: "We are not the only foreign ships at [fleet_stop.GetName]. Rival merchants have arrived a week ahead of us and are buying up everything at prices that make the local merchants smile."
+ just_goods_fleet.25.a: "Outbid them."
+ just_goods_fleet.25.b: "Wait until they leave."
+ just_goods_fleet.25.c: "Buy what is left."

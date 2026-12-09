@@ -1,0 +1,255 @@
+﻿TRY_INJECT:scandinavian_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:important_scandinavian_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:baltic_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:russian_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:russian_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:polish_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:ruthenian_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:british_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:british_town_port = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:iberian_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:iberian_town_port = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:iberian_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:iberian_city_port = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:lowlands_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:lowlands_costal_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:lowlands_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:lowlands_coastal_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:french_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:french_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:jurchen_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:german_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:german_coastal_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:german_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:german_coastal_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:greek_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:greek_city_port = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:greek_town_port = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:balkan_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:carpathian_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:maghreb_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:maghreb_coastal_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:maghreb_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:maghreb_coastal_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:egyptian_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:anatolian_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:christian_anatolian_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:anatolian_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:christian_anatolian_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:levant_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:levant_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:central_asian_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:central_asian_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:italian_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+
+TRY_INJECT:italian_coastal_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:italian_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:italian_trading_capital = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:italian_coastal_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:sahel_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:sahel_city = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:east_african_coastal_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}
+
+TRY_INJECT:east_african_town = {
+	plaster_guild = 1
+	lime_kiln = 1
+}

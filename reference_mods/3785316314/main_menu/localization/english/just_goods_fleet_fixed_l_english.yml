@@ -1,0 +1,33 @@
+﻿l_english:
+
+ just_goods_fleet.1.title: "Outfitting the Fleet"
+ just_goods_fleet.1.desc_india: "The merchants have put up their money, and [fleet_leader.GetName] has been given command of the fleet for India. The route runs south past Africa, round the Cape of Good Hope and across the ocean to the pepper coast. It will be months before we see the ships again. How many we send, and how well they are stocked, is up to us."
+ just_goods_fleet.1.desc_east_indies: "The merchants have put up their money, and [fleet_leader.GetName] has been given command of the fleet for the Spice Islands: round the Cape, across the Indian Ocean and through the straits to the islands where cloves and nutmeg grow. It is the longest and richest voyage of all. How many ships we send, and how well they are stocked, is up to us."
+ just_goods_fleet.1.desc_cathay: "The merchants have put up their money, and [fleet_leader.GetName] has been given command of the fleet for Cathay: round the Cape, through the straits and up the coast of China, where porcelain and lacquer are bought from merchants who are not supposed to sell to us at all. How many ships we send, and how well they are stocked, is up to us."
+ just_goods_fleet.1.desc_west_indies: "The merchants have put up their money, and [fleet_leader.GetName] has been given command of the fleet for the West Indies: down to the coast of Africa, then west across the ocean to the islands, where cocoa, vanilla and tobacco wait in the warehouses. How many ships we send, and how well they are stocked, is up to us."
+ just_goods_fleet.1.a: "A small squadron."
+ just_goods_fleet.1.b: "A proper fleet."
+ just_goods_fleet.1.c: "A great fleet."
+
+ just_goods_fleet.2.title: "The Fleet Comes Home"
+ just_goods_fleet.2.desc: "The lookouts at [fleet_sale_location.GetName] have sighted sails. The fleet is home, battered, short of men and low in the water with cargo. By evening the quays are crowded with merchants, and the prices are already being shouted."
+ just_goods_fleet.2.desc_big: "The fleet comes into [fleet_sale_location.GetName] so low in the water that the harbour pilots fear for the shoals. Every hold is crammed to the hatches. The merchants who backed the voyage are already planning the next one."
+ just_goods_fleet.2.desc_empty: "The fleet has come home with almost nothing in its holds. The crews are glad to be alive, but the merchants who backed the voyage are not glad at all."
+ just_goods_fleet.2.a: "Unload the ships."
+
+ just_goods_fleet.3.title: "The Fleet Is Lost"
+ just_goods_fleet.3.desc: "The last word we had of the fleet was months ago. Since then there has been nothing: no letters, no sails on the horizon. Ships that left after it have come home with rumours of wreckage, of storms and of pirates. The merchants have stopped asking and the families have started to mourn."
+ just_goods_fleet.3.desc_starved: "A single ship has limped into port with the news. The fleet ran out of food far from any friendly shore, and the men died of hunger and sickness until there were not enough left to sail the ships. The survivors are skin and bone."
+ just_goods_fleet.3.a: "May God rest their souls."
+
+ just_goods_fleet.4.title: "Foreign Traders"
+ just_goods_fleet.4.desc: "Merchants from [fleet_country.GetName] have been given leave to build a trading post at [fleet_stop.GetName]. They say they want only to trade. Others have said that before."
+ just_goods_fleet.4.a: "Trade is trade."
+ just_goods_fleet.4.b: "We will keep an eye on them."
+
+ just_goods_fleet.5.title: "A Port Seized"
+ just_goods_fleet.5.desc: "The merchants of [fleet_country.GetName] whom we allowed to trade at [fleet_stop.GetName] have turned their guns on the town. Their fleet arrived, their factors opened the gates, and now their flag flies over the harbour."
+ just_goods_fleet.5.a: "They will pay for this."
+
+ just_goods_fleet_opinion_post_resented: "Built a Post in Our Port"
+ just_goods_fleet_opinion_seized_port: "Seized Our Port"

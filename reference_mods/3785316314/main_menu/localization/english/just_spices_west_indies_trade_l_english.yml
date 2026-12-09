@@ -1,0 +1,33 @@
+﻿l_english:
+
+ just_goods_fleet.50.title: "Our Planters"
+ just_goods_fleet.50.desc: "The planters of [fleet_stop.GetName] have had a good year, and they are glad to see ships from home. The warehouses by the quay are full, and the prices are fair."
+ just_goods_fleet.50.a: "Buy a full load."
+ just_goods_fleet.50.b: "Buy a modest load."
+
+ just_goods_fleet.51.title: "Contraband"
+ just_goods_fleet.51.desc: "The colonists of [fleet_stop.GetName] are forbidden to trade with foreigners, and they are eager to do it anyway: their own merchants pay them badly and charge them a fortune. The deals are done at night, in a cove down the coast."
+ just_goods_fleet.51.a: "Buy a full load."
+ just_goods_fleet.51.a.success_tt: "The goods are loaded before dawn, and no one is the wiser"
+ just_goods_fleet.51.a.fail_tt: "The governor's men catch us, seize part of the cargo and demand a fine"
+ just_goods_fleet.51.b: "A small, quiet deal."
+
+ just_goods_fleet.52.title: "Maroon Traders"
+ just_goods_fleet.52.desc: "In the hills behind [fleet_stop.GetName] live communities of runaway slaves who have made themselves free and keep themselves that way. They grow cacao and vanilla in the forest and trade with any ship that does not come to hunt them."
+ just_goods_fleet.52.a: "Go up into the hills."
+ just_goods_fleet.52.b: "Buy what they bring down."
+
+ just_goods_fleet.53.title: "The Tobacco Harvest"
+ just_goods_fleet.53.desc: "The tobacco around [fleet_stop.GetName] is nearly ready to cut. In a few weeks the leaves will be cured and packed, and there will be more than the island can sell. Until then, only last year's leaf is on offer."
+ just_goods_fleet.53.a: "Wait for the harvest."
+ just_goods_fleet.53.b: "Buy last year's leaf."
+
+ just_goods_fleet.54.title: "Jade Traders"
+ just_goods_fleet.54.desc: "Traders from the interior have come down to [fleet_stop.GetName] with green stone, carved into beads, ear spools and little figures, as their people have done since long before any European came. The best pieces are as clear as deep water."
+ just_goods_fleet.54.a: "Buy their best pieces."
+ just_goods_fleet.54.b: "Buy a few."
+
+ just_goods_fleet.55.title: "A Planter's Feast"
+ just_goods_fleet.55.desc: "The richest planter of [fleet_stop.GetName] invites [fleet_leader.GetName] and the officers to a feast at his house. Over the third course, he offers to sell his whole crop to the fleet, at a price that is almost a gift, if he can count on our ships next year."
+ just_goods_fleet.55.a: "Accept his offer."
+ just_goods_fleet.55.b: "Decline politely."

@@ -1,0 +1,172 @@
+﻿l_english:
+ meat_cattle_run_expedition: "The Great Cattle Run"
+ meat_cattle_run_expedition_desc: "Gather the herds of our grazing lands and drive them overland to the ox market, where buyers from distant cities pay well for fattened oxen. The road is long, and not every beast that sets out will arrive."
+ meat_cattle_run_expedition_outcome_overview: "Sells our [ShowGoodsName('livestock')] at the ox market for gold. The bigger the herd that arrives, the better the price."
+ cattle_run.historical_info: "Long before railways, the only way to bring beef to the growing cities of Europe was to make it walk there. Every year, drovers drove great herds hundreds of miles on foot: grey cattle from the Hungarian plain to Vienna and Nuremberg, oxen from Podolia to Silesia and the German lands, Danish oxen down the Army Road to the markets of Husum and Wedel, and Welsh and Scottish black cattle to London's Smithfield market. The drovers grazed their herds along the way, paid tolls at every bridge and border, and were often trusted to carry letters, news and money home with them."
+
+ cattle_run_herd: "Cattle"
+ cattle_run_herd_desc: "How many of the drove's cattle are still on the road. Every herd collected on the way adds to it; wolves, thieves, disease and the road itself take from it. If it falls to nothing, the run has failed."
+ CATTLE_RUN_HERD_TRAVEL_LOSS: "Losses on the Road"
+
+ STATIC_MODIFIER_NAME_cattle_run_drove_arrived: "The Great Cattle Run"
+ STATIC_MODIFIER_DESC_cattle_run_drove_arrived: "A great drove has been sold at the ox market here, and the butchers of the town are still busy with the herd."
+ STATIC_MODIFIER_NAME_cattle_run_herds_sold: "Increased Demand for Livestock"
+ STATIC_MODIFIER_DESC_cattle_run_herds_sold: "The graziers here sold their herd to a passing drove, and are raising more cattle to meet the demand."
+ STATIC_MODIFIER_NAME_cattle_run_herds_unsold: "Reduced Demand for Livestock"
+ STATIC_MODIFIER_DESC_cattle_run_herds_unsold: "The drove passed by without buying, and the graziers here are left with more cattle than they can sell."
+
+ meat_cattle_run_cooldown: "Cattle Run"
+ meat_cattle_run_can_start_tt: "We have [ShowGoodsName('livestock')] grazing outside a market center, in the same region as its market's [ShowBuildingTypeName('ox_market')] and joined to it by land through our own territory"
+
+ # Gauge tooltips
+ cattle_run_lose_herd_10_tt: "Part of the drove is sold off (#R -10#! Cattle)"
+ cattle_run_lose_herd_25_tt: "Part of the drove is sold off (#R -25#! Cattle)"
+ cattle_run_lose_herd_50_tt: "Part of the drove is sold off (#R -50#! Cattle)"
+ cattle_run_cull_herd_5_tt: "A few beasts are lost from the drove (#R -5%#! Cattle)"
+ cattle_run_cull_herd_10_tt: "Cattle are lost from the drove (#R -10%#! Cattle)"
+ cattle_run_cull_herd_15_tt: "The drove is thinned (#R -15%#! Cattle)"
+ cattle_run_cull_herd_30_tt: "The drove is badly thinned (#R -30%#! Cattle)"
+ cattle_run_gain_herd_10_tt: "Cattle join the drove (#G +10#! Cattle)"
+ cattle_run_gain_herd_15_tt: "Cattle join the drove (#G +15#! Cattle)"
+ cattle_run_gain_herd_20_tt: "Cattle join the drove (#G +20#! Cattle)"
+ cattle_run_gain_herd_25_tt: "Cattle join the drove (#G +25#! Cattle)"
+ cattle_run_gain_herd_35_tt: "Cattle join the drove (#G +35#! Cattle)"
+ cattle_run_gain_herd_50_tt: "Cattle join the drove (#G +50#! Cattle)"
+ cattle_run_gain_herd_75_tt: "Cattle join the drove (#G +75#! Cattle)"
+ cattle_run_fattened_tt: "The herd fattens on good grass, and will fetch more at the ox market"
+
+ # Departure
+ cattle_run.6.title: "Gathering the Drove"
+ cattle_run.6.desc: "[cattle_run_leader.GetName] has assembled the drovers at [cattle_run_origin.GetName], and the graziers have brought their cattle in from the pastures to be looked over. Every beast bought here is one more to sell at the ox market, if it survives the road. The more [cattle_run_leader.GetSheHe] takes, the longer the rounding up, and the more there is to lose."
+ cattle_run.6.a: "A modest herd will do."
+ cattle_run.6.b: "Buy a good herd."
+ cattle_run.6.c: "Take everything they will sell."
+
+ # Wolves
+ cattle_run.1.title: "Wolves in the Woods"
+ cattle_run.1.desc: "The drove has entered thick forest, and for two nights now the drovers have heard wolves circling beyond the firelight. This morning, the carcasses of three oxen were found at the edge of the camp, and the rest of the herd is restless and refuses to settle. The drovers look to [cattle_run_leader.GetName] for orders."
+ cattle_run.1.a: "Double the watch and keep the fires burning."
+ cattle_run.1.b: "Pay the local hunters to clear the woods."
+
+ # Cattle thieves
+ cattle_run.2.title: "Cattle Thieves"
+ cattle_run.2.desc: "Riders came down on the drove before dawn, cut a part of the herd away from the rest and vanished with it into the hills. The drovers saw which way they went, and some of them are already reaching for their cudgels, waiting only for [cattle_run_leader.GetName] to give the word."
+ cattle_run.2.a: "After them!"
+ cattle_run.2.a.success: "[cattle_run_leader.GetNameWithNoTooltip] and the drovers run the thieves down and drive the stolen cattle back to the herd"
+ cattle_run.2.b: "Let them go. We cannot leave the rest of the herd unguarded."
+
+ # River crossing
+ cattle_run.3.title: "A Swollen River"
+ cattle_run.3.desc: "Spring rains have turned the river ahead into a brown torrent, and the usual ford lies under several feet of fast water. The drovers argue over whether to swim the herd across, wait for the river to fall, or pay the ferrymen downstream their outrageous price. In the end, the choice is [cattle_run_leader.GetName]'s."
+ cattle_run.3.a: "Drive them into the water."
+ cattle_run.3.b: "We wait for the waters to fall."
+ cattle_run.3.c: "Pay the ferrymen."
+
+ # Toll
+ cattle_run.4.title: "The Toll Station"
+ cattle_run.4.desc: "A toll station blocks the road at [cattle_run_toll_location.GetName], and the officials of [cattle_run_toll_lord.GetName] demand payment for every head of cattle that passes. The drovers grumble that it is a fortune for the privilege of walking down a muddy road, and [cattle_run_leader.GetName] is inclined to agree."
+ cattle_run.4.a: "Pay the toll."
+ cattle_run.4.b: "Pay them in cattle instead."
+ cattle_run.4.c: "Take the back roads around it."
+ cattle_run.4.c.safe_tt: "[cattle_run_leader.GetNameWithNoTooltip] finds a way around the toll without losing a beast"
+
+ # Murrain
+ cattle_run.5.title: "Murrain"
+ cattle_run.5.desc: "Several of the oxen have gone off their feed, their breath rattling and their eyes running. The older drovers recognise the murrain, a cattle plague that can sweep through a herd within days if nothing is done, and they urge [cattle_run_leader.GetName] to act before it spreads."
+ cattle_run.5.a: "Cull the sick beasts before it spreads."
+ cattle_run.5.b: "Press on, and hope it passes."
+
+ # Buyer on the road
+ cattle_run.7.title: "A Buyer on the Road"
+ cattle_run.7.desc: "A cattle dealer has ridden out to meet the drove near [cattle_run_road_location.GetName], and offers [cattle_run_leader.GetName] coin for twenty-five head on the spot. His price is no better than any local market's, but it is coin in hand, and twenty-five fewer cattle to lose on the way."
+ cattle_run.7.a: "Sell him twenty-five head."
+ cattle_run.7.b: "We hold out for the ox market."
+
+ # Sale
+ cattle_run.8.title: "Sold at the Ox Market"
+ cattle_run.8.desc: "The drove has reached the ox market at last. Buyers walked the pens all morning, prodding flanks and haggling with [cattle_run_leader.GetName], and by evening the herd was sold, the tolls paid, and the drovers counting their coin in the taverns around the square."
+ cattle_run.8.a: "A good season's work."
+
+ # Failure
+ cattle_run.9.title: "The Herd is Lost"
+ cattle_run.9.desc: "Word has come back from the road: the drove is no more. What the wolves, thieves and sickness left of the herd has scattered, and [cattle_run_leader.GetName] and the drovers are making their way home on foot with nothing to show for the journey."
+ cattle_run.9.a: "A hard loss."
+
+ # A herd joins
+ cattle_run.10.title: "The Herds of [cattle_run_pickup_location.GetName]"
+ cattle_run.10.desc: "The drove has reached [cattle_run_pickup_location.GetName], where the local graziers have their cattle penned and waiting. Rounding up the stragglers from the outlying pastures will take a fortnight, but [cattle_run_leader.GetName] could also take the beasts already in the pens and press on at once."
+ cattle_run.10.a: "Round up the whole herd."
+ cattle_run.10.b: "Take what is in the pens and move on."
+ cattle_run.10.c: "We cannot afford them. Move on without."
+
+ # Army provisioner
+ cattle_run.11.title: "The Army Provisioner"
+ cattle_run.11.desc: "Near [cattle_run_road_location.GetName], the drove is met by a provisioner with a garrison's seal and a heavy purse. The soldiers need salted beef by the barrel, and he offers [cattle_run_leader.GetName] a price for fifty head this very day, no haggling over each beast. His price is poor, but it is a great many cattle sold at once, and a great many fewer left to lose on the road."
+ cattle_run.11.a: "Sell him fifty head."
+ cattle_run.11.b: "We hold out for the ox market."
+
+ # Town butcher
+ cattle_run.12.title: "A Butcher from the Town"
+ cattle_run.12.desc: "A master of the butchers' guild of [cattle_run_road_location.GetName] has walked out to look over the drove. He has no use for half a herd, but he wants a handful of the best beasts for his own stalls, and he tells [cattle_run_leader.GetName] he will pay nearly what they would fetch at the ox market to get them first."
+ cattle_run.12.a: "Let him pick his beasts."
+ cattle_run.12.b: "Every beast goes to the ox market."
+
+ # Pickup: a hard bargainer
+ cattle_run.13.title: "A Hard Bargain at [cattle_run_pickup_location.GetName]"
+ cattle_run.13.desc: "The cattle at [cattle_run_pickup_location.GetName] belong to a single grazier, a sharp-eyed old man who knows exactly how badly [cattle_run_leader.GetName] needs his beasts. He names a price well above what his neighbours would ask and folds his arms. He might come down, if pressed. He might also send us on our way with nothing."
+ cattle_run.13.a: "Pay what he asks."
+ cattle_run.13.b: "Haggle him down."
+ cattle_run.13.b.fail_tt: "He will not budge, and the drove moves on without his cattle"
+ cattle_run.13.c: "Not at that price. Move on."
+
+ # Pickup: a lean year
+ cattle_run.14.title: "A Lean Year at [cattle_run_pickup_location.GetName]"
+ cattle_run.14.desc: "It has been a poor season at [cattle_run_pickup_location.GetName]. A dry summer left the pastures thin, and the graziers have only a handful of beasts fit for the road. More are fattening on the far meadows, they tell [cattle_run_leader.GetName], if the drove is willing to wait a month for them."
+ cattle_run.14.a: "Take what they have."
+ cattle_run.14.b: "Wait for the rest of the herd."
+ cattle_run.14.c: "Not worth the trouble. Move on."
+
+ # Pickup: a cattle fair
+ cattle_run.15.title: "Fair Day at [cattle_run_pickup_location.GetName]"
+ cattle_run.15.desc: "The drove has arrived at [cattle_run_pickup_location.GetName] on fair day. Graziers from every village for miles around have driven their cattle into town, the pens are full, and with so many sellers competing, prices are the best [cattle_run_leader.GetName] has seen all season."
+ cattle_run.15.a: "Buy a good herd at a good price."
+ cattle_run.15.b: "Buy as many as the drovers can handle."
+ cattle_run.15.c: "We have enough. Move on."
+
+ # Stampede
+ cattle_run.16.title: "Stampede!"
+ cattle_run.16.desc: "A thunderstorm broke over the drove in the night, and at the first crack of lightning the herd bolted. By the time [cattle_run_leader.GetName] and the drovers were in the saddle, the cattle were scattered across half the countryside, crashing through hedges and fields in the dark."
+ cattle_run.16.a: "Ride after them and turn the leaders."
+ cattle_run.16.a.success_tt: "[cattle_run_leader.GetNameWithNoTooltip] heads off the lead oxen, and the rest of the herd slows and gathers behind them"
+ cattle_run.16.b: "Let them run, and gather them up in the morning."
+
+ # Lame oxen
+ cattle_run.17.title: "Lame Oxen"
+ cattle_run.17.desc: "The road has turned to stone and rubble, and it is taking its toll on the herd. Split hooves and swollen legs have left a number of oxen limping at the back of the drove, slowing everyone down. The drovers tell [cattle_run_leader.GetName] that a farrier could shoe them, if [cattle_run_leader.GetSheHe] is willing to wait and to pay."
+ cattle_run.17.a: "Drive them on regardless."
+ cattle_run.17.b: "Rest them and send for a farrier."
+ cattle_run.17.c: "Sell the lame ones to the nearest butcher."
+
+ # The drovers want more pay
+ cattle_run.18.title: "The Drovers' Wages"
+ cattle_run.18.desc: "The drovers have gathered around the fire this evening with their arms folded. The road has been longer and harder than [cattle_run_leader.GetName] promised them, they say, and they want more pay, or they will go home and leave the herd to whoever wants to walk it."
+ cattle_run.18.a: "Pay them what they ask."
+ cattle_run.18.b: "Remind them who hired them."
+ cattle_run.18.b.success_tt: "The drovers grumble, but [cattle_run_leader.GetNameWithNoTooltip] has them back on the road at dawn"
+ cattle_run.18.b.fail_tt: "Several of the drovers walk off in the night, and with too few hands, cattle stray from the herd"
+ cattle_run.18.c: "Pay them in beef."
+
+ # Early snow
+ cattle_run.19.title: "Snow on the Road"
+ cattle_run.19.desc: "The snow came early and heavy, burying the road and the pastures alongside it. The cattle stand miserable and hungry in the drifts, and the drovers warn [cattle_run_leader.GetName] that a herd that cannot graze will not survive many days of this."
+ cattle_run.19.a: "Push on through it."
+ cattle_run.19.b: "Shelter in the villages until it thaws."
+ cattle_run.19.c: "Buy hay, and go slowly."
+
+ # Grazing rights
+ cattle_run.20.title: "Good Grass at [cattle_run_road_location.GetName]"
+ cattle_run.20.desc: "The meadows around [cattle_run_road_location.GetName] are the best the drove has passed all season, thick and green and still uncut. A local landowner has ridden out to offer them to [cattle_run_leader.GetName] for a fortnight, at a price. The drovers point out that the commons and verges along the road are free, if nobody is looking too closely."
+ cattle_run.20.a: "Rent the meadows for a fortnight."
+ cattle_run.20.b: "Graze them on the verges and the commons."
+ cattle_run.20.b.fail_tt: "The landowner's men catch the herd on his grass, and the drovers are made to pay for it"
+ cattle_run.20.c: "No time. Keep them moving."

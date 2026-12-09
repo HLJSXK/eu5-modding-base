@@ -45,8 +45,7 @@ alfonsine_tables_advance = {
         }
     }
 
-    naval_range = 150
-	trade_range = 50
+    navy_tradition_decay = -0.001
 
     requires = algorism_advance
 
@@ -432,8 +431,7 @@ planetary_tables_advance = {
         }
     }
 
-    naval_range = 150
-	trade_range = 50
+    global_maritime_presence_decay = -0.001
 
     requires = cubic_equations_advance
 
@@ -880,7 +878,7 @@ newtonian_astronomy_advance = {
 
     naval_range = 100
     diplomatic_range = 100
-	trade_range = 50
+    
     unlock_policy = newtonian_tradition
 
     requires = society_building_advance
@@ -1085,20 +1083,6 @@ neoclassical_architecture = {
 
 
 #### INJECTIONS
-TRY_INJECT:scholasticism = { 
-    potential = { 
-        OR = { 
-            religion.group = religion_group:christian
-            religion.group = religion_group:muslim
-            religion.group = religion_group:israelite_group
-            custom_tooltip = {
-                text = expanded_technologies_why_not
-                has_game_rule = tt_expanded_off
-            }
-        }
-    }
-}
-
 TRY_INJECT:second_scholasticism = { 
 	unlock_policy = neothomism_tradition
 }

@@ -1,0 +1,139 @@
+﻿fire_risk = {
+	map_color = {
+		if = {
+			limit = {
+				has_owner = yes
+				gunpowder_location_fire_risk > 0
+			}
+			if = {
+				limit = { gunpowder_location_fire_risk < 0.0005 }
+				value = define:NMapColors|MAP_COLOR_MAX
+			}
+			else_if = {
+				limit = { gunpowder_location_fire_risk < 0.002 }
+				value = define:NMapColors|MAP_COLOR_HIGH
+			}
+			else_if = {
+				limit = { gunpowder_location_fire_risk < 0.005 }
+				value = define:NMapColors|MAP_COLOR_MID
+			}
+			else_if = {
+				limit = { gunpowder_location_fire_risk < 0.01 }
+				value = define:NMapColors|MAP_COLOR_LOW
+			}
+			else = {
+				value = define:NMapColors|MAP_COLOR_MIN
+			}
+		}
+		else = {
+			value = define:NMapColors|DEFAULT_COLOR
+		}
+	}
+
+	tooltip_key = {
+		if = {
+			limit = {
+				has_owner = yes
+				gunpowder_location_fire_risk > 0
+			}
+			value = FIRE_RISK_MAPMODE_TT
+		}
+		else = {
+			value = NO_FIRE_RISK_MAPMODE_TT
+		}
+	}
+
+	legend_key = {
+		desc = "LEGEND_KEY_FIRE_RISK_NONE"
+		color = define:NMapColors|DEFAULT_COLOR
+	}
+	legend_key = {
+		desc = "LEGEND_KEY_FIRE_RISK_VERY_LOW"
+		color = define:NMapColors|MAP_COLOR_MAX
+	}
+	legend_key = {
+		desc = "LEGEND_KEY_FIRE_RISK_LOW"
+		color = define:NMapColors|MAP_COLOR_HIGH
+	}
+	legend_key = {
+		desc = "LEGEND_KEY_FIRE_RISK_MEDIUM"
+		color = define:NMapColors|MAP_COLOR_MID
+	}
+	legend_key = {
+		desc = "LEGEND_KEY_FIRE_RISK_HIGH"
+		color = define:NMapColors|MAP_COLOR_LOW
+	}
+	legend_key = {
+		desc = "LEGEND_KEY_FIRE_RISK_VERY_HIGH"
+		color = define:NMapColors|MAP_COLOR_MIN
+	}
+
+	small_map_names = location
+	medium_map_names = country
+	large_map_names = country
+
+	small_tooltip_context = location
+	medium_tooltip_context = location
+	large_tooltip_context = location
+
+	flatmap_behaviour = Always
+	force_brown_in_flatmap = only_in_rg_colorblind_mode
+	use_fow = no
+
+	category = geography
+	index = 3
+
+	map_markers = {
+		market_marker = no
+		fort_marker = no
+		toll_marker = no
+	}
+
+	gradient_parameters = {
+		zoom_step = 2
+
+		gradient_alpha_inside = 	1
+		gradient_alpha_outside = 	1
+		gradient_width = 			0.25
+		gradient_color_mult =		0.9
+		edge_width = 				0
+		edge_sharpness = 			0.01
+		edge_alpha = 				0
+		edge_color_mult = 			0
+		before_lighting_blend =		0.5
+		after_lighting_blend =		0.5
+	}
+
+	flatmap_gradient_parameters = {
+		zoom_step = 12
+
+		gradient_alpha_inside = 	0.75
+		gradient_alpha_outside = 	1
+		gradient_width = 			0.25
+		gradient_color_mult =		0.9
+		edge_width = 				0.03
+		edge_sharpness = 			0.01
+		edge_alpha = 				1.0
+		edge_color_mult = 			0.7
+		before_lighting_blend =		0.5
+		after_lighting_blend =		0.5
+	}
+	flatmap_gradient_parameters = {
+		zoom_step = 21
+
+		gradient_alpha_inside = 	0.75
+		gradient_alpha_outside = 	1
+		gradient_width = 			0.875
+		gradient_color_mult =		0.9
+		edge_width = 				0.045
+		edge_sharpness = 			0.01
+		edge_alpha = 				1.0
+		edge_color_mult = 			0.7
+		before_lighting_blend =		0.5
+		after_lighting_blend =		0.5
+	}
+
+	refresh_colors_on_selection_change = yes
+	color_refresh_counters = { Month }
+	color_and_names_refresh_counters = { LocationOwnerChanged }
+}

@@ -24,18 +24,18 @@ REPLACE:grand_shipyard = {
 
     unique_production_methods = {
         pp_grand_shipyard_maintenance = {
-            tar = 1.6
+            icon_type = building_type
+            icon = grand_shipyard
+            tar = 2.0 # caulking and paying the hulls, tarred rigging, was 1.6
             naval_supplies = 0.8
-            tools = 1.6
-            lumber = 1.6
+            tools = 1.04 # 2026-10-05: tools an accelerant, was 1.6
+            lumber = 2.2 # timber, spars and planking for repairs, was 1.6
             victuals = 3.2
             category = building_maintenance
         }
     }
     construction_demand = port_building_construction
 
-    raw_modifier = {
-    }
 
     modifier = {
         max_ships_built_at_same_time = 8
@@ -45,5 +45,7 @@ REPLACE:grand_shipyard = {
         local_repair_speed = 0.08
         local_merchant_capacity = 7.5
     }
+    can_close = no # building_shutdown
+    ai_forbid_shutdown = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:grand_shipyard:building

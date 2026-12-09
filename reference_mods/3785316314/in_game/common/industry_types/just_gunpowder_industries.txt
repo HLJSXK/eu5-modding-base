@@ -1,0 +1,3 @@
+﻿INJECT:arms = {
+	goods = { shot gunpowder }
+}

@@ -1,0 +1,50 @@
+﻿stone_can_have_diamond_quarter = {
+	is_city = yes
+	population >= 50
+
+	OR = {
+		any_pop = {
+			culture = {
+				has_culture_group = culture_group:jewish_group
+				OR = {
+					is_accepted_in = prev.location.owner
+					is_tolerated_in = prev.location.owner
+				}
+			}
+		}
+		any_pop = {
+			culture = {
+				this = culture:armenian_culture
+				OR = {
+					is_accepted_in = prev.location.owner
+					is_tolerated_in = prev.location.owner
+				}
+			}
+		}
+		any_pop = {
+			culture = {
+				this = culture:gujarati
+				OR = {
+					is_accepted_in = prev.location.owner
+					is_tolerated_in = prev.location.owner
+				}
+			}
+		}
+	}
+	NOT = {
+		any_buildings_in_location = {
+			building_type = building_type:diamond_quarter
+			building_level >= 4
+		}
+	}
+
+	market = { 
+		is_traded_in_market = goods:diamonds 
+		market_possible_goods_trade_surplus = {
+			goods = goods:diamonds
+			country = prev.owner
+			value >= 1
+		}
+	}
+	owner = { NOT = { has_variable = stone_diamond_quarters_revoked } }
+}

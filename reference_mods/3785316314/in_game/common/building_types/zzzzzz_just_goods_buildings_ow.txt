@@ -1,0 +1,57 @@
+﻿REPLACE_OR_CREATE:blasting_works = { 
+	audio_tier = 1
+	audio_category = industry
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 1
+
+	employment_size = rural_peasant_enhance_employment
+
+
+	category = rgo_enhancement_category
+
+	rural_settlement = yes
+
+	location_potential = {
+		OR = {
+			raw_material = goods:silver
+			raw_material = goods:goods_gold
+			raw_material = goods:tin
+			raw_material = goods:lead
+			raw_material = goods:iron
+			raw_material = goods:copper
+			raw_material = goods:mercury
+			raw_material = goods:antimony
+			raw_material = goods:limestone
+			raw_material = goods:stone
+		}
+	}
+
+	unique_production_methods = {
+		blasting_works_maintenance1 = {
+			icon_type = building_type
+			icon = blasting_works
+
+			tools = 0.25
+			gunpowder = 2
+
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		local_goods_gold_output_modifier = 0.25
+		local_silver_output_modifier = 0.25
+		local_mercury_output_modifier = 0.25
+		local_antimony_output_modifier = 0.25
+		local_iron_output_modifier = 0.25
+		local_copper_output_modifier = 0.25
+		local_tin_output_modifier = 0.25
+		local_lead_output_modifier = 0.25
+		local_limestone_output_modifier = 0.25
+		local_stone_output_modifier = 0.25
+	}
+
+	build_time = rural_build_time
+	construction_demand = farm_constructions
+}

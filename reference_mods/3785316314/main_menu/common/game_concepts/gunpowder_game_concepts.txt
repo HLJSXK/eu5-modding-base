@@ -1,0 +1,4 @@
+﻿fire = {
+	alias = { fires fire_i }
+	texture = "modifier_types/local_fire_risk"
+}

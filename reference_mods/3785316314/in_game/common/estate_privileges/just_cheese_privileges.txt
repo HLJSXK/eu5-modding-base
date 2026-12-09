@@ -1,0 +1,18 @@
+﻿# Clergy Privileges
+cheese_rents = {
+	estate = clergy_estate
+
+	potential = {
+		modifier:can_have_monasteries = yes
+	}
+
+	country_modifier = {
+		clergy_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_clergy_estate_power = 0.15
+
+		peasants_estate_max_tax = -0.01
+		global_clergy_food_consumption = -0.05
+		global_cheese_output_modifier = 0.05
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+	}
+}

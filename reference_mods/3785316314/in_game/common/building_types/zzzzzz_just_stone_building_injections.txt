@@ -1,0 +1,390 @@
+﻿REPLACE_OR_CREATE:mason = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = guild_max_level
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = laborers
+
+
+	category = basic_industry_category
+	employment_size = advanced_peasant_building_employment
+	
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = guild_build_time
+	
+	unique_production_methods = {
+		stone_bricks1 = {
+			icon_type = goods
+			icon = stone
+			stone = 0.417
+			produced = masonry
+			output = 0.5
+			debug_max_profit = rural_profit_margin
+			category = guild_input
+		}
+		clay_bricks2 = {
+			icon_type = goods
+			icon = clay
+			clay = 0.833
+			produced = masonry
+			output = 0.5
+			debug_max_profit = rural_profit_margin
+			category = guild_input
+		}
+		limestone_construction = { 
+			icon_type = goods
+			icon = limestone
+
+			limestone = 0.4167
+			produced = masonry
+			output = 0.5
+
+			debug_max_profit = rural_profit_margin
+			category = guild_input
+		}
+		gunflint_construction = { 
+			icon_type = goods
+			icon = gunflint
+
+			gunflint = 0.4167
+			produced = masonry
+			output = 0.5
+
+			debug_max_profit = rural_profit_margin
+			category = guild_input
+		}
+	}
+
+	construction_demand = basic_construction_needs
+}
+
+REPLACE_OR_CREATE:tools_guild = {
+	audio_tier = 1
+	is_foreign = no
+	pop_type = burghers
+	max_levels = guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+	
+	category = basic_industry_category
+	
+	employment_size = guild_employment
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+	
+	unique_production_methods = {
+		metalwork_guild_maintenance1 = {
+			icon_type = goods
+			icon = iron
+			iron = 0.8333
+			produced = tools
+			output = 1
+			
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		stone_tools_guild_maintenance1 = {
+			icon_type = goods
+			icon = stone
+			stone = 0.625
+			produced = tools
+			output = 0.25
+			debug_max_profit = guild_profit_margin
+
+			category = guild_input
+		}
+		gunflint_tools_guild_maintenance = {
+			icon_type = goods
+			icon = gunflint
+			gunflint = 0.7500
+			produced = tools
+			output = 0.30
+			debug_max_profit = guild_profit_margin
+
+			category = guild_input
+		}
+		obsidian_tools_guild_maintenance = {
+			icon_type = goods
+			icon = obsidian
+			obsidian = 0.3750
+			produced = tools
+			output = 0.30
+			debug_max_profit = guild_profit_margin
+
+			category = guild_input
+		}
+		bronze_tools_guild_maintenance1 = {
+			icon_type = goods
+			icon = tin
+			copper = 0.475
+			tin = 0.038
+			produced = tools
+			output = 0.6
+			debug_max_profit = guild_profit_margin
+
+			category = guild_input
+		}
+		copper_tools_guild_maintenance1 = {
+			icon_type = goods
+			icon = copper
+			# unlocked by copperworking advance
+			copper = 0.4583
+			produced = tools
+			output = 0.55
+			debug_max_profit = guild_profit_margin
+
+			category = guild_input
+		}
+	}
+
+	construction_demand = guild_construction
+}
+
+REPLACE_OR_CREATE:weapon_guild = {
+	is_foreign = no
+	pop_type = burghers
+	max_levels = guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+	
+	category = weapons_industry_category
+	
+	employment_size = guild_employment
+	
+
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	
+
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+	
+	unique_production_methods = {
+		pre_columbian_weapon_smith_maintenance1 = {
+			icon_type = goods
+			icon = stone
+			lumber = 0.0633
+			stone = 0.9051
+			produced = weaponry
+			output = 0.4
+			category = guild_input
+			
+			debug_max_profit = guild_profit_margin
+		}
+		weapon_smith_maintenance1 = {
+			icon_type = goods
+			icon = weaponry
+			lumber = 0.2521
+			coal = 0.3034
+			tools = 0.505
+			category = guild_input
+			produced = weaponry
+			output = 1
+			debug_max_profit = guild_profit_margin
+		}
+		weapon_guild_obsidian_maintenance1 = {
+			icon_type = goods
+			icon = obsidian
+			
+			lumber = 0.2083
+			obsidian = 0.4688
+
+			produced = weaponry
+			output = 0.5
+			category = guild_input
+			
+			debug_max_profit = guild_profit_margin
+		}
+		weapon_guild_gunflint_maintenance = { 
+			icon_type = goods
+			icon = gunflint
+
+			lumber = 0.2083
+			gunflint = 0.9375
+
+			produced = weaponry
+			output = 0.5
+			category = guild_input
+			
+			debug_max_profit = guild_profit_margin
+		}
+	}
+
+	custom_tags = { guild }
+	construction_demand = guild_construction
+}
+
+REPLACE_OR_CREATE:jewelry_guild = { #Jewelers, goldmiths, etc
+	audio_tier = 1
+	is_foreign = no
+	pop_type = burghers
+	max_levels = jewelry_guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+
+	category = consumer_goods_category
+	
+	employment_size = guild_employment
+
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	
+
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+
+	unique_production_methods = {
+		
+		gold_base1 = {
+			icon_type = goods
+			icon = goods_gold
+			goods_gold = 0.5208
+
+			produced = jewelry
+			output = 1
+			
+			category = guild_input
+			debug_max_profit = guild_profit_margin
+		}
+		silver_base1 = {
+			icon_type = goods
+			icon = silver
+			silver = 0.6944
+			
+			produced = jewelry
+			output = 1
+			
+			category = guild_input
+			debug_max_profit = guild_profit_margin
+		}
+		copper_base1 = {
+			icon_type = goods
+			icon = copper
+			#unlocked by copperworking
+			copper = 1.3889
+			
+			produced = jewelry
+			output = 1
+			
+			category = guild_input
+			debug_max_profit = guild_profit_margin
+		}
+	}
+
+
+	unique_production_methods = {
+		ivory_enhancement1 = {
+			icon_type = goods
+			icon = ivory
+			ivory = 0.1042
+			produced = jewelry
+			output = 0.1
+			
+			category = guild_input
+			debug_max_profit = guild_profit_margin
+		}
+		amber_enhancement1 = {
+			icon_type = goods
+			icon = amber
+			amber = 0.1042
+			produced = jewelry
+			output = 0.1
+			
+			category = guild_input
+			debug_max_profit = guild_profit_margin
+		}
+		gems_enhancement1 = {
+			icon_type = goods
+			icon = gems
+			gems = 0.1042
+			produced = jewelry
+			output = 0.1
+			
+			category = guild_input
+			debug_max_profit = guild_profit_margin
+		}
+		pearls_enhancement1 = {
+			icon_type = goods
+			icon = pearls
+			pearls = 0.1042
+			produced = jewelry
+			output = 0.1
+			
+			category = guild_input
+			debug_max_profit = guild_profit_margin
+		}
+		jade_enhancement = { 
+			icon_type = goods
+			icon = jade
+
+			jade = 0.1389
+
+			produced = jewelry
+			output = 0.1
+
+			category = guild_input
+			debug_max_profit = guild_profit_margin
+		}
+		diamonds_enhancement = { 
+			icon_type = goods
+			icon = diamonds
+
+			diamonds = 0.2604
+
+			produced = jewelry
+			output = 0.5
+
+			category = guild_input
+			debug_max_profit = guild_profit_margin
+		}
+	}
+
+	custom_tags = { guild }
+	construction_demand = guild_construction
+}
+
+REPLACE_OR_CREATE:lazaretto = {
+	audio_tier = 1
+	is_foreign = no
+	pop_type = clergy
+	max_levels = 1
+	employment_size = clergy_medical_employment
+	category = infrastructure_category
+	town = yes
+	city = yes
+	megalopolis = yes
+	location_potential = {
+		is_coastal = yes
+	}
+	expensive = yes
+	build_time = generic_town_build_time
+
+	unique_production_methods = {
+		lazaretto_maintenance1 = {
+			icon_type = building_type
+			icon = lazaretto
+			fiber_crops = 0.15
+			books = 0.05
+			lime = 0.10
+			medicaments = 0.03
+			category = building_maintenance
+		}
+	}
+	construction_demand = town_building_construction
+	
+	modifier = {
+		local_disease_resistance = 0.25
+	}
+}

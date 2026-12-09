@@ -1,0 +1,511 @@
+﻿# Lime
+lime_kiln = {
+	audio_tier = 1
+	is_foreign = no
+	pop_type = laborers
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+
+	employment_size = advanced_peasant_building_employment
+	category = basic_industry_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	unique_production_methods = {
+		lime_kiln_limestone_maintenance = {
+			icon_type = goods
+			icon = limestone
+
+			limestone = 1.1250
+			lumber = 0.0833
+			produced = lime
+			output = 1.0
+
+			category = guild_input
+
+			debug_max_profit = rural_profit_margin
+		}
+
+		lime_kiln_marble_maintenance = {
+			icon_type = goods
+			icon = marble
+
+			marble = 0.2000
+			coal = 0.0625
+			tools = 0.0417
+
+			produced = lime
+			output = 1.0
+
+			category = guild_input
+
+			debug_max_profit = rural_profit_margin
+		}
+	}
+
+	build_time = rural_build_time
+
+	construction_demand = guild_construction
+}
+
+limeworks = {
+	audio_tier = 1
+	is_foreign = no
+	pop_type = laborers
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+
+	employment_size = advanced_peasant_building_employment
+	category = basic_industry_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	unique_production_methods = {
+		limeworks_limestone_maintenance = {
+			icon_type = goods
+			icon = limestone
+
+			limestone = 2.2500
+			lumber = 0.1667
+			produced = lime
+			output = 2.0
+
+			category = guild_input
+
+			debug_max_profit = rural_profit_margin
+		}
+
+		limeworks_marble_maintenance = {
+			icon_type = goods
+			icon = marble
+
+			marble = 0.4000
+			coal = 0.1250
+			tools = 0.0833
+
+			produced = lime
+			output = 2.0
+
+			category = guild_input
+
+			debug_max_profit = rural_profit_margin
+		}
+	}
+
+	obsolete = lime_kiln
+
+	build_time = rural_build_time
+
+	construction_demand = guild_construction
+}
+
+shell_lime_kiln = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = laborers
+
+	employment_size = rural_peasant_produce_employment
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		is_coastal = yes
+	}
+
+	category = rgo_building_category
+
+	build_time = rural_build_time
+
+	unique_production_methods = {
+		shell_lime_kiln_maintenance = {
+			icon_type = goods
+			icon = lime
+
+			tools = 0.1667
+			lumber = 0.0833
+			category = building_maintenance
+
+			produced = lime
+			output = 0.5
+
+			debug_max_profit = rural_profit_margin
+		}
+	}
+
+	construction_demand = basic_construction_needs
+}
+
+rock_quarry = {
+	audio_tier = 1
+	audio_category = industry
+	is_foreign = no
+	pop_type = laborers
+	max_levels = rock_quarries_max_level
+
+	employment_size = rural_peasant_enhance_employment
+	category = rgo_enhancement_category
+
+	rural_settlement = yes
+
+	location_potential = {
+		OR = {
+			raw_material = goods:stone
+			raw_material = goods:limestone
+			raw_material = goods:marble
+			raw_material = goods:alum
+			raw_material = goods:gunflint
+			raw_material = goods:sand
+			raw_material = goods:clay
+		}
+	}
+
+	unique_production_methods = {
+		rock_quarry_maintenance = {
+			icon_type = building_type
+			icon = rock_quarry
+			tools  = 0.025
+			lumber = 0.05
+			coal = 0.05
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		local_sand_output_modifier = 0.1
+		local_clay_output_modifier = 0.1
+		local_alum_output_modifier = 0.1
+		local_gunflint_output_modifier = 0.1
+		local_marble_output_modifier = 0.1
+		local_limestone_output_modifier = 0.1
+		local_stone_output_modifier = 0.1
+	}
+
+	build_time = rural_build_time
+
+	construction_demand = farm_constructions
+}
+
+field_kilns = {
+	audio_tier = 1
+	audio_category = industry
+	is_foreign = no
+	pop_type = laborers
+	max_levels = field_kilns_max_level
+
+	employment_size = rural_peasant_enhance_employment
+	category = rgo_enhancement_category
+
+	rural_settlement = yes
+
+	location_potential = {
+		OR = {
+			raw_material = goods:wheat
+			raw_material = goods:millet
+			raw_material = goods:legumes
+			raw_material = goods:maize
+			raw_material = goods:fiber_crops
+			raw_material = goods:livestock
+			raw_material = goods:wool
+			raw_material = goods:horses
+		}
+	}
+
+	unique_production_methods = {
+		field_kilns_maintenance = {
+			icon_type = building_type
+			icon = field_kilns
+			tools  = 0.025
+			lumber = 0.05
+			lime = 0.1
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		local_wheat_output_modifier = 0.1
+		local_millet_output_modifier = 0.1
+		local_legumes_output_modifier = 0.1
+		local_maize_output_modifier = 0.1
+		local_fiber_crops_output_modifier = 0.1
+		local_livestock_output_modifier = 0.1
+		local_wool_output_modifier = 0.1
+		local_horses_output_modifier = 0.1
+	}
+
+	build_time = rural_build_time
+
+	construction_demand = farm_constructions
+}
+
+boiling_house = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 1
+	startup_ramp_target = rural_startup_ramp_target
+	
+	employment_size = rural_peasant_enhance_employment
+	category = rgo_enhancement_category
+	
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	location_potential = {
+		raw_material = goods:sugar
+		OR = {
+			is_overseas_for_owner = yes
+			owner ?= { is_colonial_subject = yes }
+		}
+	}
+
+	unique_production_methods = {
+		boiling_house_maintenance = {
+			icon_type = building_type
+			icon = boiling_house
+			
+			produced = sugar
+			output = 1.0000
+		
+			lime = 1.2500
+			tools = 0.1250
+			lumber = 0.1667
+
+			debug_max_profit = guild_profit_margin  
+			category = building_maintenance
+		}
+	}
+	
+	modifier = {
+		local_sugar_output_modifier = 0.25
+	}
+
+	build_time = rural_build_time
+	construction_demand = farm_constructions
+}
+
+royal_treasury = {
+	audio_tier = 5
+	is_foreign = no
+	pop_type = burghers
+	max_levels = 1
+
+	category = government_category
+
+	employment_size = large_burgher_employment
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = large_capital_build_time
+	forbidden_for_estates = yes
+
+	allow = {
+		is_capital = yes
+	}
+
+	location_potential = {
+		counts_as_capital = yes
+	}
+
+	remove_if = {
+		is_no_longer_capital = yes
+	}
+
+	capital_country_modifier = {
+		global_crown_estate_power = 0.10
+		monthly_legitimacy = 0.01
+		stability_cost_efficiency = 0.05
+
+		total_loan_capacity_modifier = 0.1
+		bond_size_modifier = 0.1
+	}
+
+	unique_production_methods = {
+		royal_treasury_maintenance = {
+			icon_type = building_type
+			icon = royal_treasury
+			goods_gold = 0.25
+			silver = 0.25
+			jewelry = 0.25
+			fine_cloth = 0.1
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = important_building_construction
+}
+
+national_treasury = {
+	audio_tier = 6
+	is_foreign = no
+	pop_type = burghers
+	max_levels = 1
+
+	category = government_category
+
+	employment_size = large_burgher_employment
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = large_capital_build_time
+	forbidden_for_estates = yes
+
+	allow = {
+		is_capital = yes
+	}
+
+	location_potential = {
+		counts_as_capital = yes
+	}
+
+	remove_if = {
+		is_no_longer_capital = yes
+	}
+
+	capital_country_modifier = {
+		global_crown_estate_power = 0.20
+		monthly_legitimacy = 0.02
+		stability_cost_efficiency = 0.10
+
+		total_loan_capacity_modifier = 0.2
+		bond_size_modifier = 0.2
+	}
+
+	unique_production_methods = {
+		national_treasury_maintenance = {
+			icon_type = building_type
+			icon = national_treasury
+			goods_gold = 0.5
+			paper = 0.5
+			books = 0.25
+			fine_cloth = 0.1
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = important_building_construction
+	obsolete = royal_treasury
+}
+
+royal_bridge = {
+	audio_tier = 4
+	is_special = yes
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 1
+	forbidden_for_estates = yes
+	expensive = yes
+
+	employment_size = generic_peasant_building_employment
+
+	category = infrastructure_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = huge_port_building_time
+
+	country_potential = {
+		always = no
+	}
+	allow = {
+		always = no
+	}
+
+	modifier = {
+		local_migration_attraction = 0.1
+		local_distance_from_capital_speed_propagation = 0.35
+		movement_cost = -0.20
+		local_cultural_tradition = 0.20
+		local_monthly_development_modifier = 0.1
+	}
+
+	possible_production_methods = {
+		bridge_maintenance
+	}
+
+	obsolete = bridge_infrastructure
+	construction_demand = bridge_construction
+}
+
+diamond_quarter = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = 4
+ 
+	category = basic_industry_category
+ 
+	employment_size = estate_burgher_employment
+ 
+	rural_settlement = no
+	town = no
+	city = yes
+	megalopolis = yes
+ 
+	build_time = estate_build_time
+
+	country_potential = {
+		always = no
+	}
+	allow = {
+		always = no
+	}
+
+	remove_if = {
+		location = { 
+			NOR = {
+				any_pop = { culture = { has_culture_group = culture_group:jewish_group } }
+				any_pop = { culture = culture:armenian_culture }
+				any_pop = { culture = culture:gujarati }
+			}
+		}
+	}
+ 
+	modifier = {
+		local_burghers_estate_power = 0.10
+		local_trades_per_burgher = 0.10
+		local_migration_attraction = 0.10
+		local_jewelry_output_modifier = 0.05
+		local_monthly_development_modifier = 0.05
+	}
+ 
+	unique_production_methods = {
+		diamond_quarter_cutting = {
+			icon_type = goods
+			icon = jewelry
+ 
+			diamonds = 0.1563
+			tools = 0.4167
+ 
+			produced = jewelry
+			output = 1
+ 
+			debug_max_profit = 1
+ 
+			category = guild_input
+		}
+	}
+ 
+	construction_demand = guild_construction
+}

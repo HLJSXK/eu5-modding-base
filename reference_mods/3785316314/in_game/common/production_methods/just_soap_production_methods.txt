@@ -1,0 +1,122 @@
+﻿olive_press_estate_production = {
+	icon_type = goods
+	icon = olives
+
+	tools = 0.1389
+
+	produced = olives
+	output = 0.5
+
+	category = guild_input
+}
+
+forest_glasshouse_production = {
+	icon_type = goods
+	icon = glass
+
+	potash = 0.1563
+	lumber = 0.2083
+
+	produced = glass
+	output = 0.25
+
+	category = guild_input
+}
+
+rose_garden_production = {
+	icon_type = goods
+	icon = aromatics
+
+	tools = 0.1042
+	clay = 0.6250
+
+	produced = aromatics
+	output = 0.25
+
+	category = guild_input
+}
+
+spa_lodge_maintenance = {
+	icon_type = building_type
+	icon = spa_lodge
+
+	soap = 0.05
+	lumber = 0.05
+
+	category = building_maintenance
+}
+
+pleasure_garden_maintenance = {
+	icon_type = building_type
+	icon = pleasure_garden
+
+	candles = 0.05
+	perfume = 0.05
+
+	category = building_maintenance
+}
+	
+monastic_apiary_production = {
+	icon_type = goods
+	icon = beeswax
+
+	tools = 0.1389
+
+	produced = beeswax
+	output = 0.25
+
+	category = guild_input
+}
+
+# Maintenance
+perfumed_salon_maintenance = {
+	icon_type = building_type
+	icon = perfumed_salon
+
+	perfume = 0.05
+	cosmetics = 0.05
+	candles = 0.05
+
+	category = building_maintenance
+}
+
+monks_light_maintenance = {
+	icon_type = building_type
+	icon = monks_light
+
+	candles = 0.1
+	stone = 0.05
+
+	category = building_maintenance
+}
+
+hammam_maintenance = {
+	icon_type = building_type
+	icon = hammam
+
+	soap = 0.05
+	aromatics = 0.05
+	lumber = 0.05
+
+	category = building_maintenance
+}
+
+sauna_maintenance = {
+	icon_type = building_type
+	icon = sauna
+
+	lumber = 0.1
+	soap = 0.05
+
+	category = building_maintenance
+}
+
+bonfire_ground_maintenance = {
+	icon_type = building_type
+	icon = bonfire_ground
+
+	lumber = 0.05
+	tallow = 0.05
+
+	category = building_maintenance
+}

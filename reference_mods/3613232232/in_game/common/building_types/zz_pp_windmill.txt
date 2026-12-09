@@ -2,7 +2,7 @@
 INJECT:windmill = {
 	town = yes
 	city = yes
-	raw_modifier = {
-	}
+	can_close = no # building_shutdown
+	ai_forbid_shutdown = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:windmill:building

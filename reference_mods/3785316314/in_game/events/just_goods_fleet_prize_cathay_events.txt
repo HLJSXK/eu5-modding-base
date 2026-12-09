@@ -1,0 +1,189 @@
+﻿namespace = just_goods_fleet
+
+just_goods_fleet.841 = { # A scroll painting
+	type = country_event
+	title = just_goods_fleet.841.title
+	desc = just_goods_fleet.841.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+		just_goods_fleet_prize_scopes_effect = yes
+	}
+
+	option = { # The prize
+		name = just_goods_fleet.841.a
+		scope:expedition = { pause_expedition = 30 }
+		just_goods_fleet_take_prize_effect = { PRIZE = 841 GOLD = 0 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Take what is useful now
+		name = just_goods_fleet.841.b
+		just_goods_fleet_bonus_cargo_effect = { AMOUNT = 20 }
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.842 = { # A lacquer screen
+	type = country_event
+	title = just_goods_fleet.842.title
+	desc = just_goods_fleet.842.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+		just_goods_fleet_prize_scopes_effect = yes
+	}
+
+	option = { # The prize
+		name = just_goods_fleet.842.a
+		scope:expedition = { pause_expedition = 30 }
+		just_goods_fleet_take_prize_effect = { PRIZE = 842 GOLD = 0 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Take what is useful now
+		name = just_goods_fleet.842.b
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 20 }
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.843 = { # A Chinese map of the world
+	type = country_event
+	title = just_goods_fleet.843.title
+	desc = just_goods_fleet.843.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+		just_goods_fleet_prize_scopes_effect = yes
+	}
+
+	option = { # The prize
+		name = just_goods_fleet.843.a
+		scope:expedition = { pause_expedition = 30 }
+		just_goods_fleet_take_prize_effect = { PRIZE = 843 GOLD = 0 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Take what is useful now
+		name = just_goods_fleet.843.b
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 20 }
+		just_goods_fleet_bonus_cargo_effect = { AMOUNT = 15 }
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.844 = { # Junk shipwrights
+	type = country_event
+	title = just_goods_fleet.844.title
+	desc = just_goods_fleet.844.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+		just_goods_fleet_prize_scopes_effect = yes
+	}
+
+	option = { # The prize
+		name = just_goods_fleet.844.a
+		scope:expedition = { pause_expedition = 30 }
+		just_goods_fleet_gain_ship_effect = yes
+		just_goods_fleet_gain_ship_effect = yes
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Take what is useful now
+		name = just_goods_fleet.844.b
+		just_goods_fleet_bonus_cargo_effect = { AMOUNT = 20 }
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.845 = { # An audience at court
+	type = country_event
+	title = just_goods_fleet.845.title
+	desc = just_goods_fleet.845.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_court_audience }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+		just_goods_fleet_prize_scopes_effect = yes
+	}
+
+	option = { # The prize
+		name = just_goods_fleet.845.a
+		scope:expedition = { pause_expedition = 30 }
+		just_goods_fleet_take_prize_effect = { PRIZE = 845 GOLD = 0 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Take what is useful now
+		name = just_goods_fleet.845.b
+		just_goods_fleet_bonus_cargo_effect = { AMOUNT = 20 }
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.846 = { # The secret of porcelain
+	type = country_event
+	title = just_goods_fleet.846.title
+	desc = just_goods_fleet.846.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+		just_goods_fleet_prize_scopes_effect = yes
+	}
+
+	option = { # The prize
+		name = just_goods_fleet.846.a
+		scope:expedition = { pause_expedition = 30 }
+		just_goods_fleet_take_prize_effect = { PRIZE = 846 GOLD = 0 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Take what is useful now
+		name = just_goods_fleet.846.b
+		just_goods_fleet_bonus_cargo_effect = { AMOUNT = 20 }
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}

@@ -12,6 +12,7 @@ town = yes
 city = yes
 megalopolis = yes
 build_time = manufactory_build_time
+graphical_tags = { factory_large }
 obsolete = putrefaction_works
 
 location_potential = {
@@ -19,18 +20,29 @@ location_potential = {
 }
 unique_production_methods = {
     pp_putrefaction_mill_demands = {
-        pottery = 1.1
-        livestock = 2.0
+        icon_type = building_type
+        icon = putrefaction_mill
+        pottery = 1.06
+        livestock = 1.92
+        manual_labor = 0.16
         produced = saltpeter
         output = 4.0
-        debug_max_profit = 1.0
+        debug_max_profit = 0.688
         category = mills_input
+    }
+}
+unique_production_methods = {
+    pp_putrefaction_mill_market_sales = {
+        icon_type = goods
+        icon = saltpeter
+        offset = 0.01
+        produced = saltpeter
+        output = 0.005
+        category = building_maintenance
     }
 }
 
 custom_tags = { lategame_manufactory }
 construction_demand = mill_construction
-raw_modifier = {
-}
 }
 # <<< eu5-building-pipeline:putrefaction_mill:building

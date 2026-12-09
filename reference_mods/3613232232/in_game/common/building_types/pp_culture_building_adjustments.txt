@@ -23,6 +23,19 @@ REPLACE:library = {
 
 	build_time = cultural_building_time
 
+	# AI: open laborer jobs with idle peasants next to them (pp_promotion_signal, 0..1), like the other PP weights
+	# divided by the owner's income, so it outweighs the library's own score (~1 in a mid-size country) where it applies.
+	ai_construct_weight = {
+		value = pp_promotion_signal
+		multiply = 200
+		divide = { value = scope:owner.monthly_income_total add = 10 }
+	}
+
+	# No allow: vanilla 1.4's only allow forbids a library in Cordoba next to library_cordoba, a building of the
+	# unreleased DLC d009_across_the_pillars. Without the DLC the building does not exist, the link fails at load
+	# ("Failed to find 'library_cordoba' ... for link 'building_type'") even inside the has_dlc limit, and the gate can
+	# never apply. tests/test_building_type_references.py keeps DLC-only links out of the mod.
+
 	modifier = {
 		local_cultural_influence = 0.1
 		local_max_literacy = 5
@@ -39,6 +52,8 @@ REPLACE:library = {
 	}
 
 	construction_demand = library_construction
+	can_close = no # building_shutdown
+	ai_forbid_shutdown = yes # building_shutdown
 }
 
 REPLACE:university = {
@@ -60,6 +75,13 @@ REPLACE:university = {
 	expensive = yes
 
 	build_time = large_cultural_building_time
+
+	# AI: the Library's promotion term (pp_promotion_signal), a bit weaker; universities stand in towns and up only.
+	ai_construct_weight = {
+		value = pp_promotion_signal
+		multiply = 150
+		divide = { value = scope:owner.monthly_income_total add = 10 }
+	}
 
 	forbidden_for_estates = yes
 
@@ -84,6 +106,8 @@ REPLACE:university = {
 
 	unique_production_methods = {
 		pp_university_maintenance = {
+			icon_type = building_type
+			icon = university
 			paper = 1.0
 			books = 0.5
 			glass = 0.5
@@ -94,6 +118,8 @@ REPLACE:university = {
 	}
 
 	construction_demand = university_construction
+	can_close = no # building_shutdown
+	ai_forbid_shutdown = yes # building_shutdown
 }
 
 REPLACE:gymnasium_building = {
@@ -121,7 +147,12 @@ REPLACE:gymnasium_building = {
 	forbidden_for_estates = yes
 
 	location_potential = {
+		counts_as_capital = yes
+	}
+
+	allow = {
 		is_capital = yes
+		country_has_no_other_copy_of_building = { type = gymnasium_building }
 	}
 
 	remove_if = {
@@ -149,4 +180,6 @@ REPLACE:gymnasium_building = {
 	}
 
 	construction_demand = university_construction
+	can_close = no # building_shutdown
+	ai_forbid_shutdown = yes # building_shutdown
 }

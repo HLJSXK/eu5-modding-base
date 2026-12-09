@@ -1,0 +1,116 @@
+﻿coffeehouse_maintenance = {
+	icon_type = building_type
+	icon = coffeehouse
+
+	coffee = 0.2
+	sugar = 0.2
+	cinnamon = 0.05
+	cardamom = 0.05
+	
+	category = building_maintenance
+}
+
+teahouse_maintenance = {
+	icon_type = building_type
+	icon = teahouse
+
+	tea = 0.2
+	sugar = 0.2
+	ginger = 0.05
+	star_anise = 0.05
+	
+	category = building_maintenance
+}
+
+chocolate_house_maintenance = { 
+	icon_type = building_type
+	icon = chocolate_house
+			
+	cocoa = 0.2
+	sugar = 0.2
+	pepper = 0.05
+	vanilla = 0.05
+
+	category = building_maintenance
+}
+
+plantation_manor_maintenance = {
+	icon_type = building_type
+	icon = plantation_manor
+
+	tools = 0.20
+	cloth = 0.20
+
+	category = building_maintenance
+}
+
+spicery_maintenance = {
+	icon_type = building_type
+	icon = spicery
+
+	pepper = 0.05
+	cinnamon = 0.05
+	cardamom = 0.05
+
+	category = building_maintenance
+}
+
+pavilion_maintenance = {
+	icon_type = building_type
+	icon = pavilion
+
+	tea = 0.10
+	cloth = 0.10
+
+	category = building_maintenance
+}
+
+exotic_garden_maintenance = {
+	icon_type = building_type
+	icon = exotic_garden
+
+	glass = 0.05
+	clay = 0.10
+
+	category = building_maintenance
+}
+
+offering_hall_maintenance = {
+	icon_type = building_type
+	icon = offering_hall
+
+	incense = 0.10
+
+	category = building_maintenance
+}
+
+factors_house_maintenance = {
+	icon_type = building_type
+	icon = factors_house
+
+	paper = 0.05
+	pepper = 0.05
+	cloth = 0.05
+
+	category = building_maintenance
+}
+
+garbling_house_maintenance = {
+	icon_type = building_type
+	icon = garbling_house
+
+	cloth = 0.05
+	paper = 0.05
+
+	category = building_maintenance
+}
+
+porter_house_maintenance = {
+	icon_type = building_type
+	icon = porter_house
+
+	lumber = 0.05
+	tools = 0.05
+
+	category = building_maintenance
+}

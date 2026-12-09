@@ -304,8 +304,8 @@ brass_events.5 = { # William Champion
 	dynamic_historical_event = {
 		tag = ENG
 		tag = GBR
-		from = 1735
-		to = 1745
+		from = 1735.1.1
+		to = 1745.1.1
 		monthly_chance = 2
 	}
 
@@ -392,8 +392,8 @@ brass_events.6 = { # Andreas Sigismund Marggraf
 	dynamic_historical_event = {
 		tag = BRA
 		tag = PRU
-		from = 1760
-		to = 1780
+		from = 1760.1.1
+		to = 1780.1.1
 		monthly_chance = 1
 	}
 
@@ -454,8 +454,8 @@ brass_events.7 = { # Jean-Jacques Daniel Dony
 	dynamic_historical_event = {
 		tag = LIE
 		tag = NED
-		from = 1800
-		to = 1810
+		from = 1800.1.1
+		to = 1810.1.1
 		monthly_chance = 1
 	}
 
@@ -530,8 +530,8 @@ brass_events.8 = { # Anton von Swab
 		tag = SWE
 		tag = SCA
 
-		from = 1730
-		to = 1750
+		from = 1730.1.1
+		to = 1750.1.1
 
 		monthly_chance = 1
 	}
@@ -1082,263 +1082,7 @@ brass_events.17 = { # Nicolas Lemery
 }
 
 
-
 ### Brass
-brass_events.21 = { # The Company of Mineral and Battery Works
-	title = brass_events.21.title
-	desc = brass_events.21.desc
-	outcome = neutral
-	historical_info = brass_events.21.historical_info
-
-	fire_only_once = yes
-
-	dynamic_historical_event = {
-		tag = ENG
-		tag = GBR
-
-		from = 1560.1.1
-		to = 1570.1.1
-		monthly_chance = 2
-	}
-
-    trigger = { 
-		hidden_trigger = { 
-			at_war = no
-		}
-		any_owned_non_rural_location = { 
-			is_overseas_for_owner = no
-		}
-	}
-
-	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_brassware.dds"
-
-	immediate = { 
-		save_scope_as = target_nation
-		culture:english = { save_scope_as = english }
-		goods:brassware = { save_scope_as = brassware }
- 
-		random_owned_non_rural_location = {
-			limit = {
-				is_overseas_for_owner = no
-			}
-			save_scope_as = target_location
-		}
-
-		create_character = {
-			first_name = Christopher
-			last_name = Shute
-			estate = estate_type:burghers_estate
-			adm = 39
-			dip = 42
-			mil = 33
-			birth_date = 1520.1.1
-			culture = location:glauchau.dominant_culture
-			religion = location:glauchau.dominant_religion
-			birth_location = location:glauchau
-			script = christopher_shute
-			save_scope_as = christopher_shute
-			create_in_limbo = yes
-		}
-
-		create_character = {
-			first_name = William
-			last_name = Humfrey
-			estate = estate_type:burghers_estate
-			adm = 48
-			dip = 28
-			mil = 27
-			birth_date = 1515.1.1
-			culture = culture:english
-			religion = location:monmouth.dominant_religion
-			birth_location = location:monmouth
-			script = william_humfrey
-			save_scope_as = william_humfrey
-			create_in_limbo = yes
-		}
-	}
-
-	option = {
-		name = brass_events.21.a
-
-		scope:target_location = {
-			construct_building = {
-				building_type = building_type:brassware_workshop
-				instant = yes
-				owner = PREV
-				cost_multiplier = 0.25
-				cost_multiplier_reason = "brass_event"
-			}
-		}
-		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_tiny_move_to_right }
-		add_prestige = prestige_mild_bonus
-
-		ai_will_select  = { value = 100 }
-		historical_option = yes
-	}
-
-	option = { 
-		name = brass_events.21.b
-
-		add_prestige = prestige_weak_penalty
-		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_tiny_move_to_left }
-
-		ai_will_select  = { value = 20 }
-	}
-}
-
-brass_events.22 = { # The Bristol Brass Company
-	title = brass_events.22.title
-	desc = brass_events.22.desc
-	outcome = neutral
-	historical_info = brass_events.22.historical_info
-
-	fire_only_once = yes
-
-	dynamic_historical_event = {
-		tag = ENG
-		tag = GBR
-
-		from = 1700.1.1
-		to = 1720.1.1
-		monthly_chance = 1
-	}
-
-    trigger = { 
-		hidden_trigger = { 
-			at_war = no
-		}
-		location:bristol = { 
-			owner = ROOT
-			is_city = yes
-		}
-		any_owned_location = { 
-			OR = { 
-				has_building = building_type:brassware_guild
-				has_building = building_type:brassware_workshop
-				has_building = building_type:brassware_manufactory
-			}
-		}
-	}
-
-	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_brassware.dds"
-
-	immediate = { 
-		save_scope_as = target_nation
-		culture:english = { save_scope_as = english }
-		goods:zinc = { save_scope_as = zinc }
-		goods:brassware = { save_scope_as = brassware }
-		goods:copper = { save_scope_as = copper }
-		location:bristol = { save_scope_as = bristol }
-	}
-
-	option = {
-		name = brass_events.22.a
-
-		scope:bristol = {
-			construct_building = {
-				building_type = building_type:brassware_manufactory
-				instant = yes
-				owner = PREV
-				cost_multiplier = 0.25
-				cost_multiplier_reason = "brass_event"
-			}
-			construct_building = {
-				building_type = building_type:brassware_manufactory
-				instant = yes
-				owner = PREV
-				cost_multiplier = 0.25
-				cost_multiplier_reason = "brass_event"
-			}
-		}
-
-		add_prestige = prestige_mild_bonus
-
-		ai_will_select  = { value = 100 }
-		historical_option = yes
-	}
-
-	option = { 
-		name = brass_events.22.b
-
-		add_prestige = prestige_weak_penalty
-
-		ai_will_select  = { value = 20 }
-	}
-}
-
-brass_events.23 = { # The Birmingham Brass Boom
-	title = brass_events.23.title
-	desc = brass_events.23.desc
-	outcome = neutral
-	historical_info = brass_events.23.historical_info
-
-	fire_only_once = yes
-
-	dynamic_historical_event = {
-		tag = ENG
-		tag = GBR
-
-		from = 1770.1.1
-		to = 1790.1.1
-		monthly_chance = 1
-	}
-
-    trigger = { 
-		hidden_trigger = { 
-			at_war = no
-		}
-		location:birmingham = { 
-			owner = ROOT
-			is_city = yes
-		}
-	}
-
-	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_brassware.dds"
-
-	immediate = { 
-		goods:brassware = { save_scope_as = brassware }
-		location:bristol = { save_scope_as = bristol }
-		location:birmingham = { save_scope_as = birmingham }
-		save_scope_as = target_nation
-	}
-
-	option = {
-		name = brass_events.23.a
-
-		scope:birmingham = {
-			construct_building = {
-				building_type = building_type:brassware_manufactory
-				instant = yes
-				owner = PREV
-				cost_multiplier = 0.5
-				cost_multiplier_reason = "brass_event"
-			}
-			construct_building = {
-				building_type = building_type:brassware_manufactory
-				instant = yes
-				owner = PREV
-				cost_multiplier = 0.5
-				cost_multiplier_reason = "brass_event"
-			}
-			add_location_modifier = birmingham_brass_boom
-		}
-		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_tiny_move_to_right }
-		add_prestige = prestige_mild_bonus
-
-		ai_will_select  = { value = 100 }
-		historical_option = yes
-	}
-
-	option = { 
-		name = brass_events.23.b
-
-		add_prestige = prestige_weak_penalty
-		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_tiny_move_to_left }
-
-		ai_will_select  = { value = 20 }
-	}
-}
-
 brass_events.24 = { # Luigi Galvani
 	title = brass_events.24.title
 	desc = brass_events.24.desc
@@ -1636,8 +1380,8 @@ brass_events.28 = { # De la Pirotechnia
 		tag = SIE
 		tag = FLO
 
-		from = 1540.1.1
-		to = 1560.1.1
+		from = 1530.1.1
+		to = 1539.1.1
 		monthly_chance = 1
 	}
 
@@ -1822,7 +1566,7 @@ brass_events.31 = { # The Invention of Sheffield Plate
 
 	immediate = { 
 		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
-		goods:silverware = { save_scope_as = silver }
+		goods:silver = { save_scope_as = silver }
 		goods:copper = { save_scope_as = copper }
 		save_scope_as = target_nation
 
@@ -1989,9 +1733,9 @@ brass_events.51 = { # Paul de Lamerie
 		hidden_trigger = { 
 			at_war = no
 		}
-		location:london = { 
-			owner = ROOT
-			is_city = yes
+		any_owned_location = { 
+			is_overseas_for_owner = no
+			has_building_with_at_least_one_level = silverware_guild
 		}
 	}
 
@@ -1999,7 +1743,6 @@ brass_events.51 = { # Paul de Lamerie
 
 	immediate = { 
 		goods:silverware = { save_scope_as = silverware }
-		location:london = { save_scope_as = london }
 		save_scope_as = target_nation
 
 		create_character = {
@@ -2010,6 +1753,8 @@ brass_events.51 = { # Paul de Lamerie
 			dip = 44
 			mil = 32
 			birth_date = 1688.4.9
+			artist = metalsmith
+			artist_skill = 0.65
 			culture = location:hertogenbosch.dominant_culture
 			religion = location:hertogenbosch.dominant_religion
 			birth_location = location:hertogenbosch
@@ -2022,24 +1767,12 @@ brass_events.51 = { # Paul de Lamerie
 	option = {
 		name = brass_events.51.a
 
-		location:london = { 
-			construct_building = {
-				building_type = building_type:silverware_guild
-				instant = yes
-				owner = PREV
-				cost_multiplier = 0.75
-				cost_multiplier_reason = "brass_event"
-			}
-			construct_building = {
-				building_type = building_type:silverware_guild
-				instant = yes
-				owner = PREV
-				cost_multiplier = 0.75
-				cost_multiplier_reason = "brass_event"
-			}
-			add_location_modifier = rococo_silverware
+		add_gold = {
+			value = country_tax_base
+			multiply = -1
 		}
-		add_prestige = prestige_mild_bonus
+
+		character:paul_de_lamerie = { move_country = root }
 
 		ai_will_select  = { value = 100 }
 		historical_option = yes
@@ -2049,6 +1782,7 @@ brass_events.51 = { # Paul de Lamerie
 		name = brass_events.51.b
 
 		add_prestige = prestige_mild_penalty
+		hidden_effect = { kill_character_silently = scope:paul_de_lamerie }
 
 		ai_will_select  = { value = 20 }
 	}		
@@ -2065,7 +1799,7 @@ brass_events.52 = { # Thomas Germain
 	dynamic_historical_event = {
 		tag = FRA
 
-		from = 1718.1
+		from = 1718.1.1
 		to = 1748.1.1
 		monthly_chance = 2
 	}
@@ -2078,13 +1812,17 @@ brass_events.52 = { # Thomas Germain
 			owner = ROOT
 			is_city = yes
 		}
+		any_owned_location = { 
+			is_overseas_for_owner = no
+			has_building_with_at_least_one_level = silverware_guild
+		}
 	}
 
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_silverware.dds"
 
 	immediate = { 
 		goods:silverware = { save_scope_as = silverware }
-		location:paris = { save_scope_as = paris }
+		save_scope_as = target_nation
 
 		create_character = {
 			first_name = Thomas
@@ -2093,7 +1831,9 @@ brass_events.52 = { # Thomas Germain
 			adm = 64
 			dip = 42
 			mil = 28
-			birth_date = 1673.1.1
+			birth_date = 1673.8.19
+			artist = metalsmith
+			artist_skill = 0.70
 			culture = location:paris.dominant_culture
 			religion = location:paris.dominant_religion
 			birth_location = location:paris
@@ -2106,24 +1846,12 @@ brass_events.52 = { # Thomas Germain
 	option = {
 		name = brass_events.52.a
 
-		location:paris = { 
-			construct_building = {
-				building_type = building_type:silverware_guild
-				instant = yes
-				owner = PREV
-				cost_multiplier = 0.75
-				cost_multiplier_reason = "brass_event"
-			}
-			construct_building = {
-				building_type = building_type:silverware_guild
-				instant = yes
-				owner = PREV
-				cost_multiplier = 0.75
-				cost_multiplier_reason = "brass_event"
-			}
-			add_location_modifier = rococo_silverware
+		add_gold = {
+			value = country_tax_base
+			multiply = -1
 		}
-		add_prestige = prestige_mild_bonus
+
+		character:thomas_germain = { move_country = root }
 
 		ai_will_select  = { value = 100 }
 		historical_option = yes
@@ -2133,9 +1861,10 @@ brass_events.52 = { # Thomas Germain
 		name = brass_events.52.b
 
 		add_prestige = prestige_mild_penalty
+		hidden_effect = { kill_character_silently = scope:thomas_germain }
 
 		ai_will_select  = { value = 20 }
-	}		
+	}	
 }
 
 brass_events.53 = { # Benvenuto Cellini
@@ -2163,6 +1892,10 @@ brass_events.53 = { # Benvenuto Cellini
 		hidden_trigger = 
 		{ 
 			at_war = no
+		}
+		any_owned_location = { 
+			is_overseas_for_owner = no
+			has_building_with_at_least_one_level = silverware_guild
 		}
 	}
 
@@ -2210,72 +1943,6 @@ brass_events.53 = { # Benvenuto Cellini
 
 		ai_will_select  = { value = 10 }
 	}	
-}
-
-brass_events.54 = { # Augsburg Silversmiths
-	title = brass_events.54.title
-	desc = brass_events.54.desc
-	outcome = neutral
-	historical_info = brass_events.54.historical_info
-
-	fire_only_once = yes
-
-	dynamic_historical_event = {
-		tag = AUG
-		tag = LBV
-		tag = UBV
-		tag = BAV
-
-		from = 1550.1.1
-		to = 1650.1.1
-		monthly_chance = 1
-	}
-
-	trigger = { 
-		hidden_trigger = { 
-			at_war = no
-		}
-		location:augsburg = { 
-			owner = ROOT
-			is_city = yes
-			has_building = building_type:silverware_guild
-		}
-	}
-
-	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_silverware.dds"
-
-	immediate = { 
-		goods:silverware = { save_scope_as = silverware}
-		location:augsburg = { save_scope_as = augsburg }
-		save_scope_as = target_nation
-	}
-
-	option = {
-		name = brass_events.54.a
-
-		location:augsburg = { 
-			construct_building = {
-				building_type = building_type:silverware_guild
-				instant = yes
-				owner = PREV
-				cost_multiplier = 0.5
-				cost_multiplier_reason = "brass_event"
-			}
-			add_location_modifier = augsburg_silversmiths
-		}
-		add_prestige = prestige_mild_bonus
-
-		ai_will_select  = { value = 100 }
-		historical_option = yes
-	}
-
-	option = {
-		name = brass_events.54.b
-
-		add_prestige = prestige_mild_penalty
-
-		ai_will_select  = { value = 20 }
-	}
 }
 
 
@@ -2493,8 +2160,8 @@ brass_events.63 = { # Andrey Chokhov
 		tag = MOS
 		tag = RUS
 
-		from = 1580.1.1
-		to = 1600.1.1
+		from = 1565.1.1
+		to = 1590.1.1
 		monthly_chance = 1
 	}
 
@@ -2502,13 +2169,8 @@ brass_events.63 = { # Andrey Chokhov
 		hidden_trigger = { 
 			at_war = no
 		}
-		location:moscow = { 
-			owner = ROOT
-			is_city = yes
-			OR = { 
-				has_building = building_type:cannon_maker
-				has_building = building_type:cannon_workshop
-			}
+		any_owned_location = {
+			has_building_with_at_least_one_level = great_cannon_foundry
 		}
 	}
 
@@ -2516,8 +2178,12 @@ brass_events.63 = { # Andrey Chokhov
 
 	immediate = { 
 		goods:cannons = { save_scope_as = cannons }
-		location:moscow = { save_scope_as = moscow }
 		goods:bells = { save_scope_as = bells }
+		save_scope_as = target_nation
+		random_owned_location = {
+			limit = { has_building_with_at_least_one_level = great_cannon_foundry }
+			save_scope_as = foundry_location
+		}
 
 		create_character = {
 			first_name = Andrey
@@ -2541,22 +2207,11 @@ brass_events.63 = { # Andrey Chokhov
 	option = {
 		name = brass_events.63.a
 
-		location:moscow = { 
-			construct_building = {
-				building_type = building_type:cannon_workshop
-				instant = yes
-				owner = PREV
-				cost_multiplier = 0.5
-				cost_multiplier_reason = "brass_event"
-			}
-			construct_building = {
-				building_type = building_type:cannon_workshop
-				instant = yes
-				owner = PREV
-				cost_multiplier = 0.5
-				cost_multiplier_reason = "brass_event"
-			}
+		add_gold = {
+			value = country_tax_base
+			multiply = -1
 		}
+
 		character:andrey_chokhov = { move_country = root }
 		add_prestige = prestige_mild_bonus
 
@@ -2607,7 +2262,7 @@ brass_events.64 = { # Hans Löffler
 	immediate = { 
 		goods:bells = { save_scope_as = bells }
 		location:innsbruck = { save_scope_as = target_location }
-		save_scope_as = target_nation;
+		save_scope_as = target_nation
 
 		create_character = {
 			first_name = Hans
@@ -3430,18 +3085,18 @@ brass_events.75 = { # The Didot Press
 		save_scope_as = target_nation
 
 		create_character = {
-			first_name = Firmin
+			first_name = francois_ambroise
 			last_name = Didot
 			estate = estate_type:burghers_estate
 			adm = 65
 			dip = 52
 			mil = 24
-			birth_date = 1764.4.14
+			birth_date = 1730.1.7
 			culture = location:paris.dominant_culture
 			religion = location:paris.dominant_religion
 			birth_location = location:paris
-			script = firmin_didot
-			save_scope_as = firmin_didot
+			script = francois_ambroise_didot
+			save_scope_as = francois_ambroise_didot
 			create_in_limbo = yes
 		}
 	}
@@ -3474,6 +3129,8 @@ brass_events.75 = { # The Didot Press
 		ai_will_select  = { value = 20 }
 	}		
 }
+
+
 
 ### Some Characters
 brass_events.76 = { # Hugo van der Goes
@@ -4418,7 +4075,7 @@ brass_events.88 = { # Andrea del Verrocchio
 
 		create_character = {
 			first_name = Andrea
-			last_name = "del Verrocchio"
+			last_name = del_verrocchio
 			estate = estate_type:burghers_estate
 			adm = 38
 			dip = 46
@@ -4600,7 +4257,11 @@ brass_events.103 = { # A Royal Gift
 
 	immediate = { 
 		goods:silverware = { save_scope_as = silverware }
-
+		save_scope_as = target_nation
+		random_owned_location = {
+			limit = { has_building = building_type:silverware_guild }
+			save_scope_as = target_location
+		}
 	}
 
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_silverware.dds"
@@ -5130,8 +4791,8 @@ brass_events.206 = { # Maria Gloriosa
 		tag = ERF
 		tag = SAX
 		tag = MAI
-		from = 1490.1.1
-		to = 1495.1.1
+		from = 1495.1.1
+		to = 1500.1.1
 		monthly_chance = 25
 	}
 
@@ -5252,7 +4913,7 @@ brass_events.208 = { # Perseus with the Head of Medusa
 			}
 		}
 
-		scope:benvenuto_cellini = {
+		scope:character = {
 			add_artist_skill = 0.05
 		}
 
@@ -5901,20 +5562,21 @@ brass_events.219 = { # Tsar Cannon
 		hidden_trigger = {
 			at_war = no
 		}
-
-		location:moscow = {
-			owner = ROOT
-			is_city = yes
+		any_owned_location = {
+			has_building_with_at_least_one_level = great_cannon_foundry
 		}
-
 		character:andrey_chokhov ?= { is_alive = yes }
 	}
 
-	image = "gfx/interface/illustrations/institutions/renaissance.dds"
+	image = "gfx/interface/illustrations/society/great_bell.dds"
 
 	immediate = {
-		character:andrey_chokhov = { save_scope_as = character }
 		save_scope_as = target_nation
+		character:andrey_chokhov = { save_scope_as = character }
+		random_owned_location = {
+			limit = { has_building_with_at_least_one_level = great_cannon_foundry }
+			save_scope_as = foundry_location
+		}
 	}
 
 	option = {
@@ -5925,7 +5587,7 @@ brass_events.219 = { # Tsar Cannon
 			multiply = -3
 		}
 
-		location:moscow = {
+		scope:foundry_location = {
 			create_art = {
 				quality = 75
 				type = work_of_art_type:great_cannon
@@ -5936,7 +5598,7 @@ brass_events.219 = { # Tsar Cannon
 
 		add_legitimacy = legitimacy_weak_bonus
 		add_prestige = prestige_weak_bonus
-		add_army_tradition = army_tradition_weak_penalty
+		add_army_tradition = army_tradition_weak_bonus
 
 		ai_will_select = { value = 100 }
 		historical_option = yes

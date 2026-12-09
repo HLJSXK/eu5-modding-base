@@ -1,0 +1,31 @@
+﻿l_english:
+
+ just_goods_fleet.841.title: "A Scroll Painting"
+ just_goods_fleet.841.desc: "A painter at [fleet_prize_place.GetName] works on silk scrolls of mountains lost in mist, with a single fisherman in a boat far below. He will paint one for a barbarian king, he says, but a painting cannot be hurried any more than a mountain."
+ just_goods_fleet.841.a: "Commission a scroll."
+ just_goods_fleet.841.b: "Buy porcelain instead."
+
+ just_goods_fleet.842.title: "A Lacquer Screen"
+ just_goods_fleet.842.desc: "In a workshop at [fleet_prize_place.GetName], craftsmen are building up a folding screen in dozens of coats of lacquer, then carving and painting it with gardens, palaces and birds. The finished screen will take weeks more to dry."
+ just_goods_fleet.842.a: "Wait for the screen."
+ just_goods_fleet.842.b: "Buy provisions instead."
+
+ just_goods_fleet.843.title: "A Map of the World"
+ just_goods_fleet.843.desc: "At [fleet_prize_place.GetName], [fleet_leader.GetName] is shown a Chinese map of the whole world, with the Middle Kingdom at its centre and the lands beyond drawn in surprising detail. The scholar who owns it will allow a copy to be made."
+ just_goods_fleet.843.a: "Have it copied."
+ just_goods_fleet.843.b: "Buy food and porcelain instead."
+
+ just_goods_fleet.844.title: "Junk Shipwrights"
+ just_goods_fleet.844.desc: "The shipyards at [fleet_prize_place.GetName] build junks with hulls divided into watertight compartments, so that a holed ship still floats. [fleet_leader.GetName] could have two built and fitted out to join the fleet."
+ just_goods_fleet.844.a: "Order two junks."
+ just_goods_fleet.844.b: "Buy porcelain instead."
+
+ just_goods_fleet.845.title: "An Audience at Court"
+ just_goods_fleet.845.desc: "The officials at [fleet_prize_place.GetName] inform [fleet_leader.GetName] that the court of [fleet_prize_owner.GetName] will receive an envoy from our sovereign, if he is willing to wait for the proper ceremonies and kowtow as tribute bearers do."
+ just_goods_fleet.845.a: "Wait for the audience."
+ just_goods_fleet.845.b: "Trade and leave."
+
+ just_goods_fleet.846.title: "The Secret of Porcelain"
+ just_goods_fleet.846.desc: "A potter at [fleet_prize_place.GetName], well paid and well drunk, starts to talk about the white clay from the hills and the stone that is mixed with it, and the heat of the kilns. No European has ever learned how true porcelain is made. [fleet_leader.GetName] could stay and learn more."
+ just_goods_fleet.846.a: "Stay and learn."
+ just_goods_fleet.846.b: "Just buy his porcelain."

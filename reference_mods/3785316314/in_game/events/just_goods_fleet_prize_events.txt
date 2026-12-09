@@ -1,0 +1,67 @@
+﻿# Event .6: the fleet's prize comes home. Fired from just_goods_fleet_homecoming_effect.
+# Reads the country variables set by just_goods_fleet_store_prize_effect (remember: the expedition is gone by now :D).
+
+namespace = just_goods_fleet
+
+just_goods_fleet.6 = { # The prize comes home
+	type = country_event
+	title = just_goods_fleet.6.title
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 801 } desc = just_goods_fleet.6.desc_801 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 802 } desc = just_goods_fleet.6.desc_802 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 803 } desc = just_goods_fleet.6.desc_803 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 804 } desc = just_goods_fleet.6.desc_804 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 805 } desc = just_goods_fleet.6.desc_805 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 811 } desc = just_goods_fleet.6.desc_811 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 812 } desc = just_goods_fleet.6.desc_812 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 813 } desc = just_goods_fleet.6.desc_813 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 814 } desc = just_goods_fleet.6.desc_814 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 815 } desc = just_goods_fleet.6.desc_815 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 816 } desc = just_goods_fleet.6.desc_816 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 821 } desc = just_goods_fleet.6.desc_821 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 822 } desc = just_goods_fleet.6.desc_822 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 823 } desc = just_goods_fleet.6.desc_823 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 824 } desc = just_goods_fleet.6.desc_824 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 825 } desc = just_goods_fleet.6.desc_825 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 826 } desc = just_goods_fleet.6.desc_826 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 831 } desc = just_goods_fleet.6.desc_831 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 832 } desc = just_goods_fleet.6.desc_832 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 833 } desc = just_goods_fleet.6.desc_833 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 834 } desc = just_goods_fleet.6.desc_834 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 835 } desc = just_goods_fleet.6.desc_835 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 841 } desc = just_goods_fleet.6.desc_841 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 842 } desc = just_goods_fleet.6.desc_842 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 843 } desc = just_goods_fleet.6.desc_843 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 845 } desc = just_goods_fleet.6.desc_845 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 846 } desc = just_goods_fleet.6.desc_846 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 851 } desc = just_goods_fleet.6.desc_851 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 852 } desc = just_goods_fleet.6.desc_852 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 853 } desc = just_goods_fleet.6.desc_853 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 854 } desc = just_goods_fleet.6.desc_854 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 855 } desc = just_goods_fleet.6.desc_855 }
+			triggered_desc = { trigger = { var:just_goods_fleet_prize = 856 } desc = just_goods_fleet.6.desc_856 }
+			desc = just_goods_fleet.6.desc
+		}
+	}
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_home_departure }
+
+	trigger = { has_variable = just_goods_fleet_prize }
+
+	immediate = {
+		var:just_goods_fleet_prize_place = { save_scope_as = fleet_prize_place }
+		if = {
+			limit = { has_variable = just_goods_fleet_prize_owner }
+			var:just_goods_fleet_prize_owner = { save_scope_as = fleet_prize_owner }
+		}
+	}
+
+	option = {
+		name = just_goods_fleet.6.a
+		just_goods_fleet_prize_payout_effect = yes
+		hidden_effect = { just_goods_fleet_prize_clear_effect = yes }
+		ai_chance = { base = 100 }
+	}
+}

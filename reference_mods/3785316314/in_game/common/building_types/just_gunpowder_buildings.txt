@@ -1,0 +1,284 @@
+﻿pyrite_works = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = laborers
+	
+	employment_size = rural_peasant_produce_employment
+	
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+ 
+	location_potential = {
+		OR = {
+			raw_material = goods:iron
+			raw_material = goods:coal
+			raw_material = goods:alum
+		}
+	}
+ 
+	category = rgo_building_category
+	
+	build_time = rural_build_time
+	
+	unique_production_methods = {
+		pyrite_works_maintenance = {
+			icon_type = building_type
+			icon = pyrite_works
+			tools = 0.0694
+			coal = 0.3125
+			category = building_maintenance
+ 
+			produced = sulfur
+			output = 0.5
+ 
+			debug_max_profit = rural_profit_margin
+		}
+	}
+ 
+	construction_demand = basic_construction_needs
+}
+ 
+roasting_yards = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = laborers
+	
+	employment_size = rural_peasant_produce_employment
+	
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+ 
+	location_potential = {
+		raw_material = goods:copper
+	}
+ 
+	category = rgo_building_category
+	
+	build_time = rural_build_time
+	
+	unique_production_methods = {
+		roasting_yards_maintenance = {
+			icon_type = building_type
+			icon = roasting_yards
+			tools = 0.0694
+			lumber = 0.4167
+			category = building_maintenance
+ 
+			produced = sulfur
+			output = 0.5
+ 
+			debug_max_profit = rural_profit_margin
+		}
+	}
+
+	modifier = { 
+		local_copper_output_modifier = 0.02
+	}
+ 
+	construction_demand = basic_construction_needs
+}
+
+schutterij = { 
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = 1
+
+	category = trade_category
+	employment_size = trade_employment
+	
+	town = no
+	city = yes
+	megalopolis = yes
+	
+	expensive = yes
+	build_time = merchant_build_time
+
+	unique_production_methods = { 
+		schutterij_maintenance = {
+			icon_type = building_type
+			icon = schutterij
+
+			cloth = 0.1
+			jewelry = 0.1
+			weaponry = 0.1
+			firearms = 0.1
+			gunpowder = 0.1
+
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		local_burghers_estate_power = 0.25
+		local_monthly_prosperity = 0.0002
+		local_max_control = 0.05
+		local_unrest = -0.02
+
+		local_defensive = 0.1
+		local_fire_risk = -0.0001
+	}
+	
+	construction_demand =  town_building_construction
+}
+
+powder_magazine = { 
+	audio_tier = 2
+	is_foreign = no
+	pop_type = soldiers
+	max_levels = 1
+	
+	category = military_category
+	forbidden_for_estates = yes
+
+	employment_size = manpower_employment
+	important_for_AI = yes
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+	
+	build_time = soldier_building
+
+	modifier = {
+		local_defensive = 0.3
+		local_fire_risk = 0.0005
+		local_supply_limit_modifier = 0.20
+		local_shot_output_modifier = 0.10
+		local_gunpowder_output_modifier = 0.10
+		local_hostile_attrition = 0.25
+	}
+	
+	unique_production_methods = {
+		powder_magazine_maintenance = {
+			icon_type = building_type
+			icon = powder_magazine
+			firearms = 0.10
+			gunpowder = 0.10
+			shot = 0.10
+			
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = soldier_building_construction
+}
+
+blasting_works = { 
+	audio_tier = 1
+	audio_category = industry
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 1
+
+	employment_size = rural_peasant_enhance_employment
+
+
+	category = rgo_enhancement_category
+
+	rural_settlement = yes
+
+	location_potential = {
+		OR = {
+			raw_material = goods:silver
+			raw_material = goods:goods_gold
+			raw_material = goods:tin
+			raw_material = goods:lead
+			raw_material = goods:iron
+			raw_material = goods:copper
+			raw_material = goods:mercury
+			raw_material = goods:stone
+		}
+	}
+
+	unique_production_methods = {
+		blasting_works_maintenance = {
+			icon_type = building_type
+			icon = blasting_works
+
+			tools = 0.25
+			gunpowder = 2
+
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		local_goods_gold_output_modifier = 0.25
+		local_silver_output_modifier = 0.25
+		local_mercury_output_modifier = 0.25
+		local_iron_output_modifier = 0.25
+		local_copper_output_modifier = 0.25
+		local_tin_output_modifier = 0.25
+		local_lead_output_modifier = 0.25
+		local_stone_output_modifier = 0.25
+	}
+
+	build_time = rural_build_time
+	construction_demand = farm_constructions
+}
+
+artillery_school = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = soldiers
+	max_levels = 1
+
+	category = military_category
+	forbidden_for_estates = yes
+
+	employment_size = manpower_employment
+	important_for_AI = yes
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = soldier_building
+
+	country_potential = {
+		always = no
+	}
+
+	allow = {
+		always = no
+	}
+
+	location_potential = {
+		counts_as_capital = yes
+	}
+
+	remove_if = {
+		is_no_longer_capital = yes
+	}
+
+	capital_country_modifier = {
+		monthly_army_tradition = 0.025
+		army_artillery_power = 0.10
+		army_artillery_build_cost_modifier = -0.10
+		artillery_bonus_vs_fort = 1
+	}
+
+	unique_production_methods = {
+		artillery_school_maintenance = {
+			icon_type = building_type
+			icon = artillery_school
+			gunpowder = 0.30
+			shot = 0.30
+			cannons = 0.10
+			paper = 0.30
+
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = soldier_building_construction
+}

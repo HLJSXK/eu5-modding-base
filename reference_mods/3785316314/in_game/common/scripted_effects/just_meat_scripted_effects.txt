@@ -1,0 +1,30 @@
+﻿meat_found_tradition_effect = {
+	location:$LOCATION$ = {
+		set_variable = meat_tradition_founded
+ 
+		dominant_culture = {
+			add_cultural_tradition = cultural_tradition_weak_bonus
+		}
+ 
+		construct_building = {
+			building_type = building_type:meat_workshop
+			instant = yes
+			owner = root
+			cost_multiplier = 0
+			cost_multiplier_reason = "meat_event"
+		}
+ 
+		if = {
+			limit = {
+				NOT = { has_building = building_type:meat_hall }
+			}
+			construct_building = {
+				building_type = building_type:meat_hall
+				instant = yes
+				owner = root
+				cost_multiplier = 0
+				cost_multiplier_reason = "meat_event"
+			}
+		}
+	}
+}

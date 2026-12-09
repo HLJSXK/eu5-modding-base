@@ -1,0 +1,43 @@
+﻿l_english:
+
+ just_goods_fleet.561.title: "Becalmed"
+ just_goods_fleet.561.desc: "The fleet has sailed into the Doldrums, and the wind has simply stopped. The sea is flat, the sun is merciless, and the ships drift on currents no one can feel. Sailors have been stuck here for weeks. [fleet_leader.GetName] looks at the stores and does the arithmetic."
+ just_goods_fleet.561.a: "Wait it out."
+ just_goods_fleet.561.b: "Tow the ships with the boats."
+ just_goods_fleet.561.b.success_tt: "The oarsmen drag the fleet into a breeze"
+ just_goods_fleet.561.b.fail_tt: "The oarsmen exhaust themselves, and the calm goes on"
+ just_goods_fleet.561.c: "Let them whistle for the wind."
+ just_goods_fleet.561.c.success_tt: "Whether by luck or by whistling, a breeze springs up"
+ just_goods_fleet.561.c.fail_tt: "The wind does not come"
+
+ just_goods_fleet.562.title: "Rain Squalls"
+ just_goods_fleet.562.desc: "Black clouds race across the sky, and sudden squalls lash the fleet with rain so heavy it seems to fall in sheets. The water casks are low. [fleet_leader.GetName] could spread the sails to catch the rain, if the rigging can take the gusts."
+ just_goods_fleet.562.a: "Spread the sails and catch the rain."
+ just_goods_fleet.562.a.success_tt: "Every cask is filled with sweet water"
+ just_goods_fleet.562.a.fail_tt: "A gust tears the rigging, but some water is saved"
+ just_goods_fleet.562.b: "Reef and ride them out."
+
+ just_goods_fleet.563.title: "The Heat"
+ just_goods_fleet.563.desc: "The heat is so fierce that the pitch melts out of the deck seams and the tar drips from the rigging. Below, the biscuit grows mould and the water turns foul. [fleet_leader.GetName] could stop to caulk the hulls and air the holds, or press on for cooler waters."
+ just_goods_fleet.563.a: "Caulk the seams and air the holds."
+ just_goods_fleet.563.b: "Sail on and hope for cooler waters."
+ just_goods_fleet.563.b.success_tt: "The fleet reaches cooler waters before the damage is done"
+ just_goods_fleet.563.b.fail_tt: "Stores rot and seawater seeps into the holds"
+
+ just_goods_fleet.564.title: "Crossing the Line"
+ just_goods_fleet.564.desc: "The fleet is crossing the equator, and the old hands are getting ready. Neptune and his court will come aboard to judge every man who has never crossed the line before. There will be shaving with tar, dunking in the sea, and a great deal of drink. [fleet_leader.GetName] can allow it or forbid it."
+ just_goods_fleet.564.a: "Let Neptune come aboard."
+ just_goods_fleet.564.a.tt: "The crews' spirits will hold through the next trouble"
+ just_goods_fleet.564.b: "No time for nonsense."
+
+ just_goods_fleet.565.title: "Sharks and Dorado"
+ just_goods_fleet.565.desc: "In the still water around the ships, the sea is alive with fish. Golden dorado chase flying fish across the surface, and sharks circle below. The crews line the rails with hooks and lines, waiting for the word."
+ just_goods_fleet.565.a: "Put out the hooks."
+ just_goods_fleet.565.b: "Sail on."
+
+ just_goods_fleet.566.title: "Water Rationing"
+ just_goods_fleet.566.desc: "The water casks are emptying faster than expected, and there is no land within reach. [fleet_leader.GetName] could put the crews on short allowance, a cup a day in this heat. It will save the water. It may also cost the officers the crews' obedience."
+ just_goods_fleet.566.a: "Put the crews on short allowance."
+ just_goods_fleet.566.a.success_tt: "The men grumble, but they bear it"
+ just_goods_fleet.566.a.fail_tt: "The men break into the stores at night"
+ just_goods_fleet.566.b: "Keep full rations."

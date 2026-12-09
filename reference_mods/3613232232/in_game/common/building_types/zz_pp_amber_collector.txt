@@ -4,7 +4,7 @@ is_foreign = no
 increase_per_level_cost = 0.19
 max_levels = rural_building_cap
 pop_type = laborers
-employment_size = 1
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
 icon = amber_collector
 rural_settlement = yes
@@ -24,43 +24,68 @@ can_close = yes
 
 unique_production_methods = {
     pp_amber_collector_base_amber = {
+        icon_type = building_type
+        icon = amber_collector
+        manual_labor = 0.031
         produced = amber
         output = 0.039
         category = building_maintenance
     }
 }
 unique_production_methods = {
+    pp_amber_collector_no_sand = {
+        icon_type = building_type
+        icon = amber_collector
+        category = building_maintenance
+    }
+    pp_amber_collector_sand_horses = {
+        icon_type = building_type
+        icon = amber_collector
+        horses = 0.033
+        manual_labor = 0.021
+        produced = sand
+        output = 0.288
+        category = building_maintenance
+    }
+    pp_amber_collector_sand_livestock = {
+        icon_type = building_type
+        icon = amber_collector
+        livestock = 0.066
+        manual_labor = 0.021
+        produced = sand
+        output = 0.288
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
     pp_amber_collector_no_beach_gathering = {
+        icon_type = building_type
+        icon = amber_collector
         category = building_maintenance
     }
     pp_amber_collector_basket_gathering = {
-        fiber_crops = 0.084 # baskets, carrying mats
-        tools = 0.042 # sorting knives
+        icon_type = building_type
+        icon = amber_collector
+        fiber_crops = 0.09 # baskets, carrying mats and amber-fishing scoop nets
+        tools = 0.009 # sorting knives
+        lumber = 0.023 # long poles for the scoop nets, drying racks
+        manual_labor = 0.056
         produced = amber
         output = 0.087
         category = building_maintenance
     }
 }
 unique_production_methods = {
-    pp_amber_collector_no_sand = {
-        category = building_maintenance
-    }
-    pp_amber_collector_sand_horses = {
-        horses = 0.04
-        produced = sand
-        output = 0.288
-        category = building_maintenance
-    }
-    pp_amber_collector_sand_livestock = {
-        livestock = 0.08
-        produced = sand
-        output = 0.288
+    pp_amber_collector_market_sales = {
+        icon_type = goods
+        icon = amber
+        offset = 0.012
+        produced = amber
+        output = 0.003
         category = building_maintenance
     }
 }
 
-raw_modifier = {
-}
 
 modifier = {
     local_migration_attraction = 0.003

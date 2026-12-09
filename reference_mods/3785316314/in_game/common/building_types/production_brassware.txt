@@ -12,17 +12,44 @@
 	megalopolis = yes
 
 	build_time = guild_build_time
+	graphical_tags = { factory_small }
 	
 	unique_production_methods = {
-		brass_guild_maintenance_calamine = { 
+		brassware_guild_copperware = { 
+			icon_type = goods
+			icon = copper
+
+			copper = 0.3333
+			tools = 0.0208
+			coal = 0.0938
+			produced = brassware
+			output = 0.5
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		brassware_guild_bronzeware = { 
+			icon_type = goods
+			icon = tin
+
+			copper = 0.4667
+			tin = 0.1500
+			coal = 0.1500
+			produced = brassware
+			output = 0.8
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		brassware_guild_hammering = { 
+			icon_type = goods
+			icon = brass
+
 			brass = 0.6667
 			tools = 0.1667
-			
+
 			produced = brassware
 			output = 1
-			
+
 			debug_max_profit = guild_profit_margin
-			
 			category = guild_input
 		}
 	}
@@ -46,18 +73,44 @@ brassware_workshop = {
 	megalopolis = yes
 
 	build_time = workshop_build_time
-	
+	graphical_tags = { factory_medium }
+
 	unique_production_methods = {
-		brass_workshop_maintenance_calamine = { 
+		brassware_workshop_copperware = { 
+			icon_type = goods
+			icon = copper
+
+			copper = 0.4160
+			tools = 0.0260
+			coal = 0.1170
+			produced = brassware
+			output = 0.65
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+		brassware_workshop_bronzeware = { 
+			icon_type = goods
+			icon = tin
+
+			copper = 0.5600
+			tin = 0.1800
+			coal = 0.1800
+			produced = brassware
+			output = 1
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+		brassware_workshop_hammering = { 
+			icon_type = goods
+			icon = brass
+
 			brass = 0.7040
 			tools = 0.1760
 
-			
 			produced = brassware
 			output = 1.1
-			
+
 			debug_max_profit = workshop_profit_margin
-			
 			category = workshop_input
 		}
 	}
@@ -83,19 +136,22 @@ brassware_manufactory = {
 	megalopolis = yes
 
 	build_time = manufactory_build_time
+	graphical_tags = { factory_large }
 
 	unique_production_methods = {
-		brass_manufactory_maintenance_calamine = { 
+		brassware_manufactory_hammering = { 
+			icon_type = goods
+			icon = brass
+
 			brass = 1.2308
 			tools = 0.3077
 
 			produced = brassware
 			output = 2
-			
+
 			debug_max_profit = manufactory_profit_margin
-			
 			category = manufactory_input
-		}	
+		}
 	}
 	
 	obsolete = brassware_workshop
@@ -119,19 +175,22 @@ brassware_mill = {
 	megalopolis = yes
 
 	build_time = mills_build_time
+	graphical_tags = { factory_large }
 	
 	unique_production_methods = {
-		brass_mill_maintenance_calamine = { 
+		brassware_mill_hammering = { 
+			icon_type = goods
+			icon = brass
+			
 			brass = 1.7778
 			tools = 0.4444
 
 			produced = brassware
 			output = 3
-			
+
 			debug_max_profit = mills_profit_margin
-			
 			category = mills_input
-		}	
+		}
 	}
 
 	obsolete = brassware_manufactory

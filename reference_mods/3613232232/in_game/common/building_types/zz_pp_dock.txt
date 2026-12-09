@@ -21,18 +21,18 @@ REPLACE:dock = {
 
     unique_production_methods = {
         pp_dock_maintenance = {
-            tar = 0.2
+            icon_type = building_type
+            icon = dock
+            tar = 0.25 # caulking and paying the hulls, tarred rigging, was 0.2
             naval_supplies = 0.1
-            tools = 0.2
-            lumber = 0.2
+            tools = 0.13 # 2026-10-05: tools an accelerant, was 0.2
+            lumber = 0.28 # timber, spars and planking for repairs, was 0.2
             victuals = 0.4
             category = building_maintenance
         }
     }
     construction_demand = port_building_construction
 
-    raw_modifier = {
-    }
 
     modifier = {
         max_ships_built_at_same_time = 1
@@ -42,5 +42,7 @@ REPLACE:dock = {
         local_repair_speed = 0.02
         local_merchant_capacity = 1
     }
+    can_close = no # building_shutdown
+    ai_forbid_shutdown = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:dock:building

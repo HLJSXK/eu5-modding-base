@@ -1,0 +1,48 @@
+﻿spices_nutmeg_heartland = {
+	game_data = {
+		category = location
+	}
+	local_nutmeg_output_modifier = 0.5
+}
+
+spices_cinnamon_heartland = {
+	game_data = {
+		category = location
+	}
+	local_cinnamon_output_modifier = 0.5
+}
+
+spices_turmeric_heartland = {
+	game_data = {
+		category = location
+	}
+	local_turmeric_output_modifier = 0.5
+}
+
+spices_ginger_heartland = {
+	game_data = {
+		category = location
+	}
+	local_ginger_output_modifier = 0.5
+}
+
+spices_cardamom_heartland = {
+	game_data = {
+		category = location
+	}
+	local_cardamom_output_modifier = 0.5
+}
+
+spices_star_anise_heartland = {
+	game_data = {
+		category = location
+	}
+	local_star_anise_output_modifier = 0.5
+}
+
+spices_vanilla_heartland = {
+	game_data = {
+		category = location
+	}
+	local_vanilla_output_modifier = 0.5
+}

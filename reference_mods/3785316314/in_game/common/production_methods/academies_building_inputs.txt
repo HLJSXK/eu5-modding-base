@@ -1,4 +1,7 @@
 ﻿academy_seat_maintenance = {
+	icon_type = building_type
+	icon = rectorate_chair_clergy
+	
 	category = building_maintenance
 	paper = 0.5
 	books = 0.25

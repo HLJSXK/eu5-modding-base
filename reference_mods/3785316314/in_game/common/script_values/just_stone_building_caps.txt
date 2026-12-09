@@ -1,0 +1,40 @@
+﻿rock_quarries_max_level = {
+	add = {
+		desc = "BUILDING_LEVEL_BASE"
+		value = 1
+	}
+	
+	add = {
+		desc = "BUILDING_LEVEL_FROM_OWNER_MODIFIERS"
+		value = scope:owner.modifier:rock_quarries_max_level
+	}
+}
+
+field_kilns_max_level = {
+	add = {
+		desc = "BUILDING_LEVEL_BASE"
+		value = 1
+	}
+	
+	add = {
+		desc = "BUILDING_LEVEL_FROM_OWNER_MODIFIERS"
+		value = scope:owner.modifier:field_kilns_max_level
+	}
+}
+
+stone_gunflint_mines_count = {
+	value = 0
+	every_owned_location = {
+		limit = {
+			raw_material ?= goods:gunflint
+			NOT = { has_location_modifier = stone_gunflint_mines_expanded }
+		}
+		add = 1
+	}
+}
+
+stone_gunflint_mines_cost = {
+	value = country_tax_base
+	multiply = 0.5
+	multiply = stone_gunflint_mines_count
+}

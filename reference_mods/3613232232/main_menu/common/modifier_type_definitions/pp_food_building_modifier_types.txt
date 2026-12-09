@@ -1,0 +1,30 @@
+﻿# Prosper or Perish - food building counters (2026-10-03).
+# local_pp_farm_levels: one per staffed farm or orchard level (every crop farm tier and fruit orchard carries
+# local_pp_farm_levels = 1 in its employment-scaled modifier). Cookshop caps and the AI weights of farms and Cookshops
+# read it (script values pp_province_farm_levels, pp_location_province_farm_levels).
+local_pp_farm_levels = {
+	decimals = 1
+	game_data = {
+		category = location
+	}
+}
+
+# local_pp_staple_levels: one per staffed level of every other staple food maker (fishing village, net curing yard,
+# ocean, offshore and drift net fisheries; sheep farms, hurdled sheepcotes, enclosed sheep walks; forest and managed
+# forest villages, the royal forest; the Maghreb palm groves). Counts toward the Cookshop cap with the farm levels
+# (pp_province_farm_levels) but not toward the farms' own spread term.
+local_pp_staple_levels = {
+	decimals = 1
+	game_data = {
+		category = location
+	}
+}
+
+# local_pp_victualling_yard_levels: one per standing Victualling Yard level (raw_modifier, 2026-10-04). Every Yard level
+# adds half a Cookshop level to its province (cookshop_max_level, pp_province_victualling_yard_levels).
+local_pp_victualling_yard_levels = {
+	decimals = 1
+	game_data = {
+		category = location
+	}
+}

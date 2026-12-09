@@ -1,0 +1,25 @@
+﻿
+INJECT:heavy_infantry_construction = {
+	gunflint = 0.1
+}
+INJECT:heavy_infantry_maintenance = {
+	gunflint = 0.1
+}
+INJECT:rifle_infantry_construction = {
+	gunflint = 0.1
+}
+INJECT:rifle_infantry_maintenance = {
+	gunflint = 0.1
+}
+INJECT:camel_cavalry_late_construction = {
+	gunflint = 0.1
+}
+INJECT:camel_cavalry_late_maintenance = {
+	gunflint = 0.1
+}
+INJECT:camel_heavy_cavalry_late_construction = {
+	gunflint = 0.1
+}
+INJECT:camel_heavy_cavalry_late_maintenance = {
+	gunflint = 0.1
+}

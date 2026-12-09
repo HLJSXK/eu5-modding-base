@@ -1,0 +1,141 @@
+﻿namespace = just_goods_fleet
+
+just_goods_fleet.1 = { # Outfitting the fleet
+	type = country_event
+	title = just_goods_fleet.1.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:expedition = { has_variable = fleet_india } }
+				desc = just_goods_fleet.1.desc_india
+			}
+			triggered_desc = {
+				trigger = { scope:expedition = { has_variable = fleet_east_indies } }
+				desc = just_goods_fleet.1.desc_east_indies
+			}
+			triggered_desc = {
+				trigger = { scope:expedition = { has_variable = fleet_cathay } }
+				desc = just_goods_fleet.1.desc_cathay
+			}
+			desc = just_goods_fleet.1.desc_west_indies
+		}
+	}
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_home_departure }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # A small squadron
+		name = just_goods_fleet.1.a
+		just_goods_fleet_outfit_effect = { COST = 4 SHIPS = 2 PROVISIONS = 50 }
+		ai_chance = { base = 30 }
+	}
+
+	option = { # A proper fleet
+		name = just_goods_fleet.1.b
+		just_goods_fleet_outfit_effect = { COST = 10 SHIPS = 4 PROVISIONS = 110 }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # A great fleet
+		name = just_goods_fleet.1.c
+		just_goods_fleet_outfit_effect = { COST = 24 SHIPS = 8 PROVISIONS = 240 }
+		ai_chance = { base = 20 }
+	}
+
+	after = { just_goods_fleet_depart_effect = yes }
+}
+
+just_goods_fleet.2 = { # The fleet comes home
+	type = country_event
+	title = just_goods_fleet.2.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { has_variable = just_goods_fleet_sale_scale } }
+				desc = just_goods_fleet.2.desc_empty
+			}
+			triggered_desc = {
+				trigger = { has_variable = just_goods_fleet_sale_big_haul }
+				desc = just_goods_fleet.2.desc_big
+			}
+			desc = just_goods_fleet.2.desc
+		}
+	}
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_home_departure }
+
+	immediate = {
+		var:just_goods_fleet_sale_port ?= { save_scope_as = fleet_sale_location }
+		var:just_goods_fleet_sale_leader ?= { save_scope_as = fleet_leader }
+	}
+
+	option = {
+		name = just_goods_fleet.2.a
+		just_goods_fleet_sell_cargo_effect = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+just_goods_fleet.3 = { # The fleet is lost
+	type = country_event
+	title = just_goods_fleet.3.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = just_goods_fleet_fail_starved }
+				desc = just_goods_fleet.3.desc_starved
+			}
+			desc = just_goods_fleet.3.desc
+		}
+	}
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_at_sea }
+
+	option = {
+		name = just_goods_fleet.3.a
+		add_prestige = prestige_weak_penalty
+		hidden_effect = { remove_variable = just_goods_fleet_fail_starved }
+		ai_chance = { base = 100 }
+	}
+}
+
+just_goods_fleet.4 = { # Notice to the owner: a trading post in our port
+	type = country_event
+	title = just_goods_fleet.4.title
+	desc = just_goods_fleet.4.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	option = { # Trade is trade
+		name = just_goods_fleet.4.a
+		ai_chance = { base = 70 }
+	}
+
+	option = { # We will keep an eye on them
+		name = just_goods_fleet.4.b
+		add_opinion = { target = scope:fleet_country modifier = just_goods_fleet_opinion_post_resented }
+		ai_chance = { base = 30 }
+	}
+}
+
+just_goods_fleet.5 = { # Notice to the owner: our port was seized
+	type = country_event
+	title = just_goods_fleet.5.title
+	desc = just_goods_fleet.5.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	option = {
+		name = just_goods_fleet.5.a
+		add_opinion = { target = scope:fleet_country modifier = just_goods_fleet_opinion_seized_port }
+		ai_chance = { base = 100 }
+	}
+}

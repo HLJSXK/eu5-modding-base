@@ -1,0 +1,491 @@
+﻿# common/expedition_types/just_meat_bison_hunt_expedition.txt
+
+meat_bison_hunt_expedition = {
+
+	unique = yes
+	travel_mode = land
+	dynamic_first_waypoint = yes
+	origin = none
+	category = commercial
+	icon = category_commercial
+	travel_speed = 0.25
+	show_start_message = no
+	show_end_message = no
+
+	variables = {
+		bison_hunt_furs = {
+			display = piechart
+			icon = "gfx/interface/icons/trade_goods/icon_goods_fur.dds"
+			start = 0
+			min = 0
+			max = 200
+			change_format = "VARIABLE_CHANGE_FORMAT"
+		}
+		bison_hunt_hunters = {
+			display = piechart
+			icon = "gfx/interface/icons/unit_category/army_auxiliary.dds"
+			start = 0					# hired in the outfitting event (bison_hunt.1)
+			min = 0
+			max = 50
+			change_format = "VARIABLE_CHANGE_FORMAT"
+			monthly_change = {
+				subtract = {
+					desc = "BISON_HUNT_HUNTERS_STARVING"
+					value = 0
+					if = {
+						limit = { var:bison_hunt_provisions <= 0 }
+						add = 12
+					}
+				}
+			}
+		}
+		bison_hunt_provisions = {
+			display = piechart
+			icon = "gfx/interface/icons/unit_view/food.dds"
+			start = 0					# bought in the outfitting event (bison_hunt.1)
+			min = 0
+			max = 120
+			change_format = "VARIABLE_CHANGE_FORMAT"
+			monthly_change = {
+				subtract = {
+					desc = "BISON_HUNT_PROVISIONS_DRAIN"
+					value = var:bison_hunt_hunters
+					divide = 4
+				}
+			}
+		}
+	}
+
+	potential = {
+		has_embraced_institution = institution:new_world
+		has_discovered_area = area:louisiana_area
+	}
+
+	can_start = {
+		NOT = { has_cooldown = meat_bison_hunt_cooldown }
+		OR = {
+			is_subject_type = colonial_nation
+			any_subject = { is_subject_type = colonial_nation }
+		}
+		custom_tooltip = {
+			text = meat_bison_hunt_can_start_port_tt
+			OR = {
+				any_owned_location = {
+					is_port = yes
+					region = region:great_plains_region
+				}
+				any_subject = {
+					any_owned_location = {
+						is_port = yes
+						region = region:great_plains_region
+					}
+				}
+			}
+		}
+		has_discovered_area = area:arkansas_area
+		has_discovered_area = area:missouri_area
+		has_discovered_area = area:illinois_area
+		custom_tooltip = {
+			text = meat_bison_hunt_not_at_war_cahokia_tt
+			NOT = { location:cahokia.owner ?= { is_at_war_with = root } }
+		}
+	}
+
+	leader = {
+		is_ruler = no
+		is_adult = yes
+		is_female = no
+		OR = { 
+			has_estate = estate_type:burghers_estate
+			has_estate = estate_type:nobles_estate
+		}
+		is_expedition_leader = no
+		has_exploration = no
+	}
+
+	leader_utility = {
+		value = 1
+		if = {
+			limit = { dip >= 50 }
+			add = 2
+		}
+	}
+
+	ai_leader_source_list = {
+		every_character = {
+			limit = {
+				is_ruler = no
+				is_adult = yes
+				is_female = no
+				OR = { 
+					has_estate = estate_type:burghers_estate
+					has_estate = estate_type:nobles_estate
+				}
+				is_expedition_leader = no
+				has_exploration = no
+			}
+			add_to_list = source
+		}
+	}
+
+	on_start = {
+		scope:expedition.expedition_leader ?= { save_scope_as = bison_hunt_leader }
+		add_cooldown = {
+			type = meat_bison_hunt_cooldown
+			years = 10
+		}
+		scope:expedition = {
+			if = {
+				limit = { exists = expedition_leader }
+				remove_commander = expedition_leader
+			}
+		}
+		# Departure: a random plains port, ours or one of our subjects'
+		region:great_plains_region = {
+			random_location_in_region = {
+				limit = {
+					is_port = yes
+					owner ?= {
+						OR = {
+							this = root
+							is_subject_of = root
+						}
+					}
+				}
+				save_scope_as = bison_hunt_origin
+			}
+		}
+		# Out to Cahokia, and back to the same port to sell the furs
+		scope:expedition = {
+			set_variable = { name = bison_hunt_origin value = scope:bison_hunt_origin }
+			add_new_waypoint = scope:bison_hunt_origin		# departure
+			add_new_waypoint = location:cahokia				# the rendezvous
+			add_new_waypoint = scope:bison_hunt_origin		# home again
+		}
+		trigger_event_non_silently = bison_hunt.1		# outfitting
+	}
+
+	on_arrive_to_waypoint = {
+		scope:expedition.expedition_leader ?= { save_scope_as = bison_hunt_leader }
+		# Cahokia: our own trading post, or someone else's town
+		if = {
+			limit = {
+				scope:location = location:cahokia
+				scope:expedition = { NOT = { has_variable = bison_hunt_cahokia_done } }
+			}
+			scope:expedition = { set_variable = bison_hunt_cahokia_done }
+			scope:location = { save_scope_as = bison_hunt_cahokia }
+			if = {
+				limit = {
+					scope:location = {
+						owner ?= {
+							OR = {
+								this = root
+								is_subject_of = root
+							}
+						}
+					}
+				}
+				trigger_event_non_silently = bison_hunt.2
+			}
+			else = {
+				scope:location.owner ?= { save_scope_as = bison_hunt_cahokia_owner }
+				trigger_event_non_silently = bison_hunt.3
+			}
+		}
+	}
+
+	on_monthly = {
+		scope:expedition.expedition_leader ?= { save_scope_as = bison_hunt_leader }
+		if = {
+			limit = {
+				scope:expedition = {
+					has_variable = bison_hunt_departed
+					var:bison_hunt_hunters <= 0
+				}
+			}
+			fail_expedition = scope:expedition
+		}
+	}
+
+	# Events roll on every new location on the way out and on the way back,
+	# but each event can only happen once per hunt.
+	on_arrive_to_new_location = {
+		scope:expedition.expedition_leader ?= { save_scope_as = bison_hunt_leader }
+		if = {
+			limit = {
+				scope:expedition = {
+					has_variable = bison_hunt_departed
+					var:bison_hunt_hunters > 0
+					NOT = { expedition_is_paused = yes }
+				}
+				NOT = { scope:location = location:cahokia }
+				NOT = { scope:location = scope:expedition.var:bison_hunt_origin }
+			}
+			scope:location = { save_scope_as = bison_hunt_road_location }
+			random_list = {
+				#### Hunting
+				# A great herd - only where the bison actually graze
+				2 = {
+					trigger = {
+						scope:location = { raw_material ?= goods:bisons }
+						scope:expedition = { NOT = { has_variable = bison_hunt_herd_done } }
+					}
+					trigger_event_non_silently = bison_hunt.10
+				}
+				# A small hunt
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = bison_hunt_small_hunt_done } } }
+					trigger_event_non_silently = bison_hunt.11
+				}
+				# Wolves at the carcasses
+				1 = {
+					trigger = {
+						scope:expedition = {
+							var:bison_hunt_furs > 0
+							NOT = { has_variable = bison_hunt_wolves_done }
+						}
+					}
+					trigger_event_non_silently = bison_hunt.12
+				}
+				# Spoiled hides
+				1 = {
+					trigger = {
+						scope:expedition = {
+							var:bison_hunt_furs >= 20
+							NOT = { has_variable = bison_hunt_spoiled_done }
+						}
+					}
+					trigger_event_non_silently = bison_hunt.13
+				}
+
+				#### Trading
+				# Native trading party
+				1 = {
+					trigger = {
+						scope:location = { bison_hunt_native_land_trigger = yes }
+						scope:expedition = { NOT = { has_variable = bison_hunt_trade_party_done } }
+					}
+					trigger_event_non_silently = bison_hunt.20
+				}
+				# A village on the river
+				1 = {
+					trigger = {
+						scope:location = {
+							is_city = yes
+							has_owner = yes
+						}
+						scope:expedition = { NOT = { has_variable = bison_hunt_village_done } }
+					}
+					trigger_event_non_silently = bison_hunt.21
+				}
+				# Rival traders
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = bison_hunt_rivals_done } } }
+					trigger_event_non_silently = bison_hunt.22
+				}
+				# A coureur des bois
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = bison_hunt_coureur_done } } }
+					trigger_event_non_silently = bison_hunt.23
+				}
+
+				#### Hazards
+				# War party
+				1 = {
+					trigger = {
+						scope:location = { bison_hunt_native_land_trigger = yes }
+						scope:expedition = { NOT = { has_variable = bison_hunt_war_party_done } }
+					}
+					trigger_event_non_silently = bison_hunt.30
+				}
+				# Raid on the camp
+				1 = {
+					trigger = {
+						scope:location = { bison_hunt_native_land_trigger = yes }
+						scope:expedition = {
+							var:bison_hunt_furs > 0
+							NOT = { has_variable = bison_hunt_raid_done }
+						}
+					}
+					trigger_event_non_silently = bison_hunt.31
+				}
+				# Prairie fire - not in the dead of winter
+				1 = {
+					trigger = {
+						NOT = {
+							current_month = 12
+							current_month = 1
+							current_month = 2
+						}
+						scope:expedition = { NOT = { has_variable = bison_hunt_fire_done } }
+					}
+					trigger_event_non_silently = bison_hunt.32
+				}
+				# River crossing
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = bison_hunt_river_done } } }
+					trigger_event_non_silently = bison_hunt.33
+				}
+				# Blizzard - winter only
+				1 = {
+					trigger = {
+						OR = {
+							current_month = 11
+							current_month = 12
+							current_month = 1
+							current_month = 2
+							current_month = 3
+						}
+						scope:expedition = { NOT = { has_variable = bison_hunt_blizzard_done } }
+					}
+					trigger_event_non_silently = bison_hunt.34
+				}
+				# Fever in camp
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = bison_hunt_fever_done } } }
+					trigger_event_non_silently = bison_hunt.35
+				}
+				# Horses stolen
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = bison_hunt_horses_done } } }
+					trigger_event_non_silently = bison_hunt.36
+				}
+				# Hunters want to go home
+				1 = {
+					trigger = {
+						scope:expedition = {
+							var:bison_hunt_hunters >= 10
+							NOT = { has_variable = bison_hunt_desert_done }
+						}
+					}
+					trigger_event_non_silently = bison_hunt.37
+				}
+				# A bear
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = bison_hunt_bear_done } } }
+					trigger_event_non_silently = bison_hunt.14
+				}
+				# An untouched valley
+				1 = {
+					trigger = {
+						scope:expedition = {
+							var:bison_hunt_provisions >= 15
+							NOT = { has_variable = bison_hunt_valley_done }
+						}
+					}
+					trigger_event_non_silently = bison_hunt.15
+				}
+				# The buffalo jump - needs high ground to drive them off
+				1 = {
+					trigger = {
+						scope:location = {
+							OR = {
+								topography = hills
+								topography = plateau
+							}
+						}
+						scope:expedition = { NOT = { has_variable = bison_hunt_jump_done } }
+					}
+					trigger_event_non_silently = bison_hunt.16
+				}
+				# Disputed hunting grounds
+				1 = {
+					trigger = {
+						scope:location = { bison_hunt_native_land_trigger = yes }
+						scope:expedition = { NOT = { has_variable = bison_hunt_disputed_done } }
+					}
+					trigger_event_non_silently = bison_hunt.17
+				}
+				# Boatmen heading downriver
+				1 = {
+					trigger = {
+						scope:expedition = {
+							OR = {
+								var:bison_hunt_furs >= 20
+								var:bison_hunt_provisions >= 20
+							}
+							NOT = { has_variable = bison_hunt_boatmen_done }
+						}
+					}
+					trigger_event_non_silently = bison_hunt.24
+				}
+				# Thunderstorm
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = bison_hunt_storm_done } } }
+					trigger_event_non_silently = bison_hunt.38
+				}
+				# The river floods - spring
+				1 = {
+					trigger = {
+						OR = {
+							current_month = 3
+							current_month = 4
+							current_month = 5
+							current_month = 6
+						}
+						scope:expedition = { NOT = { has_variable = bison_hunt_flood_done } }
+					}
+					trigger_event_non_silently = bison_hunt.39
+				}
+				# Summer heat
+				1 = {
+					trigger = {
+						OR = {
+							current_month = 6
+							current_month = 7
+							current_month = 8
+						}
+						scope:expedition = { NOT = { has_variable = bison_hunt_heat_done } }
+					}
+					trigger_event_non_silently = bison_hunt.40
+				}
+				20 = {		# nothing happens - more likely with a capable leader
+					modifier = { add = 4  scope:bison_hunt_leader ?= { mil >= 50 } }
+					modifier = { add = 4  scope:bison_hunt_leader ?= { mil >= 75 } }
+				}
+			}
+		}
+	}
+
+	on_end = {
+		scope:expedition.expedition_leader ?= { save_scope_as = bison_hunt_leader }
+		# The sale is worked out here, while the expedition's variables still exist,
+		# and paid out in bison_hunt.4 so the player sees it in the option tooltip.
+		scope:expedition.var:bison_hunt_origin = { save_scope_as = bison_hunt_origin }
+		if = {
+			limit = { scope:expedition = { var:bison_hunt_furs > 0 } }
+			set_variable = { name = bison_hunt_sale_scale value = bison_hunt_sale_scale }
+			set_variable = { name = bison_hunt_sale_amount value = bison_hunt_furs_sold }
+			set_variable = { name = bison_hunt_sale_port value = scope:bison_hunt_origin }
+			if = {
+				limit = { exists = scope:bison_hunt_leader }
+				set_variable = { name = bison_hunt_sale_leader value = scope:bison_hunt_leader }
+			}
+			if = {
+				limit = { scope:expedition = { var:bison_hunt_furs >= 150 } }
+				set_variable = bison_hunt_sale_big_haul
+			}
+		}
+		trigger_event_non_silently = bison_hunt.4
+		bison_hunt_cleanup_effect = yes
+	}
+
+	on_fail = {
+		scope:expedition.expedition_leader ?= { save_scope_as = bison_hunt_leader }
+		trigger_event_non_silently = bison_hunt.5
+		bison_hunt_cleanup_effect = yes
+	}
+
+	ai_chance_to_check = {
+		value = define:NAI|EXPEDITION_DEFAULT_CHANCE_TO_CHECK
+	}
+
+	utility = {
+		value = 5
+		if = {
+			limit = { monthly_balance < 0 }
+			add = 5
+		}
+	}
+}

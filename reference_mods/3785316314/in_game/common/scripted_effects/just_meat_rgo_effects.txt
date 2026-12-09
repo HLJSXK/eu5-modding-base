@@ -1,0 +1,681 @@
+﻿### STANDARD ###
+add_bisons_americas = {
+	location:waskasoo = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:notinito_sipiy = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:keoma = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:wawaskesiw_sipiy = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:inotonniicaah = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:insaombi = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:notukeu = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:tugaske = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:iskwao = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:cahe = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:hepa = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:itscheabine = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:canhewincasta = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kinuhsisuht = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:ski_iyo_he = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:poyiitahtai = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:etzikom = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:apahtoksipisskan = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kyaiyesisahtai = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:onnikisisaahtaayi = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:xuahceesh_annappiio = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:e_omita_i = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:ihkowom_iyo_he = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:skaapirox = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:moehe_yoe = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:wahasah = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:waahukaahaanu = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:neesihushaanu = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:iyawakagapi = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:histahayo = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:wetarhoo = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:mistaiyohe = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:e_ometaeso = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:paiyo_he = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:ohktouna = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:hisiometaneo = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:shanha = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:sicangu = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:waziblo = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:nutanke = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:waha_tunga = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kits_ixta = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:minii_yohe = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:oevemanaho = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:meneeohe = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:sinclair = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:flaming_gorge = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:point_of_rocks = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:guchuntikka = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:savery = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:bridger = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:ouray = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:nuchiu = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:wasatch = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:so_taeo_o = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:nih_iitkotousi_l = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:wasin_wakpa = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:veoneohe = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:mano_iyo_he = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:ponoeohe = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kaiurskuta = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kamodika = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:ne_miskua = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kaw = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kirarutah = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:nepahalla = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:nanwacinahaana = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:jefferson = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:dembimbosaage = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:pohoko_ikkatee = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:hazelton = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:tipanuk = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:nyssa = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:yakwahnim_paa = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:quitchupah = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:orayvi = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:shungopavi = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:tselgaii = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:hotoanaohe = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:tinde = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:honih_hiyo_he = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kuhtsutuuka = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:gulvau = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:mah_hom = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kicpahat = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:hawaastatkiicu = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:wewoka = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:washita = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kwaaru = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:paruhuya = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:penatuka = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kol_kuka = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kanahatino = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:xumani = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:tahuunde = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:lacane = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:doustioni = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:deskenetlata = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:natalkai = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:tethul = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:athabasca = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:mikkwa = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:gani_koe = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:amisk_sakahikan = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:michichi = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:netook = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:ijathibe_wapta = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kananaskis = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:saamis = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:aashise = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:baashalapache = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:aluutashe = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:ksai_yohe = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:notameohmeshehse = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:itkanaahtuusu = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:medicine_bow = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:hehvaitaneo = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:rock_springs = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:dagett = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:routt = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:natahende = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:nitahende = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:natages = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:tseichi = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:patarabueye = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:espopolames = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:sha_ia_nde = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:bobole = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:cabias = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:utiangue = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:cootcla = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:bledsoe = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:tullahoma = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:xualae = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:anigiduwagi = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kentucky = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:mameiwasipi = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:mississinewa = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:wapahani = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:tiatiki = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kishwaukee = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:meskousing = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:misi_zaaga_igan = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:chanshayapi = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:ocheyedan = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:iowa = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kiosaquay = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:minatare = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:neosho = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:kitsai = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:tses_tsembai = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:tenawa = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:tcha_shka_ozhaye = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+	location:iichiilikaaashaashe = { 
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+}
+
+### RANDOM ###
+# Americas on Random: all bison go to either North America or South America.
+add_bisons_random = {
+	random_list = {
+		1 = {
+			sub_continent:north_america = { save_scope_as = bison_target_sub_continent }
+			add_bisons_americas_random = yes
+		}
+		1 = {
+			sub_continent:south_america = { save_scope_as = bison_target_sub_continent }
+			add_bisons_americas_random = yes
+		}
+	}
+}
+
+add_bisons_americas_random = {
+	continent:america = {
+		# Guaranteed 123
+		while = {
+			count = 123
+			place_bisons_random = yes
+		}
+		# Up to 62 more, 50% chance each
+		while = {
+			count = 62
+			random = { 
+				chance = 50
+				place_bisons_random = yes
+			}
+		}
+	}
+}
+
+### PLACEMENT ###
+place_bisons_random = {
+	random_ownable_location_in_continent = {
+		limit = {
+			just_goods_can_replace_raw_material = yes
+			# Only the picked half of the Americas
+			trigger_if = {
+				limit = { exists = scope:bison_target_sub_continent }
+				sub_continent = scope:bison_target_sub_continent
+			}
+			OR = {
+				topography = flatland
+				topography = plateau
+			}
+			OR = {
+				vegetation = grasslands
+				vegetation = sparse
+			}
+			OR = {
+				climate = continental
+				climate = cold_semi_arid
+				climate = cold_arid
+			}
+		}
+		change_raw_material = goods:bisons
+		just_goods_clear_village = yes
+	}
+}

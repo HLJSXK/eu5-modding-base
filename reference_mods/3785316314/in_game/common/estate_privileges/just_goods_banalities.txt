@@ -1,0 +1,5 @@
+﻿TRY_INJECT:banal_lordship = {
+	country_modifier = {
+		allow_banalities = yes
+	}
+}

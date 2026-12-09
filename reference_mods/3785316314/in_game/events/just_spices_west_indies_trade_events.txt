@@ -1,0 +1,206 @@
+﻿namespace = just_goods_fleet
+
+just_goods_fleet.50 = { # Our planters
+	type = country_event
+	title = just_goods_fleet.50.title
+	desc = just_goods_fleet.50.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Buy a full load
+		name = just_goods_fleet.50.a
+		scope:expedition = { pause_expedition = 20 }
+		just_goods_fleet_pay_stop_effect = { SCALE = 6 }
+		spices_west_indies_fleet_buy_local_effect = { AMOUNT = 60 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 15 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Buy a modest load
+		name = just_goods_fleet.50.b
+		just_goods_fleet_pay_stop_effect = { SCALE = 3 }
+		spices_west_indies_fleet_buy_local_effect = { AMOUNT = 30 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 15 }
+		ai_chance = { base = 40 }
+	}
+
+	after = { just_goods_fleet_stop_after_effect = yes }
+}
+
+just_goods_fleet.51 = { # Contraband
+	type = country_event
+	title = just_goods_fleet.51.title
+	desc = just_goods_fleet.51.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Buy a full load
+		name = just_goods_fleet.51.a
+		scope:expedition = { pause_expedition = 20 }
+		just_goods_fleet_pay_stop_effect = { SCALE = 6 }
+		spices_west_indies_fleet_buy_local_effect = { AMOUNT = 60 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		random_list = {
+			70 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { dip >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { dip >= 75 } }
+				custom_tooltip = just_goods_fleet.51.a.success_tt
+			}
+			30 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { dip >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { dip >= 75 } }
+				custom_tooltip = just_goods_fleet.51.a.fail_tt
+				just_goods_fleet_lose_cargo_pct_effect = { PERCENT = 20 }
+				just_goods_fleet_pay_effect = { SCALE = 4 }
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+
+	option = { # A small, quiet deal
+		name = just_goods_fleet.51.b
+		just_goods_fleet_pay_stop_effect = { SCALE = 4 }
+		spices_west_indies_fleet_buy_local_effect = { AMOUNT = 30 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		ai_chance = { base = 50 }
+	}
+
+	after = { just_goods_fleet_stop_after_effect = yes }
+}
+
+just_goods_fleet.52 = { # Maroon traders
+	type = country_event
+	title = just_goods_fleet.52.title
+	desc = just_goods_fleet.52.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Go up into the hills
+		name = just_goods_fleet.52.a
+		scope:expedition = { pause_expedition = 25 }
+		just_goods_fleet_pay_stop_effect = { SCALE = 5 }
+		spices_west_indies_fleet_buy_maroon_effect = { AMOUNT = 50 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 15 }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Buy what they bring down
+		name = just_goods_fleet.52.b
+		just_goods_fleet_pay_stop_effect = { SCALE = 3 }
+		spices_west_indies_fleet_buy_maroon_effect = { AMOUNT = 25 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		ai_chance = { base = 50 }
+	}
+
+	after = { just_goods_fleet_stop_after_effect = yes }
+}
+
+just_goods_fleet.53 = { # The tobacco harvest
+	type = country_event
+	title = just_goods_fleet.53.title
+	desc = just_goods_fleet.53.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Wait for the harvest
+		name = just_goods_fleet.53.a
+		scope:expedition = { pause_expedition = 40 }
+		just_goods_fleet_pay_stop_effect = { SCALE = 8 }
+		just_goods_fleet_buy_effect = { GOOD = tobacco AMOUNT = 70 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 15 }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Buy last year's leaf
+		name = just_goods_fleet.53.b
+		just_goods_fleet_pay_stop_effect = { SCALE = 4 }
+		just_goods_fleet_buy_effect = { GOOD = tobacco AMOUNT = 30 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		ai_chance = { base = 50 }
+	}
+
+	after = { just_goods_fleet_stop_after_effect = yes }
+}
+
+just_goods_fleet.54 = { # Maya jade traders
+	type = country_event
+	title = just_goods_fleet.54.title
+	desc = just_goods_fleet.54.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Buy their best pieces
+		name = just_goods_fleet.54.a
+		just_goods_fleet_pay_stop_effect = { SCALE = 6 }
+		just_goods_fleet_buy_effect = { GOOD = jade AMOUNT = 40 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 15 }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Buy a few
+		name = just_goods_fleet.54.b
+		just_goods_fleet_pay_stop_effect = { SCALE = 3 }
+		just_goods_fleet_buy_effect = { GOOD = jade AMOUNT = 20 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 15 }
+		ai_chance = { base = 50 }
+	}
+
+	after = { just_goods_fleet_stop_after_effect = yes }
+}
+
+just_goods_fleet.55 = { # A planter's feast
+	type = country_event
+	title = just_goods_fleet.55.title
+	desc = just_goods_fleet.55.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Accept his offer
+		name = just_goods_fleet.55.a
+		scope:expedition = { pause_expedition = 20 }
+		just_goods_fleet_pay_stop_effect = { SCALE = 6 }
+		spices_west_indies_fleet_buy_local_effect = { AMOUNT = 60 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 20 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Decline politely
+		name = just_goods_fleet.55.b
+		just_goods_fleet_pay_stop_effect = { SCALE = 4 }
+		spices_west_indies_fleet_buy_local_effect = { AMOUNT = 30 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		ai_chance = { base = 40 }
+	}
+
+	after = { just_goods_fleet_stop_after_effect = yes }
+}

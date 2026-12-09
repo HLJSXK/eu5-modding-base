@@ -1,0 +1,151 @@
+﻿# GALLEY
+INJECT:galley_3_construction = {
+	gunpowder = 0.15
+	shot = 0.15
+}
+INJECT:galley_3_maintenance = {
+	gunpowder = 0.06
+	shot = 0.06
+}
+INJECT:galley_4_construction = {
+	gunpowder = 0.2
+	shot = 0.2
+}
+INJECT:galley_4_maintenance = {
+	gunpowder = 0.06
+	shot = 0.06
+}
+INJECT:cakradonya_construction = {
+	gunpowder = 0.4
+	shot = 0.4
+}
+INJECT:cakradonya_maintenance = {
+	gunpowder = 0.12
+	shot = 0.12
+}
+INJECT:galley_5_construction = {
+	gunpowder = 0.3
+	shot = 0.3
+}
+INJECT:galley_5_maintenance = {
+	gunpowder = 0.09
+	shot = 0.09
+}
+INJECT:galley_6_construction = {
+	gunpowder = 0.37
+	shot = 0.37
+}
+INJECT:galley_6_maintenance = {
+	gunpowder = 0.12
+	shot = 0.12
+}
+
+# LIGHT SHIP
+INJECT:light_ship_3_construction = {
+	gunpowder = 0.13
+	shot = 0.13
+}
+INJECT:light_ship_3_maintenance = {
+	gunpowder = 0.06
+	shot = 0.06
+}
+INJECT:light_ship_4_construction = {
+	gunpowder = 0.15
+	shot = 0.15
+}
+INJECT:light_ship_4_maintenance = {
+	gunpowder = 0.06
+	shot = 0.06
+}
+INJECT:light_ship_5_construction = {
+	gunpowder = 0.25
+	shot = 0.25
+}
+INJECT:light_ship_5_maintenance = {
+	gunpowder = 0.09
+	shot = 0.09
+}
+INJECT:light_ship_6_construction = {
+	gunpowder = 0.3
+	shot = 0.3
+}
+INJECT:light_ship_6_maintenance = {
+	gunpowder = 0.09
+	shot = 0.09
+}
+
+# TRANSPORT
+INJECT:transport_3_construction = {
+	gunpowder = 0.06
+	shot = 0.06
+}
+INJECT:transport_3_maintenance = {
+	gunpowder = 0.018
+	shot = 0.018
+}
+INJECT:transport_4_construction = {
+	gunpowder = 0.08
+	shot = 0.08
+}
+INJECT:transport_4_maintenance = {
+	gunpowder = 0.024
+	shot = 0.024
+}
+INJECT:transport_5_construction = {
+	gunpowder = 0.13
+	shot = 0.13
+}
+INJECT:transport_5_maintenance = {
+	gunpowder = 0.06
+	shot = 0.06
+}
+INJECT:transport_6_construction = {
+	gunpowder = 0.15
+	shot = 0.15
+}
+INJECT:transport_6_maintenance = {
+	gunpowder = 0.06
+	shot = 0.06
+}
+
+# HEAVY SHIP
+INJECT:heavy_ship_3_construction = {
+	gunpowder = 0.63
+	shot = 0.63
+}
+INJECT:heavy_ship_3_maintenance = {
+	gunpowder = 0.21
+	shot = 0.21
+}
+INJECT:heavy_ship_4_construction = {
+	gunpowder = 0.75
+	shot = 0.75
+}
+INJECT:heavy_ship_4_maintenance = {
+	gunpowder = 0.24
+	shot = 0.24
+}
+INJECT:heavy_ship_5_construction = {
+	gunpowder = 1.25
+	shot = 1.25
+}
+INJECT:heavy_ship_5_maintenance = {
+	gunpowder = 0.39
+	shot = 0.39
+}
+INJECT:heavy_ship_6_construction = {
+	gunpowder = 1.5
+	shot = 1.5
+}
+INJECT:heavy_ship_6_maintenance = {
+	gunpowder = 0.45
+	shot = 0.45
+}
+INJECT:ship_of_the_line_construction = {
+	gunpowder = 3
+	shot = 3
+}
+INJECT:ship_of_the_line_maintenance = {
+	gunpowder = 0.9
+	shot = 0.9
+}

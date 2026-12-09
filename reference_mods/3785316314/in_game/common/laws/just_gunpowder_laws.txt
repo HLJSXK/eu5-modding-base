@@ -1,0 +1,158 @@
+﻿saltpeter_law = {
+	law_category = military
+
+	free_saltpeter_trade = {
+		country_modifier = {
+			global_saltpeter_output_modifier = -0.05
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_towards_free_subjects = societal_value_tiny_monthly_move
+		}
+		estate_preferences = {
+			burghers_estate
+		}
+		years = 2
+	}
+
+	right_of_digging = {
+		country_modifier = {
+			global_saltpeter_output_modifier = 0.10
+			peasants_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+			global_crown_estate_power = 0.05
+			monthly_towards_centralization = societal_value_tiny_monthly_move
+		}
+		years = 2
+	}
+
+	saltpeter_levy = {
+		country_modifier = {
+			global_saltpeter_output_modifier = 0.15
+			peasants_estate_max_tax = -0.02
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_serfdom = societal_value_tiny_monthly_move
+		}
+		estate_preferences = {
+			nobles_estate
+		}
+		years = 2
+	}
+
+	powder_farm = {
+		potential = {
+			current_age_or_later = { age = age_3_discovery }
+		}
+		country_modifier = {
+			global_gunpowder_output_modifier = -0.05
+			burghers_estate_max_tax = 0.02
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_towards_plutocracy = societal_value_tiny_monthly_move
+		}
+		estate_preferences = {
+			burghers_estate
+		}
+		years = 2
+	}
+
+	royal_powder_administration = {
+		potential = {
+			current_age_or_later = { age = age_5_absolutism }
+		}
+		country_modifier = {
+			global_saltpeter_output_modifier = 0.10
+			global_gunpowder_output_modifier = 0.10
+			global_crown_estate_power = 0.10
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_centralization = societal_value_minor_monthly_move
+			monthly_towards_innovative = societal_value_tiny_monthly_move
+		}
+		years = 2
+	}
+}
+
+city_ordinance_law = {
+	law_category = administrative
+
+	customary_building = {
+		country_modifier = {
+			global_fire_risk = 0.001
+			global_build_buildings_efficiency = 0.10		
+			global_construction_speed = 0.10	
+
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_towards_traditionalist = societal_value_tiny_monthly_move
+		}
+		estate_preferences = {
+			peasants_estate
+		}
+		years = 2
+	}
+
+	thatch_ban = {
+		country_modifier = {
+			global_fire_risk = 0.0005
+			global_build_buildings_efficiency = 0.025
+			global_construction_speed = 0.025
+
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+		}
+		years = 2
+	}
+
+	curfew_ordinance = {
+		country_modifier = {
+			global_fire_risk = -0.001
+			global_build_buildings_efficiency = -0.05
+			global_construction_speed = -0.05
+
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_centralization = societal_value_tiny_monthly_move
+		}
+		estate_preferences = {
+			clergy_estate
+		}
+		years = 2
+	}
+
+	rebuilding_act = {
+		potential = {
+			current_age_or_later = { age = age_4_reformation }
+		}
+		country_modifier = {
+			global_fire_risk = -0.002
+			global_build_buildings_efficiency = -0.10
+			global_construction_speed = -0.10
+
+			global_plaster_pop_demand = 0.25
+
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_centralization = societal_value_tiny_monthly_move
+		}
+		estate_preferences = {
+			burghers_estate
+		}
+		years = 2
+	}
+
+	fire_code = {
+		potential = {
+			current_age_or_later = { age = age_5_absolutism }
+		}
+		country_modifier = {
+			global_fire_risk = -0.003
+			global_build_buildings_efficiency = -0.15
+			global_construction_speed = -0.15
+			global_max_control = 0.01
+
+			global_plaster_pop_demand = 0.50
+
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_towards_innovative = societal_value_tiny_monthly_move
+		}
+		estate_preferences = {
+			burghers_estate
+		}
+		years = 2
+	}
+}

@@ -1,0 +1,27 @@
+﻿# Gifts exchanged with a fleet commander (prize events 805, 845).
+just_goods_fleet_opinion_gifts = {
+	value = 25
+	yearly_decay = 2
+	max = 50
+}
+
+# A fleet plundered them (prize events 806, 854, 855).
+just_goods_fleet_opinion_plundered = {
+	value = -40
+	yearly_decay = 4
+	min = -100
+}
+
+# They built a trading post in our port (event .4).
+just_goods_fleet_opinion_post_resented = {
+	value = -15
+	yearly_decay = 1
+	min = -30
+}
+
+# They seized our port (event .5).
+just_goods_fleet_opinion_seized_port = {
+	value = -75
+	yearly_decay = 3
+	min = -150
+}

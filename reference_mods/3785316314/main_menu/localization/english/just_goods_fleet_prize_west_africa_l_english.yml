@@ -1,0 +1,35 @@
+﻿l_english:
+
+ just_goods_fleet.801.title: "The Ivory Carvers"
+ just_goods_fleet.801.desc: "In a village near [fleet_prize_place.GetName], carvers work elephant tusks into saltcellars, spoons and hunting horns so fine that the courts of Europe compete for them. Their master shows [fleet_leader.GetName] a lidded saltcellar ringed with tiny figures of men and beasts, and says he can make one like it for us, if we are willing to wait."
+ just_goods_fleet.801.a: "Commission a saltcellar."
+ just_goods_fleet.801.b: "Trade for supplies instead."
+
+ just_goods_fleet.802.title: "Gold Dust"
+ just_goods_fleet.802.desc: "Akan traders have come down to [fleet_prize_place.GetName] with gold dust in little bags, weighed out on brass scales against weights cast in the shapes of animals and proverbs. They will part with a good quantity, but they bargain slowly, and they want the market to last for days."
+ just_goods_fleet.802.a: "Stay and buy the gold."
+ just_goods_fleet.802.b: "Buy their food and sail on."
+
+ just_goods_fleet.803.title: "The Gold Fields of Bambuk"
+ just_goods_fleet.803.desc: "A trader at [fleet_prize_place.GetName] swears he knows the way inland to Bambuk, where gold is dug out of the riverbanks by the basketful. [fleet_leader.GetName] knows the stories. The journey is long and the fevers of the interior kill more men than any enemy, but no European has ever seen the fields with his own eyes."
+ just_goods_fleet.803.a: "Lead the party inland."
+ just_goods_fleet.803.a.success_tt: "The party returns thin and feverish, but with the gold"
+ just_goods_fleet.803.a.fail_tt: "The commander does not come back from the interior"
+ just_goods_fleet.803.b: "Stories are cheap. We stay with the ships."
+
+ just_goods_fleet.804.title: "Wild Men of the Woods"
+ just_goods_fleet.804.desc: "Hunters near [fleet_prize_place.GetName] have brought in a young ape, black-haired and solemn, that holds a cup and eats with its hands like a child. Some of the crew say it is a man who will not speak, for fear of being put to work. [fleet_leader.GetName] wants to take it home for the learned men to study."
+ just_goods_fleet.804.a: "Bring it home alive."
+ just_goods_fleet.804.b: "Trade the hunters for meat instead."
+
+ just_goods_fleet.805.title: "An Envoy of the King"
+ just_goods_fleet.805.desc: "The ruler of [fleet_prize_owner.GetName] has heard of our ships at [fleet_prize_place.GetName] and sends his own envoy, who asks to sail with us to our court. He brings a plaque of cast bronze from the royal workshops, showing the king with his warriors, as a gift to our sovereign."
+ just_goods_fleet.805.a: "Make room for the envoy."
+ just_goods_fleet.805.b: "Thank him, and take on supplies."
+
+ just_goods_fleet.806.title: "A Rival's Merchant Fleet"
+ just_goods_fleet.806.desc: "Merchantmen of [fleet_prize_rival.GetName] lie at anchor off the coast, their holds full and their guns half-manned. No one would know who took them, out here. [fleet_leader.GetName] has been looking at them for an hour."
+ just_goods_fleet.806.a: "Take them."
+ just_goods_fleet.806.a.success_tt: "Two ships are taken and join the fleet"
+ just_goods_fleet.806.a.fail_tt: "They fight back, and we lose a ship"
+ just_goods_fleet.806.b: "We are not pirates."

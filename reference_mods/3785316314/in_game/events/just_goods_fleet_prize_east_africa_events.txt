@@ -1,0 +1,200 @@
+﻿namespace = just_goods_fleet
+
+just_goods_fleet.811 = { # A chair of state
+	type = country_event
+	title = just_goods_fleet.811.title
+	desc = just_goods_fleet.811.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+		just_goods_fleet_prize_scopes_effect = yes
+	}
+
+	option = { # The prize
+		name = just_goods_fleet.811.a
+		scope:expedition = { pause_expedition = 30 }
+		just_goods_fleet_take_prize_effect = { PRIZE = 811 GOLD = 0 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Take what is useful now
+		name = just_goods_fleet.811.b
+		just_goods_fleet_bonus_cargo_effect = { AMOUNT = 20 }
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.812 = { # Mutapa gold
+	type = country_event
+	title = just_goods_fleet.812.title
+	desc = just_goods_fleet.812.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+		just_goods_fleet_prize_scopes_effect = yes
+	}
+
+	option = { # The prize
+		name = just_goods_fleet.812.a
+		scope:expedition = { pause_expedition = 30 }
+		just_goods_fleet_take_prize_effect = { PRIZE = 812 GOLD = 10 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Take what is useful now
+		name = just_goods_fleet.812.b
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 20 }
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.813 = { # The Malindi giraffe
+	type = country_event
+	title = just_goods_fleet.813.title
+	desc = just_goods_fleet.813.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+		just_goods_fleet_prize_scopes_effect = yes
+	}
+
+	option = { # The prize
+		name = just_goods_fleet.813.a
+		scope:expedition = { pause_expedition = 30 }
+		just_goods_fleet_take_prize_effect = { PRIZE = 813 GOLD = 0 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Take what is useful now
+		name = just_goods_fleet.813.b
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 20 }
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.814 = { # A roc's egg
+	type = country_event
+	title = just_goods_fleet.814.title
+	desc = just_goods_fleet.814.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_wilderness_landing }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+		just_goods_fleet_prize_scopes_effect = yes
+	}
+
+	option = { # The prize
+		name = just_goods_fleet.814.a
+		scope:expedition = { pause_expedition = 30 }
+		just_goods_fleet_take_prize_effect = { PRIZE = 814 GOLD = 6 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Take what is useful now
+		name = just_goods_fleet.814.b
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 20 }
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.815 = { # The mines of Ophir
+	type = country_event
+	title = just_goods_fleet.815.title
+	desc = just_goods_fleet.815.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_wilderness_landing }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+		just_goods_fleet_prize_scopes_effect = yes
+	}
+
+	option = { # The prize
+		name = just_goods_fleet.815.a
+		scope:expedition = { pause_expedition = 30 }
+		just_goods_fleet_take_prize_effect = { PRIZE = 815 GOLD = 20 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Take what is useful now
+		name = just_goods_fleet.815.b
+		just_goods_fleet_bonus_cargo_effect = { AMOUNT = 20 }
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}
+
+just_goods_fleet.816 = { # A dhow convoy
+	type = country_event
+	title = just_goods_fleet.816.title
+	desc = just_goods_fleet.816.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_at_sea }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+		just_goods_fleet_prize_scopes_effect = yes
+	}
+
+	option = { # The prize
+		name = just_goods_fleet.816.a
+		scope:expedition = { pause_expedition = 30 }
+		random_list = {
+			55 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { mil >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { mil >= 75 } }
+				custom_tooltip = just_goods_fleet.816.a.success_tt
+				just_goods_fleet_take_prize_effect = { PRIZE = 816 GOLD = 10 }
+				just_goods_fleet_gain_ship_effect = yes
+			}
+			45 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { mil >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { mil >= 75 } }
+				custom_tooltip = just_goods_fleet.816.a.fail_tt
+				just_goods_fleet_lose_ship_effect = yes
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Take what is useful now
+		name = just_goods_fleet.816.b
+		ai_chance = { base = 40 }
+	}
+
+	after = { resume_expedition = scope:expedition }
+}

@@ -1,0 +1,141 @@
+﻿# Age 1
+cheese_guild_advance = { 
+	age = age_1_traditions
+
+	unlock_building = cheese_guild
+
+	requires = ranching
+
+	allow = { 
+		OR = {
+			has_embraced_institution = institution:feudalism
+			original_capital ?= { continent = continent:europe }
+			original_capital ?= { continent = continent:asia }
+			original_capital ?= { sub_continent = sub_continent:north_africa }
+			original_capital ?= { sub_continent = sub_continent:west_africa }
+			
+			original_capital ?= {
+				market ?= { 
+					OR = {
+						is_produced_in_market = goods:horses 
+						is_traded_in_market = goods:horses 
+					}
+				} 
+			}
+		}
+	}
+
+	starting_technology_level = 1
+}
+
+cheesemaking_traditions_horde_advance = { 
+	age = age_1_traditions
+	requires = cheese_guild_advance
+
+	potential = {
+		OR = { 
+			culture = { has_culture_group = culture_group:mongolian_group }
+			culture = { has_culture_group = culture_group:turkic_group }
+		}
+	}
+
+	unlock_production_method = cheese_guild_leather_maintenance
+	unlock_production_method = cheese_workshop_leather_maintenance
+
+	starting_technology_level = 1
+}
+
+cheesemaking_traditions_west_europe_advance = {
+	age = age_1_traditions
+	requires = cheese_guild_advance
+
+	potential = {
+		original_capital ?= { sub_continent = sub_continent:western_europe }
+	}
+
+	unlock_production_method = cheese_guild_dye_maintenance
+	unlock_production_method = cheese_guild_smoke_maintenance
+	unlock_production_method = cheese_workshop_dye_maintenance
+	unlock_production_method = cheese_workshop_smoke_maintenance
+
+	starting_technology_level = 1
+}
+
+cheesemaking_traditions_east_europe_advance = {
+	age = age_1_traditions
+	requires = cheese_guild_advance
+
+	potential = { 
+		original_capital ?= { sub_continent = sub_continent:eastern_europe }
+	}
+
+	unlock_production_method = cheese_guild_smoke_maintenance
+	unlock_production_method = cheese_workshop_smoke_maintenance
+
+	starting_technology_level = 1
+}
+
+# Age 2
+cheese_press_advance = {
+	age = age_2_renaissance
+	icon = cheese_press_advance
+
+	global_cheese_output_modifier = 0.20
+	
+	requires = paper_guild_cloth_maintenance_advance
+
+	ai_weight = { add = 1 }
+}
+
+# Age 4
+cheese_workshop_advance = {
+	age = age_4_reformation
+	
+	unlock_building = cheese_workshop
+	
+	requires = beer_workshop_advance
+
+	ai_weight = { add = 1 }
+}
+
+cheese_weighing_houses_advance = { 
+	age = age_4_reformation
+	potential = {
+		OR = { 
+			has_or_had_tag = HOL
+			has_or_had_tag = FRI
+			has_or_had_tag = UTR
+		}
+	}
+
+	unlock_building = weighing_house
+
+	requires = riches_of_foreign_coasts
+
+	ai_weight = { add = 5 }
+}
+
+# Age 5
+cheese_manufactory_advance = {
+	age = age_5_absolutism
+	
+	unlock_building = cheese_manufactory
+	
+	requires = distiller_manufactory_advance
+
+	ai_weight = { add = 1 }
+}
+
+# Age 6
+cheese_mill_advance = {
+	age = age_6_revolutions
+	unlock_building = cheese_mill
+	requires = distiller_mill_advance
+
+	ai_weight = { add = 1 }
+}
+
+# Injections
+INJECT:par_prosciutto_e_parmigiano = {
+	global_cheese_output_modifier = 0.05
+}

@@ -1,0 +1,7 @@
+﻿TRY_INJECT:pop_demand = {
+	obsidian = 1
+	plaster = 1
+	jade = 1
+	diamonds = 1
+	gunflint = 1
+}

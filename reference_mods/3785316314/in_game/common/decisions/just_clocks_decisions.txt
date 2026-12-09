@@ -1,0 +1,215 @@
+﻿clocks_astronomical_clock_decision = { # Commission an Astronomical Clock
+	decision_category = religious_decisions
+
+	potential = {
+		current_age_or_later = { age = age_2_renaissance }
+		religion.group = religion_group:christian
+		NOT = { has_variable = clocks_astronomical_clock_cooldown }
+	}
+
+	allow = {
+		at_war = no
+		has_advance = cathedral_clocks_advance
+		any_owned_location = {
+			has_building_with_at_least_one_level = cathedral
+			custom_tooltip = {
+				text = clocks_no_astronomical_clock_tt
+				NOT = {
+					any_work_of_art_in_location = {
+						work_of_art_type = work_of_art_type:astronomical_clock
+						is_art_destroyed = no
+					}
+				}
+			}
+		}
+		gold >= clocks_astronomical_clock_cost
+	}
+
+	ai_will_do = { value = 100 }
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_clocks.dds"
+
+	option = {
+		name = clocks_astronomical_clock_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			# Pay first: the cost depends on whether we already have an engineer and a guild
+			add_gold = { value = clocks_astronomical_clock_cost multiply = -1 }
+			custom_tooltip = clocks_astronomical_clock_cost_tt
+
+			# The most populous town with a cathedral but no astronomical clock yet
+			ordered_owned_location = {
+				limit = {
+					has_building_with_at_least_one_level = cathedral
+					NOT = {
+						any_work_of_art_in_location = {
+							work_of_art_type = work_of_art_type:astronomical_clock
+							is_art_destroyed = no
+						}
+					}
+				}
+				order_by = population
+				max = 1
+				save_scope_as = clock_location
+			}
+
+			# Our own engineer, or bring one to court
+			if = {
+				limit = { any_character = { artist_type = mechanical_engineer } }
+				random_character = {
+					limit = { artist_type = mechanical_engineer }
+					save_scope_as = clock_maker
+				}
+			}
+			else = {
+				# OR From our own clockmakers
+				if = {
+					limit = { any_owned_location = { has_building_with_at_least_one_level = clocks_guild } }
+					random_owned_location = {
+						limit = { has_building_with_at_least_one_level = clocks_guild }
+						save_scope_as = engineer_origin
+					}
+				}
+				# OR From clockmakers elsewhere on our continent
+				else_if = {
+					limit = {
+						any_country = {
+							any_owned_location = {
+								has_building_with_at_least_one_level = clocks_guild
+								continent = root.capital.continent
+							}
+						}
+					}
+					random_country = {
+						limit = {
+							any_owned_location = {
+								has_building_with_at_least_one_level = clocks_guild
+								continent = root.capital.continent
+							}
+						}
+						random_owned_location = {
+							limit = {
+								has_building_with_at_least_one_level = clocks_guild
+								continent = root.capital.continent
+							}
+							save_scope_as = engineer_origin
+						}
+					}
+				}
+				# OR From a random foreign city on our continent
+				else = {
+					random_country = {
+						limit = {
+							NOT = { this = root }
+							any_owned_location = {
+								is_city = yes
+								continent = root.capital.continent
+							}
+						}
+						random_owned_location = {
+							limit = {
+								is_city = yes
+								continent = root.capital.continent
+							}
+							save_scope_as = engineer_origin
+						}
+					}
+				}
+
+				create_character = {
+					trait_category = artist
+					artist = mechanical_engineer
+					culture = scope:engineer_origin.dominant_culture
+					religion = scope:engineer_origin.dominant_religion
+					birth_location = scope:engineer_origin
+					save_scope_as = clock_maker
+				}
+			}
+
+			scope:clock_location = {
+				create_art = {
+					artist = scope:clock_maker
+					quality = { 40 85 }
+					type = work_of_art_type:astronomical_clock
+				}
+			}
+
+			set_variable = {
+				name = clocks_astronomical_clock_cooldown
+				years = 25
+			}
+
+			add_prestige = prestige_mild_bonus
+			if = { 
+				limit = { religion = { has_religious_influence = yes } }
+				add_religious_influence = religious_influence_severe_bonus
+			}
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		}
+	}
+}
+
+clocks_royal_observatory_decision = { # Found a Royal Observatory
+	decision_category = economy_decisions
+	hide_repeatable_tag = yes
+
+	potential = {
+		current_age_or_later = { age = age_5_absolutism }
+		NOT = { any_owned_location = { has_building = building_type:royal_observatory } }
+	}
+
+	allow = {
+		at_war = no
+		has_advance = scientific_revolution_advance
+		custom_tooltip = {
+			text = clocks_royal_observatory_tradition_tt
+			any_owned_location = {
+				is_city = yes
+				has_variable = academic_tradition_value
+				var:academic_tradition_value > 100
+			}
+		}
+		gold >= {
+			value = country_tax_base
+			multiply = 5
+		}
+	}
+
+	ai_will_do = { value = 100 }
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_precision_instruments.dds"
+
+	option = {
+		name = clocks_royal_observatory_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_gold = {
+				value = country_tax_base
+				multiply = -5
+			}
+
+			# Our most learned location
+			custom_tooltip = clocks_royal_observatory_location_tt
+			ordered_owned_location = {
+				limit = {
+					is_city = yes
+					has_variable = academic_tradition_value
+					var:academic_tradition_value > 100
+				}
+				order_by = var:academic_tradition_value
+				max = 1
+				construct_building = {
+					building_type = building_type:royal_observatory
+					instant = yes
+					owner = root
+					cost_multiplier = 0
+					cost_multiplier_reason = "clocks_event"
+				}
+			}
+
+			add_academic_influence = { amount = academic_influence_radical_bonus }
+			add_research_progress = research_progress_severe_bonus
+			add_prestige = prestige_extreme_bonus
+		}
+	}
+}

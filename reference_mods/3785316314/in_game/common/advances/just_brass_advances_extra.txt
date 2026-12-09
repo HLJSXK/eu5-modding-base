@@ -1,0 +1,42 @@
+﻿early_distillation_metallurgy_advance = { 
+    age = age_1_traditions
+
+    global_zinc_output_modifier = 0.10
+    global_mercury_output_modifier = 0.10
+
+    unlock_production_method = brass_foundry_spelter_maintenance
+    unlock_production_method = brass_mill_spelter_maintenance
+
+    potential = { 
+        original_capital ?= 
+        {
+            OR = { 
+                sub_continent ?= sub_continent:east_asia
+                sub_continent ?= sub_continent:south_asia
+            }
+        }
+    }
+
+    requires = calamine_extracting_advance
+}
+
+industrial_spelter_brass_advance = { 
+    age = age_5_absolutism
+
+    unlock_production_method = brass_foundry_spelter_maintenance
+    unlock_production_method = brass_mill_spelter_maintenance
+
+    potential = { 
+        original_capital ?= 
+        {
+            NOR = { 
+                sub_continent ?= sub_continent:east_asia
+                sub_continent ?= sub_continent:south_asia
+            }
+        }
+    }
+
+    requires = continuous_distilliation_advance
+
+    ai_weight = { add = 6 }
+}

@@ -1,0 +1,284 @@
+﻿l_english:
+ # Expedition
+ meat_bison_hunt_expedition: "The Illinois Convoy"
+ meat_bison_hunt_expedition_desc: "Send a company of hunters and traders up from the coast to [ShowLocationName('cahokia')], hunting and trading for hides and robes along the way, and bring the furs home to sell. The plains are vast, the winters hard, and not every hunter who sets out will return."
+ meat_bison_hunt_expedition_outcome_overview: "Sells the furs brought home at the market of the departure port for gold. The bigger the haul, the better the price."
+
+ bison_hunt_furs: "Furs"
+ bison_hunt_furs_desc: "The hides and robes the hunt is carrying. Hunting and trading add to them; raids, wolves and spoilage take from them. Whatever comes home is sold."
+ bison_hunt_hunters: "Hunters"
+ bison_hunt_hunters_desc: "The hunters, skinners and packers still with the company. If none are left, the hunt has failed."
+ bison_hunt_provisions: "Provisions"
+ bison_hunt_provisions_desc: "The food the company carries. Every five hunters eat one provision a month. When the provisions run out, the hunters begin to starve."
+ BISON_HUNT_PROVISIONS_DRAIN: "Hunters' Rations"
+ BISON_HUNT_HUNTERS_STARVING: "Starvation"
+
+ meat_bison_hunt_cooldown: "The Illinois Convoy"
+ meat_bison_hunt_can_start_port_tt: "We or one of our subjects own a port in the [ShowRegionName('great_plains_region')]"
+ meat_bison_hunt_not_at_war_cahokia_tt: "We are not at war with the owner of [ShowLocationName('cahokia')]"
+
+ STATIC_MODIFIER_NAME_bison_hunt_furs_landed: "The Illinois Convoy"
+ STATIC_MODIFIER_DESC_bison_hunt_furs_landed: "A hunting company has come home from the plains, and its furs and hides are still being sold and worked on the quays."
+
+ # Gauge tooltips
+ bison_hunt_furs_up_10_tt: "Furs are added to the haul (#G +10#! Furs)"
+ bison_hunt_furs_up_15_tt: "Furs are added to the haul (#G +15#! Furs)"
+ bison_hunt_furs_up_20_tt: "Furs are added to the haul (#G +20#! Furs)"
+ bison_hunt_furs_up_25_tt: "Furs are added to the haul (#G +25#! Furs)"
+ bison_hunt_furs_up_30_tt: "Furs are added to the haul (#G +30#! Furs)"
+ bison_hunt_furs_up_35_tt: "Furs are added to the haul (#G +35#! Furs)"
+ bison_hunt_furs_up_40_tt: "Furs are added to the haul (#G +40#! Furs)"
+ bison_hunt_furs_up_45_tt: "Furs are added to the haul (#G +45#! Furs)"
+ bison_hunt_furs_down_5_pct_tt: "A few hides are lost (#R -5%#! Furs)"
+ bison_hunt_furs_down_10_pct_tt: "Hides are lost from the haul (#R -10%#! Furs)"
+ bison_hunt_furs_down_15_pct_tt: "The haul is thinned (#R -15%#! Furs)"
+ bison_hunt_furs_down_30_pct_tt: "The haul is badly thinned (#R -30%#! Furs)"
+ bison_hunt_hunters_up_3_tt: "The company grows (#G +3#! Hunters)"
+ bison_hunt_hunters_up_5_tt: "The company grows (#G +5#! Hunters)"
+ bison_hunt_hunters_up_20_tt: "Hunters join the company (#G +20#! Hunters)"
+ bison_hunt_hunters_up_30_tt: "Hunters join the company (#G +30#! Hunters)"
+ bison_hunt_hunters_up_50_tt: "Hunters join the company (#G +50#! Hunters)"
+ bison_hunt_hunters_down_3_tt: "The company loses men (#R -3#! Hunters)"
+ bison_hunt_hunters_down_5_tt: "The company is thinned (#R -5#! Hunters)"
+ bison_hunt_hunters_down_8_tt: "The company is badly thinned (#R -8#! Hunters)"
+ bison_hunt_provisions_up_15_tt: "The company's provisions are replenished (#G +15#! Provisions)"
+ bison_hunt_provisions_up_20_tt: "The company's provisions are replenished (#G +20#! Provisions)"
+ bison_hunt_provisions_up_40_tt: "The company's provisions are replenished (#G +40#! Provisions)"
+ bison_hunt_provisions_up_45_tt: "The company's provisions are replenished (#G +45#! Provisions)"
+ bison_hunt_provisions_down_10_tt: "The company's provisions run lower (#R -10#! Provisions)"
+ bison_hunt_provisions_down_15_tt: "The company's provisions run lower (#R -15#! Provisions)"
+ bison_hunt_provisions_down_20_tt: "The company's provisions run lower (#R -20#! Provisions)"
+
+ bison_hunt_hunters_down_4_tt: "The company loses men (#R -4#! Hunters)"
+ bison_hunt_hunters_down_9_tt: "The company is badly thinned (#R -9#! Hunters)"
+ bison_hunt_hunters_down_10_tt: "The company is badly thinned (#R -10#! Hunters)"
+ bison_hunt_hunters_down_11_tt: "The company is badly thinned (#R -11#! Hunters)"
+ bison_hunt_furs_down_25_pct_tt: "The haul is badly thinned (#R -25%#! Furs)"
+ bison_hunt_provisions_up_65_tt: "The company's provisions are replenished (#G +65#! Provisions)"
+ bison_hunt_provisions_up_110_tt: "The company's provisions are replenished in full (#G +110#! Provisions)"
+
+ # Outfitting
+ bison_hunt.1.title: "Outfitting the Hunt"
+ bison_hunt.1.desc: "The warehouses of [bison_hunt_origin.GetName] are busy with the hunt's preparations. [bison_hunt_leader.GetName] has been going from tavern to tavern, signing on hunters, skinners and packers, while the merchants weigh out flour, salt pork and powder by the barrel. The plains lie months away to the north, and whatever the company does not carry with it, it will have to hunt, trade or do without."
+ bison_hunt.1.a: "A small party, lightly provisioned."
+ bison_hunt.1.b: "A proper company."
+ bison_hunt.1.c: "Sign on every hunter in port."
+ bison_hunt.1.historical_info: "The French were the first Europeans to trade in earnest along the Mississippi. Licensed #italic voyageurs#! and unlicensed #italic coureurs des bois#! travelled the rivers of the interior, trading cloth, kettles, guns and brandy with the Illinois, Osage, Quapaw and other nations for beaver pelts and bison robes. In 1699, missionaries from Quebec founded the village of Cahokia on the east bank of the Mississippi, not far from the great earthen mounds of a city abandoned centuries before. It grew into one of the trading towns of the Illinois Country, where furs and hides were gathered before being shipped downriver to New Orleans."
+
+ # Cahokia - ours
+ bison_hunt.2.title: "The Post at [bison_hunt_cahokia.GetNameWithNoTooltip]"
+ bison_hunt.2.desc: "The company has reached [bison_hunt_cahokia.GetName], our own trading post on the great river, and the end of the outward trail. Its storehouses hold flour and dried meat for the road home, and bales of robes and pelts bought from the hunters and nations of the plains. Our factor greets [bison_hunt_leader.GetName] as a countryman and offers both at a fair price. The company can only carry so much, and [bison_hunt_leader.GetSheHe] must choose what to load for the long road back."
+ bison_hunt.2.a: "Rest a few days, and buy nothing."
+ bison_hunt.2.b: "Stock up for the road home."
+ bison_hunt.2.c: "Buy up the post's furs."
+
+ # Cahokia - someone else's
+ bison_hunt.3.title: "The Market at [bison_hunt_cahokia.GetNameWithNoTooltip]"
+ bison_hunt.3.desc: "The company has reached [bison_hunt_cahokia.GetName], the end of the outward trail. The town belongs to [bison_hunt_cahokia_owner.GetName], and every hunter, trader and boatman on the river seems to pass through its market. Food for the road home and bales of robes and pelts are both to be had, though at a stranger's price, and the coin will stay in [bison_hunt_cahokia_owner.GetNameWithNoTooltip]'s hands. The company can only carry so much, and [bison_hunt_leader.GetName] must choose what to load for the long road back."
+ bison_hunt.3.desc_unowned: "The company has reached [bison_hunt_cahokia.GetName], the end of the outward trail. No flag flies over it, but the hunters, traders and boatmen of the river gather here all the same, and their camps along the bank make a market of their own. Food for the road home and bales of robes and pelts are both to be had, for a price. The company can only carry so much, and [bison_hunt_leader.GetName] must choose what to load for the long road back."
+ bison_hunt.3.a: "Rest a few days, and buy nothing."
+ bison_hunt.3.b: "Stock up for the road home."
+ bison_hunt.3.c: "Buy up the market's furs."
+
+ # Home
+ bison_hunt.4.title: "The Hunters Return"
+ bison_hunt.4.desc: "The company has come home to [bison_hunt_origin.GetName], weathered and footsore, its packhorses bowed under bales of hides and robes. The merchants were on the quay before the last horse was unloaded, and by nightfall [bison_hunt_leader.GetName] had sold the haul and paid off the hunters, who are already spending their wages in the taverns by the water."
+ bison_hunt.4.desc_empty: "The company has come home to [bison_hunt_origin.GetName] with empty packs. Whatever furs it gathered on the plains were lost along the way, and [bison_hunt_leader.GetName] has nothing to show the merchants on the quay but a long list of hardships."
+ bison_hunt.4.a: "The plains have paid their due."
+
+ # Lost
+ bison_hunt.5.title: "The Convoy is Lost"
+ bison_hunt.5.desc: "Word has come down the river: the convoy is no more. Hunger, cold and the dangers of the plains have taken the men one by one, and the few who remain have abandoned the furs and are making their own way home. [bison_hunt_leader.GetName] was not among them."
+ bison_hunt.5.a: "The plains have taken them."
+
+ # A great herd
+ bison_hunt.10.title: "A Great Herd"
+ bison_hunt.10.desc: "From the top of a rise, the scouts have seen it: a herd of bison so vast that it darkens the plain from one horizon to the other, moving slowly south with the grass. The hunters are already checking their powder and their horses, and look to [bison_hunt_leader.GetName] for the word."
+ bison_hunt.10.a: "Run them on horseback."
+ bison_hunt.10.a.fail_tt: "The herd turns in panic, and men and horses are caught beneath it"
+ bison_hunt.10.b: "Hunt from cover, a few at a time."
+ bison_hunt.10.c: "Take only meat for the pot."
+
+ # Stragglers
+ bison_hunt.11.title: "Stragglers"
+ bison_hunt.11.desc: "A handful of bison, old bulls and a few cows left behind by the herd, are grazing in a hollow near the trail. There are not enough of them to make a proper hunt, but enough for a few days' work, if [bison_hunt_leader.GetName] wants it done."
+ bison_hunt.11.a: "Take the hides."
+ bison_hunt.11.b: "Take the meat."
+ bison_hunt.11.c: "No time. Keep moving."
+
+ # Wolves
+ bison_hunt.12.title: "Wolves at the Carcasses"
+ bison_hunt.12.desc: "The smell of the skinning camp has brought the wolves in from the plains. Every night they come closer to the fires, tearing at the carcasses, and last night they dragged off a bale of fresh hides before the watch could drive them away."
+ bison_hunt.12.a: "Stand guard over the hides."
+ bison_hunt.12.b: "Drive them off."
+ bison_hunt.12.b.success_tt: "[bison_hunt_leader.GetNameWithNoTooltip] and the hunters drive the pack off, and it does not come back"
+ bison_hunt.12.c: "Let them have the scraps, and move on."
+
+ # Spoiled hides
+ bison_hunt.13.title: "Spoiled Hides"
+ bison_hunt.13.desc: "Days of rain have soaked through the bales, and the hides at the bottom of the packs have begun to rot. The smell is terrible, and the skinners tell [bison_hunt_leader.GetName] that if nothing is done, the rot will spread to the rest."
+ bison_hunt.13.a: "Unpack, scrape and dry them all again."
+ bison_hunt.13.b: "Throw out the worst of them."
+
+ # Native trading party
+ bison_hunt.20.title: "A Trading Party"
+ bison_hunt.20.desc: "A party of [bison_hunt_natives.GetName] riders has come to the camp, their horses loaded with painted robes, dressed hides and bags of pemmican. They have traded with Europeans before, and they know exactly what they want in return: kettles, knives, cloth and powder. [bison_hunt_leader.GetName] has the trade goods laid out on a blanket, and the bargaining begins."
+ bison_hunt.20.a: "Trade for their robes."
+ bison_hunt.20.b: "Haggle for a better price."
+ bison_hunt.20.b.fail_tt: "They are not impressed, and part with only a few robes"
+ bison_hunt.20.c: "Trade for pemmican and dried meat."
+ bison_hunt.20.d: "Send them on their way."
+
+ # A village on the river
+ bison_hunt.21.title: "A Village on the River"
+ bison_hunt.21.desc: "The trail has brought the company to [bison_hunt_road_location.GetName], a village of log houses on the river bank. Its people farm a little, trap a little and trade a great deal, and they have flour and smoked meat to sell, a storehouse of pelts, and a few young men who would rather be out on the plains than in the fields."
+ bison_hunt.21.a: "Buy provisions."
+ bison_hunt.21.b: "Buy the furs in the village store."
+ bison_hunt.21.c: "Hire a few hands."
+ bison_hunt.21.d: "Move on."
+
+ # Rival traders
+ bison_hunt.22.title: "Rival Traders"
+ bison_hunt.22.desc: "Another company is working the same trail: foreign traders, well armed and well supplied, buying up every robe and pelt before our hunters can reach them. Their leader has ridden over to the camp, friendly enough, to suggest to [bison_hunt_leader.GetName] that the plains are big enough for both of them, as long as we keep to the other side of the river."
+ bison_hunt.22.a: "Buy them out."
+ bison_hunt.22.b: "Outbid them with the tribes."
+ bison_hunt.22.b.fail_tt: "The tribes stay loyal to the traders they know, and our gifts are wasted"
+ bison_hunt.22.c: "Warn them off."
+ bison_hunt.22.c.success_tt: "The rivals take the warning, and leave the trail to us"
+ bison_hunt.22.d: "Leave them be."
+
+ # A coureur des bois
+ bison_hunt.23.title: "A Coureur des Bois"
+ bison_hunt.23.desc: "A lone trapper has walked into the camp, bearded, deeply tanned and dressed in buckskin, with a canoe full of beaver pelts hidden on the river bank below. He has no licence to trade, he admits cheerfully, and no wish to explain himself to anyone who might ask for one. He will sell his pelts to [bison_hunt_leader.GetName], or sign on with the company, whichever pays better."
+ bison_hunt.23.a: "Buy his pelts."
+ bison_hunt.23.b: "Take him on."
+ bison_hunt.23.c: "An unlicensed trapper? Send him off."
+
+ # War party
+ bison_hunt.30.title: "A War Party"
+ bison_hunt.30.desc: "[bison_hunt_natives.GetName] warriors have appeared on the ridges around the trail, painted for war and in no mood to talk. These are their hunting grounds, and they have watched the company kill their bison for days. Their leader rides down alone to block the trail, and waits to see what [bison_hunt_leader.GetName] will do."
+ bison_hunt.30.a: "Stand and fight."
+ bison_hunt.30.a.win_tt: "The hunters hold their ground, and the warriors ride off"
+ bison_hunt.30.a.lose_tt: "The warriors break through the line, and the fighting is bloody"
+ bison_hunt.30.b: "Offer gifts."
+ bison_hunt.30.b.success_tt: "The gifts are accepted, and the warriors let the company pass"
+ bison_hunt.30.b.fail_tt: "The warriors take the gifts, and a share of the furs besides"
+ bison_hunt.30.c: "Turn aside, and find another trail."
+
+ # Raid on the camp
+ bison_hunt.31.title: "Raid on the Camp"
+ bison_hunt.31.desc: "They came in the dark, an hour before dawn: [bison_hunt_natives.GetName] raiders, running through the camp, cutting the horses loose and dragging bales of furs away into the night. [bison_hunt_leader.GetName] is shouting for the hunters to form up, but in the darkness no one can tell how many raiders there are."
+ bison_hunt.31.a: "Fight them off in the dark."
+ bison_hunt.31.a.win_tt: "The raiders are driven off before they can take much"
+ bison_hunt.31.a.lose_tt: "The raiders vanish into the night with men's lives and much of the haul"
+ bison_hunt.31.b: "Save the hunters, and let the furs go."
+
+ # Prairie fire
+ bison_hunt.32.title: "Prairie Fire"
+ bison_hunt.32.desc: "A line of smoke on the horizon has become a wall of fire, racing across the dry grass faster than a man can run and driven straight at the company by the wind. The horses are wild with fear, and [bison_hunt_leader.GetName] has only moments to decide."
+ bison_hunt.32.a: "Abandon the stores and ride hard for the river."
+ bison_hunt.32.b: "Set a backfire."
+ bison_hunt.32.b.success_tt: "The backfire burns a clearing in time, and the flames pass the company by"
+ bison_hunt.32.b.fail_tt: "The backfire is too late, and the flames reach the camp"
+
+ # River crossing
+ bison_hunt.33.title: "Crossing the River"
+ bison_hunt.33.desc: "The trail ends at a wide, muddy river, running fast and full of drifting timber after the rains. The packs are heavy, the horses are tired, and somewhere under the brown water the river bed is a mess of quicksand and sunken trees."
+ bison_hunt.33.a: "Ford it."
+ bison_hunt.33.a.success_tt: "[bison_hunt_leader.GetNameWithNoTooltip] finds a safe ford, and the company crosses without loss"
+ bison_hunt.33.b: "Build bull boats, and float the packs across."
+ bison_hunt.33.c: "Pay to be ferried across."
+
+ # Blizzard
+ bison_hunt.34.title: "Blizzard"
+ bison_hunt.34.desc: "The snow came with a howling wind out of the north, and within the hour the whole world has turned white. The hunters can barely see the man in front of them, the horses stand with their heads down against the cold, and [bison_hunt_leader.GetName] knows that men lost in this will not be found until spring."
+ bison_hunt.34.a: "Push on through it."
+ bison_hunt.34.b: "Dig in and wait for it to pass."
+
+ # Fever in camp
+ bison_hunt.35.title: "Fever in Camp"
+ bison_hunt.35.desc: "A fever has broken out among the hunters. It begins with chills and aching bones, and within days the sick cannot sit a horse. [bison_hunt_leader.GetName] can halt the company and let them recover, or press on and hope the healthy outnumber the sick."
+ bison_hunt.35.a: "Rest until it passes."
+ bison_hunt.35.b: "Press on."
+
+ # Horses stolen
+ bison_hunt.36.title: "Horses Stolen"
+ bison_hunt.36.desc: "The camp woke this morning to an empty picket line. Someone cut the horses loose in the night and drove them off, and without them, the company cannot carry its furs any further."
+ bison_hunt.36.a: "Track them down."
+ bison_hunt.36.a.success_tt: "The trail is fresh, and [bison_hunt_leader.GetNameWithNoTooltip] brings the horses back by nightfall"
+ bison_hunt.36.b: "Carry the furs on foot."
+ bison_hunt.36.c: "Buy new horses."
+
+ # The hunters want to go home
+ bison_hunt.37.title: "Talk of Going Home"
+ bison_hunt.37.desc: "The hunters have had enough. The trail has been longer and harder than they were promised, and around the fires there is talk of taking their wages and heading home. A few of the older men have come to [bison_hunt_leader.GetName] to say so plainly."
+ bison_hunt.37.a: "Pay them a bonus."
+ bison_hunt.37.b: "Talk them round."
+ bison_hunt.37.b.success_tt: "[bison_hunt_leader.GetNameWithNoTooltip] reminds them of the money waiting at home, and the company stays together"
+ bison_hunt.37.c: "Let the unwilling go."
+
+ # New gauge tooltips
+ bison_hunt_furs_down_20_tt: "Furs are traded away (#R -20#! Furs)"
+ bison_hunt_provisions_up_30_tt: "The company's provisions are replenished (#G +30#! Provisions)"
+ 
+ # A bear
+ bison_hunt.14.title: "A Bear"
+ bison_hunt.14.desc: "A grizzly has been following the company for two days, a great humped shape at the edge of sight, drawn by the smell of the skinning camp. This morning it came close enough for the horses to scream. The hunters say a grizzly's hide is worth having and its meat will feed the camp for days, but no one is eager to be the first to face it."
+ bison_hunt.14.desc_forest: "A black bear has been raiding the camp at night, tearing open the food packs and vanishing into the trees before the watch can raise a musket. The hunters say a fat bear is worth killing: its hide sells, its meat will feed the camp, and its grease fetches a good price in every town on the river."
+ bison_hunt.14.a: "Hunt it down."
+ bison_hunt.14.a.success_tt: "[bison_hunt_leader.GetNameWithNoTooltip] and the hunters bring the bear down, and the camp eats well tonight"
+ bison_hunt.14.a.fail_tt: "The wounded bear turns on its hunters"
+ bison_hunt.14.b: "Give it a wide berth."
+ 
+ # An untouched valley
+ bison_hunt.15.title: "An Untouched Valley"
+ bison_hunt.15.desc: "An old trapper sharing the company's fire swears that a day's ride off the trail lies a valley no one has trapped in years, its streams full of beaver dams. He will not draw a map, but he offers to lead [bison_hunt_leader.GetName] there for a share of the take. It might be a fortune. It might be an old man's story."
+ bison_hunt.15.a: "Go and look."
+ bison_hunt.15.a.success_tt: "The valley is everything the trapper promised, and the company comes back loaded with pelts"
+ bison_hunt.15.a.fail_tt: "The valley is trapped out, or never existed, and the company returns with nothing"
+ bison_hunt.15.b: "Stay on the trail."
+ 
+ # The buffalo jump
+ bison_hunt.16.title: "The Buffalo Jump"
+ bison_hunt.16.desc: "The trail runs along a steep bluff above the plain, and below it a herd of bison is grazing in the grass. Some of the hunters who have lived among the nations of the plains tell [bison_hunt_leader.GetName] of the old way: drive the herd at a run toward the edge, and let the cliff do the killing. Done right, it is a whole season's hunt in an afternoon. Done wrong, it is men and horses trampled in the dust."
+ bison_hunt.16.a: "Drive them over the edge."
+ bison_hunt.16.a.success_tt: "The herd runs blindly over the bluff, and the hunters spend days skinning what lies below"
+ bison_hunt.16.a.fail_tt: "The lead bulls turn at the edge, and the herd runs back through the hunters"
+ bison_hunt.16.b: "Hunt them the usual way."
+ 
+ # Disputed hunting grounds
+ bison_hunt.17.title: "Disputed Hunting Grounds"
+ bison_hunt.17.desc: "The bison here are plentiful, but these are [bison_hunt_natives.GetName] hunting grounds, and they guard them closely. Strangers who hunt here without leave are not forgiven. [bison_hunt_leader.GetName] could ask permission and pay for it, or take what the company needs and hope no one is watching."
+ bison_hunt.17.a: "Hunt anyway."
+ bison_hunt.17.a.success_tt: "The company hunts and moves on before anyone comes to ask questions"
+ bison_hunt.17.a.fail_tt: "The owners of the grounds catch the hunters at work, and take their price in blood and hides"
+ bison_hunt.17.b: "Pay for hunting rights."
+ bison_hunt.17.c: "Move on."
+ 
+ # Boatmen heading downriver
+ bison_hunt.24.title: "Boatmen Heading Downriver"
+ bison_hunt.24.desc: "A keelboat has tied up at the bank below the camp, its crew on their way down the river with a cargo of flour, salt pork and whiskey. They are happy to trade, and not particular about what they take in return: hides for food, or food for hides, whichever [bison_hunt_leader.GetName] needs more."
+ bison_hunt.24.a: "Trade furs for food."
+ bison_hunt.24.b: "Trade food for furs."
+ bison_hunt.24.c: "Wave them on."
+ 
+ # Thunderstorm
+ bison_hunt.38.title: "Thunderstorm"
+ bison_hunt.38.desc: "Black clouds have been building in the west all afternoon, and now the storm breaks over the company: lightning walking across the plain, rain coming down in sheets, and the wind tearing at the packs. The hunters look to [bison_hunt_leader.GetName]: make camp and wait it out, or keep moving and hope the furs stay dry."
+ bison_hunt.38.a: "Make camp and wait it out."
+ bison_hunt.38.b: "Keep moving."
+ bison_hunt.38.b.success_tt: "The packs are well wrapped, and the furs come through the storm dry"
+ 
+ # The river floods
+ bison_hunt.39.title: "The River Floods"
+ bison_hunt.39.desc: "The spring floods have come down the river, and the water has broken its banks for miles. The trail is under brown water, the low ground is a swamp, and drowned trees are drifting past the camp. [bison_hunt_leader.GetName] can wait for the water to fall, look for a way around on higher ground, or try to wade through."
+ bison_hunt.39.a: "Wait for the water to fall."
+ bison_hunt.39.b: "Find a way around on higher ground."
+ bison_hunt.39.b.success_tt: "The scouts find a dry ridge, and the company goes around without trouble"
+ bison_hunt.39.c: "Wade through."
+ 
+ # Summer heat
+ bison_hunt.40.title: "Summer Heat"
+ bison_hunt.40.desc: "The sun beats down on the plain without mercy, the water holes are dry and cracked, and the grass is burnt brown. Horses are stumbling and men are falling sick from the heat. The old hands advise [bison_hunt_leader.GetName] to rest through the day and travel by night, though it will cost the company time."
+ bison_hunt.40.a: "Travel by night."
+ bison_hunt.40.b: "Push on."

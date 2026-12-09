@@ -1,0 +1,116 @@
+﻿soap_rose_valley_decision = {
+	decision_category = economy_decisions
+	historical_info = soap_rose_valley_decision.historical_info
+	only_once = yes
+
+	tags = { TUR }
+
+	potential = {
+		current_age_or_later = { age = age_5_absolutism }
+		OR = {
+			owns = location:kran
+			any_subject = { owns = location:kran }
+		}
+		location:kran = {
+			NOT = { raw_material = goods:aromatics }
+		}
+	}
+
+	allow = {
+		at_war = no
+	}
+
+	ai_will_do = { value = 100 }
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_aromatics.dds"
+
+	option = {
+		name = soap_rose_valley_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_gold = {
+				value = country_tax_base
+				multiply = -1.05
+			}
+			location:kran = {
+				change_raw_material = goods:aromatics
+				if = {
+					limit = { has_building = building_type:farming_village }
+					destroy_building = "building(building_type:farming_village|owner)"
+				}
+				else_if = {
+					limit = { has_building = building_type:forest_village }
+					destroy_building = "building(building_type:forest_village|owner)"
+				}
+				add_location_modifier = soap_rose_valley
+				dominant_culture = {
+					add_cultural_influence = cultural_influence_weak_bonus
+					add_cultural_tradition = cultural_tradition_weak_bonus
+				}
+			}
+		}
+	}
+}
+
+soap_sanitation_ordinance_start_decision = {
+	decision_category = government_decisions
+	hide_repeatable_tag = yes
+
+	potential = {
+		NOT = { has_country_modifier = soap_sanitation_ordinance }
+		current_age_or_later = { age = age_5_absolutism }
+	}
+
+	allow = {
+		has_advance = sanitation_advance
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = { monthly_balance >= 0 }
+			add = 100
+		}
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_soap.dds"
+
+	option = {
+		name = soap_sanitation_ordinance_start_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_country_modifier = { modifier = soap_sanitation_ordinance months = -1 mode = add }
+		}
+	}
+}
+
+soap_sanitation_ordinance_end_decision = {
+	decision_category = government_decisions
+	hide_repeatable_tag = yes
+
+	potential = {
+		has_country_modifier = soap_sanitation_ordinance
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = { monthly_balance < 0 }
+			add = 100
+		}
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_soap.dds"
+
+	option = {
+		name = soap_sanitation_ordinance_end_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			remove_country_modifier = soap_sanitation_ordinance
+		}
+	}
+}

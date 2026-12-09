@@ -1,0 +1,615 @@
+﻿# Saved on the expedition:
+#   var:fleet_home             home port
+#   var:fleet_stop_out_1       first African stop (Canaries / West Africa)
+#   var:fleet_stop_out_2       second African stop (South / East Africa)
+#   var:fleet_gateway          Cathay only: the straits stop
+#   list fleet_trade_stops     the destination ports
+#   var:fleet_last_trade_stop  the last destination port
+#   var:fleet_stop_home        the homeward African stop
+#   list fleet_african_stops   West Indies only: its African stops
+# Every stop is a port (or coast) we have already discovered.
+# stop_out_2 and stop_home can be the same port; the arrive effect tells them
+# apart by var:fleet_phase.
+
+# Fleet routes
+spices_india_fleet_route_effect = {
+	just_goods_fleet_pick_home_port_effect = yes
+	just_goods_fleet_pick_african_stop_effect = { POOL = west VAR = fleet_stop_out_1 }
+	just_goods_fleet_pick_african_stop_effect = { POOL = south VAR = fleet_stop_out_2 }
+
+	# The Indian coast, in order from Konkan round to Bengal
+	just_goods_fleet_pick_area_port_effect = { AREA = konkan_area FILTER = spices_india_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = maharashtra_area FILTER = spices_india_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = malabar_area FILTER = spices_india_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = maldives_area FILTER = spices_india_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = sailan_area FILTER = spices_india_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = tamil_land_area FILTER = spices_india_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = andhra_area FILTER = spices_india_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = orissa_area FILTER = spices_india_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = bengal_area FILTER = spices_india_fleet_port_trigger }
+
+	just_goods_fleet_trim_candidates_effect = yes
+
+	just_goods_fleet_add_area_stop_effect = { AREA = konkan_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = maharashtra_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = malabar_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = maldives_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = sailan_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = tamil_land_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = andhra_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = orissa_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = bengal_area }
+
+	just_goods_fleet_homeward_route_effect = yes
+}
+
+spices_east_indies_fleet_route_effect = {
+	just_goods_fleet_pick_home_port_effect = yes
+	just_goods_fleet_pick_african_stop_effect = { POOL = west VAR = fleet_stop_out_1 }
+	just_goods_fleet_pick_african_stop_effect = { POOL = south VAR = fleet_stop_out_2 }
+
+	# West to east
+	just_goods_fleet_pick_area_port_effect = { AREA = north_sumatra_area FILTER = spices_east_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = south_sumatra_area FILTER = spices_east_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = java_area FILTER = spices_east_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = celebes_area FILTER = spices_east_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = moluccas_area FILTER = spices_east_indies_fleet_port_trigger }
+
+	# The Moluccas are never dropped: that's where the cloves and nutmeg are
+	if = {
+		limit = { exists = scope:fleet_pick_moluccas_area }
+		scope:expedition = {
+			remove_list_variable = { name = fleet_droppable target = scope:fleet_pick_moluccas_area }
+		}
+	}
+
+	just_goods_fleet_trim_candidates_effect = yes
+
+	just_goods_fleet_add_area_stop_effect = { AREA = north_sumatra_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = south_sumatra_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = java_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = celebes_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = moluccas_area }
+
+	just_goods_fleet_homeward_route_effect = yes
+}
+
+spices_cathay_fleet_route_effect = {
+	just_goods_fleet_pick_home_port_effect = yes
+	just_goods_fleet_pick_african_stop_effect = { POOL = west VAR = fleet_stop_out_1 }
+	just_goods_fleet_pick_african_stop_effect = { POOL = south VAR = fleet_stop_out_2 }
+
+	spices_cathay_fleet_pick_gateway_effect = yes
+
+	# The Chinese coast, south to north
+	just_goods_fleet_pick_area_port_effect = { AREA = guangdong_area FILTER = spices_cathay_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = fujian_area FILTER = spices_cathay_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = zhejiang_area FILTER = spices_cathay_fleet_port_trigger }
+
+	just_goods_fleet_trim_candidates_effect = yes
+
+	just_goods_fleet_add_area_stop_effect = { AREA = guangdong_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = fujian_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = zhejiang_area }
+
+	just_goods_fleet_homeward_route_effect = yes
+}
+
+# Cathay: the straits stop before China.
+#   1. our own port in the straits (Malacca included, if it's ours)
+#   2. otherwise Malacca, if it's in friendly hands
+#   3. otherwise no gateway stop
+spices_cathay_fleet_pick_gateway_effect = {
+	random_owned_location = {
+		limit = {
+			is_port = yes
+			OR = {
+				area = area:north_sumatra_area
+				area = area:south_sumatra_area
+				area = area:malay_peninsula_area
+				area = area:north_borneo_area
+			}
+		}
+		save_scope_as = fleet_gateway
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:fleet_gateway }
+			location:malacca = {
+				is_discovered_by = root
+				just_goods_fleet_friendly_port_trigger = yes
+			}
+		}
+		location:malacca = { save_scope_as = fleet_gateway }
+	}
+	if = {
+		limit = { exists = scope:fleet_gateway }
+		scope:expedition = { set_variable = { name = fleet_gateway value = scope:fleet_gateway } }
+		just_goods_fleet_add_waypoint_effect = { TARGET = scope:fleet_gateway }
+	}
+}
+
+
+spices_west_indies_fleet_route_effect = {
+	just_goods_fleet_pick_home_port_effect = yes
+
+	# Up to 3 African stops, north to south along the coast
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = cape_verde_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = jolof_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = gambia_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = upper_guinea_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = kru_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = akan_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = gold_coast_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = benin_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = yoruba_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = lower_niger_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = gulf_of_guinea_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = north_gabun_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = south_gabun_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = west_kongo_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = kongo_area }
+	spices_west_indies_fleet_pick_african_area_effect = { AREA = south_kongo_area }
+
+	# Drop the least wanted first: other ports and coasts, then our own, then slave centres
+	just_goods_fleet_trim_list_effect = { LIST = fleet_drop_other }
+	just_goods_fleet_trim_list_effect = { LIST = fleet_drop_own }
+	just_goods_fleet_trim_list_effect = { LIST = fleet_drop_slave }
+
+	spices_west_indies_fleet_add_african_area_effect = { AREA = cape_verde_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = jolof_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = gambia_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = upper_guinea_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = kru_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = akan_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = gold_coast_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = benin_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = yoruba_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = lower_niger_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = gulf_of_guinea_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = north_gabun_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = south_gabun_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = west_kongo_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = kongo_area }
+	spices_west_indies_fleet_add_african_area_effect = { AREA = south_kongo_area }
+
+	# Start the Caribbean pick with empty lists
+	scope:expedition = {
+		clear_variable_list = fleet_candidates
+		clear_variable_list = fleet_droppable
+	}
+
+	# Up to 3 Caribbean ports: from the Guianas and the islands along the Main,
+	# up to Veracruz, then the big islands on the way out
+	just_goods_fleet_pick_area_port_effect = { AREA = guayana_area FILTER = spices_west_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = lesser_antilles_area FILTER = spices_west_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = caracas_area FILTER = spices_west_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = suchiimma_area FILTER = spices_west_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = sinu_area FILTER = spices_west_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = panama_area FILTER = spices_west_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = imabite_area FILTER = spices_west_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = tezulutlan_area FILTER = spices_west_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = chactemal_area FILTER = spices_west_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = mayaab_area FILTER = spices_west_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = puuk_area FILTER = spices_west_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = tochtepec_area FILTER = spices_west_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = hispaniola_area FILTER = spices_west_indies_fleet_port_trigger }
+	just_goods_fleet_pick_area_port_effect = { AREA = cuba_area FILTER = spices_west_indies_fleet_port_trigger }
+
+	just_goods_fleet_trim_candidates_effect = yes
+
+	just_goods_fleet_add_area_stop_effect = { AREA = guayana_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = lesser_antilles_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = caracas_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = suchiimma_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = sinu_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = panama_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = imabite_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = tezulutlan_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = chactemal_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = mayaab_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = puuk_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = tochtepec_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = hispaniola_area }
+	just_goods_fleet_add_area_stop_effect = { AREA = cuba_area }
+
+	# Straight home
+	just_goods_fleet_add_waypoint_effect = { TARGET = scope:fleet_home }
+}
+
+# West Indies: the best known stop in African $AREA$.
+#   1. a slave centre (not in enemy hands)
+#   2. our own port, a subject's port, or our trading post
+#   3. a friendly port
+#   4. an empty coast
+# Each goes on its own drop list, so trimming removes the least wanted first.
+spices_west_indies_fleet_pick_african_area_effect = {
+	area:$AREA$ = {
+		random_location_in_area = {
+			limit = {
+				is_discovered_by = root
+				has_building = building_type:slave_center
+				just_goods_fleet_not_enemy_port_trigger = yes
+			}
+			save_scope_as = fleet_pick_$AREA$
+		}
+	}
+	if = {
+		limit = { exists = scope:fleet_pick_$AREA$ }
+		scope:expedition = { add_to_variable_list = { name = fleet_drop_slave target = scope:fleet_pick_$AREA$ } }
+	}
+	else = {
+		area:$AREA$ = {
+			random_location_in_area = {
+				limit = {
+					is_discovered_by = root
+					just_goods_fleet_our_port_trigger = yes
+				}
+				save_scope_as = fleet_pick_$AREA$
+			}
+		}
+		if = {
+			limit = { exists = scope:fleet_pick_$AREA$ }
+			scope:expedition = { add_to_variable_list = { name = fleet_drop_own target = scope:fleet_pick_$AREA$ } }
+		}
+		else = {
+			area:$AREA$ = {
+				random_location_in_area = {
+					limit = {
+						is_discovered_by = root
+						just_goods_fleet_friendly_port_trigger = yes
+					}
+					save_scope_as = fleet_pick_$AREA$
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:fleet_pick_$AREA$ } }
+				area:$AREA$ = {
+					random_location_in_area = {
+						limit = {
+							is_discovered_by = root
+							just_goods_fleet_empty_coast_trigger = yes
+						}
+						save_scope_as = fleet_pick_$AREA$
+					}
+				}
+			}
+			if = {
+				limit = { exists = scope:fleet_pick_$AREA$ }
+				scope:expedition = { add_to_variable_list = { name = fleet_drop_other target = scope:fleet_pick_$AREA$ } }
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:fleet_pick_$AREA$ }
+		scope:expedition = { add_to_variable_list = { name = fleet_candidates target = scope:fleet_pick_$AREA$ } }
+	}
+}
+
+# West Indies: second pass for Africa, in coastal order.
+spices_west_indies_fleet_add_african_area_effect = {
+	if = {
+		limit = {
+			exists = scope:fleet_pick_$AREA$
+			scope:expedition = {
+				is_target_in_variable_list = { name = fleet_candidates target = scope:fleet_pick_$AREA$ }
+			}
+		}
+		scope:expedition = {
+			add_to_variable_list = { name = fleet_african_stops target = scope:fleet_pick_$AREA$ }
+		}
+		just_goods_fleet_add_waypoint_effect = { TARGET = scope:fleet_pick_$AREA$ }
+	}
+}
+
+
+# Shared route pieces
+# Home port: our most populous port in Western Europe.
+just_goods_fleet_pick_home_port_effect = {
+	ordered_owned_location = {
+		limit = {
+			is_port = yes
+			sub_continent = sub_continent:western_europe
+		}
+		order_by = population
+		max = 1
+		save_scope_as = fleet_home
+	}
+	scope:expedition = {
+		set_variable = { name = fleet_home value = scope:fleet_home }
+		add_new_waypoint = scope:fleet_home			# departure
+	}
+}
+
+# One African stop from $POOL$ (west or south), saved as var:$VAR$.
+#   1. our own port, a subject's port, or a port with our trading post
+#   2. a friendly port (non-European or allied, not at war with us)
+#   3. an empty coast
+just_goods_fleet_pick_african_stop_effect = {
+	# 1a. Our own or a subject's port
+	random_owned_location = {
+		limit = {
+			is_port = yes
+			just_goods_fleet_pool_$POOL$_trigger = yes
+		}
+		save_scope_as = $VAR$
+	}
+	if = {
+		limit = { NOT = { exists = scope:$VAR$ } }
+		random_subject = {
+			limit = {
+				any_owned_location = {
+					is_port = yes
+					just_goods_fleet_pool_$POOL$_trigger = yes
+				}
+			}
+			random_owned_location = {
+				limit = {
+					is_port = yes
+					just_goods_fleet_pool_$POOL$_trigger = yes
+				}
+				save_scope_as = $VAR$
+			}
+		}
+	}
+	# 1b. A port with our trading post
+	if = {
+		limit = { NOT = { exists = scope:$VAR$ } }
+		ordered_owned_foreign_building = {
+			limit = {
+				location = {
+					is_port = yes
+					just_goods_fleet_pool_$POOL$_trigger = yes
+					NOT = { owner ?= { is_enemy_of = root } }
+				}
+			}
+			order_by = building_level
+			max = 1
+			location = { save_scope_as = $VAR$ }
+		}
+	}
+	# 2. A friendly port
+	if = {
+		limit = { NOT = { exists = scope:$VAR$ } }
+		random_country = {
+			limit = {
+				just_goods_fleet_friendly_country_trigger = yes
+				any_owned_location = {
+					is_port = yes
+					just_goods_fleet_pool_$POOL$_trigger = yes
+				}
+			}
+			random_owned_location = {
+				limit = {
+					is_port = yes
+					just_goods_fleet_pool_$POOL$_trigger = yes
+				}
+				save_scope_as = $VAR$
+			}
+		}
+	}
+	# 3. An empty coast
+	if = {
+		limit = { NOT = { exists = scope:$VAR$ } }
+		just_goods_fleet_find_empty_coast_$POOL$_effect = { VAR = $VAR$ }
+	}
+	# Store and add to the route
+	if = {
+		limit = { exists = scope:$VAR$ }
+		scope:expedition = { set_variable = { name = $VAR$ value = scope:$VAR$ } }
+		just_goods_fleet_add_waypoint_effect = { TARGET = scope:$VAR$ }
+	}
+}
+
+# Empty coasts, one effect per pool, because the pools mix areas and sub-continents.
+just_goods_fleet_find_empty_coast_west_effect = {
+	random_list = {
+		80 = {
+			sub_continent:west_africa = {
+				random_location_in_sub_continent = {
+					limit = {
+						just_goods_fleet_empty_coast_trigger = yes
+						just_goods_fleet_pool_west_trigger = yes
+					}
+					save_scope_as = $VAR$
+				}
+			}
+		}
+		20 = {
+			area:canary_islands_area = {
+				random_location_in_area = {
+					limit = {
+						just_goods_fleet_empty_coast_trigger = yes
+						just_goods_fleet_pool_west_trigger = yes
+					}
+					save_scope_as = $VAR$
+				}
+			}
+		}
+	}
+	# Nothing in the one we rolled: try the other
+	if = {
+		limit = { NOT = { exists = scope:$VAR$ } }
+		sub_continent:west_africa = {
+			random_location_in_sub_continent = {
+				limit = {
+					just_goods_fleet_empty_coast_trigger = yes
+					just_goods_fleet_pool_west_trigger = yes
+				}
+				save_scope_as = $VAR$
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:$VAR$ } }
+		area:canary_islands_area = {
+			random_location_in_area = {
+				limit = {
+					just_goods_fleet_empty_coast_trigger = yes
+					just_goods_fleet_pool_west_trigger = yes
+				}
+				save_scope_as = $VAR$
+			}
+		}
+	}
+}
+
+just_goods_fleet_find_empty_coast_south_effect = {
+	random_list = {
+		50 = {
+			sub_continent:southern_africa = {
+				random_location_in_sub_continent = {
+					limit = {
+						just_goods_fleet_empty_coast_trigger = yes
+						just_goods_fleet_pool_south_trigger = yes
+					}
+					save_scope_as = $VAR$
+				}
+			}
+		}
+		50 = {
+			sub_continent:east_africa = {
+				random_location_in_sub_continent = {
+					limit = {
+						just_goods_fleet_empty_coast_trigger = yes
+						just_goods_fleet_pool_south_trigger = yes
+					}
+					save_scope_as = $VAR$
+				}
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:$VAR$ } }
+		sub_continent:southern_africa = {
+			random_location_in_sub_continent = {
+				limit = {
+					just_goods_fleet_empty_coast_trigger = yes
+					just_goods_fleet_pool_south_trigger = yes
+				}
+				save_scope_as = $VAR$
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:$VAR$ } }
+		sub_continent:east_africa = {
+			random_location_in_sub_continent = {
+				limit = {
+					just_goods_fleet_empty_coast_trigger = yes
+					just_goods_fleet_pool_south_trigger = yes
+				}
+				save_scope_as = $VAR$
+			}
+		}
+	}
+}
+
+# Best port in $AREA$ that passes $FILTER$: ours or our trading post first,
+# otherwise any port not held by an enemy. Saved as scope:fleet_pick_$AREA$
+# and put on the candidate list. Ports that aren't ours also go on the
+# droppable list, so trimming never removes our own.
+just_goods_fleet_pick_area_port_effect = {
+	area:$AREA$ = {
+		random_location_in_area = {
+			limit = {
+				$FILTER$ = yes
+				just_goods_fleet_our_port_trigger = yes
+			}
+			save_scope_as = fleet_pick_$AREA$
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:fleet_pick_$AREA$ } }
+		area:$AREA$ = {
+			random_location_in_area = {
+				limit = {
+					$FILTER$ = yes
+					just_goods_fleet_not_enemy_port_trigger = yes
+				}
+				save_scope_as = fleet_pick_$AREA$
+			}
+		}
+		if = {
+			limit = { exists = scope:fleet_pick_$AREA$ }
+			scope:expedition = {
+				add_to_variable_list = { name = fleet_droppable target = scope:fleet_pick_$AREA$ }
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:fleet_pick_$AREA$ }
+		scope:expedition = {
+			add_to_variable_list = { name = fleet_candidates target = scope:fleet_pick_$AREA$ }
+		}
+	}
+}
+
+# More than 3 candidates: drop random droppable ones until 3 are left
+# (or nothing droppable remains).
+just_goods_fleet_trim_candidates_effect = {
+	just_goods_fleet_trim_list_effect = { LIST = fleet_droppable }
+}
+
+# Drops random entries of list $LIST$ from the candidates until 3 are left
+# or $LIST$ is empty. Call it several times, cheapest tier first, to drop
+# by priority.
+# Also, sometimes there's no african ports known when you do have west indies ports known :'|
+just_goods_fleet_trim_list_effect = {
+	scope:expedition = {
+		if = {
+			limit = {
+				has_variable_list = fleet_candidates
+				has_variable_list = $LIST$
+			}
+			while = {
+				limit = {
+					variable_list_size = { name = fleet_candidates value > 3 }
+					variable_list_size = { name = $LIST$ value > 0 }
+				}
+				random_in_list = {
+					variable = $LIST$
+					save_scope_as = fleet_drop
+				}
+				remove_list_variable = { name = fleet_candidates target = scope:fleet_drop }
+				remove_list_variable = { name = $LIST$ target = scope:fleet_drop }
+			}
+		}
+	}
+}
+
+# Second pass, in route order: every candidate left becomes a trade stop.
+just_goods_fleet_add_area_stop_effect = {
+	if = {
+		limit = {
+			exists = scope:fleet_pick_$AREA$
+			scope:expedition = {
+				is_target_in_variable_list = { name = fleet_candidates target = scope:fleet_pick_$AREA$ }
+			}
+		}
+		scope:expedition = {
+			add_to_variable_list = { name = fleet_trade_stops target = scope:fleet_pick_$AREA$ }
+			set_variable = { name = fleet_last_trade_stop value = scope:fleet_pick_$AREA$ }	# ends up as the last one
+		}
+		just_goods_fleet_add_waypoint_effect = { TARGET = scope:fleet_pick_$AREA$ }
+	}
+}
+
+# Homeward: one more African stop, then home.
+# Skipped if no trade stop was found, because the same port twice in a row
+# would be discarded by add_new_waypoint.
+just_goods_fleet_homeward_route_effect = {
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_last_trade_stop } }
+		just_goods_fleet_pick_african_stop_effect = { POOL = south VAR = fleet_stop_home }
+	}
+	just_goods_fleet_add_waypoint_effect = { TARGET = scope:fleet_home }
+}
+
+# Adds $TARGET$ as a waypoint. Every stop is picked from ports we already
+# know, so it's never hidden (the path there can still be unknown).
+just_goods_fleet_add_waypoint_effect = {
+	scope:expedition = {
+		add_new_waypoint = $TARGET$
+	}
+}

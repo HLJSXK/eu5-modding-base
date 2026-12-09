@@ -1,0 +1,2280 @@
+﻿# Lifecycle
+# Every hook: the leader and the country, for events and loc.
+just_goods_fleet_save_scopes_effect = {
+	scope:expedition.expedition_leader ?= { save_scope_as = fleet_leader }
+	root = { save_scope_as = fleet_country }
+}
+
+# on_start. $FLEET$ = india, east_indies, cathay, west_indies.
+just_goods_fleet_start_effect = {
+	add_cooldown = {
+		type = spices_trade_fleet_cooldown		# shared by all Spices fleets so they don't get spammed. Maybe 10 or 20 is better idk
+		years = 15
+	}
+	scope:expedition = {
+		set_variable = fleet_$FLEET$			# lets shared events tell the fleets apart
+		set_variable = { name = fleet_value_mult value = just_goods_fleet_mult_$FLEET$ }
+		if = {
+			limit = { exists = expedition_leader }
+			remove_commander = expedition_leader
+		}
+	}
+}
+
+# on_start, after the route is built.
+just_goods_fleet_outfitting_effect = {
+	trigger_event_non_silently = just_goods_fleet.1
+}
+
+# Outfitting option: pay, then set ships and provisions.
+just_goods_fleet_outfit_effect = {
+	just_goods_fleet_pay_effect = { SCALE = $COST$ }
+	just_goods_fleet_set_ships_effect = { AMOUNT = $SHIPS$ }
+	just_goods_fleet_gain_provisions_effect = { AMOUNT = $PROVISIONS$ }
+}
+
+# Outfitting event, after = { }: the fleet sails.
+just_goods_fleet_depart_effect = {
+	scope:expedition = { set_variable = fleet_departed }
+	resume_expedition = scope:expedition
+}
+
+# on_monthly: no ships or no provisions left ends the voyage.
+just_goods_fleet_fail_check_effect = {
+	if = {
+		limit = {
+			scope:expedition = {
+				has_variable = fleet_departed
+				OR = {
+					var:fleet_ships <= 0
+					var:fleet_provisions <= 0
+				}
+			}
+		}
+		scope:expedition = {
+			if = {
+				limit = { var:fleet_ships > 0 }
+				set_variable = fleet_failed_starved		# the fail event picks its desc from this
+			}
+		}
+		fail_expedition = scope:expedition
+	}
+}
+
+# on_end: the sale event (the sale itself was stored just before).
+just_goods_fleet_homecoming_effect = {
+	trigger_event_non_silently = just_goods_fleet.2
+	if = {
+		limit = { has_variable = just_goods_fleet_prize }
+		trigger_event_non_silently = just_goods_fleet.6	# the prize comes home
+	}
+}
+
+# on_fail
+just_goods_fleet_lost_effect = {
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_failed_starved } }
+		set_variable = just_goods_fleet_fail_starved
+	}
+	trigger_event_non_silently = just_goods_fleet.3
+}
+
+
+# Discovery
+# on_arrive_to_new_location: every tile the fleet sails through.
+just_goods_fleet_discover_location_effect = {
+	scope:location = { discover_location = root }
+}
+
+# on_arrive_to_waypoint: the whole area around each stop.
+just_goods_fleet_discover_stop_effect = {
+	discover_area = scope:location.area
+}
+
+# Arrival at a stop
+# on_arrive_to_waypoint. Works out which stop this is from the phase and the
+# saved stops, then fires its event. Which event is decided on arrival,
+# because owners can change while the fleet is at sea.
+just_goods_fleet_arrive_effect = {
+	scope:location = { save_scope_as = fleet_stop }
+	scope:location.owner ?= { save_scope_as = fleet_stop_owner }
+	scope:expedition = { set_variable = { name = fleet_stretch_events value = 0 } }
+	just_goods_fleet_prize_roll_effect = yes		# 20%: a prize event follows the stop event
+
+	# Outbound: the African stops and the Cathay gateway
+	if = {
+		limit = {
+			scope:expedition = { var:fleet_phase = 1 }
+			OR = {
+				AND = {
+					scope:expedition = { has_variable = fleet_stop_out_1 }
+					scope:location = scope:expedition.var:fleet_stop_out_1
+				}
+				AND = {
+					scope:expedition = { has_variable = fleet_stop_out_2 }
+					scope:location = scope:expedition.var:fleet_stop_out_2
+				}
+				AND = {
+					scope:expedition = { has_variable = fleet_gateway }
+					scope:location = scope:expedition.var:fleet_gateway
+				}
+			}
+		}
+		just_goods_fleet_watering_stop_effect = yes
+	}
+	# West Indies: its own African stops
+	else_if = {
+		limit = {
+			scope:expedition = {
+				var:fleet_phase = 1
+				has_variable_list = fleet_african_stops
+				is_target_in_variable_list = { name = fleet_african_stops target = scope:location }
+			}
+		}
+		spices_west_indies_fleet_african_stop_effect = yes
+	}
+	# Trade stops
+	else_if = {
+		limit = {
+			scope:expedition = {
+				has_variable_list = fleet_trade_stops
+				is_target_in_variable_list = { name = fleet_trade_stops target = scope:location }
+			}
+		}
+		scope:expedition = {
+			if = {
+				limit = { scope:location = var:fleet_last_trade_stop }
+				set_variable = { name = fleet_phase value = 3 }		# homeward after this one
+			}
+			else = {
+				set_variable = { name = fleet_phase value = 2 }
+			}
+		}
+		if = {
+			limit = { scope:fleet_stop = { owner ?= { is_enemy_of = root } } }
+			trigger_event_non_silently = just_goods_fleet.13		# war broke out: no trade here
+		}
+		else = {
+			spices_$FLEET$_fleet_trade_stop_effect = yes
+		}
+	}
+	# Homeward African stop
+	else_if = {
+		limit = {
+			scope:expedition = {
+				var:fleet_phase = 3
+				has_variable = fleet_stop_home
+			}
+			scope:location = scope:expedition.var:fleet_stop_home
+		}
+		just_goods_fleet_watering_stop_effect = yes
+	}
+	# Home port: nothing here, the expedition ends
+}
+
+# African stops and the gateway: ours / foreign / unclaimed / hostile.
+just_goods_fleet_watering_stop_effect = {
+	if = {
+		limit = { scope:fleet_stop = { just_goods_fleet_our_port_trigger = yes } }
+		trigger_event_non_silently = just_goods_fleet.10		# our harbour
+	}
+	else_if = {
+		limit = {
+			scope:fleet_stop = {
+				has_owner = yes
+				owner = { NOT = { is_enemy_of = root } }
+			}
+		}
+		trigger_event_non_silently = just_goods_fleet.11		# a foreign harbour
+	}
+	else_if = {
+		limit = { scope:fleet_stop = { has_owner = no } }
+		random_list = {
+			50 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { dip >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { dip >= 75 } }
+				trigger_event_non_silently = just_goods_fleet.12	# strangers on the shore
+			}
+			50 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { dip >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { dip >= 75 } }
+				trigger_event_non_silently = just_goods_fleet.13	# a hostile shore
+			}
+		}
+	}
+	else = {
+		trigger_event_non_silently = just_goods_fleet.13			# an enemy holds it now
+	}
+}
+
+# Road events (on_arrive_to_new_location)
+# At most 2 per stretch between two stops. Only at sea, never on a stop.
+just_goods_fleet_road_events_effect = {
+	if = {
+		limit = {
+			scope:expedition = {
+				has_variable = fleet_departed
+				var:fleet_ships > 0
+				var:fleet_stretch_events < 2
+				NOT = { expedition_is_paused = yes }
+				NOT = { expedition_is_stalled = yes }
+			}
+			scope:location = { is_land = no }
+		}
+		scope:location = { save_scope_as = fleet_road_location }
+		random_list = {
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_european_waters_trigger = yes } }
+				just_goods_fleet_zone_european_waters_events_effect = yes
+			}
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_barbary_trigger = yes } }
+				just_goods_fleet_zone_barbary_events_effect = yes
+			}
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_north_atlantic_trigger = yes } }
+				just_goods_fleet_zone_north_atlantic_events_effect = yes
+			}
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_doldrums_trigger = yes } }
+				just_goods_fleet_zone_doldrums_events_effect = yes
+			}
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_west_african_coast_trigger = yes } }
+				just_goods_fleet_zone_west_african_coast_events_effect = yes
+			}
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_south_atlantic_trigger = yes } }
+				just_goods_fleet_zone_south_atlantic_events_effect = yes
+			}
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_cape_trigger = yes } }
+				just_goods_fleet_zone_cape_events_effect = yes
+			}
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_mozambique_channel_trigger = yes } }
+				just_goods_fleet_zone_mozambique_channel_events_effect = yes
+			}
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_arabian_sea_trigger = yes } }
+				just_goods_fleet_zone_arabian_sea_events_effect = yes
+			}
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_indian_coast_trigger = yes } }
+				just_goods_fleet_zone_indian_coast_events_effect = yes
+			}
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_indian_ocean_trigger = yes } }
+				just_goods_fleet_zone_indian_ocean_events_effect = yes
+			}
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_malacca_trigger = yes } }
+				just_goods_fleet_zone_malacca_events_effect = yes
+			}
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_east_indies_trigger = yes } }
+				just_goods_fleet_zone_east_indies_events_effect = yes
+			}
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_south_china_sea_trigger = yes } }
+				just_goods_fleet_zone_south_china_sea_events_effect = yes
+			}
+			3 = {
+				trigger = { scope:location = { just_goods_fleet_zone_caribbean_trigger = yes } }
+				just_goods_fleet_zone_caribbean_events_effect = yes
+			}
+			# Anywhere: storms, sickness, opportunities
+			2 = { just_goods_fleet_hazard_events_effect = yes }
+			2 = { just_goods_fleet_opportunity_events_effect = yes }
+			# Nothing happens (most tiles)
+			60 = { }
+		}
+	}
+}
+
+# Fires road event $NS$.$ID$ once per voyage and counts it for this stretch.
+# Usage: just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 201 }
+just_goods_fleet_fire_road_event_effect = {
+	scope:expedition = {
+		set_variable = fleet_done_$ID$
+		change_variable = { name = fleet_stretch_events add = 1 }
+	}
+	trigger_event_non_silently = $NS$.$ID$
+}
+
+# Zone and anywhere event lists. Each gets a random_list of
+# just_goods_fleet_fire_road_event_effect calls once the events exist.
+# European waters: events in just_goods_fleet_european_waters_events.txt
+just_goods_fleet_zone_european_waters_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_501 } }
+				scope:expedition = { var:fleet_phase = 1 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 501 }	# Waiting for a fair wind
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_502 } }
+				scope:expedition = { var:fleet_phase = 1 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 502 }	# Late investors
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_503 } }
+				scope:expedition = { var:fleet_phase = 1 }
+				at_war = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 503 }	# The press gang
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_504 } }
+				scope:expedition = { var:fleet_phase = 1 }
+				scope:expedition = { NOT = { has_variable = fleet_escorted } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 504 }	# A royal escort
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_505 } }
+				scope:expedition = { var:fleet_phase = 1 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 505 }	# Stowaways
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_506 } }
+				scope:fleet_road_location = { area = area:bay_of_biscay_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 506 }	# A Biscay gale
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_507 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 507 }	# Fog
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_508 } }
+				at_war = yes
+				scope:expedition = { NOT = { has_variable = fleet_escorted } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 508 }	# Privateers
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_509 } }
+				scope:fleet_road_location = { any_neighbor_location = { is_land = yes } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 509 }	# Wreckers
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_510 } }
+				scope:fleet_road_location = { area = area:english_channel_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 510 }	# A Channel pilot
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_511 } }
+				any_country = {
+					NOT = { this = root }
+					NOT = { is_enemy_of = root }
+					capital ?= { continent = continent:europe }
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 511 }	# A foreign warship hails us
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_512 } }
+				scope:expedition = { var:fleet_phase = 3 }
+				scope:expedition = { var:fleet_cargo > 0 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 512 }	# The crew's private trade
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_513 } }
+				scope:expedition = { var:fleet_phase = 3 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 513 }	# Quarantine
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_514 } }
+				scope:expedition = { var:fleet_phase = 3 }
+				scope:expedition = { var:fleet_cargo >= 50 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 514 }	# News from the exchange
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_515 } }
+				scope:expedition = { var:fleet_phase = 3 }
+				scope:expedition = { var:fleet_cargo > 0 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 515 }	# Customs officers
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_516 } }
+				scope:expedition = { var:fleet_phase = 3 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 516 }	# The first sight of home
+		}
+	}
+}
+# Corsair waters: events in just_goods_fleet_barbary_events.txt
+just_goods_fleet_zone_barbary_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_521 } }
+				scope:expedition = {
+					NOT = { has_variable = fleet_escorted }
+					NOT = { has_variable = fleet_safe_conduct }
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 521 }	# The Salé Rovers
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_522 } }
+				scope:expedition = {
+					NOT = { has_variable = fleet_escorted }
+					NOT = { has_variable = fleet_safe_conduct }
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 522 }	# Galleys in a calm
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_523 } }
+				scope:expedition = {
+					NOT = { has_variable = fleet_escorted }
+					NOT = { has_variable = fleet_safe_conduct }
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 523 }	# False colours
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_524 } }
+				scope:expedition = {
+					NOT = { has_variable = fleet_escorted }
+					NOT = { has_variable = fleet_safe_conduct }
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 524 }	# A renegade pilot
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_525 } }
+				scope:expedition = {
+					NOT = { has_variable = fleet_escorted }
+					NOT = { has_variable = fleet_safe_conduct }
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 525 }	# The sultan's passport
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_526 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 526 }	# Escaped captives
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_527 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 527 }	# The redemptionist friars
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_528 } }
+				scope:fleet_road_location = { area = area:nw_africa_coast_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 528 }	# The Arguin Bank
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_529 } }
+				scope:fleet_road_location = { area = area:nw_africa_coast_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 529 }	# The fishing grounds
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_530 } }
+				scope:fleet_road_location = { area = area:madeira_sea_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 530 }	# Madeira wine
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_531 } }
+				scope:expedition = {
+					NOT = { has_variable = fleet_escorted }
+					NOT = { has_variable = fleet_safe_conduct }
+				}
+				scope:expedition = { var:fleet_phase = 3 }
+				scope:expedition = { var:fleet_cargo >= 50 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 531 }	# Laden and slow
+		}
+	}
+}
+# North Atlantic: events in just_goods_fleet_north_atlantic_events.txt
+just_goods_fleet_zone_north_atlantic_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_541 } }
+				scope:expedition = { var:fleet_phase = 1 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 541 }	# The trade winds
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_542 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 542 }	# The horse latitudes
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_543 } }
+				scope:fleet_road_location = {
+					OR = {
+						area = area:atlantic_sea_area
+						area = area:bermuda_area
+					}
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 543 }	# The Sargasso Sea
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_544 } }
+				scope:expedition = { NOT = { has_variable = fleet_good_omen } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 544 }	# St Elmo's fire
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_545 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 545 }	# A waterspout
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_546 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 546 }	# A dead whale
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_547 } }
+				any_country = { just_goods_fleet_treasure_fleet_owner_trigger = yes }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 547 }	# A damaged galleon
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_548 } }
+				scope:expedition = { var:fleet_phase = 3 }
+				scope:expedition = { NOT = { has_variable = fleet_west_indies } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 548 }	# The volta do mar
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_549 } }
+				scope:expedition = { var:fleet_phase = 3 }
+				scope:expedition = { has_variable = fleet_west_indies }
+				scope:fleet_road_location = { area = area:atlantic_gulf_stream_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 549 }	# The Gulf Stream
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_550 } }
+				scope:fleet_road_location = { area = area:bermuda_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 550 }	# Bermuda
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_551 } }
+				scope:expedition = { var:fleet_phase = 3 }
+				at_war = yes
+				scope:expedition = { NOT = { has_variable = fleet_escorted } }
+				scope:fleet_road_location = { area = area:azores_sea_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 551 }	# Lurking off the Azores
+		}
+	}
+}
+# The Doldrums: events in just_goods_fleet_doldrums_events.txt
+just_goods_fleet_zone_doldrums_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_561 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 561 }	# Becalmed
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_562 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 562 }	# Rain squalls
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_563 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 563 }	# The heat
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_564 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 564 }	# Crossing the line
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_565 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 565 }	# Sharks and dorado
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_566 } }
+				scope:expedition = { var:fleet_provisions < 100 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 566 }	# Water rationing
+		}
+	}
+}
+# West African coast: events in just_goods_fleet_west_african_coast_events.txt
+just_goods_fleet_zone_west_african_coast_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_571 } }
+				scope:fleet_road_location = { any_neighbor_location = { is_land = yes } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 571 }	# The fever coast
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_572 } }
+				scope:fleet_road_location = { any_neighbor_location = { is_land = yes } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 572 }	# Traders paddle out
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_573 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 573 }	# Tornados
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_574 } }
+				OR = {
+					current_month = 12
+					current_month = 1
+					current_month = 2
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 574 }	# The harmattan
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_575 } }
+				scope:fleet_road_location = { area = area:gulf_of_africa_sea }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 575 }	# The Guinea current
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_576 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 576 }	# Shipworm
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_577 } }
+				any_country = { just_goods_fleet_west_africa_monopoly_trigger = yes }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 577 }	# A monopoly patrol
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_578 } }
+				scope:fleet_road_location = { area = area:gulf_of_africa_sea }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 578 }	# Gold dust
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_579 } }
+				scope:fleet_road_location = { area = area:west_africa_coastline }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 579 }	# Grains of paradise
+		}
+	}
+}
+just_goods_fleet_zone_south_atlantic_events_effect = { }
+# Cape waters: events in just_goods_fleet_cape_events.txt
+just_goods_fleet_zone_cape_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_581 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 581 }	# The Cape of Storms
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_582 } }
+				scope:fleet_road_location = {
+					OR = {
+						area = area:southern_africa_coast_area
+						area = area:indian_north_agulhas_area
+					}
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 582 }	# Freak waves
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_583 } }
+				scope:fleet_road_location = { area = area:karoo_coast_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 583 }	# The tablecloth
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_584 } }
+				scope:fleet_road_location = { any_neighbor_location = { is_land = yes } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 584 }	# Khoikhoi herders
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_585 } }
+				scope:fleet_road_location = { area = area:southern_africa_coast_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 585 }	# The post office tree
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_586 } }
+				scope:fleet_road_location = { any_neighbor_location = { is_land = yes } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 586 }	# Seals and penguins
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_587 } }
+				scope:fleet_road_location = { any_neighbor_location = { is_land = yes } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 587 }	# Castaways on the beach
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_588 } }
+				current_age_or_later = { age = age_6_revolutions }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 588 }	# The Flying Dutchman
+		}
+	}
+}
+# Mozambique Channel: events in just_goods_fleet_mozambique_channel_events.txt
+just_goods_fleet_zone_mozambique_channel_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_591 } }
+				scope:fleet_road_location = { area = area:mozambique_channel_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 591 }	# Bassas da India
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_592 } }
+				OR = {
+					current_month = 1
+					current_month = 2
+					current_month = 3
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 592 }	# A cyclone
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_593 } }
+				scope:fleet_road_location = { any_neighbor_location = { is_land = yes } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 593 }	# Swahili dhows
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_594 } }
+				scope:fleet_road_location = { area = area:swahili_coast_sea_zones_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 594 }	# A sultan's envoy
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_595 } }
+				scope:fleet_road_location = {
+					OR = {
+						area = area:mozambique_channel_area
+						area = area:madagascar_sea_area
+					}
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 595 }	# The Comoros
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_596 } }
+				scope:fleet_road_location = { area = area:zimbabwe_sea_zones_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 596 }	# Sofala's gold
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_597 } }
+				any_country = { just_goods_fleet_east_africa_monopoly_trigger = yes }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 597 }	# A monopoly captain
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_598 } }
+				scope:fleet_road_location = { area = area:madagascar_sea_area }
+				current_age_or_later = { age = age_5_absolutism }
+				NOT = { current_age_or_later = { age = age_6_revolutions } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 598 }	# The pirates of Madagascar
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_635 } }
+				scope:fleet_road_location = { any_neighbor_location = { area = area:mascarene_islands_area } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 635 }	# The dodo (Indian Ocean file)
+		}
+	}
+}
+# Arabian Sea: events in just_goods_fleet_arabian_sea_events.txt
+just_goods_fleet_zone_arabian_sea_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_601 } }
+				any_country = { just_goods_fleet_cartaz_power_trigger = yes }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 601 }	# The cartaz
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_602 } }
+				any_country = { just_goods_fleet_gujarat_power_trigger = yes }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 602 }	# A pilgrim ship
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_603 } }
+				any_country = { just_goods_fleet_red_sea_power_trigger = yes }
+				current_age_or_later = { age = age_2_renaissance }
+				NOT = { current_age_or_later = { age = age_4_reformation } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 603 }	# A war fleet from the Red Sea
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_604 } }
+				any_country = { just_goods_fleet_oman_power_trigger = yes }
+				current_age_or_later = { age = age_5_absolutism }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 604 }	# The Omani navy
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_605 } }
+				scope:fleet_road_location = { area = area:western_india_sea_zones_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 605 }	# Sanganian pirates
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_606 } }
+				scope:fleet_road_location = {
+					OR = {
+						area = area:somali_sea_area
+						area = area:indian_horn_area
+					}
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 606 }	# Socotra
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_607 } }
+				current_age_or_later = { age = age_4_reformation }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 607 }	# Mocha coffee
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_608 } }
+				OR = {
+					current_month = 6
+					current_month = 7
+					current_month = 8
+					current_month = 9
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 608 }	# The closed season
+		}
+	}
+}
+# Indian coast: events in just_goods_fleet_indian_coast_events.txt
+just_goods_fleet_zone_indian_coast_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_611 } }
+				any_country = { just_goods_fleet_malabar_power_trigger = yes }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 611 }	# Malabar corsairs
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_612 } }
+				any_country = { just_goods_fleet_konkan_power_trigger = yes }
+				current_age_or_later = { age = age_5_absolutism }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 612 }	# The Maratha navy
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_613 } }
+				any_country = { just_goods_fleet_arakan_power_trigger = yes }
+				scope:fleet_road_location = { area = area:bengal_sea_zones_area }
+				current_age_or_later = { age = age_4_reformation }
+				NOT = { current_age_or_later = { age = age_6_revolutions } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 613 }	# Magh raiders
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_614 } }
+				scope:fleet_road_location = {
+					any_neighbor_location = {
+						is_land = yes
+						has_owner = yes
+						owner = { just_goods_fleet_indian_coast_ruler_trigger = yes }
+					}
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 614 }	# A toll demanded
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_615 } }
+				any_country = {
+					count >= 2
+					just_goods_fleet_indian_coast_ruler_trigger = yes
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 615 }	# Rival rulers
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_616 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 616 }	# A local pilot
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_617 } }
+				scope:fleet_road_location = {
+					any_neighbor_location = {
+						OR = {
+							area = area:tamil_land_area
+							area = area:sailan_area
+						}
+					}
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 617 }	# The pearl fishery
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_618 } }
+				scope:fleet_road_location = { any_neighbor_location = { area = area:sailan_area } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 618 }	# Ceylon's gems
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_619 } }
+				scope:fleet_road_location = { any_neighbor_location = { area = area:malabar_area } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 619 }	# The St Thomas Christians
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_620 } }
+				scope:fleet_road_location = { area = area:bengal_sea_zones_area }
+				OR = {
+					current_month = 4
+					current_month = 5
+					current_month = 10
+					current_month = 11
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 620 }	# A Bay of Bengal cyclone
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_621 } }
+				scope:fleet_road_location = { any_neighbor_location = { area = area:bengal_area } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 621 }	# The sandbanks of the Hooghly
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_636 } }
+				scope:fleet_road_location = { any_neighbor_location = { area = area:maldives_area } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 636 }	# Maldive cowries (Indian Ocean file)
+		}
+	}
+}
+# Indian Ocean: events in just_goods_fleet_indian_ocean_events.txt
+just_goods_fleet_zone_indian_ocean_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_631 } }
+				OR = {
+					AND = {
+						scope:expedition = { var:fleet_phase = 1 }
+						OR = { current_month = 6 current_month = 7 current_month = 8 current_month = 9 }
+					}
+					AND = {
+						scope:expedition = { var:fleet_phase = 3 }
+						OR = { current_month = 11 current_month = 12 current_month = 1 current_month = 2 }
+					}
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 631 }	# With the monsoon
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_632 } }
+				OR = {
+					AND = {
+						scope:expedition = { var:fleet_phase = 1 }
+						NOT = { current_month = 6 current_month = 7 current_month = 8 current_month = 9 }
+					}
+					AND = {
+						scope:expedition = { var:fleet_phase = 3 }
+						NOT = { current_month = 11 current_month = 12 current_month = 1 current_month = 2 }
+					}
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 632 }	# Against the monsoon
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_633 } }
+				scope:fleet_road_location = { area = area:indian_south_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 633 }	# The Roaring Forties
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_634 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 634 }	# An uncharted island
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_635 } }
+				scope:fleet_road_location = { any_neighbor_location = { area = area:mascarene_islands_area } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 635 }	# The dodo
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_636 } }
+				scope:fleet_road_location = { any_neighbor_location = { area = area:maldives_area } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 636 }	# Maldive cowries
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_637 } }
+				scope:expedition = { NOT = { has_variable = fleet_good_omen } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 637 }	# A milky sea
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_638 } }
+				scope:expedition = { NOT = { has_variable = fleet_has_rutters } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 638 }	# An Arab navigator's charts
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_639 } }
+				current_age_or_later = { age = age_5_absolutism }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 639 }	# Pirates of the Indian Ocean
+		}
+	}
+}
+# Strait of Malacca: events in just_goods_fleet_malacca_events.txt
+just_goods_fleet_zone_malacca_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_641 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 641 }	# The Orang Laut
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_642 } }
+				location:malacca = {
+					has_owner = yes
+					NOT = { owner = root }
+					NOT = { owner = { is_enemy_of = root } }
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 642 }	# Malacca's harbour master
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_643 } }
+				any_country = { just_goods_fleet_aceh_power_trigger = yes }
+				current_age_or_later = { age = age_3_discovery }
+				NOT = { current_age_or_later = { age = age_5_absolutism } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 643 }	# The Acehnese fleet
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_644 } }
+				current_age_or_later = { age = age_5_absolutism }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 644 }	# Bugis raiders
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_645 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 645 }	# A Sumatra
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_646 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 646 }	# The One Fathom Bank
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_647 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 647 }	# Smoke over the water
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_648 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 648 }	# Chinese junks
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_649 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 649 }	# Waiting for the winds
+		}
+	}
+}
+# East Indies: events in just_goods_fleet_east_indies_events.txt
+just_goods_fleet_zone_east_indies_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_651 } }
+				any_country = { just_goods_fleet_moluccas_sultan_trigger = yes }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 651 }	# Kora-kora fleet
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_652 } }
+				any_country = { just_goods_fleet_moluccas_monopoly_trigger = yes }
+				scope:expedition = { var:fleet_cargo > 0 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 652 }	# A monopoly patrol
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_653 } }
+				current_age_or_later = { age = age_5_absolutism }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 653 }	# Iranun raiders
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_654 } }
+				scope:fleet_road_location = { any_neighbor_location = { area = area:moluccas_area } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 654 }	# Smuggled cloves
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_655 } }
+				scope:fleet_road_location = { any_neighbor_location = { area = area:moluccas_area } }
+				scope:expedition = { NOT = { has_variable = fleet_good_omen } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 655 }	# The scent of cloves
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_656 } }
+				scope:fleet_road_location = {
+					OR = {
+						province_definition = province_definition:aru_coast_sea_province
+						any_neighbor_location = { area = area:moluccas_area }
+					}
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 656 }	# Birds of paradise
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_657 } }
+				scope:fleet_road_location = { any_neighbor_location = { area = area:moluccas_area } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 657 }	# A volcano erupts
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_658 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 658 }	# Coral reefs
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_659 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 659 }	# A great wave
+		}
+	}
+}
+# South China Sea: events in just_goods_fleet_south_china_sea_events.txt
+just_goods_fleet_zone_south_china_sea_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_661 } }
+				any_country = { just_goods_fleet_china_coast_power_trigger = yes }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 661 }	# The sea ban
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_662 } }
+				current_age_or_later = { age = age_2_renaissance }
+				NOT = { current_age_or_later = { age = age_4_reformation } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 662 }	# Wokou
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_663 } }
+				any_country = { just_goods_fleet_fujian_power_trigger = yes }
+				current_age_or_later = { age = age_4_reformation }
+				NOT = { current_age_or_later = { age = age_6_revolutions } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 663 }	# The Zheng fleet
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_664 } }
+				any_country = { just_goods_fleet_macau_rival_trigger = yes }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 664 }	# A rival at Macau
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_665 } }
+				any_country = { just_goods_fleet_japan_trader_trigger = yes }
+				current_age_or_later = { age = age_4_reformation }
+				NOT = { current_age_or_later = { age = age_5_absolutism } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 665 }	# A red-seal ship
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_666 } }
+				OR = {
+					current_month = 7
+					current_month = 8
+					current_month = 9
+					current_month = 10
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 666 }	# A typhoon
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_667 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 667 }	# The Paracels
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_668 } }
+				scope:fleet_road_location = { any_neighbor_location = { area = area:guangdong_area } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 668 }	# A Pearl River pilot
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_669 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 669 }	# A sunken junk
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_670 } }
+				scope:fleet_road_location = { any_neighbor_location = { area = area:champa_area } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 670 }	# Aloeswood
+		}
+	}
+}
+# Caribbean: events in just_goods_fleet_caribbean_events.txt
+just_goods_fleet_zone_caribbean_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_681 } }
+				current_age_or_later = { age = age_4_reformation }
+				NOT = { current_age_or_later = { age = age_6_revolutions } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 681 }	# Buccaneers
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_682 } }
+				any_country = { just_goods_fleet_caribbean_power_trigger = yes }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 682 }	# A guarda costa
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_683 } }
+				scope:fleet_road_location = { any_neighbor_location = { area = area:lesser_antilles_area } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 683 }	# Kalinago canoes
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_684 } }
+				any_country = { just_goods_fleet_caribbean_power_trigger = yes }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 684 }	# A smugglers' rendezvous
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_685 } }
+				OR = {
+					current_month = 8
+					current_month = 9
+					current_month = 10
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 685 }	# A hurricane
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_686 } }
+				scope:fleet_road_location = { area = area:gulf_of_mexico_area }
+				OR = {
+					current_month = 11
+					current_month = 12
+					current_month = 1
+					current_month = 2
+					current_month = 3
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 686 }	# A norther
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_687 } }
+				scope:fleet_road_location = { area = area:bahamas_sea_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 687 }	# The Bahama shoals
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_688 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 688 }	# Yellow fever
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_689 } }
+				scope:fleet_road_location = { area = area:west_caribbean_sea_area }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 689 }	# Turtling grounds
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_690 } }
+				scope:fleet_road_location = {
+					any_neighbor_location = {
+						OR = {
+							area = area:mayaab_area
+							area = area:puuk_area
+							area = area:chactemal_area
+							area = area:imabite_area
+						}
+					}
+				}
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 690 }	# Logwood cutters
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_691 } }
+				any_country = { just_goods_fleet_treasure_fleet_owner_trigger = yes }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 691 }	# A treasure wreck
+		}
+	}
+}
+# Hazards: events in just_goods_fleet_hazard_events.txt
+just_goods_fleet_hazard_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_701 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 701 }	# Storm
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_702 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 702 }	# Sickness aboard
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_703 } }
+				scope:expedition = { var:fleet_phase >= 2 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 703 }	# Scurvy
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_704 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 704 }	# Fire aboard
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_705 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 705 }	# Springing a leak
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_706 } }
+				scope:expedition = { var:fleet_provisions >= 30 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 706 }	# Spoiled stores
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_707 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 707 }	# Rats in the hold
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_708 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 708 }	# Unrest among the crew
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_709 } }
+				scope:expedition = { NOT = { has_variable = fleet_has_rutters } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 709 }	# Lost course
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_710 } }
+				exists = scope:fleet_leader
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 710 }	# The commander falls ill
+		}
+	}
+}
+# Opportunities: events in just_goods_fleet_opportunity_events.txt
+just_goods_fleet_opportunity_events_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_721 } }
+				scope:expedition = { var:fleet_provisions <= 220 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 721 }	# Fair winds
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_722 } }
+				scope:expedition = { var:fleet_provisions <= 220 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 722 }	# A good catch
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_723 } }
+				scope:expedition = { var:fleet_provisions <= 220 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 723 }	# Rain squall
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_724 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 724 }	# A passing merchantman
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_725 } }
+				always = yes
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 725 }	# Flotsam
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_726 } }
+				scope:expedition = { NOT = { has_variable = fleet_extra_hands } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 726 }	# A castaway
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_727 } }
+				scope:expedition = { NOT = { has_variable = fleet_good_omen } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 727 }	# St. Elmo's fire
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_728 } }
+				scope:expedition = { NOT = { has_variable = fleet_warned } }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 728 }	# News from a passing ship
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_729 } }
+				exists = scope:fleet_leader
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 729 }	# The commander's log
+		}
+		1 = {
+			trigger = {
+				scope:expedition = { NOT = { has_variable = fleet_done_730 } }
+				scope:expedition = { var:fleet_ships < 8 }
+			}
+			just_goods_fleet_fire_road_event_effect = { NS = just_goods_fleet ID = 730 }	# A prize
+		}
+	}
+}
+
+
+#############################################
+# Gold (scaled by the fleet's multiplier)
+#############################################
+
+# Pays $SCALE$ gold units times the fleet multiplier from the treasury.
+# (Script values, not a temporary variable: tooltips are built without running
+# the effect, so a variable set inside it would not exist yet.)
+just_goods_fleet_pay_effect = {
+	change_gold_effect = { scale = just_goods_fleet_gold_neg_$SCALE$ }
+}
+
+# Earns $SCALE$ gold units times the fleet multiplier.
+just_goods_fleet_earn_effect = {
+	change_gold_effect = { scale = just_goods_fleet_gold_$SCALE$ }
+}
+
+# Pays at scope:fleet_stop: the gold goes to the owner if it's someone else's port.
+just_goods_fleet_pay_stop_effect = {
+	if = {
+		limit = {
+			exists = scope:fleet_stop_owner
+			NOT = { scope:fleet_stop_owner = root }
+		}
+		transfer_gold_effect_bounded = { target = scope:fleet_stop_owner scale = just_goods_fleet_gold_neg_$SCALE$ min = 1 max = 3000 }
+	}
+	else = {
+		change_gold_effect = { scale = just_goods_fleet_gold_neg_$SCALE$ }
+	}
+}
+
+
+#############################################
+# Gauges (wrapped so event options show a readable line)
+# Each AMOUNT / PERCENT used needs its own loc key.
+#############################################
+
+# Hold = ships x 25
+just_goods_fleet_update_hold_effect = {
+	scope:expedition = {
+		set_variable = { name = fleet_hold value = var:fleet_ships }
+		change_variable = { name = fleet_hold multiply = 25 }
+	}
+}
+
+just_goods_fleet_set_ships_effect = {
+	custom_tooltip = {
+		text = just_goods_fleet_ships_set_$AMOUNT$_tt
+		scope:expedition = { set_variable = { name = fleet_ships value = $AMOUNT$ } }
+		just_goods_fleet_update_hold_effect = yes
+	}
+}
+
+just_goods_fleet_gain_ship_effect = {
+	custom_tooltip = {
+		text = just_goods_fleet_ships_up_1_tt
+		scope:expedition = {
+			change_variable = { name = fleet_ships add = 1 }
+			clamp_variable = { name = fleet_ships min = 0 max = 8 }
+		}
+		just_goods_fleet_update_hold_effect = yes
+	}
+}
+
+just_goods_fleet_lose_ship_effect = {
+	custom_tooltip = {
+		text = just_goods_fleet_ships_down_1_tt
+		scope:expedition = {
+			change_variable = { name = fleet_ships subtract = 1 }
+			clamp_variable = { name = fleet_ships min = 0 max = 8 }
+		}
+		just_goods_fleet_update_hold_effect = yes
+		just_goods_fleet_clamp_cargo_effect = yes
+	}
+}
+
+just_goods_fleet_lose_two_ships_effect = {
+	custom_tooltip = {
+		text = just_goods_fleet_ships_down_2_tt
+		scope:expedition = {
+			change_variable = { name = fleet_ships subtract = 2 }
+			clamp_variable = { name = fleet_ships min = 0 max = 8 }
+		}
+		just_goods_fleet_update_hold_effect = yes
+		just_goods_fleet_clamp_cargo_effect = yes
+	}
+}
+
+just_goods_fleet_gain_provisions_effect = {
+	custom_tooltip = {
+		text = just_goods_fleet_provisions_up_$AMOUNT$_tt
+		scope:expedition = {
+			change_variable = { name = fleet_provisions add = $AMOUNT$ }
+			clamp_variable = { name = fleet_provisions min = 0 max = 250 }
+		}
+	}
+}
+
+just_goods_fleet_lose_provisions_effect = {
+	custom_tooltip = {
+		text = just_goods_fleet_provisions_down_$AMOUNT$_tt
+		scope:expedition = {
+			change_variable = { name = fleet_provisions subtract = $AMOUNT$ }
+			clamp_variable = { name = fleet_provisions min = 0 max = 250 }
+		}
+	}
+}
+
+# Buys up to $AMOUNT$ of $GOOD$, limited by free space in the hold.
+# (The gold is paid in the event option itself.)
+just_goods_fleet_buy_effect = {
+	custom_tooltip = {
+		text = just_goods_fleet_$GOOD$_up_$AMOUNT$_tt
+		scope:expedition = {
+			if = {
+				limit = { NOT = { has_variable = fleet_$GOOD$ } }
+				set_variable = { name = fleet_$GOOD$ value = 0 }
+			}
+			# Free space (hold - cargo), capped at $AMOUNT$. No temporary variable:
+			# tooltips are built without running the effect.
+			change_variable = {
+				name = fleet_$GOOD$
+				add = {
+					value = var:fleet_hold
+					subtract = var:fleet_cargo
+					max = $AMOUNT$
+					min = 0
+				}
+			}
+			change_variable = {
+				name = fleet_cargo
+				add = {
+					value = var:fleet_hold
+					subtract = var:fleet_cargo
+					max = $AMOUNT$
+					min = 0
+				}
+			}
+		}
+	}
+}
+
+# Loses $PERCENT$ % of every good aboard (spoiled, dumped, stolen).
+just_goods_fleet_lose_cargo_pct_effect = {
+	custom_tooltip = {
+		text = just_goods_fleet_cargo_down_$PERCENT$_pct_tt
+		scope:expedition = {
+			set_variable = { name = fleet_ratio value = 100 }
+			change_variable = { name = fleet_ratio subtract = $PERCENT$ }
+			change_variable = { name = fleet_ratio divide = 100 }
+			just_goods_fleet_scale_goods_effect = yes
+			change_variable = { name = fleet_cargo multiply = var:fleet_ratio }
+			remove_variable = fleet_ratio
+		}
+	}
+}
+
+# Loses $PERCENT$ % of one good only (a flooded hold, thieves after the pearls).
+just_goods_fleet_lose_good_pct_effect = {
+	custom_tooltip = {
+		text = just_goods_fleet_$GOOD$_down_$PERCENT$_pct_tt
+		scope:expedition = {
+			if = {
+				limit = { has_variable = fleet_$GOOD$ }
+				set_variable = { name = fleet_loss value = var:fleet_$GOOD$ }
+				change_variable = { name = fleet_loss multiply = $PERCENT$ }
+				change_variable = { name = fleet_loss divide = 100 }
+				change_variable = { name = fleet_$GOOD$ subtract = var:fleet_loss }
+				change_variable = { name = fleet_cargo subtract = var:fleet_loss }
+				remove_variable = fleet_loss
+			}
+		}
+	}
+}
+
+# If the cargo no longer fits (a ship was lost), every good shrinks by the same share.
+just_goods_fleet_clamp_cargo_effect = {
+	scope:expedition = {
+		if = {
+			limit = { var:fleet_cargo > var:fleet_hold }
+			set_variable = { name = fleet_ratio value = var:fleet_hold }
+			change_variable = { name = fleet_ratio divide = var:fleet_cargo }
+			just_goods_fleet_scale_goods_effect = yes
+			set_variable = { name = fleet_cargo value = var:fleet_hold }
+			remove_variable = fleet_ratio
+		}
+	}
+}
+
+# Expedition scope. Multiplies every good aboard by var:fleet_ratio.
+just_goods_fleet_scale_goods_effect = {
+	just_goods_fleet_scale_good_effect = { GOOD = pepper }
+	just_goods_fleet_scale_good_effect = { GOOD = cinnamon }
+	just_goods_fleet_scale_good_effect = { GOOD = ginger }
+	just_goods_fleet_scale_good_effect = { GOOD = turmeric }
+	just_goods_fleet_scale_good_effect = { GOOD = pearls }
+	just_goods_fleet_scale_good_effect = { GOOD = incense }
+	just_goods_fleet_scale_good_effect = { GOOD = cloves }
+	just_goods_fleet_scale_good_effect = { GOOD = nutmeg }
+	just_goods_fleet_scale_good_effect = { GOOD = star_anise }
+	just_goods_fleet_scale_good_effect = { GOOD = lacquerware }
+	just_goods_fleet_scale_good_effect = { GOOD = porcelain }
+	just_goods_fleet_scale_good_effect = { GOOD = vanilla }
+	just_goods_fleet_scale_good_effect = { GOOD = cocoa }
+	just_goods_fleet_scale_good_effect = { GOOD = chili }
+	just_goods_fleet_scale_good_effect = { GOOD = tobacco }
+	just_goods_fleet_scale_good_effect = { GOOD = jade }
+}
+
+just_goods_fleet_scale_good_effect = {
+	if = {
+		limit = { has_variable = fleet_$GOOD$ }
+		change_variable = { name = fleet_$GOOD$ multiply = var:fleet_ratio }
+	}
+}
+
+
+#############################################
+# Stop actions
+#############################################
+
+# Builds our trading post at $LOCATION$. Men and material stay behind, so it costs a ship.
+just_goods_fleet_build_post_effect = {
+	$LOCATION$ = {
+		if = {
+			limit = { is_city = no }
+			construct_building = {
+				building_type = building_type:overseas_trading_post
+				instant = yes
+				owner = root
+			}
+		}
+		else = {
+			construct_building = {
+				building_type = building_type:trade_office
+				instant = yes
+				owner = root
+			}
+		}
+	}
+	just_goods_fleet_lose_ship_effect = yes
+}
+
+# Try to found a trading post at scope:fleet_stop. Diplomacy shifts the odds.
+just_goods_fleet_found_post_effect = {
+	just_goods_fleet_pay_effect = { SCALE = 4 }
+	random_list = {
+		70 = {
+			modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { dip >= 50 } }
+			modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { dip >= 75 } }
+			custom_tooltip = just_goods_fleet_post_founded_tt
+			just_goods_fleet_build_post_effect = { LOCATION = scope:fleet_stop }
+			scope:fleet_stop_owner ?= { trigger_event_non_silently = just_goods_fleet.4 }
+		}
+		30 = {
+			modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { dip >= 50 } }
+			modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { dip >= 75 } }
+			custom_tooltip = just_goods_fleet_post_refused_tt
+			add_prestige = prestige_weak_penalty
+		}
+	}
+}
+
+# Try to seize scope:fleet_stop, where we already have a post. Military shifts the odds.
+just_goods_fleet_seize_port_effect = {
+	random_list = {
+		50 = {
+			modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { mil >= 50 } }
+			modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { mil >= 75 } }
+			custom_tooltip = just_goods_fleet_port_seized_tt
+			scope:fleet_stop = { change_location_owner = root }
+			scope:fleet_stop_owner ?= { trigger_event_non_silently = just_goods_fleet.5 }
+		}
+		50 = {
+			modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { mil >= 50 } }
+			modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { mil >= 75 } }
+			custom_tooltip = just_goods_fleet_seize_failed_tt
+			just_goods_fleet_lose_two_ships_effect = yes
+			add_prestige = prestige_weak_penalty
+		}
+	}
+}
+
+# Claim the unclaimed shore at scope:fleet_stop: a ship and its crew stay behind.
+just_goods_fleet_claim_shore_effect = {
+	just_goods_fleet_pay_effect = { SCALE = 6 }
+	just_goods_fleet_lose_ship_effect = yes
+	custom_tooltip = just_goods_fleet_shore_claimed_tt
+	scope:fleet_stop = { change_location_owner = root }
+}
+
+
+#############################################
+# The sale
+#############################################
+
+# on_end: store the sale in country variables while the expedition still
+# exists. Paid out by just_goods_fleet_sell_cargo_effect in the homecoming event.
+just_goods_fleet_store_sale_effect = {
+	if = {
+		limit = { scope:expedition = { var:fleet_cargo > 0 } }
+		set_variable = { name = just_goods_fleet_sale_scale value = just_goods_fleet_sale_scale }
+		set_variable = { name = just_goods_fleet_sale_port value = scope:expedition.var:fleet_home }
+		if = {
+			limit = { scope:expedition = { var:fleet_cargo >= 150 } }
+			set_variable = just_goods_fleet_sale_big_haul
+		}
+		just_goods_fleet_store_good_sale_effect = { GOOD = pepper }
+		just_goods_fleet_store_good_sale_effect = { GOOD = cinnamon }
+		just_goods_fleet_store_good_sale_effect = { GOOD = ginger }
+		just_goods_fleet_store_good_sale_effect = { GOOD = turmeric }
+		just_goods_fleet_store_good_sale_effect = { GOOD = pearls }
+		just_goods_fleet_store_good_sale_effect = { GOOD = incense }
+		just_goods_fleet_store_good_sale_effect = { GOOD = cloves }
+		just_goods_fleet_store_good_sale_effect = { GOOD = nutmeg }
+		just_goods_fleet_store_good_sale_effect = { GOOD = star_anise }
+		just_goods_fleet_store_good_sale_effect = { GOOD = lacquerware }
+		just_goods_fleet_store_good_sale_effect = { GOOD = porcelain }
+		just_goods_fleet_store_good_sale_effect = { GOOD = vanilla }
+		just_goods_fleet_store_good_sale_effect = { GOOD = cocoa }
+		just_goods_fleet_store_good_sale_effect = { GOOD = chili }
+		just_goods_fleet_store_good_sale_effect = { GOOD = tobacco }
+		just_goods_fleet_store_good_sale_effect = { GOOD = jade }
+	}
+	if = {
+		limit = { exists = scope:fleet_leader }
+		set_variable = { name = just_goods_fleet_sale_leader value = scope:fleet_leader }
+	}
+	just_goods_fleet_store_prize_effect = yes
+}
+
+# A third of each good reaches the home port's market (like the Convoy).
+just_goods_fleet_store_good_sale_effect = {
+	if = {
+		limit = {
+			scope:expedition = {
+				has_variable = fleet_$GOOD$
+				var:fleet_$GOOD$ > 0
+			}
+		}
+		set_variable = {
+			name = just_goods_fleet_sale_$GOOD$
+			value = {
+				value = scope:expedition.var:fleet_$GOOD$
+				divide = 3
+			}
+		}
+	}
+}
+
+# Homecoming event option: gold, goods to the market, rewards. Clears the sale.
+just_goods_fleet_sell_cargo_effect = {
+	if = {
+		limit = { has_variable = just_goods_fleet_sale_scale }
+		change_gold_effect = { scale = var:just_goods_fleet_sale_scale }
+		add_prestige = prestige_weak_bonus
+		add_estate_satisfaction = {
+			type = estate_type:burghers_estate
+			value = estate_satisfaction_weak_bonus
+		}
+		var:just_goods_fleet_sale_port ?= { save_scope_as = fleet_sale_location }
+		if = {
+			limit = { exists = scope:fleet_sale_location }
+			just_goods_fleet_sell_good_effect = { GOOD = pepper }
+			just_goods_fleet_sell_good_effect = { GOOD = cinnamon }
+			just_goods_fleet_sell_good_effect = { GOOD = ginger }
+			just_goods_fleet_sell_good_effect = { GOOD = turmeric }
+			just_goods_fleet_sell_good_effect = { GOOD = pearls }
+			just_goods_fleet_sell_good_effect = { GOOD = incense }
+			just_goods_fleet_sell_good_effect = { GOOD = cloves }
+			just_goods_fleet_sell_good_effect = { GOOD = nutmeg }
+			just_goods_fleet_sell_good_effect = { GOOD = star_anise }
+			just_goods_fleet_sell_good_effect = { GOOD = lacquerware }
+			just_goods_fleet_sell_good_effect = { GOOD = porcelain }
+			just_goods_fleet_sell_good_effect = { GOOD = vanilla }
+			just_goods_fleet_sell_good_effect = { GOOD = cocoa }
+			just_goods_fleet_sell_good_effect = { GOOD = chili }
+			just_goods_fleet_sell_good_effect = { GOOD = tobacco }
+			just_goods_fleet_sell_good_effect = { GOOD = jade }
+			scope:fleet_sale_location = { change_prosperity = prosperity_weak_bonus }
+		}
+		# The leader learns from a successful voyage
+		var:just_goods_fleet_sale_leader ?= {
+			add_dip = 5
+			if = {
+				limit = { root = { has_variable = just_goods_fleet_sale_big_haul } }
+				add_adm = 5
+			}
+		}
+	}
+	remove_variable = just_goods_fleet_sale_scale
+	remove_variable = just_goods_fleet_sale_port
+	remove_variable = just_goods_fleet_sale_leader
+	remove_variable = just_goods_fleet_sale_big_haul
+}
+
+just_goods_fleet_sell_good_effect = {
+	if = {
+		limit = { has_variable = just_goods_fleet_sale_$GOOD$ }
+		sell_goods_to_market = {
+			market = scope:fleet_sale_location.market
+			goods = goods:$GOOD$
+			amount = var:just_goods_fleet_sale_$GOOD$
+		}
+		remove_variable = just_goods_fleet_sale_$GOOD$
+	}
+}
+
+# Cleanup (on_end and on_fail)
+just_goods_fleet_cleanup_effect = {
+	scope:expedition = {
+		remove_variable = fleet_departed
+		remove_variable = fleet_failed_starved
+		remove_variable = fleet_value_mult
+		remove_variable = fleet_india
+		remove_variable = fleet_east_indies
+		remove_variable = fleet_cathay
+		remove_variable = fleet_west_indies
+		remove_variable = fleet_home
+		remove_variable = fleet_stop_out_1
+		remove_variable = fleet_stop_out_2
+		remove_variable = fleet_stop_home
+		remove_variable = fleet_gateway
+		remove_variable = fleet_last_trade_stop
+		clear_variable_list = fleet_trade_stops
+		clear_variable_list = fleet_african_stops
+		clear_variable_list = fleet_candidates
+		clear_variable_list = fleet_droppable
+		clear_variable_list = fleet_drop_other
+		clear_variable_list = fleet_drop_own
+		clear_variable_list = fleet_drop_slave
+		remove_variable = fleet_investors
+		remove_variable = fleet_escorted
+		remove_variable = fleet_extra_hands
+		remove_variable = fleet_price_drop
+		remove_variable = fleet_safe_conduct
+		remove_variable = fleet_madeira_wine
+		remove_variable = fleet_good_omen
+		remove_variable = fleet_grains_of_paradise
+		remove_variable = fleet_warned
+		remove_variable = fleet_socotra_resin
+		remove_variable = fleet_mocha_coffee
+		remove_variable = fleet_cowries
+		remove_variable = fleet_has_rutters
+		remove_variable = fleet_paradise_birds
+		remove_variable = fleet_japanese_wares
+		remove_variable = fleet_aloeswood
+		remove_variable = fleet_logwood
+		remove_variable = fleet_prize
+		remove_variable = fleet_prize_location
+		remove_variable = fleet_prize_gold
+		remove_variable = fleet_prize_owner
+		remove_variable = fleet_prize_pending
+		remove_variable = fleet_prize_rolled
+		# Road event flags
+		remove_variable = fleet_done_501
+		remove_variable = fleet_done_502
+		remove_variable = fleet_done_503
+		remove_variable = fleet_done_504
+		remove_variable = fleet_done_505
+		remove_variable = fleet_done_506
+		remove_variable = fleet_done_507
+		remove_variable = fleet_done_508
+		remove_variable = fleet_done_509
+		remove_variable = fleet_done_510
+		remove_variable = fleet_done_511
+		remove_variable = fleet_done_512
+		remove_variable = fleet_done_513
+		remove_variable = fleet_done_514
+		remove_variable = fleet_done_515
+		remove_variable = fleet_done_516
+		remove_variable = fleet_done_521
+		remove_variable = fleet_done_522
+		remove_variable = fleet_done_523
+		remove_variable = fleet_done_524
+		remove_variable = fleet_done_525
+		remove_variable = fleet_done_526
+		remove_variable = fleet_done_527
+		remove_variable = fleet_done_528
+		remove_variable = fleet_done_529
+		remove_variable = fleet_done_530
+		remove_variable = fleet_done_531
+		remove_variable = fleet_done_541
+		remove_variable = fleet_done_542
+		remove_variable = fleet_done_543
+		remove_variable = fleet_done_544
+		remove_variable = fleet_done_545
+		remove_variable = fleet_done_546
+		remove_variable = fleet_done_547
+		remove_variable = fleet_done_548
+		remove_variable = fleet_done_549
+		remove_variable = fleet_done_550
+		remove_variable = fleet_done_551
+		remove_variable = fleet_done_561
+		remove_variable = fleet_done_562
+		remove_variable = fleet_done_563
+		remove_variable = fleet_done_564
+		remove_variable = fleet_done_565
+		remove_variable = fleet_done_566
+		remove_variable = fleet_done_571
+		remove_variable = fleet_done_572
+		remove_variable = fleet_done_573
+		remove_variable = fleet_done_574
+		remove_variable = fleet_done_575
+		remove_variable = fleet_done_576
+		remove_variable = fleet_done_577
+		remove_variable = fleet_done_578
+		remove_variable = fleet_done_579
+		remove_variable = fleet_done_581
+		remove_variable = fleet_done_582
+		remove_variable = fleet_done_583
+		remove_variable = fleet_done_584
+		remove_variable = fleet_done_585
+		remove_variable = fleet_done_586
+		remove_variable = fleet_done_587
+		remove_variable = fleet_done_588
+		remove_variable = fleet_done_591
+		remove_variable = fleet_done_592
+		remove_variable = fleet_done_593
+		remove_variable = fleet_done_594
+		remove_variable = fleet_done_595
+		remove_variable = fleet_done_596
+		remove_variable = fleet_done_597
+		remove_variable = fleet_done_598
+		remove_variable = fleet_done_601
+		remove_variable = fleet_done_602
+		remove_variable = fleet_done_603
+		remove_variable = fleet_done_604
+		remove_variable = fleet_done_605
+		remove_variable = fleet_done_606
+		remove_variable = fleet_done_607
+		remove_variable = fleet_done_608
+		remove_variable = fleet_done_611
+		remove_variable = fleet_done_612
+		remove_variable = fleet_done_613
+		remove_variable = fleet_done_614
+		remove_variable = fleet_done_615
+		remove_variable = fleet_done_616
+		remove_variable = fleet_done_617
+		remove_variable = fleet_done_618
+		remove_variable = fleet_done_619
+		remove_variable = fleet_done_620
+		remove_variable = fleet_done_621
+		remove_variable = fleet_done_631
+		remove_variable = fleet_done_632
+		remove_variable = fleet_done_633
+		remove_variable = fleet_done_634
+		remove_variable = fleet_done_635
+		remove_variable = fleet_done_636
+		remove_variable = fleet_done_637
+		remove_variable = fleet_done_638
+		remove_variable = fleet_done_639
+		remove_variable = fleet_done_641
+		remove_variable = fleet_done_642
+		remove_variable = fleet_done_643
+		remove_variable = fleet_done_644
+		remove_variable = fleet_done_645
+		remove_variable = fleet_done_646
+		remove_variable = fleet_done_647
+		remove_variable = fleet_done_648
+		remove_variable = fleet_done_649
+		remove_variable = fleet_done_651
+		remove_variable = fleet_done_652
+		remove_variable = fleet_done_653
+		remove_variable = fleet_done_654
+		remove_variable = fleet_done_655
+		remove_variable = fleet_done_656
+		remove_variable = fleet_done_657
+		remove_variable = fleet_done_658
+		remove_variable = fleet_done_659
+		remove_variable = fleet_done_661
+		remove_variable = fleet_done_662
+		remove_variable = fleet_done_663
+		remove_variable = fleet_done_664
+		remove_variable = fleet_done_665
+		remove_variable = fleet_done_666
+		remove_variable = fleet_done_667
+		remove_variable = fleet_done_668
+		remove_variable = fleet_done_669
+		remove_variable = fleet_done_670
+		remove_variable = fleet_done_681
+		remove_variable = fleet_done_682
+		remove_variable = fleet_done_683
+		remove_variable = fleet_done_684
+		remove_variable = fleet_done_685
+		remove_variable = fleet_done_686
+		remove_variable = fleet_done_687
+		remove_variable = fleet_done_688
+		remove_variable = fleet_done_689
+		remove_variable = fleet_done_690
+		remove_variable = fleet_done_691
+		remove_variable = fleet_done_701
+		remove_variable = fleet_done_702
+		remove_variable = fleet_done_703
+		remove_variable = fleet_done_704
+		remove_variable = fleet_done_705
+		remove_variable = fleet_done_706
+		remove_variable = fleet_done_707
+		remove_variable = fleet_done_708
+		remove_variable = fleet_done_709
+		remove_variable = fleet_done_710
+		remove_variable = fleet_done_721
+		remove_variable = fleet_done_722
+		remove_variable = fleet_done_723
+		remove_variable = fleet_done_724
+		remove_variable = fleet_done_725
+		remove_variable = fleet_done_726
+		remove_variable = fleet_done_727
+		remove_variable = fleet_done_728
+		remove_variable = fleet_done_729
+		remove_variable = fleet_done_730
+		remove_variable = fleet_done_21
+		remove_variable = fleet_done_22
+		remove_variable = fleet_done_25
+		remove_variable = fleet_done_33
+		remove_variable = fleet_done_34
+		remove_variable = fleet_done_55
+		remove_variable = fleet_done_61
+		remove_variable = fleet_done_62
+		remove_variable = fleet_done_64
+		remove_variable = fleet_done_65
+		remove_variable = fleet_done_66
+	}
+}

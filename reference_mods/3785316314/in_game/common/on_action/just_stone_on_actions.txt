@@ -1,0 +1,135 @@
+﻿yearly_country_pulse = {
+	random_events = {
+		10 = stone_events.101
+		10 = stone_events.102
+		10 = stone_events.103
+		10 = stone_events.104
+		10 = stone_events.105
+
+		chance_to_happen = 50
+	}
+
+	on_actions = {
+		stone_diamond_quarter_pulse
+	}
+}
+
+on_game_start = {
+	on_actions = { 
+		add_stone_rgos
+	}
+}
+
+add_stone_rgos = { 
+	effect = { 
+		if = { 
+			limit = { has_game_rule = tt_goods_europe_standard }
+			add_obsidian_europe = yes
+			add_limestone_europe = yes
+			add_gunflint_europe = yes
+		}
+		else = { 
+			add_obsidian_europe_random = yes
+			add_limestone_europe_random = yes
+			add_diamonds_europe_random = yes
+			add_gunflint_europe_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_asia_standard }
+			add_obsidian_asia = yes
+			add_jade_asia = yes
+			add_limestone_asia = yes
+			add_diamonds_asia = yes
+			add_gunflint_asia = yes
+		}
+		else = { 
+			add_obsidian_asia_random = yes
+			add_jade_asia_random = yes
+			add_limestone_asia_random = yes
+			add_diamonds_asia_random = yes
+			add_gunflint_asia_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_africa_standard }
+			add_obsidian_africa = yes
+			add_limestone_africa = yes
+			add_gunflint_africa = yes
+		}
+		else = { 
+			add_obsidian_africa_random = yes
+			add_limestone_africa_random = yes
+			add_diamonds_africa_random = yes
+			add_gunflint_africa_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_americas_standard }
+			add_obsidian_americas = yes
+			add_jade_americas = yes
+			add_limestone_americas = yes
+			add_diamonds_americas = yes
+			add_gunflint_americas = yes
+		}
+		else = { 
+			add_obsidian_americas_random = yes
+			add_jade_americas_random = yes
+			add_limestone_americas_random = yes
+			add_diamonds_americas_random = yes
+			add_gunflint_americas_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_oceania_standard }
+			add_obsidian_oceania = yes
+			add_jade_oceania = yes
+			add_limestone_oceania = yes
+			add_gunflint_oceania = yes
+		}
+		else = { 
+			add_obsidian_oceania_random = yes
+			add_jade_oceania_random = yes
+			add_limestone_oceania_random = yes
+			add_diamonds_oceania_random = yes
+			add_gunflint_oceania_random = yes
+		}
+ 
+		# Runs last, so every continent's diamonds are already placed
+		if = { 
+			limit = { has_game_rule = tt_goods_asia_random }
+			stone_pick_great_diamond_mine = yes
+		}
+	}
+}
+
+# Diamond Quarter
+four_yearly_country_pulse = {
+	on_actions = {
+		stone_diamond_quarter_pulse
+	}
+}
+
+stone_diamond_quarter_pulse = {
+	effect = {
+		if = {
+			limit = {
+				at_war = no
+				any_owned_location = {
+					is_overseas_for_owner = no
+					stone_can_have_diamond_quarter = yes
+					NOT = {
+						any_buildings_in_location = {
+							building_type = building_type:diamond_quarter
+							building_level >= 4
+						}
+					}
+				}
+			}
+			random_list = {
+				20 = { trigger_event_non_silently = stone_events.106 }
+				80 = { }
+			}
+		}
+	}
+}

@@ -1,0 +1,71 @@
+﻿goods_extra_estate_buildings = { 
+	default = tt_extra_estate_buildings_on
+
+	tt_extra_estate_buildings_on = { 
+		flag = flavour_rule
+	}
+
+	tt_extra_estate_buildings_off = { 
+		flag = flavour_rule
+	}
+}
+
+goods_resources_europe = { 
+	default = tt_goods_europe_standard
+
+	tt_goods_europe_standard = { 
+		flag = flavour_rule
+	}
+
+	tt_goods_europe_random = {
+		flag = flavour_rule
+	}
+}
+
+goods_resources_asia = { 
+	default = tt_goods_asia_standard
+
+	tt_goods_asia_standard = { 
+		flag = flavour_rule
+	}
+
+	tt_goods_asia_random = {
+		flag = flavour_rule
+	}
+}
+
+goods_resources_africa = { 
+	default = tt_goods_africa_standard
+
+	tt_goods_africa_standard = { 
+		flag = flavour_rule
+	}
+
+	tt_goods_africa_random = {
+		flag = flavour_rule
+	}
+}
+
+goods_resources_americas = { 
+	default = tt_goods_americas_standard
+
+	tt_goods_americas_standard = { 
+		flag = flavour_rule
+	}
+
+	tt_goods_americas_random = {
+		flag = flavour_rule
+	}
+}
+
+goods_resources_oceania = { 
+	default = tt_goods_oceania_standard
+
+	tt_goods_oceania_standard = { 
+		flag = flavour_rule
+	}
+
+	tt_goods_oceania_random = {
+		flag = flavour_rule
+	}
+}

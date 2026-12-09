@@ -1,0 +1,574 @@
+﻿### STANDARD ###
+add_sulfur_europe = {
+	location:piazza = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:mazara = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:benevento = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:cortona = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:fabriano = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:berceto = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:kythnos = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:karpathos = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:molyvos = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:kos = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:proszowice = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:zarnow = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:cazorla = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:carinena = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:akureyri = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:holmur = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:petrinja = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:chezdi_osorheiu = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:parscov = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:samara = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:zakho = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:sivrice = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+}
+
+add_sulfur_asia = {
+	location:katou = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:sorachi = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:shimohei = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:yama_jap = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:tone = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:koma_kai = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:gujou = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:tokunoshima = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:daha = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:dieng = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:lakitan = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:panyabungan = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:taliwang = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:laran = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:toraja = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:kiyyangan = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:kalalaw = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:takbanuao = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:yurba = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:sanyao = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:qianyou = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:qiongbu = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:zhehai = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:huangcaoba = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:malka = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:shimushiru = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:nal = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:lamayuru = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:tashigang = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:egirdir = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:afsin = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:ardakan = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:bandar_khamir = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:raz = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:marv_al_rudh = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:andarab = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:zangla = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:kiradu = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:south_andaman = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+}
+
+add_sulfur_africa = {
+	location:tamaraceite = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:suakin = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:ali_sabieh = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:asaita = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:mora_eth = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:santiago = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:reunion = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+}
+
+add_sulfur_americas = {
+	location:cobija = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:susques = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:tilcara = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:aruni = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:yanque = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:uru = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:takopaya = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:chuwi = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:viacha = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:pomabamba = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:hatun_kanar = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:pukamuru = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:kotosh = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:choccalpata = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:leyva = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:tarija = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:ullum = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:pebuenmapu = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:futra_lhewfu = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:tchesha = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:yawdanshi = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:kantishna = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:deloy_ges = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:cadegomo = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:ashalaho = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:morgan = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:moanunts = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:lakam_tun = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:danli = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:waitu_kubuli = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+}
+
+add_sulfur_oceania = {
+	location:kona = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:manawatu = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:te_tairawhiti = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:kumalu = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:bayono = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:erromango = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+	location:tolomako = { 
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+	}
+}
+
+### RANDOM ###
+add_sulfur_europe_random = {
+	continent:europe = {
+		# Guaranteed 18
+		while = {
+			count = 18
+			place_sulfur_random = yes
+		}
+		# Up to 8 more, 50% chance each
+		while = {
+			count = 8
+			random = { 
+				chance = 50
+				place_sulfur_random_loose = yes
+			}
+		}
+	}
+}
+
+add_sulfur_asia_random = {
+	continent:asia = {
+		# Guaranteed 31
+		while = {
+			count = 31
+			place_sulfur_random = yes
+		}
+		# Up to 16 more, 50% chance each
+		while = {
+			count = 16
+			random = { 
+				chance = 50
+				place_sulfur_random_loose = yes
+			}
+		}
+	}
+}
+
+add_sulfur_africa_random = {
+	continent:africa = {
+		# Guaranteed 6
+		while = {
+			count = 6
+			place_sulfur_random = yes
+		}
+		# Up to 2 more, 50% chance each
+		while = {
+			count = 2
+			random = { 
+				chance = 50
+				place_sulfur_random_loose = yes
+			}
+		}
+	}
+}
+
+add_sulfur_americas_random = {
+	continent:america = {
+		# Guaranteed 24
+		while = {
+			count = 24
+			place_sulfur_random = yes
+		}
+		# Up to 12 more, 50% chance each
+		while = {
+			count = 12
+			random = { 
+				chance = 50
+				place_sulfur_random_loose = yes
+			}
+		}
+	}
+}
+
+add_sulfur_oceania_random = {
+	continent:oceania = {
+		# Guaranteed 6
+		while = {
+			count = 6
+			place_sulfur_random = yes
+		}
+		# Up to 2 more, 50% chance each
+		while = {
+			count = 2
+			random = { 
+				chance = 50
+				place_sulfur_random_loose = yes
+			}
+		}
+	}
+}
+
+### PLACEMENT ###
+place_sulfur_random = {
+	random_ownable_location_in_continent = {
+		limit = {
+			just_goods_can_replace_raw_material = yes
+			OR = {
+				# Volcanic sulfur
+				has_earthquakes = yes
+				# Evaporite sulfur in dry lowlands
+				AND = {
+					topography = flatland
+					OR = {
+						climate = arid
+						climate = hot_semi_arid
+						climate = cold_arid
+					}
+				}
+			}
+		}
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+		random = {
+			chance = 10
+			add_location_modifier = gunpowder_rich_sulfur_deposit
+		}
+	}
+}
+
+# Coin-flip extras: looser than place_sulfur_random
+place_sulfur_random_loose = {
+	random_ownable_location_in_continent = {
+		limit = {
+			just_goods_can_replace_raw_material = yes
+			OR = {
+				has_earthquakes = yes
+				topography = flatland
+				topography = hills
+			}
+		}
+		change_raw_material = goods:sulfur
+		just_goods_clear_village = yes
+		random = {
+			chance = 10
+			add_location_modifier = gunpowder_rich_sulfur_deposit
+		}
+	}
+}

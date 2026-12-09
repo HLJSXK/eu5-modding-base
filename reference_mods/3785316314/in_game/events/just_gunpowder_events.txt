@@ -1,0 +1,1547 @@
+﻿namespace = gunpowder_events
+
+### Berthold Schwarz
+gunpowder_events.1 = { # Berthold Schwarz
+	type = country_event
+	title = gunpowder_events.1.title
+	desc = gunpowder_events.1.desc
+	outcome = neutral
+	historical_info = gunpowder_events.1.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = HAB
+		from = 1360.1.1
+		to = 1400.1.1
+		monthly_chance = 1
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+	}
+
+	option = {
+		name = gunpowder_events.1.a
+
+		add_research_progress = research_progress_weak_bonus
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_tiny_move_to_right }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = gunpowder_events.1.b
+
+		add_religious_influence = religious_influence_weak_bonus
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_tiny_move_to_left }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+### Konrad Kyeser
+gunpowder_events.4 = { # Konrad Kyeser
+	type = country_event
+	title = gunpowder_events.4.title
+	desc = gunpowder_events.4.desc
+	outcome = neutral
+	historical_info = gunpowder_events.4.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = BOH
+		tag = PAL
+		from = 1395.1.1
+		to = 1405.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+
+		create_character = {
+			first_name = Konrad
+			last_name = Kyeser
+			estate = estate_type:burghers_estate
+			adm = 42
+			dip = 40
+			mil = 52
+			birth_date = 1366.8.26
+			culture = location:eichstatt.dominant_culture
+			religion = location:eichstatt.dominant_religion
+			birth_location = location:eichstatt
+			artist = scientist
+			artist_skill = 0.48
+			script = konrad_kyeser
+			save_scope_as = konrad_kyeser
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = gunpowder_events.4.a
+
+		scope:konrad_kyeser = { move_country = root }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = gunpowder_events.4.b
+
+		scope:konrad_kyeser = { banish_character = yes }
+		hidden_effect = { kill_character_silently = scope:konrad_kyeser }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+gunpowder_events.5 = { # Bellifortis
+	type = country_event
+	title = gunpowder_events.5.title
+	desc = gunpowder_events.5.desc
+	outcome = neutral
+	historical_info = gunpowder_events.5.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = BOH
+		tag = PAL
+		from = 1405.1.1
+		to = 1412.1.1
+		monthly_chance = 2
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_gunpowder.dds"
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		character:konrad_kyeser ?= { is_alive = yes }
+	}
+
+	immediate = {
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+		character:konrad_kyeser ?= { save_scope_as = konrad_kyeser }
+	}
+
+	option = {
+		name = gunpowder_events.5.a
+
+		add_research_progress = research_progress_mild_bonus
+		add_prestige = prestige_weak_bonus
+
+		capital = {
+			create_art = {
+				artist = scope:konrad_kyeser
+				quality = 60
+				type = work_of_art_type:treatise
+				key = bellifortis
+			}
+		}
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+}
+
+### The Feuerwerkbuch
+gunpowder_events.6 = { # The Feuerwerkbuch
+	type = country_event
+	title = gunpowder_events.6.title
+	desc = gunpowder_events.6.desc
+	outcome = neutral
+	historical_info = gunpowder_events.6.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = HAB
+		tag = BAV
+		tag = SAX
+		tag = PAL
+		from = 1415.1.1
+		to = 1435.1.1
+		monthly_chance = 1
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_gunpowder.dds"
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+	}
+
+	immediate = {
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+	}
+
+	option = {
+		name = gunpowder_events.6.a
+
+		add_research_progress = research_progress_mild_bonus
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_tiny_move_to_right }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+}
+
+### Niccolò Tartaglia
+gunpowder_events.7 = { # Niccolò Tartaglia
+	type = country_event
+	title = gunpowder_events.7.title
+	desc = gunpowder_events.7.desc
+	outcome = neutral
+	historical_info = gunpowder_events.7.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = VEN
+		from = 1530.1.1
+		to = 1537.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		goods:gunpowder = { save_scope_as = gunpowder }
+		location:brescia = { save_scope_as = brascia }
+		save_scope_as = target_nation
+
+		create_character = {
+			first_name = Niccolò
+			last_name = Tartaglia
+			estate = estate_type:burghers_estate
+			adm = 40
+			dip = 36
+			mil = 48
+			birth_date = 1499.1.1
+			culture = location:brescia.dominant_culture
+			religion = location:brescia.dominant_religion
+			birth_location = location:brescia
+			artist = scientist
+			artist_skill = 0.62
+			script = niccolo_tartaglia
+			save_scope_as = niccolo_tartaglia
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = gunpowder_events.7.a
+
+		scope:niccolo_tartaglia = { move_country = root }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = gunpowder_events.7.b
+
+		scope:niccolo_tartaglia = { banish_character = yes }
+		hidden_effect = { kill_character_silently = scope:niccolo_tartaglia }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+gunpowder_events.8 = { # Nova Scientia
+	type = country_event
+	title = gunpowder_events.8.title
+	desc = gunpowder_events.8.desc
+	outcome = neutral
+	historical_info = gunpowder_events.8.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = VEN
+		from = 1537.1.1
+		to = 1545.1.1
+		monthly_chance = 2
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_gunpowder.dds"
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		character:niccolo_tartaglia ?= { is_alive = yes }
+	}
+
+	immediate = {
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+		character:niccolo_tartaglia ?= { save_scope_as = niccolo_tartaglia }
+	}
+
+	option = {
+		name = gunpowder_events.8.a
+
+		capital = { 
+			create_art = {
+				artist = scope:konrad_kyeser
+				quality = 65
+				type = work_of_art_type:treatise
+				key = nova_scientia
+			}
+		}
+
+		add_research_progress = research_progress_mild_bonus
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_tiny_move_to_right }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+}
+
+### Qi Jiguang
+gunpowder_events.9 = { # Qi Jiguang
+	type = country_event
+	title = gunpowder_events.9.title
+	desc = gunpowder_events.9.desc
+	outcome = neutral
+	historical_info = gunpowder_events.9.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = MNG
+		from = 1553.1.1
+		to = 1560.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+
+		create_character = {
+			first_name = Jiguang
+			last_name = Qi
+			estate = estate_type:nobles_estate
+			adm = 55
+			dip = 55
+			mil = 88
+			birth_date = 1528.11.12
+			culture = capital.dominant_culture
+			religion = capital.dominant_religion
+			birth_location = capital
+			script = qi_jiguang
+			save_scope_as = qi_jiguang
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = gunpowder_events.9.a
+
+		scope:qi_jiguang = { move_country = root }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = gunpowder_events.9.b
+
+		scope:qi_jiguang = { banish_character = yes }
+		hidden_effect = { kill_character_silently = scope:qi_jiguang }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+gunpowder_events.10 = { # Jixiao Xinshu
+	type = country_event
+	title = gunpowder_events.10.title
+	desc = gunpowder_events.10.desc
+	outcome = neutral
+	historical_info = gunpowder_events.10.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = MNG
+		from = 1560.1.1
+		to = 1570.1.1
+		monthly_chance = 2
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_gunpowder.dds"
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		character:qi_jiguang ?= { is_alive = yes }
+	}
+
+	immediate = {
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+		character:qi_jiguang ?= { save_scope_as = qi_jiguang }
+	}
+
+	option = {
+		name = gunpowder_events.10.a
+
+		add_army_tradition = army_tradition_mild_bonus
+		add_research_progress = research_progress_weak_bonus
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+}
+
+### Zhao Shizhen
+gunpowder_events.11 = { # Zhao Shizhen
+	type = country_event
+	title = gunpowder_events.11.title
+	desc = gunpowder_events.11.desc
+	outcome = neutral
+	historical_info = gunpowder_events.11.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = MNG
+		from = 1590.1.1
+		to = 1598.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+
+		create_character = {
+			first_name = Shizhen
+			last_name = Zhao
+			estate = estate_type:nobles_estate
+			adm = 50
+			dip = 38
+			mil = 46
+			birth_date = 1560.1.1
+			culture = capital.dominant_culture
+			religion = capital.dominant_religion
+			birth_location = capital
+			artist = scientist
+			artist_skill = 0.45
+			script = zhao_shizhen
+			save_scope_as = zhao_shizhen
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = gunpowder_events.11.a
+
+		scope:zhao_shizhen = { move_country = root }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = gunpowder_events.11.b
+
+		scope:zhao_shizhen = { banish_character = yes }
+		hidden_effect = { kill_character_silently = scope:zhao_shizhen }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+gunpowder_events.12 = { # Shenqipu
+	type = country_event
+	title = gunpowder_events.12.title
+	desc = gunpowder_events.12.desc
+	outcome = neutral
+	historical_info = gunpowder_events.12.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = MNG
+		from = 1598.1.1
+		to = 1605.1.1
+		monthly_chance = 2
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_gunpowder.dds"
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		character:zhao_shizhen ?= { is_alive = yes }
+	}
+
+	immediate = {
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+		character:zhao_shizhen ?= { save_scope_as = zhao_shizhen }
+	}
+
+	option = {
+		name = gunpowder_events.12.a
+
+		add_army_tradition = army_tradition_mild_bonus
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_tiny_move_to_right }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+}
+
+### Song Yingxing
+gunpowder_events.13 = { # Song Yingxing
+	type = country_event
+	title = gunpowder_events.13.title
+	desc = gunpowder_events.13.desc
+	outcome = neutral
+	historical_info = gunpowder_events.13.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = MNG
+		from = 1630.1.1
+		to = 1637.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+
+		create_character = {
+			first_name = Yingxing
+			last_name = Song
+			estate = estate_type:burghers_estate
+			adm = 52
+			dip = 40
+			mil = 30
+			birth_date = 1587.1.1
+			culture = capital.dominant_culture
+			religion = capital.dominant_religion
+			birth_location = capital
+			artist = scientist
+			artist_skill = 0.70
+			script = song_yingxing
+			save_scope_as = song_yingxing
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = gunpowder_events.13.a
+
+		scope:song_yingxing = { move_country = root }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = gunpowder_events.13.b
+
+		scope:song_yingxing = { banish_character = yes }
+		hidden_effect = { kill_character_silently = scope:song_yingxing }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+gunpowder_events.14 = { # Tiangong Kaiwu
+	type = country_event
+	title = gunpowder_events.14.title
+	desc = gunpowder_events.14.desc
+	outcome = neutral
+	historical_info = gunpowder_events.14.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = MNG
+		from = 1637.1.1
+		to = 1644.1.1
+		monthly_chance = 2
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_gunpowder.dds"
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		character:song_yingxing ?= { is_alive = yes }
+	}
+
+	immediate = {
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+		character:song_yingxing ?= { save_scope_as = song_yingxing }
+	}
+
+	option = {
+		name = gunpowder_events.14.a
+
+		add_research_progress = research_progress_mild_bonus
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_tiny_move_to_right }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+}
+
+### Benjamin Robins
+gunpowder_events.15 = { # Benjamin Robins
+	type = country_event
+	title = gunpowder_events.15.title
+	desc = gunpowder_events.15.desc
+	outcome = neutral
+	historical_info = gunpowder_events.15.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GBR
+		tag = ENG
+		from = 1735.1.1
+		to = 1742.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		societal_value:traditionalist_vs_innovative > 0
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+
+		create_character = {
+			first_name = Benjamin
+			last_name = Robins
+			estate = estate_type:burghers_estate
+			adm = 44
+			dip = 36
+			mil = 50
+			birth_date = 1707.1.1
+			culture = location:bath.dominant_culture
+			religion = location:bath.dominant_religion
+			birth_location = location:bath
+			artist = scientist
+			artist_skill = 0.66
+			script = benjamin_robins
+			save_scope_as = benjamin_robins
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = gunpowder_events.15.a
+
+		scope:benjamin_robins = { move_country = root }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = gunpowder_events.15.b
+
+		scope:benjamin_robins = { banish_character = yes }
+		hidden_effect = { kill_character_silently = scope:benjamin_robins }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+gunpowder_events.16 = { # New Principles of Gunnery
+	type = country_event
+	title = gunpowder_events.16.title
+	desc = gunpowder_events.16.desc
+	outcome = neutral
+	historical_info = gunpowder_events.16.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GBR
+		tag = ENG
+		from = 1742.1.1
+		to = 1750.1.1
+		monthly_chance = 2
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_gunpowder.dds"
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		character:benjamin_robins ?= { is_alive = yes }
+	}
+
+	immediate = {
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+		character:benjamin_robins ?= { save_scope_as = benjamin_robins }
+	}
+
+	option = {
+		name = gunpowder_events.16.a
+
+		add_research_progress = research_progress_mild_bonus
+		add_army_tradition = army_tradition_mild_bonus
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+}
+
+### Antoine Lavoisier
+gunpowder_events.17 = { # Antoine Lavoisier
+	type = country_event
+	title = gunpowder_events.17.title
+	desc = gunpowder_events.17.desc
+	outcome = neutral
+	historical_info = gunpowder_events.17.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = FRA
+		from = 1768.1.1
+		to = 1775.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		societal_value:traditionalist_vs_innovative > 0
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+
+		create_character = {
+			first_name = Antoine
+			last_name = Lavoisier
+			estate = estate_type:burghers_estate
+			adm = 66
+			dip = 48
+			mil = 30
+			birth_date = 1743.8.26
+			culture = location:paris.dominant_culture
+			religion = location:paris.dominant_religion
+			birth_location = location:paris
+			artist = scientist
+			artist_skill = 0.90
+			script = antoine_lavoisier
+			save_scope_as = antoine_lavoisier
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = gunpowder_events.17.a
+
+		scope:antoine_lavoisier = { move_country = root }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = gunpowder_events.17.b
+
+		scope:antoine_lavoisier = { banish_character = yes }
+		hidden_effect = { kill_character_silently = scope:antoine_lavoisier }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+gunpowder_events.18 = { # The Régie des Poudres
+	type = country_event
+	title = gunpowder_events.18.title
+	desc = gunpowder_events.18.desc
+	outcome = neutral
+	historical_info = gunpowder_events.18.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = FRA
+		from = 1775.1.1
+		to = 1785.1.1
+		monthly_chance = 2
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_gunpowder.dds"
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		character:antoine_lavoisier ?= { is_alive = yes }
+	}
+
+	immediate = {
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+		character:antoine_lavoisier ?= { save_scope_as = antoine_lavoisier }
+	}
+
+	option = {
+		name = gunpowder_events.18.a
+
+		add_gold = {
+			value = country_tax_base
+			multiply = -2
+		}
+		add_research_progress = research_progress_mild_bonus
+		add_army_tradition = army_tradition_mild_bonus
+		change_societal_value = { type = capital_economy_vs_traditional_economy value = societal_value_move_to_left }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = gunpowder_events.18.b
+
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+### Edward Howard
+gunpowder_events.19 = { # Edward Howard
+	type = country_event
+	title = gunpowder_events.19.title
+	desc = gunpowder_events.19.desc
+	outcome = neutral
+	historical_info = gunpowder_events.19.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GBR
+		tag = ENG
+		from = 1795.1.1
+		to = 1800.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		societal_value:traditionalist_vs_innovative > 0
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+
+		create_character = {
+			first_name = Edward
+			last_name = Howard
+			estate = estate_type:burghers_estate
+			adm = 40
+			dip = 34
+			mil = 38
+			birth_date = 1774.1.1
+			culture = scope:fire_location.dominant_culture
+			religion = scope:fire_location.dominant_religion
+			birth_location = scope:fire_location
+			artist = scientist
+			artist_skill = 0.58
+			script = edward_howard
+			save_scope_as = edward_howard
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = gunpowder_events.19.a
+
+		scope:edward_howard = { move_country = root }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = gunpowder_events.19.b
+
+		scope:edward_howard = { banish_character = yes }
+		hidden_effect = { kill_character_silently = scope:edward_howard }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+gunpowder_events.20 = { # Mercury Fulminate
+	type = country_event
+	title = gunpowder_events.20.title
+	desc = gunpowder_events.20.desc
+	outcome = neutral
+	historical_info = gunpowder_events.20.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GBR
+		tag = ENG
+		from = 1800.1.1
+		to = 1810.1.1
+		monthly_chance = 2
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_gunpowder.dds"
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		character:edward_howard ?= { is_alive = yes }
+	}
+
+	immediate = {
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+		character:edward_howard ?= { save_scope_as = edward_howard }
+	}
+
+	option = {
+		name = gunpowder_events.20.a
+
+		add_research_progress = research_progress_mild_bonus
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_tiny_move_to_right }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+}
+
+# Random Events
+gunpowder_events.101 = { # The Saltpetre Men
+	type = country_event
+ 
+	title = gunpowder_events.101.title
+	desc = gunpowder_events.101.desc
+	outcome = neutral
+ 
+	trigger = {
+		any_owned_location = {
+			OR = {
+				has_building = building_type:saltpeter_guild
+				has_building = building_type:saltpeter_workshop
+				has_building = building_type:putrefaction_works
+				has_building = building_type:putrefaction_mill
+			}
+		}
+		OR = { 
+			has_policy = right_of_digging
+			has_policy = royal_powder_administration
+		}
+	}
+ 
+	immediate = {
+		goods:saltpeter = { save_scope_as = saltpeter }
+		save_scope_as = target_nation
+		random_owned_location = {
+			limit = {
+				OR = {
+					has_building = building_type:saltpeter_guild
+					has_building = building_type:saltpeter_workshop
+					has_building = building_type:putrefaction_works
+					has_building = building_type:putrefaction_mill
+				}
+			}
+			save_scope_as = first_location
+		}
+	}
+ 
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_saltpeter.dds"
+ 
+	option = {
+		name = gunpowder_events.101.a
+ 
+		add_gold = {
+			value = country_tax_base
+			multiply = 0.25
+		}
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+ 
+		ai_will_select = { value = 50 }
+	}
+ 
+	option = {
+		name = gunpowder_events.101.b
+ 
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+ 
+		ai_will_select = { value = 50 }
+	}
+}
+ 
+gunpowder_events.102 = { # Damp Powder
+	type = country_event
+ 
+	title = gunpowder_events.102.title
+	desc = gunpowder_events.102.desc
+	outcome = neutral
+ 
+	trigger = {
+		any_owned_location = {
+			is_coastal = yes
+			is_city = yes
+			OR = {
+				has_building = building_type:gunpowder_guild
+				has_building = building_type:gunpowder_workshop
+				has_building = building_type:gunpowder_manufactory
+				has_building = building_type:gunpowder_mill
+				has_building = building_type:powder_magazine
+			}
+		}
+	}
+ 
+	immediate = {
+		goods:gunpowder = { save_scope_as = gunpowder }
+		save_scope_as = target_nation
+		random_owned_location = {
+			limit = {
+				is_coastal = yes
+				is_city = yes
+				OR = {
+					has_building = building_type:gunpowder_guild
+					has_building = building_type:gunpowder_workshop
+					has_building = building_type:gunpowder_manufactory
+					has_building = building_type:gunpowder_mill
+				}
+			}
+			save_scope_as = first_location
+		}
+	}
+ 
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_gunpowder.dds"
+ 
+	option = {
+		name = gunpowder_events.102.a
+ 
+		add_gold = {
+			value = country_tax_base
+			multiply = -0.5
+		}
+ 
+		ai_will_select = { value = 75 }
+	}
+ 
+	option = {
+		name = gunpowder_events.102.b
+ 
+		add_army_tradition = army_tradition_weak_penalty
+ 
+		ai_will_select = { value = 25 }
+	}
+}
+ 
+gunpowder_events.103 = { # Choking Fumes
+	type = country_event
+ 
+	title = gunpowder_events.103.title
+	desc = gunpowder_events.103.desc
+	outcome = neutral
+ 
+	trigger = {
+		any_owned_location = {
+			raw_material = goods:sulfur
+		}
+	}
+ 
+	immediate = {
+		goods:sulfur = { save_scope_as = sulfur }
+		save_scope_as = target_nation
+		random_owned_location = {
+			limit = {
+				raw_material = goods:sulfur
+			}
+			save_scope_as = first_location
+		}
+	}
+ 
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_sulfur.dds"
+ 
+	option = {
+		name = gunpowder_events.103.a
+ 
+		add_gold = {
+			value = country_tax_base
+			multiply = -0.5
+		}
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+ 
+		ai_will_select = { value = 50 }
+	}
+ 
+	option = {
+		name = gunpowder_events.103.b
+ 
+		add_gold = {
+			value = country_tax_base
+			multiply = 0.25
+		}
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+ 
+		ai_will_select = { value = 50 }
+	}
+}
+
+# Fire Events
+gunpowder_events.110 = { # Minor Fire
+	type = country_event
+ 
+	title = gunpowder_events.110.title
+	desc = gunpowder_events.110.desc
+	outcome = negative
+ 
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+ 
+	trigger = {
+		exists = scope:fire_location
+	}
+ 
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+		scope:fire_location = { 
+			random_buildings_in_location = {
+				limit = { building_level > 1 }
+				save_scope_as = fire_building_1
+			}
+			random_buildings_in_location = {
+				limit = { building_level > 1 }
+				save_scope_as = fire_building_2
+			}
+		}
+	}
+ 
+	option = {
+		name = gunpowder_events.110.a
+		
+		add_gold = {
+			value = country_tax_base
+			multiply = -0.33
+		}
+		scope:fire_building_1 ?= { change_building_level = -1 }
+
+		scope:fire_location = {
+			change_prosperity = -0.20
+			add_location_modifier = {
+				modifier = gunpowder_fire_burned_town
+				years = 1
+				size = 0.5
+			}
+		}
+ 
+		ai_will_select = { value = 50 }
+	}
+ 
+	option = {
+		name = gunpowder_events.110.b
+
+		scope:fire_building_1 ?= { change_building_level = -1 }
+		scope:fire_building_2 ?= { change_building_level = -1 }
+
+		scope:fire_location = {
+			change_prosperity = -0.30
+			add_location_modifier = {
+				modifier = gunpowder_fire_burned_town
+				years = 2
+				size = 0.60
+			}
+		}
+
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		
+		ai_will_select = { value = 50 }
+	}
+}
+ 
+gunpowder_events.111 = { # Fire
+	type = country_event
+ 
+	title = gunpowder_events.111.title
+	desc = gunpowder_events.111.desc
+	outcome = negative
+ 
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+ 
+	trigger = {
+		exists = scope:fire_location
+	}
+ 
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+		scope:fire_location = {
+			save_scope_as = target_location
+
+			scope:fire_location = { 
+				random_buildings_in_location = {
+					limit = { building_level > 1 }
+					save_scope_as = fire_building_1
+				}
+				random_buildings_in_location = {
+					limit = { building_level > 1 }
+					save_scope_as = fire_building_2
+				}
+				random_buildings_in_location = {
+					limit = { building_level > 1 }
+					save_scope_as = fire_building_3
+				}
+				random_buildings_in_location = {
+					limit = { building_level > 1 }
+					save_scope_as = fire_building_4
+				}
+				random_buildings_in_location = {
+					limit = { building_level > 1 }
+					save_scope_as = fire_building_5
+				}
+			}
+
+		}
+	}
+ 
+	option = {
+		name = gunpowder_events.111.a
+ 
+		add_gold = {
+			value = country_tax_base
+			multiply = -1
+		}
+		
+		scope:fire_building_1 ?= { change_building_level = -1 }
+		scope:fire_building_2 ?= { change_building_level = -1 }
+		scope:fire_building_3 ?= { change_building_level = -1 }
+		scope:fire_building_4 ?= { change_building_level = -1 }
+
+		scope:fire_location = {
+			change_prosperity = -0.40
+			add_location_modifier = {
+				modifier = gunpowder_fire_burned_town
+				years = 3
+				size = 1
+			}
+		}
+ 
+		ai_will_select = { value = 60 }
+	}
+ 
+	option = {
+		name = gunpowder_events.111.b
+
+		scope:fire_building_1 ?= { change_building_level = -1 }
+		scope:fire_building_2 ?= { change_building_level = -1 }
+		scope:fire_building_3 ?= { change_building_level = -1 }
+		scope:fire_building_4 ?= { change_building_level = -1 }
+		scope:fire_building_5 ?= { change_building_level = -1 }
+
+		scope:fire_location = {
+			change_prosperity = -0.60
+			add_location_modifier = {
+				modifier = gunpowder_fire_burned_town
+				years = 5
+				size = 1
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+ 
+		ai_will_select = { value = 40 }
+	}
+}
+ 
+gunpowder_events.112 = { # Devastating Fire
+	type = country_event
+ 
+	title = gunpowder_events.112.title
+	desc = gunpowder_events.112.desc
+	outcome = negative
+ 
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+ 
+	trigger = {
+		exists = scope:fire_location
+	}
+ 
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+		scope:fire_location = {
+			save_scope_as = target_location
+ 
+			scope:fire_location = { 
+				random_buildings_in_location = {
+					limit = { building_level > 1 }
+					save_scope_as = fire_building_1
+				}
+				random_buildings_in_location = {
+					limit = { building_level > 1 }
+					save_scope_as = fire_building_2
+				}
+				random_buildings_in_location = {
+					limit = { building_level > 1 }
+					save_scope_as = fire_building_3
+				}
+				random_buildings_in_location = {
+					limit = { building_level > 1 }
+					save_scope_as = fire_building_4
+				}
+				random_buildings_in_location = {
+					limit = { building_level > 1 }
+					save_scope_as = fire_building_5
+				}
+				random_buildings_in_location = {
+					limit = { building_level > 1 }
+					save_scope_as = fire_building_6
+				}
+				random_buildings_in_location = {
+					limit = { building_level > 1 }
+					save_scope_as = fire_building_7
+				}
+				random_buildings_in_location = {
+					limit = { building_level > 1 }
+					save_scope_as = fire_building_8
+				}
+				random_buildings_in_location = {
+					limit = { building_level > 1 }
+					save_scope_as = fire_building_9
+				}
+			}
+		}
+	}
+ 
+	option = { # Rebuild in stone
+		name = gunpowder_events.112.a
+		
+		scope:fire_building_1 ?= { change_building_level = -1 }
+		scope:fire_building_2 ?= { change_building_level = -1 }
+		scope:fire_building_3 ?= { change_building_level = -1 }
+		scope:fire_building_4 ?= { change_building_level = -1 }
+		scope:fire_building_5 ?= { change_building_level = -1 }
+		scope:fire_building_6 ?= { change_building_level = -1 }
+		scope:fire_building_7 ?= { change_building_level = -1 }
+		scope:fire_building_8 ?= { change_building_level = -1 }
+		scope:fire_building_9 ?= { change_building_level = -1 }
+
+		add_gold = {
+			value = country_tax_base
+			multiply = -4
+		}
+		
+		scope:fire_location = {
+			change_prosperity = -0.6
+			add_location_modifier = {
+				modifier = gunpowder_fire_burned_town
+				years = 6
+				size = 2
+			}
+			add_location_modifier = {
+				modifier = gunpowder_rebuilt_in_stone
+				years = 50
+			}
+		}
+ 
+		ai_will_select = { value = 40 }
+	}
+ 
+	option = { # Rebuild as before
+		name = gunpowder_events.112.b
+
+		scope:fire_building_1 ?= { change_building_level = -1 }
+		scope:fire_building_2 ?= { change_building_level = -1 }
+		scope:fire_building_3 ?= { change_building_level = -1 }
+		scope:fire_building_4 ?= { change_building_level = -1 }
+		scope:fire_building_5 ?= { change_building_level = -1 }
+		scope:fire_building_6 ?= { change_building_level = -1 }
+		scope:fire_building_7 ?= { change_building_level = -1 }
+		scope:fire_building_8 ?= { change_building_level = -1 }
+		scope:fire_building_9 ?= { change_building_level = -1 }
+
+		add_gold = {
+			value = country_tax_base
+			multiply = -2
+		}
+
+		scope:fire_location = {
+			change_prosperity = -0.8
+			add_location_modifier = {
+				modifier = gunpowder_fire_burned_town
+				years = 6
+				size = 2
+			}
+		}
+
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+ 
+		ai_will_select = { value = 40 }
+	}
+ 
+	option = { # Leave it in ruins
+		name = gunpowder_events.112.c
+
+		scope:fire_building_1 ?= { change_building_level = -1 }
+		scope:fire_building_2 ?= { change_building_level = -1 }
+		scope:fire_building_3 ?= { change_building_level = -1 }
+		scope:fire_building_4 ?= { change_building_level = -1 }
+		scope:fire_building_5 ?= { change_building_level = -1 }
+		scope:fire_building_6 ?= { change_building_level = -1 }
+		scope:fire_building_7 ?= { change_building_level = -1 }
+		scope:fire_building_8 ?= { change_building_level = -1 }
+		scope:fire_building_9 ?= { change_building_level = -1 }
+
+		scope:fire_location = {
+			change_prosperity = -1
+			add_location_modifier = {
+				modifier = gunpowder_fire_burned_town
+				years = 10
+				size = 2
+			}
+		}
+		add_prestige = prestige_severe_penalty
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+
+		ai_will_select = { value = 20 }
+	}
+}

@@ -1,264 +1,140 @@
 ﻿# >>> eu5-building-pipeline:victualling_yard:building
 victualling_yard = {
-	is_foreign = no
-increase_per_level_cost = 0.10
-	max_levels = cookery_max_level
-	pop_type = laborers
-    employment_size = 1
-	category = consumer_goods_category
-	custom_tags = { pp_food_security_priority pp_direct_food_priority }
-	icon = victualling_yard
-	obsolete = cookery
-	rural_settlement = yes
-	town = yes
-	city = yes
-	megalopolis = yes
-	build_time = workshop_build_time
-	construction_demand = workshop_construction
-	ai_forbid_shutdown = no
-	forbidden_for_estates = no
-	important_for_AI = yes
-	AI_ignore_available_worker_flag = yes
-	can_close = yes
-	# ==========================================
-	# 1. PREPARED VICTUALS (pick ONE)
-	# - Main food preparations
-	# ==========================================
+is_foreign = no
+# steep: every further level costs another full base price, so a harbour grows its Yard slowly
+increase_per_level_cost = 0.75
+max_levels = victualling_yard_max_level
+pop_type = burghers
+# about 200 burghers per level (test value 2026-09-26; most buildings use 1.0, small ones 0.3)
+employment_size = 0.2
+price = pp_victualling_yard_price
+category = consumer_goods_category
+custom_tags = { pp_food_security_priority pp_food_distribution_priority }
+icon = victualling_yard
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+ai_forbid_shutdown = yes
+important_for_AI = yes
+can_close = yes
+forbidden_for_estates = no
+AI_ignore_available_worker_flag = yes
+build_time = 365
+construction_demand = victuals_trade_construction
+# Harbour sites (pp_victuals_site_triggers.txt, generated from config/victuals_logistics.json) and, since
+# 2026-10-03, every market centre: an inland market had no buyer that turned its grain into victuals, so dear
+# victuals never reached its farms (Mini World run 5, Prague and Nuremberg). Inland the cap stays small: 2 levels
+# with river or sea access, 1 without, a little more with development (victualling_yard_max_level).
+location_potential = {
+  OR = {
+    pp_victualling_yard_site = yes
+    is_market_center = yes
+  }
+}
+
+# The harbour Yard is the merchants' victualling house: it ships in grain, pulses and salt fish from the wider
+# market and packs them into victuals. Since 2026-10-03 it takes no food from its own province (the great harbours
+# are short of food themselves, and a Yard draining a hungry port made no sense): the Provisions slot that shipped
+# 8 store food per level (River Barges, Merchantmen, Armed Convoy) is gone, so the Yard turns market staples into
+# victuals and nothing else. Per level: 2.33 staples (12 food each in the farms' Provisioning) -> 0.932 victuals,
+# which a Tavern turns back into 28 food: food-neutral, it only makes the food denser for trade. The raw_modifier's
+# +1 % victuals per level (2026-10-06, Jan; +3 % since 2026-10-04, -5 % before) makes a big harbour Yard pay better with every level.
+# slot 0: food shipments, the long-distance staples the harbour receives (already packed, so no packing slot): grain,
+# dried pulses (ship's pease), salt fish (market fish is already cured, the fisheries buy the salt) and, since
+# 2026-10-04 (Jan), salt beef (livestock: Cork's salt beef, pork and butter for the plantations and the fleets; sheep
+# walked to their markets and stay inland). Every shipment buys 2.332 gold of its staple, which feeds 12 food per
+# gold in Provisioning, so all shipments share the grain numbers and stay food-neutral (livestock at 1.5: 1.555).
+# Rice and maize need an advance, the same split as their farms: the countries of the rice and maize lands (the farms'
+# native triggers) have it from the start, everyone else gets it with Rice / Maize Cultivation.
 unique_production_methods = {
-		# --- ASIA ---
-		pp_victualling_yard_khichdi = {
-        rice = 1.208
-        legumes = 1.027
-        pepper = 0.037
-			produced = victuals
-        output = 0.782
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_fish_congee = { # Adjusted: Swapped game for fish to match the name and Asian RGOs
-        rice = 1.208
-        fish = 1.027
-        pepper = 0.037
-			produced = victuals
-        output = 0.782
-			debug_max_profit = 0
-			category = building_maintenance
-		}
+  pp_victualling_yard_grain_shipment = {
+    icon_type = building_type
+    icon = victualling_yard
+    wheat = 2.332
+    produced = victuals
+    output = 0.932
+    category = building_maintenance
+  }
+  pp_victualling_yard_rice_shipment = {
+    icon_type = building_type
+    icon = victualling_yard
+    rice = 2.332
+    produced = victuals
+    output = 0.932
+    category = building_maintenance
+  }
+  pp_victualling_yard_millet_shipment = {
+    icon_type = building_type
+    icon = victualling_yard
+    millet = 2.332
+    produced = victuals
+    output = 0.932
+    category = building_maintenance
+  }
+  pp_victualling_yard_maize_shipment = {
+    icon_type = building_type
+    icon = victualling_yard
+    maize = 2.332
+    produced = victuals
+    output = 0.932
+    category = building_maintenance
+  }
+  pp_victualling_yard_legumes_shipment = {
+    icon_type = building_type
+    icon = victualling_yard
+    legumes = 2.332
+    produced = victuals
+    output = 0.932
+    category = building_maintenance
+  }
+  pp_victualling_yard_fish_shipment = {
+    icon_type = building_type
+    icon = victualling_yard
+    fish = 2.332
+    produced = victuals
+    output = 0.932
+    category = building_maintenance
+  }
+  pp_victualling_yard_salt_beef_shipment = {
+    icon_type = building_type
+    icon = victualling_yard
+    livestock = 1.555
+    produced = victuals
+    output = 0.932
+    category = building_maintenance
+  }
+}
+unique_production_methods = {
+  pp_victualling_yard_market_sales = {
+    icon_type = goods
+    icon = victuals
+    offset = 0.012
+    produced = victuals
+    output = 0.004
+    category = building_maintenance
+  }
+}
+# No storage leg (2026-09-26; no store food at all since 2026-10-03): the great harbours live on imported grain and
+# are short of food by nature, so the Yard's profit follows only the victuals price against the staple's. Per level
+# at base prices (victuals 3, grain 1): about +0.3 gold at level 1, rising with the +1 % per level. The Market Sales
+# gate opens only above victuals 3.15 (level 1), so the AI adds Yards when victuals are dear.
 
-		# --- EUROPE ---
-		pp_victualling_yard_livestock_pottage = {
-        wheat = 1.172
-        livestock = 0.842
-        legumes = 0.239
-			produced = victuals
-        output = 0.865
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_mediterranean_fish = {
-        fish = 1.829
-        olives = 0.550
-        wine = 0.074
-			produced = victuals
-        output = 0.817
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_mutton_and_pease = {
-        wool = 0.903
-        legumes = 0.427
-        salt = 0.052
-			produced = victuals
-        output = 0.868
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_surstromming = {
-        fish = 1.884
-        millet = 0.189
-        salt = 0.189
-			produced = victuals
-        output = 0.892
-			debug_max_profit = 0
-			category = building_maintenance
-		}
+# per Yard level, staffed or not: every level ships a little more (+1 % victuals; 2026-10-06, Jan: was +3 %, -5 % before 2026-10-04), the
+# harbour's economies of scale (its free-building-level cost was removed 2026-09-30: supported levels come only from
+# location attributes and rank)
+# local_pp_victualling_yard_levels: every standing Yard level adds half a Cookshop level to its province
+# (cookshop_max_level, 2026-10-04, Jan): a harbour that packs food also cooks it
+raw_modifier = {
+  local_victuals_output_modifier = 0.01
+  local_pp_victualling_yard_levels = 1
+}
 
-		# --- AMERICA ---
-		pp_victualling_yard_pozole = {
-        maize = 0.754
-        wild_game = 0.952
-        chili = 0.146
-			produced = victuals
-        output = 0.788
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_pemmican = { # Adjusted: Flipped livestock and game to match American RGO dominance
-        wild_game = 1.647
-        livestock = 0.343
-        fruit = 0.366
-			produced = victuals
-        output = 0.817
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_labskaus = { # Note: Requires potato, which only exists in America in your data!
-        potato = 0.343
-        fish = 0.550
-        livestock = 1.095
-			produced = victuals
-        output = 0.820
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-
-		# --- AFRICA (NEW) ---
-		pp_victualling_yard_meat_tajine = { # Uses Africa's massive livestock, fruit, and saffron RGOs
-        livestock = 1.280
-        fruit = 0.585
-        saffron = 0.055
-			produced = victuals
-        output = 0.900
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_saltfish_porridge = { # Also fits Africa/Middle East perfectly
-        millet = 0.952
-        fish = 1.368
-        salt = 0.074
-			produced = victuals
-        output = 0.869
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-
-		# --- OCEANIA (NEW) ---
-		pp_victualling_yard_ika_mata = { # Capitalizes on Oceania's massive 18.9 fish and 11.7 fruit RGOs
-        fish = 1.757
-        fruit = 0.916
-        salt = 0.037
-			produced = victuals
-        output = 0.834
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-
-		# --- BASE GOODS COVERAGE (all_base_goods): sugar, beeswax as honey, fur ---
-		pp_victualling_yard_kheer = { # Sugar-led; primary fantasy SA / NA / ME; valid anywhere with sugar + starch + livestock
-        rice = 1.208
-        sugar = 0.110
-        livestock = 0.659
-			produced = victuals
-        output = 0.817
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_honey_gruel = {
-        wheat = 0.878
-        fruit = 0.582
-        beeswax = 0.659
-			produced = victuals
-        output = 0.898
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_boreal_hunter_stew = { # Fur belt: North Asia, North America, Eastern Europe â€” game stew; fur = trapping economy
-        fur = 0.842
-        millet = 0.733
-        salt = 0.074
-			produced = victuals
-        output = 0.900
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-	}
-	# ==========================================
-	# 2. TABLE BEVERAGES (pick ONE)
-	# - Baseline: well water (no trade goods; EU5 has no water good)
-	# - Upgrades: one drink good each (weights sum prior two-input recipes for similar cost)
-	# ==========================================
-	unique_production_methods = {
-		pp_victualling_yard_well_water = {
-			category = building_maintenance
-		}
-		pp_victualling_yard_beer = {
-        beer = 0.648
-			produced = victuals
-        output = 0.437
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_wine = {
-        wine = 0.698
-			produced = victuals
-        output = 0.448
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_liquor = {
-        liquor = 0.604
-			produced = victuals
-        output = 0.465
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_chocolate = {
-        cocoa = 0.291
-			produced = victuals
-        output = 0.341
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_coffee = {
-        coffee = 0.349
-			produced = victuals
-        output = 0.337
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_tea = {
-        tea = 0.449
-			produced = victuals
-        output = 0.432
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-	}
-	# ==========================================
-	# 3. PACKING (pick ONE)
-	# - One packaging good per tier (or none)
-	# ==========================================
-	unique_production_methods = {
-		pp_victualling_yard_no_packaging = {
-			category = building_maintenance
-		}
-		pp_victualling_yard_pottery_jars = {
-        pottery = 0.929
-			produced = victuals
-        output = 0.281
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_coopered_barrels = {
-        furniture = 0.300
-			produced = victuals
-        output = 0.271
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-		pp_victualling_yard_tin_cans = {
-        steel = 0.333
-			produced = victuals
-        output = 0.501
-			debug_max_profit = 0
-			category = building_maintenance
-		}
-	}
-	raw_modifier = {
-	}
-
-	modifier = {
-		local_victuals_output_modifier = 0.00
-	}
+modifier = {
+  local_burghers_estate_power = 0.05
+  # yards provisioned and refitted the fleets
+  local_repair_speed = 0.01
+  local_sailors = 0.002   # engine cap: 0.0125 sailors per employed (0.2) = 0.0025, three decimals
+}
 }
 # <<< eu5-building-pipeline:victualling_yard:building

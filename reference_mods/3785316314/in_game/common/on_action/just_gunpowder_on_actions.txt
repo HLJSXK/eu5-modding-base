@@ -1,0 +1,116 @@
+﻿yearly_country_pulse = {
+	random_events = {
+		10 = gunpowder_events.101
+		10 = gunpowder_events.102
+		10 = gunpowder_events.103
+ 
+		chance_to_happen = 50
+	}
+}
+ 
+on_game_start = {
+	on_actions = { 
+		add_gunpowder_rgos
+	}
+}
+ 
+add_gunpowder_rgos = { 
+	effect = { 
+		if = { 
+			limit = { has_game_rule = tt_goods_europe_standard }
+			add_sulfur_europe = yes
+		}
+		else = { 
+			add_sulfur_europe_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_asia_standard }
+			add_sulfur_asia = yes
+		}
+		else = { 
+			add_sulfur_asia_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_africa_standard }
+			add_sulfur_africa = yes
+		}
+		else = { 
+			add_sulfur_africa_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_americas_standard }
+			add_sulfur_americas = yes
+		}
+		else = { 
+			add_sulfur_americas_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_oceania_standard }
+			add_sulfur_oceania = yes
+		}
+		else = { 
+			add_sulfur_oceania_random = yes
+		}
+	}
+}
+ 
+# Coronation fireworks! Opens a 2-year window whenever a new ruler takes the throne
+on_new_ruler = {
+	on_actions = {
+		gunpowder_on_new_ruler
+	}
+}
+ 
+gunpowder_on_new_ruler = {
+	effect = {
+		set_variable = {
+			name = gunpowder_coronation_window
+			years = 2
+		}
+	}
+}
+ 
+# Fire Risks
+yearly_country_pulse = {
+	on_actions = {
+		gunpowder_fire_pulse
+	}
+}
+ 
+gunpowder_fire_pulse = {
+	effect = {
+		if = {
+			limit = { 
+				has_game_rule = tt_fire_risk_on
+				NOT = { has_variable = gunpowder_fire_cooldown } 
+			}
+			every_owned_location = {
+				limit = { gunpowder_location_fire_risk > 0 }
+				if = {
+					limit = { NOT = { root = { has_variable = gunpowder_fire_cooldown } } }
+					random = {
+						chance = gunpowder_location_fire_chance
+						root = {
+							set_variable = {
+								name = gunpowder_fire_cooldown
+								years = 1
+							}
+						}
+						save_scope_as = fire_location
+						root = {
+							random_list = {
+								45 = { trigger_event_non_silently = gunpowder_events.110 }	# Minor Fire
+								40 = { trigger_event_non_silently = gunpowder_events.111 }	# Normal Fire
+								15 = { trigger_event_non_silently = gunpowder_events.112 }	# Devastating Fire
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

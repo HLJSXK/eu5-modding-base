@@ -26,7 +26,8 @@ REPLACE:efficient_mining = {
 	age = age_3_discovery
 	icon = efficient_mining
 	for = adm
-	expand_rgo_mining_cost_modifier = -0.1
+	# RGO cost redirect by hand (was expand_rgo_mining_cost_modifier = -0.1; rgo_cost_redirects.py leaves blocks the mod replaces to their replace)
+	global_rural_build_buildings_efficiency = 0.05
 	global_copper_output_modifier = 0.1
 }
 
@@ -66,6 +67,17 @@ REPLACE:blast_furnace = {
 REPLACE:pan_amalgamation_advance = {
 	age = age_4_reformation
 	mercury_patio_max_level = 1
+	ai_weight = {
+		if = {
+			limit = {
+				OR = {
+					produced_in_country:goods_gold > 0
+					produced_in_country:silver > 0
+				}
+			}
+			add = 200
+		}
+	}
 	requires = confessional_court
 }
 
@@ -178,7 +190,7 @@ TRY_INJECT:llama_michis = {
 
 TRY_INJECT:por_estimulate_rural_areas = {
 	global_raw_material_output = -0.10
-	global_max_rgo_size_modifier = 0.10
+	global_max_rgo_size_modifier = 0.20
 }
 
 TRY_INJECT:hyanyak_system = {
@@ -219,4 +231,13 @@ TRY_INJECT:produktplakatet = {
 TRY_INJECT:tre_trapezuntine_endurance = {
 	global_raw_material_output = -0.10
 	global_max_rgo_size_modifier = 0.10
+}
+
+# 2026-10-14, Jan: no age-6 fur output (vanilla +0.3). Fur output per worker already rose 1.0 -> 1.73 by 1837 (run a3bd6176)
+# and a third of the fur went unsold after 1750; wild game keeps its +0.3.
+REPLACE:long_rifle = {
+	age = age_6_revolutions
+	requires = levee_en_masse_advance
+
+	global_wild_game_output_modifier = 0.3
 }

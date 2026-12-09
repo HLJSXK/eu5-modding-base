@@ -1,9 +1,23 @@
 ﻿# >>> eu5-building-pipeline:victualling_yard:advancement
-pp_victualling_yard = {
-icon = victualling_yard
-age = age_5_absolutism
-requires = manufactories_advance
-unlock_building = victualling_yard
-ai_weight = { add = 125 }
+victualling_yard_rice_shipment_advance = {
+age = age_1_traditions
+starting_technology_level = 1
+potential = {
+  exists = capital
+  pp_rice_native_country = yes
+}
+unlock_production_method = pp_victualling_yard_rice_shipment
+ai_weight = { add = 50 }
+}
+
+victualling_yard_maize_shipment_advance = {
+age = age_1_traditions
+starting_technology_level = 1
+potential = {
+  exists = capital
+  pp_maize_native_country = yes
+}
+unlock_production_method = pp_victualling_yard_maize_shipment
+ai_weight = { add = 50 }
 }
 # <<< eu5-building-pipeline:victualling_yard:advancement

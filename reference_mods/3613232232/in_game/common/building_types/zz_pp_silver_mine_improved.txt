@@ -4,7 +4,7 @@ is_foreign = no
 increase_per_level_cost = 0.21
 max_levels = rural_building_cap
 pop_type = laborers
-employment_size = 1
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
 custom_tags = { pp_mine_building }
 icon = silver_mine_improved
@@ -26,49 +26,76 @@ can_close = yes
 
 unique_production_methods = {
     pp_silver_mine_improved_base_silver = {
+        icon_type = building_type
+        icon = silver_mine_improved
+        manual_labor = 0.084
         produced = silver
         output = 0.07
         category = building_maintenance
     }
 }
 unique_production_methods = {
+    pp_silver_mine_improved_no_secondary = {
+        icon_type = building_type
+        icon = silver_mine_improved
+        category = building_maintenance
+    }
+    pp_silver_mine_improved_lead = {
+        icon_type = building_type
+        icon = silver_mine_improved
+        lumber = 0.056 # props, ore hearth wood
+        tools = 0.008 # picks, tongs
+        coal = 0.02 # lead smelting fuel
+        manual_labor = 0.027
+        produced = lead
+        output = 0.102
+        category = building_maintenance
+    }
+    pp_silver_mine_improved_gold = {
+        icon_type = building_type
+        icon = silver_mine_improved
+        lumber = 0.057 # props, parting hearths
+        tools = 0.009 # picks, tongs
+        coal = 0.02 # parting and cupellation fuel
+        manual_labor = 0.03
+        produced = goods_gold
+        output = 0.027
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
     pp_silver_mine_improved_no_primary = {
+        icon_type = building_type
+        icon = silver_mine_improved
         category = building_maintenance
     }
     pp_silver_mine_improved_silver = {
-        lumber = 0.24
-        tools = 0.26
-        beeswax = 0.11
+        icon_type = building_type
+        icon = silver_mine_improved
+        lumber = 0.31 # timbering, galleries
+        tools = 0.065 # picks, stamp shoes
+        beeswax = 0.11 # mine candles
+        coal = 0.15 # smelting and cupellation fuel
+        manual_labor = 0.21
         produced = silver
         output = 0.274
         category = building_maintenance
     }
 }
 unique_production_methods = {
-    pp_silver_mine_improved_no_secondary = {
-        category = building_maintenance
-    }
-    pp_silver_mine_improved_lead = {
-        lumber = 0.04
-        tools = 0.037
-        produced = lead
-        output = 0.102
-        category = building_maintenance
-    }
-    pp_silver_mine_improved_gold = {
-        lumber = 0.04
-        tools = 0.04
-        produced = goods_gold
-        output = 0.027
+    pp_silver_mine_improved_market_sales = {
+        icon_type = goods
+        icon = silver
+        offset = 0.012
+        produced = silver
+        output = 0.002
         category = building_maintenance
     }
 }
 
-raw_modifier = {
-}
 
 modifier = {
-    local_population_growth = -0.0002
+    local_population_growth = -0.00015
     local_migration_attraction = 0.010
     local_silver_output_modifier = 0.025
 }

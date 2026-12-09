@@ -1,0 +1,182 @@
+﻿
+# Fleet multipliers: cost and sale value
+
+just_goods_fleet_mult_west_indies = 0.8
+just_goods_fleet_mult_india = 1.25
+just_goods_fleet_mult_east_indies = 1.5
+just_goods_fleet_mult_cathay = 2
+
+
+#############################################
+# Skill checks
+# The success weight gets +20 at 50+ and another +15 at 75+.
+# REMINDER IN CASE ITS TOO HARD: SET THE MALUS to 0/0
+#############################################
+
+just_goods_fleet_skill_bonus_50 = 20
+just_goods_fleet_skill_bonus_75 = 15
+just_goods_fleet_skill_malus_50 = -15
+just_goods_fleet_skill_malus_75 = -20
+
+
+#############################################
+# Costs
+# One change_gold_effect scale point for this country (same formula as the
+# Cattle Run), times the fleet multiplier. Used for the AI's "can we
+# afford it" checks on event options; needs scope:expedition otherwise
+# it won't work 3:<
+#############################################
+
+just_goods_fleet_gold_unit = {
+	value = 1
+	add = { value = capital_wealth  multiply = 0.2 }
+	add = { value = country_economical_base  multiply = 0.05 }
+	max = 5000
+}
+
+just_goods_fleet_cost_1 = {
+	value = just_goods_fleet_gold_unit
+	multiply = scope:expedition.var:fleet_value_mult
+}
+just_goods_fleet_cost_2 = {
+	value = just_goods_fleet_gold_unit
+	multiply = 2
+	multiply = scope:expedition.var:fleet_value_mult
+}
+just_goods_fleet_cost_3 = {
+	value = just_goods_fleet_gold_unit
+	multiply = 3
+	multiply = scope:expedition.var:fleet_value_mult
+}
+just_goods_fleet_cost_4 = {
+	value = just_goods_fleet_gold_unit
+	multiply = 4
+	multiply = scope:expedition.var:fleet_value_mult
+}
+just_goods_fleet_cost_6 = {
+	value = just_goods_fleet_gold_unit
+	multiply = 6
+	multiply = scope:expedition.var:fleet_value_mult
+}
+just_goods_fleet_cost_10 = {
+	value = just_goods_fleet_gold_unit
+	multiply = 10
+	multiply = scope:expedition.var:fleet_value_mult
+}
+just_goods_fleet_cost_24 = {
+	value = just_goods_fleet_gold_unit
+	multiply = 24
+	multiply = scope:expedition.var:fleet_value_mult
+}
+
+
+#############################################
+# The sale
+# 100 cargo = 50 gold units * fleet multiplier.
+# Extra bonus for good diplo boys.
+#############################################
+
+just_goods_fleet_sale_scale = {
+	value = scope:expedition.var:fleet_cargo
+	divide = 2
+	multiply = scope:expedition.var:fleet_value_mult
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_investors } }	# sold a share before sailing
+		multiply = 0.85
+	}
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_price_drop } }	# prices fell while we were away
+		multiply = 0.9
+	}
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_madeira_wine } }	# Madeira wine aboard
+		multiply = 1.05
+	}
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_grains_of_paradise } }	# malagueta pepper aboard
+		multiply = 1.05
+	}
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_socotra_resin } }	# aloe and dragon's blood aboard
+		multiply = 1.05
+	}
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_mocha_coffee } }	# Mocha coffee aboard
+		multiply = 1.05
+	}
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_cowries } }	# Maldive cowries aboard
+		multiply = 1.05
+	}
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_paradise_birds } }	# bird of paradise skins aboard
+		multiply = 1.05
+	}
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_japanese_wares } }	# Japanese copper and lacquerware aboard
+		multiply = 1.05
+	}
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_aloeswood } }	# aloeswood aboard
+		multiply = 1.05
+	}
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_logwood } }	# logwood aboard
+		multiply = 1.05
+	}
+	if = {
+		limit = { exists = scope:fleet_leader }
+		multiply = {
+			value = scope:fleet_leader.dip
+			divide = 100
+			add = 1
+		}
+	}
+}
+
+
+# AI stuff
+just_goods_fleet_leader_utility = {
+	value = 1
+	if = {
+		limit = { dip >= 50 }
+		add = 3
+	}
+	if = {
+		limit = { is_admiral = yes }
+		add = 2
+	}
+	if = {
+		limit = { is_explorer = yes }
+		add = 1
+	}
+}
+
+# Gold scales for change_gold_effect: N x the fleet multiplier (pay uses _neg_).
+# Add a pair here if an event uses a new SCALE.
+just_goods_fleet_gold_1 = { value = 1 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_neg_1 = { value = -1 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_2 = { value = 2 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_neg_2 = { value = -2 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_3 = { value = 3 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_neg_3 = { value = -3 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_4 = { value = 4 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_neg_4 = { value = -4 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_5 = { value = 5 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_neg_5 = { value = -5 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_6 = { value = 6 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_neg_6 = { value = -6 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_7 = { value = 7 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_neg_7 = { value = -7 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_8 = { value = 8 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_neg_8 = { value = -8 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_9 = { value = 9 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_neg_9 = { value = -9 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_10 = { value = 10 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_neg_10 = { value = -10 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_11 = { value = 11 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_neg_11 = { value = -11 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_12 = { value = 12 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_neg_12 = { value = -12 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_24 = { value = 24 multiply = scope:expedition.var:fleet_value_mult }
+just_goods_fleet_gold_neg_24 = { value = -24 multiply = scope:expedition.var:fleet_value_mult }

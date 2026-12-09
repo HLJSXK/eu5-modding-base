@@ -1,0 +1,18 @@
+﻿stone_gunflint_mines_expanded = {
+	local_gunflint_output_modifier = 0.5
+}
+
+stone_st_aignan_knappers = {
+	local_gunflint_output_modifier = 1
+}
+
+stone_brandon_knappers = {
+	local_gunflint_output_modifier = 2
+}
+
+stone_great_diamond_mine = {
+	game_data = {
+		category = location
+	}
+	local_diamonds_output_modifier = 2
+}

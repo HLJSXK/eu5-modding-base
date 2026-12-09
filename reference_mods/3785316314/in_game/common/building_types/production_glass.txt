@@ -24,9 +24,12 @@ glass_guild = {
 	
 
 	build_time = guild_build_time
+	graphical_tags = { factory_small }
 
 	unique_production_methods = {
 		glass_guild_maintenance = {
+			icon_type = goods
+			icon = glass
 			potash = 0.1875
 			sand = 1.1250
 			tools = 0.3125
@@ -37,6 +40,8 @@ glass_guild = {
 			category = guild_input
 		}
 		metal_glass_guild_maintenance = {
+			icon_type = goods
+			icon = alum
 			potash = 0.2500
 			sand = 1.2500
 			tools = 0.3333
@@ -79,9 +84,12 @@ glass_workshop = {
 	
 
 	build_time = workshop_build_time
+	graphical_tags = { factory_medium }
 
 	unique_production_methods = {
 		metal_glass_workshop_maintenance = {
+			icon_type = building_type
+			icon = glass_workshop
 			potash = 0.2640
 			sand = 1.3200
 			tools = 0.3520
@@ -122,9 +130,12 @@ glassworks = {
 	
 	
 	build_time = manufactory_build_time
+	graphical_tags = { factory_large }
 	
 	unique_production_methods = {
 		glassworks_maintenance = {
+			icon_type = building_type
+			icon = glassworks
 			potash = 0.3462
 			sand = 2.3077
 			stone = 0.2308
@@ -137,6 +148,55 @@ glassworks = {
 			
 			debug_max_profit = manufactory_profit_margin
 			
+			category = workshop_input
+		}
+		#JUSTGOODS
+		glassworks_broad_glass = { 
+			icon_type = goods
+			icon = sand
+
+			sand = 3.6923
+			potash = 0.4615
+			lime = 0.4615
+			coal = 0.3462
+			tools = 0.1538
+
+			produced = glass
+			output = 2
+
+			debug_max_profit = manufactory_profit_margin
+			category = workshop_input
+		}
+		glassworks_lead_crystal = { 
+			icon_type = goods
+			icon = gunflint
+
+			gunflint = 1.7769
+			lead = 0.6346
+			potash = 0.3808
+			coal = 0.3808
+			tools = 0.1692
+
+			produced = glass
+			output = 2.2
+
+			debug_max_profit = manufactory_profit_margin
+			category = workshop_input
+		}
+		glassworks_bohemian = { 
+			icon_type = goods
+			icon = lime
+
+			sand = 3.0462
+			potash = 0.6346
+			lime = 0.6769
+			coal = 0.3808
+			tools = 0.1692
+
+			produced = glass
+			output = 2.2
+
+			debug_max_profit = manufactory_profit_margin
 			category = workshop_input
 		}
 	}
@@ -168,9 +228,12 @@ glass_mill = {
 	
 	
 	build_time = mills_build_time
+	graphical_tags = { factory_large }
 	
 	unique_production_methods = {
 		glassmill_maintenance = {
+			icon_type = building_type
+			icon = glass_mill
 			potash = 0.6667
 			sand = 3.5556
 			stone = 0.4444
@@ -183,6 +246,54 @@ glass_mill = {
 			
 			debug_max_profit = mills_profit_margin
 			
+			category = guild_input
+		}
+		glassmill_broad_glass = { 
+			icon_type = goods
+			icon = sand
+
+			sand = 7.1111
+			potash = 0.8889
+			lime = 0.8889
+			coal = 0.6667
+			tools = 0.2963
+
+			produced = glass
+			output = 4
+
+			debug_max_profit = mills_profit_margin
+			category = guild_input
+		}
+		glassmill_lead_crystal = { 
+			icon_type = goods
+			icon = gunflint
+
+			gunflint = 3.4222
+			lead = 1.2222
+			potash = 0.7333
+			coal = 0.7333
+			tools = 0.3259
+
+			produced = glass
+			output = 4.4
+
+			debug_max_profit = mills_profit_margin
+			category = guild_input
+		}
+		glassmill_bohemian = { 
+			icon_type = goods
+			icon = lime
+
+			sand = 5.8667
+			potash = 1.2222
+			lime = 1.3037
+			coal = 0.7333
+			tools = 0.3259
+
+			produced = glass
+			output = 4.4
+
+			debug_max_profit = mills_profit_margin
 			category = guild_input
 		}
 	}

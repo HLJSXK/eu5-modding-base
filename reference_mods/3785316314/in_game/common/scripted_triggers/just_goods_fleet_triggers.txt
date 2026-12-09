@@ -1,0 +1,635 @@
+﻿# Origin Triggers
+# Country scope: owns a port in Western Europe to sail from.
+just_goods_fleet_has_home_port_trigger = {
+	custom_tooltip = {
+		text = just_goods_fleet_has_home_port_tt
+		any_owned_location = {
+			is_port = yes
+			sub_continent = sub_continent:western_europe
+		}
+	}
+}
+
+# Identification Triggers
+
+# Country scope: friendly to root. Not at war with us, and either not
+# European (nor a subject of a European power) or allied with us.
+just_goods_fleet_friendly_country_trigger = {
+	NOT = { this = root }
+	NOT = { is_enemy_of = root }
+	OR = {
+		is_allied_with = { target = root }
+		AND = {
+			NOT = { capital ?= { continent = continent:europe } }
+			NOT = { top_overlord ?= { capital ?= { continent = continent:europe } } }
+		}
+	}
+}
+
+# Location scope: a port in friendly hands.
+just_goods_fleet_friendly_port_trigger = {
+	is_port = yes
+	has_owner = yes
+	owner = { just_goods_fleet_friendly_country_trigger = yes }
+}
+
+# Location scope: our own port, a subject's port, or a port with our trading post.
+just_goods_fleet_our_port_trigger = {
+	is_port = yes
+	OR = {
+		owner ?= root
+		owner ?= { is_subject_of = root }
+		any_buildings_in_location = {
+			OR = {
+				building_type = building_type:overseas_trading_post
+				building_type = building_type:trade_office
+			}
+			owner ?= root
+		}
+	}
+}
+
+# Location scope: a port we can trade at (not held by an enemy).
+just_goods_fleet_not_enemy_port_trigger = {
+	is_port = yes
+	NOT = { owner ?= { is_enemy_of = root } }
+}
+
+# Location scope: unclaimed coast where we can land.
+just_goods_fleet_empty_coast_trigger = {
+	has_owner = no
+	is_ownable = yes
+	is_coastal = yes
+}
+
+
+# Africa Stops (only stops we already know)
+just_goods_fleet_pool_west_trigger = {
+	is_discovered_by = root
+	OR = {
+		area = area:canary_islands_area
+		sub_continent = sub_continent:west_africa
+	}
+}
+
+just_goods_fleet_pool_south_trigger = {
+	is_discovered_by = root
+	OR = {
+		sub_continent = sub_continent:southern_africa
+		AND = {
+			sub_continent = sub_continent:east_africa
+			NOT = { region = region:ethiopia_region }
+			NOT = { region = region:nubia_region }
+			NOT = { region = region:somalia_region }
+		}
+	}
+}
+
+
+# Destination Port Triggers (only ports we already know)
+spices_india_fleet_port_trigger = {
+	is_port = yes
+	is_discovered_by = root
+	OR = {
+		raw_material = goods:pepper
+		raw_material = goods:cinnamon
+		raw_material = goods:ginger
+		raw_material = goods:turmeric
+		raw_material = goods:pearls
+	}
+}
+
+spices_east_indies_fleet_port_trigger = {
+	is_port = yes
+	is_discovered_by = root
+	OR = {
+		raw_material = goods:pepper
+		raw_material = goods:turmeric
+		raw_material = goods:incense
+		raw_material = goods:cloves
+		raw_material = goods:nutmeg
+	}
+}
+
+spices_cathay_fleet_port_trigger = {
+	is_port = yes
+	is_discovered_by = root
+	OR = {
+		raw_material = goods:star_anise
+		raw_material = goods:pepper
+		raw_material = goods:ginger
+		has_building = building_type:porcelain_guild
+		has_building = building_type:porcelain_manufactory
+		has_building = building_type:lacquerware_guild
+		has_building = building_type:lacquerware_manufactory
+	}
+}
+
+# Gate: knows at least one port the fleet could trade at (country scope)
+spices_india_fleet_has_known_port_trigger = {
+	OR = {
+		area:konkan_area = { any_location_in_area = { spices_india_fleet_port_trigger = yes } }
+		area:maharashtra_area = { any_location_in_area = { spices_india_fleet_port_trigger = yes } }
+		area:malabar_area = { any_location_in_area = { spices_india_fleet_port_trigger = yes } }
+		area:maldives_area = { any_location_in_area = { spices_india_fleet_port_trigger = yes } }
+		area:sailan_area = { any_location_in_area = { spices_india_fleet_port_trigger = yes } }
+		area:tamil_land_area = { any_location_in_area = { spices_india_fleet_port_trigger = yes } }
+		area:andhra_area = { any_location_in_area = { spices_india_fleet_port_trigger = yes } }
+		area:orissa_area = { any_location_in_area = { spices_india_fleet_port_trigger = yes } }
+		area:bengal_area = { any_location_in_area = { spices_india_fleet_port_trigger = yes } }
+	}
+}
+
+spices_east_indies_fleet_has_known_port_trigger = {
+	OR = {
+		area:north_sumatra_area = { any_location_in_area = { spices_east_indies_fleet_port_trigger = yes } }
+		area:south_sumatra_area = { any_location_in_area = { spices_east_indies_fleet_port_trigger = yes } }
+		area:java_area = { any_location_in_area = { spices_east_indies_fleet_port_trigger = yes } }
+		area:celebes_area = { any_location_in_area = { spices_east_indies_fleet_port_trigger = yes } }
+		area:moluccas_area = { any_location_in_area = { spices_east_indies_fleet_port_trigger = yes } }
+	}
+}
+
+spices_cathay_fleet_has_known_port_trigger = {
+	OR = {
+		area:guangdong_area = { any_location_in_area = { spices_cathay_fleet_port_trigger = yes } }
+		area:fujian_area = { any_location_in_area = { spices_cathay_fleet_port_trigger = yes } }
+		area:zhejiang_area = { any_location_in_area = { spices_cathay_fleet_port_trigger = yes } }
+	}
+}
+
+spices_west_indies_fleet_port_trigger = {
+	spices_west_indies_port_trigger = yes
+	is_discovered_by = root
+	OR = {
+		just_goods_fleet_our_port_trigger = yes		# our own colonies always count
+		raw_material = goods:vanilla
+		raw_material = goods:cocoa
+		raw_material = goods:chili
+		raw_material = goods:tobacco
+		raw_material = goods:jade
+	}
+}
+
+# A port on the Caribbean side of the Americas (not the Pacific coast).
+spices_west_indies_port_trigger = {
+	is_port = yes
+	OR = {
+		region = region:caribbean_region
+		region = region:mesoamerica_region
+		region = region:central_america_region
+		region = region:colombia_region
+	}
+	any_neighbor_location = {
+		OR = {
+			area = area:gulf_of_mexico_area
+			area = area:west_caribbean_sea_area
+			area = area:east_caribbean_sea_area
+			area = area:antilles_sea_area
+			area = area:bahamas_sea_area
+			area = area:guayana_sea_zones_area
+		}
+	}
+}
+
+
+# Leader (character scope): an admiral, an explorer or a merchant.
+just_goods_fleet_leader_trigger = {
+	is_adult = yes
+	is_ruler = no
+	is_female = no
+	is_expedition_leader = no
+	has_exploration = no
+	OR = {
+		is_admiral = yes
+		is_explorer = yes
+		has_estate = estate_type:burghers_estate
+		has_estate = estate_type:nobles_estate
+	}
+}
+
+
+# Trading posts and seizing (country scope, use scope:fleet_stop)
+
+# Location scope: we have a trading post here.
+just_goods_fleet_has_post_trigger = {
+	any_buildings_in_location = {
+		OR = {
+			building_type = building_type:overseas_trading_post
+			building_type = building_type:trade_office
+		}
+		owner ?= root
+	}
+}
+
+# A trading post may be sought: someone else's port, not European, and a ship to spare.
+just_goods_fleet_can_found_post_trigger = {
+	scope:expedition = { var:fleet_ships >= 2 }
+	scope:fleet_stop = {
+		is_port = yes
+		NOT = { just_goods_fleet_has_post_trigger = yes }
+		has_owner = yes
+		owner = {
+			NOT = { this = root }
+			NOT = { capital ?= { continent = continent:europe } }
+		}
+	}
+}
+
+# The port may be seized: we have a post there, and neither the owner nor its
+# top overlord has a capital in Europe.
+just_goods_fleet_can_seize_stop_trigger = {
+	scope:fleet_stop = {
+		just_goods_fleet_has_post_trigger = yes
+		has_owner = yes
+		owner = {
+			NOT = { this = root }
+			NOT = { capital ?= { continent = continent:europe } }
+			NOT = { top_overlord ?= { capital ?= { continent = continent:europe } } }
+		}
+	}
+}
+
+
+# Sea zones for road events (location scope: the sea tile)
+
+just_goods_fleet_zone_european_waters_trigger = {
+	OR = {
+		area = area:bay_of_biscay_area
+		area = area:english_channel_area
+		area = area:celtic_sea_area
+		area = area:irish_sea_area
+		area = area:north_sea_area
+		area = area:iberian_west_coast_area
+	}
+}
+
+just_goods_fleet_zone_barbary_trigger = {
+	OR = {
+		area = area:nw_africa_coast_area
+		area = area:alboran_sea_area
+		area = area:madeira_sea_area
+	}
+}
+
+just_goods_fleet_zone_north_atlantic_trigger = {
+	OR = {
+		sub_continent = sub_continent:north_atlantic_ocean_sub_continent
+		area = area:azores_sea_area			# filed under north_africa on the map
+	}
+}
+
+just_goods_fleet_zone_doldrums_trigger = {
+	area = area:atlantic_equatorial_countercurrent_area
+}
+
+just_goods_fleet_zone_west_african_coast_trigger = {
+	OR = {
+		area = area:west_africa_coastline
+		area = area:gulf_of_africa_sea
+		area = area:kongo_sea_zones_area
+	}
+}
+
+just_goods_fleet_zone_south_atlantic_trigger = {
+	sub_continent = sub_continent:south_atlantic_sub_continent
+	NOT = { area = area:atlantic_equatorial_countercurrent_area }		# that's the Doldrums
+}
+
+just_goods_fleet_zone_cape_trigger = {
+	OR = {
+		area = area:karoo_coast_area
+		area = area:southern_africa_coast_area
+		area = area:indian_north_agulhas_area
+	}
+}
+
+just_goods_fleet_zone_mozambique_channel_trigger = {
+	OR = {
+		area = area:zimbabwe_sea_zones_area
+		area = area:mozambique_channel_area
+		area = area:swahili_coast_sea_zones_area
+		area = area:madagascar_sea_area
+	}
+}
+
+just_goods_fleet_zone_arabian_sea_trigger = {
+	OR = {
+		area = area:somali_sea_area
+		area = area:indian_horn_area
+		area = area:oman_sea_zones_area
+		area = area:western_india_sea_zones_area
+	}
+}
+
+just_goods_fleet_zone_indian_coast_trigger = {
+	OR = {
+		area = area:deccan_sea_zones_area
+		area = area:bengal_sea_zones_area
+	}
+}
+
+just_goods_fleet_zone_indian_ocean_trigger = {
+	OR = {
+		area = area:indian_monsoon_area
+		area = area:indian_equatorial_countercurrent_area
+		area = area:indian_south_equatorial_area
+		area = area:indian_south_area
+		area = area:bengal_bay_area
+	}
+}
+
+# The straits have no area of their own: checked by province (unverified trigger form).
+just_goods_fleet_zone_malacca_trigger = {
+	OR = {
+		province_definition = province_definition:singapore_coast_province
+		province_definition = province_definition:riau_coast_sea_province
+		province_definition = province_definition:aceh_coast_sea_province
+		province_definition = province_definition:andaman_coast_province
+		province_definition = province_definition:bangka_coast_sea_province
+	}
+}
+
+just_goods_fleet_zone_east_indies_trigger = {
+	OR = {
+		area = area:indonesia_coasts_area
+		area = area:timor_sea_area
+	}
+	NOT = { just_goods_fleet_zone_malacca_trigger = yes }
+}
+
+just_goods_fleet_zone_south_china_sea_trigger = {
+	OR = {
+		area = area:south_china_coastline
+		area = area:east_china_coastline
+		province_definition = province_definition:chan_bo_coast_sea_province
+		province_definition = province_definition:vietnam_coast_province
+		province_definition = province_definition:thanh_hoa_coast_sea_province
+		province_definition = province_definition:mekong_coast_sea_province
+		province_definition = province_definition:ayodhya_coast_sea_province
+		province_definition = province_definition:kelantan_coast_sea_province
+	}
+}
+
+just_goods_fleet_zone_caribbean_trigger = {
+	OR = {
+		area = area:gulf_of_mexico_area
+		area = area:west_caribbean_sea_area
+		area = area:east_caribbean_sea_area
+		area = area:bahamas_sea_area
+		area = area:antilles_sea_area
+	}
+}
+
+# Country scope: a European power with Caribbean ports, whose treasure ships
+# might be met in the Atlantic.
+just_goods_fleet_treasure_fleet_owner_trigger = {
+	NOT = { this = root }
+	capital ?= { continent = continent:europe }
+	any_owned_location = {
+		is_port = yes
+		OR = {
+			region = region:caribbean_region
+			region = region:mesoamerica_region
+			region = region:central_america_region
+			region = region:colombia_region
+		}
+	}
+}
+
+# Country scope: another European power with ports on the West African coast,
+# not allied with us, whose warships might demand a licence.
+just_goods_fleet_west_africa_monopoly_trigger = {
+	NOT = { this = root }
+	NOT = { is_enemy_of = root }
+	NOT = { is_allied_with = { target = root } }
+	capital ?= { continent = continent:europe }
+	any_owned_location = {
+		is_port = yes
+		sub_continent = sub_continent:west_africa
+	}
+}
+
+# Country scope: another European power with ports on the East African coast,
+# not allied with us, whose captains might demand a toll.
+just_goods_fleet_east_africa_monopoly_trigger = {
+	NOT = { this = root }
+	NOT = { is_enemy_of = root }
+	NOT = { is_allied_with = { target = root } }
+	capital ?= { continent = continent:europe }
+	any_owned_location = {
+		is_port = yes
+		OR = {
+			sub_continent = sub_continent:east_africa
+			sub_continent = sub_continent:southern_africa
+		}
+	}
+}
+
+# Country scope: a European power (not allied with us) with ports in India,
+# selling passes like the Portuguese cartaz.
+just_goods_fleet_cartaz_power_trigger = {
+	NOT = { this = root }
+	NOT = { is_enemy_of = root }
+	NOT = { is_allied_with = { target = root } }
+	capital ?= { continent = continent:europe }
+	any_owned_location = {
+		is_port = yes
+		OR = {
+			region = region:western_india_region
+			region = region:deccan_region
+		}
+	}
+}
+
+# Country scope: owns a port on the Gujarat and Sindh coast (pilgrim ships).
+just_goods_fleet_gujarat_power_trigger = {
+	NOT = { this = root }
+	any_owned_location = {
+		is_port = yes
+		any_neighbor_location = { area = area:western_india_sea_zones_area }
+	}
+}
+
+# Country scope: a Muslim power (not allied with us) with a port on the Red Sea
+# or the Persian Gulf, able to send a war fleet into the Arabian Sea.
+just_goods_fleet_red_sea_power_trigger = {
+	NOT = { this = root }
+	NOT = { is_allied_with = { target = root } }
+	religion.group = religion_group:muslim
+	any_owned_location = {
+		is_port = yes
+		any_neighbor_location = {
+			OR = {
+				area = area:red_sea_area
+				area = area:persian_gulf_sea_zones_area
+			}
+		}
+	}
+}
+
+# Country scope: owns a port on the Gulf of Oman (not allied with us).
+just_goods_fleet_oman_power_trigger = {
+	NOT = { this = root }
+	NOT = { is_allied_with = { target = root } }
+	any_owned_location = {
+		is_port = yes
+		any_neighbor_location = { area = area:oman_sea_zones_area }
+	}
+}
+
+# Country scope: a non-European power (not allied with us) with ports in Malabar.
+just_goods_fleet_malabar_power_trigger = {
+	NOT = { this = root }
+	NOT = { is_allied_with = { target = root } }
+	NOT = { capital ?= { continent = continent:europe } }
+	any_owned_location = {
+		is_port = yes
+		area = area:malabar_area
+	}
+}
+
+# Country scope: a non-European power (not allied with us) with ports in Konkan.
+just_goods_fleet_konkan_power_trigger = {
+	NOT = { this = root }
+	NOT = { is_allied_with = { target = root } }
+	NOT = { capital ?= { continent = continent:europe } }
+	any_owned_location = {
+		is_port = yes
+		area = area:konkan_area
+	}
+}
+
+# Country scope: a power (not allied with us) with ports in Arakan.
+just_goods_fleet_arakan_power_trigger = {
+	NOT = { this = root }
+	NOT = { is_allied_with = { target = root } }
+	any_owned_location = {
+		is_port = yes
+		area = area:arakhan_area
+	}
+}
+
+# Country scope: a non-European ruler (not allied with us) with ports on the
+# Indian coast. Used for tolls and rival rulers.
+just_goods_fleet_indian_coast_ruler_trigger = {
+	NOT = { this = root }
+	NOT = { is_allied_with = { target = root } }
+	NOT = { capital ?= { continent = continent:europe } }
+	NOT = { top_overlord ?= { capital ?= { continent = continent:europe } } }
+	any_owned_location = {
+		is_port = yes
+		OR = {
+			region = region:deccan_region
+			region = region:bengal_region
+		}
+	}
+}
+
+# Country scope: a Muslim, non-European power (not allied with us) with ports
+# in northern Sumatra, like Aceh.
+just_goods_fleet_aceh_power_trigger = {
+	NOT = { this = root }
+	NOT = { is_allied_with = { target = root } }
+	NOT = { capital ?= { continent = continent:europe } }
+	religion.group = religion_group:muslim
+	any_owned_location = {
+		is_port = yes
+		area = area:north_sumatra_area
+	}
+}
+
+# Country scope: a non-European sultanate (not allied with us) with ports in
+# the Moluccas, like Ternate or Tidore.
+just_goods_fleet_moluccas_sultan_trigger = {
+	NOT = { this = root }
+	NOT = { is_allied_with = { target = root } }
+	NOT = { capital ?= { continent = continent:europe } }
+	any_owned_location = {
+		is_port = yes
+		area = area:moluccas_area
+	}
+}
+
+# Country scope: a European power (not allied with us) holding ports in the
+# Moluccas, enforcing a spice monopoly.
+just_goods_fleet_moluccas_monopoly_trigger = {
+	NOT = { this = root }
+	NOT = { is_enemy_of = root }
+	NOT = { is_allied_with = { target = root } }
+	capital ?= { continent = continent:europe }
+	any_owned_location = {
+		is_port = yes
+		area = area:moluccas_area
+	}
+}
+
+# Country scope: a non-European power (not allied with us) with ports in
+# Guangdong or Fujian, enforcing the sea ban.
+just_goods_fleet_china_coast_power_trigger = {
+	NOT = { this = root }
+	NOT = { is_allied_with = { target = root } }
+	NOT = { capital ?= { continent = continent:europe } }
+	any_owned_location = {
+		is_port = yes
+		OR = {
+			area = area:guangdong_area
+			area = area:fujian_area
+		}
+	}
+}
+
+# Country scope: a non-European power (not allied with us) with ports in
+# Fujian or Taiwan, like the Zheng.
+just_goods_fleet_fujian_power_trigger = {
+	NOT = { this = root }
+	NOT = { is_allied_with = { target = root } }
+	NOT = { capital ?= { continent = continent:europe } }
+	any_owned_location = {
+		is_port = yes
+		OR = {
+			area = area:fujian_area
+			area = area:taiwan_area
+		}
+	}
+}
+
+# Country scope: a European power (not allied with us) with ports in
+# Guangdong, like the Portuguese at Macau.
+just_goods_fleet_macau_rival_trigger = {
+	NOT = { this = root }
+	NOT = { is_enemy_of = root }
+	NOT = { is_allied_with = { target = root } }
+	capital ?= { continent = continent:europe }
+	any_owned_location = {
+		is_port = yes
+		area = area:guangdong_area
+	}
+}
+
+# Country scope: a Japanese power with ports, sending red-seal ships.
+just_goods_fleet_japan_trader_trigger = {
+	NOT = { this = root }
+	any_owned_location = {
+		is_port = yes
+		region = region:japan_region
+	}
+}
+
+# Country scope: a European power (not allied with us, not at war) with
+# Caribbean ports, whose coast guards stop interlopers.
+just_goods_fleet_caribbean_power_trigger = {
+	NOT = { this = root }
+	NOT = { is_enemy_of = root }
+	NOT = { is_allied_with = { target = root } }
+	capital ?= { continent = continent:europe }
+	any_owned_location = {
+		is_port = yes
+		OR = {
+			region = region:caribbean_region
+			region = region:mesoamerica_region
+			region = region:central_america_region
+			region = region:colombia_region
+		}
+	}
+}

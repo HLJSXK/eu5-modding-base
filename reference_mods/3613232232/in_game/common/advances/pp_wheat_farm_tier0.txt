@@ -1,0 +1,9 @@
+﻿# >>> eu5-building-pipeline:wheat_farm:advancement
+pp_heavy_plough = {
+age = age_1_traditions
+requires = horse_riding_advance
+unlock_production_method = pp_wheat_farm_heavy_plough
+unlock_production_method = pp_legume_farm_stubble_sowing
+ai_weight = { add = 50 }
+}
+# <<< eu5-building-pipeline:wheat_farm:advancement

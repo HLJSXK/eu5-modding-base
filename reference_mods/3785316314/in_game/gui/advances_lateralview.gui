@@ -1,4 +1,4 @@
-types AdvancesTypes
+﻿types AdvancesTypes
 {
     type divider_age = icon {
 		using = bg_divider_age
@@ -742,8 +742,28 @@ lateralview = {
 							blockoverride "tab_text"{
 								text = "ACADEMIES_TEXT"
 							}
-							tooltipwidget = { 
-								using = SubTabAgesTooltip
+							tooltipwidget = {
+								ContextualTooltipType = {
+									blockoverride "title_icon" {
+										icon = {
+											texture = "gfx/interface/icons/laws/categories/academic.dds"
+											using = tooltip_title_icon_size
+										}
+									}
+									blockoverride "title_text" {
+										text = "ACADEMIES_TEXT"
+									}
+									blockoverride "concept_link" {
+										text = [academy|e]
+									}
+									blockoverride "tooltip_content" {
+										TooltipTextBlock = {
+											blockoverride "text" {
+												text = "ACADEMIES_TAB_TT"
+											}
+										}
+									}
+								}
 							}
 							onclick = "[AdvancesLateralView.Vars.Set( 'subtab', 'academies' )]"
 							down = "[AdvancesLateralView.Vars.HasValue( 'subtab', 'academies' )]"
@@ -765,6 +785,7 @@ lateralview = {
                         ### UNIQUE
                         button_secondary_tab_alt = {
                             using = layoutpolicy_expanding
+							visible = "[AdvancesLateralView.HasUniqueAdvances]"
 							blockoverride "tab_text" {
 								text = "COUNTRY_ADVANCES_TAB"
 							}
@@ -857,163 +878,61 @@ lateralview = {
 					}
 
 					### ACADEMIES CONTENT
-					vbox = {
-    					using = layoutpolicy_expanding
-    					visible = "[AdvancesLateralView.Vars.HasValue('subtab', 'academies')]"
-    					margin_top = 8
-						spacing = 12
-						margin_left = 12
-    					margin_right = 12
-
-						### TOP UNIVERSITIES
-						vbox = {
-							layoutpolicy_horizontal = expanding
-							using = bg_paper_card_fancy
-
-							# HEADER
+					scrollarea = {
+						using = layoutpolicy_expanding
+						visible = "[AdvancesLateralView.Vars.HasValue('subtab', 'academies')]"
+						scrollbarpolicy_horizontal = always_off
+						
+						autoresizeviewport = yes
+						viewportwidget = {
 							widget = {
-								layoutpolicy_horizontal = expanding
-								size = { -1 40 }
-
-								using = bg_card_header_01
-								blockoverride "bg_card_header_01_bg" {
-									background = {
-										using = bg_card_header_01_default
-										alpha = 0.6
-									}
-								}
-								blockoverride "header_color" {
-									using = color_advances_texture
-								}
-								blockoverride "header_pattern_texture_density" {texture_density = 1.6}
-								blockoverride "header_pattern_alpha" { alpha = 0.5 }
-
-								hbox = {
-									margin_left = 8
-									spacing = 4
-
-									icon = {
-										size = { 30 30 }
-										texture = "gfx/interface/icons/laws/categories/academic.dds"
-										glow = {
-											name = "drop_shadow"
-											glow_radius = 1
-											color = {0.0 0.0 0.0 1.0}
-											alpha = 0.2
-										}
-									}
-
-									text_single = {
-										size = { 200 20 }
-										align = left|nobaseline
-										autoresize = no
-										text = "TOP_UNIVERSITIES_HEADER"
-									}
-
-									expand = {}
-
-									### ACADEMIES COUNT
-									subheader_unified_icon = {
-										blockoverride "mirror_layout" { righttoleft = yes }
-										blockoverride "subheader_unified_icon" {
-											icon = {
-												size = { 30 30 }
-												texture = "gfx/interface/icons/modifier_types/academy_max_level.dds"
-												glow = {
-													name = "drop_shadow"
-													glow_radius = 1
-													color = {0.0 0.0 0.0 1.0}
-													alpha = 0.2
-												}
-											}
-										}
-										blockoverride "subheader_unified_top_text" {
-											text = "ACADEMIES_TEXT_NUMBER"
-											align = right|nobaseline
-										}
-										blockoverride "subheader_unified_bottom_text" {
-											raw_text = "[Player.GetModifierValue('academy_max_level')|0]"
-											align = right|nobaseline
-										}
-
-										tooltipwidget = { BasicFunctionalTooltip = {} }
-									}
-								}
-							}
-
-							# LIST
-							widget = {
-								layoutpolicy_horizontal = expanding
-								layoutpolicy_vertical = fixed
-								size = { -1 218 }
-
-								scroll_list = {
-									size = { 100% 100% }
-									blockoverride "scroll_list_content" {
-										addcolumn = 100%
-										addrow = 36
-										datamodel = "[GetGlobalList('global_academies_list')]"
-										item = {
-											academy_list_item = {}
-										}
-									}
-								}
+								scissor = yes
 							}
 						}
 
-						### ACADEMIC ACTIONS
-						vbox = {
-							layoutpolicy_horizontal = expanding
-							using = bg_paper_card_fancy
+						scrollbar_vertical = {
+							using = Scrollbar_Vertical_Small
+						}
 
-							### ACADEMIC INFLUENCE HEADER
-							widget = {
+						scrollwidget = {
+							vbox = {
 								layoutpolicy_horizontal = expanding
-								size = { -1 40 }
+								margin_top = 8
+								margin_bottom = 8
+								margin_left = 12
+								margin_right = 12
+								spacing = 12
 
-								using = bg_card_header_01
-								blockoverride "bg_card_header_01_bg" {
-									background = {
-										using = bg_card_header_01_default
-										alpha = 0.6
-									}
-								}
-								blockoverride "header_color" {
-									using = color_advances_texture
-								}
-								blockoverride "header_pattern_texture_density" {texture_density = 1.6}
-								blockoverride "header_pattern_alpha" { alpha = 0.5 }
+								### TOP UNIVERSITIES
+								vbox = {
+									layoutpolicy_horizontal = expanding
+									using = bg_paper_card_fancy
 
-								hbox = {
-									margin_left = 8
-									spacing = 4
+									# HEADER
+									widget = {
+										layoutpolicy_horizontal = expanding
+										size = { -1 40 }
 
-									icon = {
-										size = { 30 30 }
-										texture = "gfx/interface/icons/laws/categories/academic.dds"
-										glow = {
-											name = "drop_shadow"
-											glow_radius = 1
-											color = {0.0 0.0 0.0 1.0}
-											alpha = 0.2
+										using = bg_card_header_01
+										blockoverride "bg_card_header_01_bg" {
+											background = {
+												using = bg_card_header_01_default
+												alpha = 0.6
+											}
 										}
-									}
+										blockoverride "header_color" {
+											using = color_advances_texture
+										}
+										blockoverride "header_pattern_texture_density" {texture_density = 1.6}
+										blockoverride "header_pattern_alpha" { alpha = 0.5 }
 
-									text_single = {
-										size = { 140 20 }
-										align = left|nobaseline
-										autoresize = no
-										text = "ACADEMIC_ACTIONS"
-									}
+										hbox = {
+											margin_left = 8
+											spacing = 4
 
-									expand = {}
-
-									subheader_unified_icon = {
-										blockoverride "mirror_layout" { righttoleft = yes }
-										blockoverride "subheader_unified_icon" {
 											icon = {
 												size = { 30 30 }
-												texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
+												texture = "gfx/interface/icons/laws/categories/academic.dds"
 												glow = {
 													name = "drop_shadow"
 													glow_radius = 1
@@ -1021,316 +940,471 @@ lateralview = {
 													alpha = 0.2
 												}
 											}
-										}
-										blockoverride "subheader_unified_top_text" {
-											text = [academic_influence|e]
-											align = right|nobaseline
-										}
-										blockoverride "subheader_unified_bottom_text" {
-											raw_text = "[Player.MakeScope.GetVariable('academic_influence').GetValue|2]"
-											align = right|nobaseline
-										}
 
-										tooltipwidget = {
-											using = academic_influence_tooltip
+											text_single = {
+												size = { 200 20 }
+												align = left|nobaseline
+												autoresize = no
+												text = "TOP_UNIVERSITIES_HEADER"
+											}
+
+											expand = {}
+
+											### ACADEMIES COUNT
+											subheader_unified_icon = {
+												blockoverride "mirror_layout" { righttoleft = yes }
+												blockoverride "subheader_unified_icon" {
+													icon = {
+														size = { 30 30 }
+														texture = "gfx/interface/icons/modifier_types/academy_max_level.dds"
+														glow = {
+															name = "drop_shadow"
+															glow_radius = 1
+															color = {0.0 0.0 0.0 1.0}
+															alpha = 0.2
+														}
+													}
+												}
+												blockoverride "subheader_unified_top_text" {
+													text = "ACADEMIES_TEXT_NUMBER"
+													align = right|nobaseline
+												}
+												blockoverride "subheader_unified_bottom_text" {
+													raw_text = "[Player.GetModifierValue('academy_max_level')|0]"
+													align = right|nobaseline
+												}
+
+												tooltipwidget = { BasicFunctionalTooltip = {} }
+											}
+										}
+									}
+
+									# LIST
+									widget = {
+										layoutpolicy_horizontal = expanding
+										layoutpolicy_vertical = fixed
+										size = { -1 218 }
+
+										scroll_list = {
+											size = { 100% 100% }
+											blockoverride "scroll_list_content" {
+												addcolumn = 100%
+												addrow = 36
+												datamodel = "[GetGlobalList('global_academies_list')]"
+												item = {
+													academy_list_item = {}
+												}
+											}
 										}
 									}
 								}
-							}
 
-							### ACADEMIC ACTIONS LIST
-							vbox = {
-								layoutpolicy_horizontal = expanding
-								margin = { 8 8 }
-								spacing = 2
+								### ACADEMIC ACTIONS
+								vbox = {
+									layoutpolicy_horizontal = expanding
+									using = bg_paper_card_fancy
+
+									### ACADEMIC INFLUENCE HEADER
+									widget = {
+										layoutpolicy_horizontal = expanding
+										size = { -1 40 }
+
+										using = bg_card_header_01
+										blockoverride "bg_card_header_01_bg" {
+											background = {
+												using = bg_card_header_01_default
+												alpha = 0.6
+											}
+										}
+										blockoverride "header_color" {
+											using = color_advances_texture
+										}
+										blockoverride "header_pattern_texture_density" {texture_density = 1.6}
+										blockoverride "header_pattern_alpha" { alpha = 0.5 }
+
+										hbox = {
+											margin_left = 8
+											spacing = 4
+
+											icon = {
+												size = { 30 30 }
+												texture = "gfx/interface/icons/laws/categories/academic.dds"
+												glow = {
+													name = "drop_shadow"
+													glow_radius = 1
+													color = {0.0 0.0 0.0 1.0}
+													alpha = 0.2
+												}
+											}
+
+											text_single = {
+												size = { 140 20 }
+												align = left|nobaseline
+												autoresize = no
+												text = "ACADEMIC_ACTIONS"
+											}
+
+											expand = {}
+
+											subheader_unified_icon = {
+												blockoverride "mirror_layout" { righttoleft = yes }
+												blockoverride "subheader_unified_icon" {
+													icon = {
+														size = { 30 30 }
+														texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
+														glow = {
+															name = "drop_shadow"
+															glow_radius = 1
+															color = {0.0 0.0 0.0 1.0}
+															alpha = 0.2
+														}
+													}
+												}
+												blockoverride "subheader_unified_top_text" {
+													text = [academic_influence|e]
+													align = right|nobaseline
+												}
+												blockoverride "subheader_unified_bottom_text" {
+													raw_text = "[Player.MakeScope.GetVariable('academic_influence').GetValue|2]"
+													align = right|nobaseline
+												}
+
+												tooltipwidget = {
+													using = academic_influence_tooltip
+												}
+											}
+										}
+									}
+
+									### ACADEMIC ACTIONS LIST
+									vbox = {
+										layoutpolicy_horizontal = expanding
+										margin = { 8 8 }
+										spacing = 2
 								
-								# Invite Scholar
-								widget = {
-									layoutpolicy_horizontal = expanding
-									size = { -1 34 }
+										# Invite Scholar
+										widget = {
+											layoutpolicy_horizontal = expanding
+											size = { -1 34 }
 
-									action_button_regular = {
-										size = { 100% 30 }
-										text = "invite_foreign_scholar"
-										title = "invite_foreign_scholar"
-										actor = "[Player]"
-										left_click_and_hold_action = {
-											action_name = "invite_foreign_scholar"
-										}
+											button_regular_diamond = {
+												size = { 100% 30 }
+												text = "invite_foreign_scholar"
+												enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+												tooltipmeta = {
+													title = "invite_foreign_scholar"
+												}
+												scripted_action_tooltip = {
+													click_type = left
+													click_mode = confirm
+													action_name = "invite_foreign_scholar"
+													actor = "[Player]"
+												}
 
-										tooltipwidget = { 
-											using = action_tooltip_pop_out
-											blockoverride "title_icon" {
+												tooltipwidget = { 
+													using = action_tooltip_pop_out
+													blockoverride "title_icon" {
+														icon = {
+															using = tooltip_title_icon_size
+															texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
+														}
+													}
+												}
+
+												text_single = {
+													raw_text = "25"
+													default_format = "#color_yellow"
+													autoresize = no
+													margin_right = 20
+													size = { 98% 30 }
+													align = right|vcenter
+													using = Font_Size_Very_Small
+												}
+
 												icon = {
-													using = tooltip_title_icon_size
+													size = { 16 16 }
+													parentanchor = right|vcenter
+													position = { -11 0 }
 													texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
 												}
 											}
 										}
 
-										text_single = {
-											raw_text = "25"
-											default_format = "#color_yellow"
-											autoresize = no
-											margin_right = 20
-											size = { 98% 30 }
-											align = right|vcenter
-											using = Font_Size_Very_Small
-										}
+										# Arrange Tutelage
+										widget = {
+											layoutpolicy_horizontal = expanding
+											size = { -1 34 }
 
-										icon = {
-											size = { 16 16 }
-											parentanchor = right|vcenter
-											position = { -11 0 }
-											texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
-										}
-									}
-								}
+											button_regular_diamond = {
+												size = { 100% 30 }
+												text = "arrange_tutelage"
+												enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+												tooltipmeta = {
+													title = "arrange_tutelage"
+												}
+												scripted_action_tooltip = {
+													click_type = left
+													click_mode = single
+													action_name = "arrange_tutelage"
+													actor = "[Player]"
+												}
 
-								# Arrange Tutelage
-								widget = {
-									layoutpolicy_horizontal = expanding
-									size = { -1 34 }
+												tooltipwidget = { 
+													using = action_tooltip_pop_out
+													blockoverride "title_icon" {
+														icon = {
+															using = tooltip_title_icon_size
+															texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
+														}
+													}
+												}
 
-									action_button_regular = {
-										size = { 100% 30 }
-										text = "arrange_tutelage"
-										title = "arrange_tutelage"
-										actor = "[Player]"
-										left_action = {
-											action_name = "arrange_tutelage"
-										}
+												text_single = {
+													raw_text = "30"
+													default_format = "#color_yellow"
+													autoresize = no
+													margin_right = 20
+													size = { 98% 30 }
+													align = right|vcenter
+													using = Font_Size_Very_Small
+												}
 
-										tooltipwidget = { 
-											using = action_tooltip_pop_out
-											blockoverride "title_icon" {
 												icon = {
-													using = tooltip_title_icon_size
+													size = { 16 16 }
+													parentanchor = right|vcenter
+													position = { -11 0 }
 													texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
 												}
 											}
 										}
 
-										text_single = {
-											raw_text = "30"
-											default_format = "#color_yellow"
-											autoresize = no
-											margin_right = 20
-											size = { 98% 30 }
-											align = right|vcenter
-											using = Font_Size_Very_Small
-										}
+										# Expand Royal Library
+										widget = {
+											layoutpolicy_horizontal = expanding
+											size = { -1 34 }
 
-										icon = {
-											size = { 16 16 }
-											parentanchor = right|vcenter
-											position = { -11 0 }
-											texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
-										}
-									}
-								}
+											button_regular_diamond = {
+												size = { 100% 30 }
+												text = "expand_royal_library"
+												enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+												tooltipmeta = {
+													title = "expand_royal_library"
+												}
+												scripted_action_tooltip = {
+													click_type = left
+													click_mode = confirm
+													action_name = "expand_royal_library"
+													actor = "[Player]"
+												}
 
-								# Expand Royal Library
-								widget = {
-									layoutpolicy_horizontal = expanding
-									size = { -1 34 }
+												tooltipwidget = { 
+													using = action_tooltip_pop_out
+													blockoverride "title_icon" {
+														icon = {
+															using = tooltip_title_icon_size
+															texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
+														}
+													}
+												}
 
-									action_button_regular = {
-										size = { 100% 30 }
-										text = "expand_royal_library"
-										title = "expand_royal_library"
-										actor = "[Player]"
-										left_click_and_hold_action = {
-											action_name = "expand_royal_library"
-										}
+												text_single = {
+													raw_text = "35"
+													default_format = "#color_yellow"
+													autoresize = no
+													margin_right = 20
+													size = { 98% 30 }
+													align = right|vcenter
+													using = Font_Size_Very_Small
+												}
 
-										tooltipwidget = { 
-											using = action_tooltip_pop_out
-											blockoverride "title_icon" {
 												icon = {
-													using = tooltip_title_icon_size
+													size = { 16 16 }
+													parentanchor = right|vcenter
+													position = { -11 0 }
 													texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
 												}
 											}
 										}
 
-										text_single = {
-											raw_text = "35"
-											default_format = "#color_yellow"
-											autoresize = no
-											margin_right = 20
-											size = { 98% 30 }
-											align = right|vcenter
-											using = Font_Size_Very_Small
-										}
+										# Appoint Scholar
+										widget = {
+											layoutpolicy_horizontal = expanding
+											size = { -1 34 }
 
-										icon = {
-											size = { 16 16 }
-											parentanchor = right|vcenter
-											position = { -11 0 }
-											texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
-										}
-									}
-								}
+											button_regular_diamond = {
+												size = { 100% 30 }
+												text = "appoint_scholar"
+												enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+												tooltipmeta = {
+													title = "appoint_scholar"
+												}
+												scripted_action_tooltip = {
+													click_type = left
+													click_mode = single
+													action_name = "appoint_scholar"
+													actor = "[Player]"
+												}
 
-								# Appoint Scholar
-								widget = {
-									layoutpolicy_horizontal = expanding
-									size = { -1 34 }
+												tooltipwidget = { 
+													using = action_tooltip_pop_out
+													blockoverride "title_icon" {
+														icon = {
+															using = tooltip_title_icon_size
+															texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
+														}
+													}
+												}
 
-									action_button_regular = {
-										size = { 100% 30 }
-										text = "appoint_scholar"
-										title = "appoint_scholar"
-										actor = "[Player]"
-										left_action = {
-											action_name = "appoint_scholar"
-										}
+												text_single = {
+													raw_text = "45"
+													default_format = "#color_yellow"
+													autoresize = no
+													margin_right = 20
+													size = { 98% 30 }
+													align = right|vcenter
+													using = Font_Size_Very_Small
+												}
 
-										tooltipwidget = { 
-											using = action_tooltip_pop_out
-											blockoverride "title_icon" {
 												icon = {
-													using = tooltip_title_icon_size
+													size = { 16 16 }
+													parentanchor = right|vcenter
+													position = { -11 0 }
 													texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
 												}
 											}
 										}
 
-										text_single = {
-											raw_text = "45"
-											default_format = "#color_yellow"
-											autoresize = no
-											margin_right = 20
-											size = { 98% 30 }
-											align = right|vcenter
-											using = Font_Size_Very_Small
-										}
+										# Assemble Learned Council
+										widget = {
+											layoutpolicy_horizontal = expanding
+											size = { -1 34 }
 
-										icon = {
-											size = { 16 16 }
-											parentanchor = right|vcenter
-											position = { -11 0 }
-											texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
-										}
-									}
-								}
+											button_regular_diamond = {
+												size = { 100% 30 }
+												text = "assemble_learned_council"
+												enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+												tooltipmeta = {
+													title = "assemble_learned_council"
+												}
+												scripted_action_tooltip = {
+													click_type = left
+													click_mode = confirm
+													action_name = "assemble_learned_council"
+													actor = "[Player]"
+												}
 
-								# Assemble Learned Council
-								widget = {
-									layoutpolicy_horizontal = expanding
-									size = { -1 34 }
+												tooltipwidget = { 
+													using = action_tooltip_pop_out
+													blockoverride "title_icon" {
+														icon = {
+															using = tooltip_title_icon_size
+															texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
+														}
+													}
+												}
 
-									action_button_regular = {
-										size = { 100% 30 }
-										text = "assemble_learned_council"
-										title = "assemble_learned_council"
-										actor = "[Player]"
-										left_click_and_hold_action = {
-											action_name = "assemble_learned_council"
-										}
+												text_single = {
+													raw_text = "75"
+													default_format = "#color_yellow"
+													autoresize = no
+													margin_right = 20
+													size = { 98% 30 }
+													align = right|vcenter
+													using = Font_Size_Very_Small
+												}
 
-										tooltipwidget = { 
-											using = action_tooltip_pop_out
-											blockoverride "title_icon" {
 												icon = {
-													using = tooltip_title_icon_size
+													size = { 16 16 }
+													parentanchor = right|vcenter
+													position = { -11 0 }
 													texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
 												}
 											}
 										}
 
-										text_single = {
-											raw_text = "75"
-											default_format = "#color_yellow"
-											autoresize = no
-											margin_right = 20
-											size = { 98% 30 }
-											align = right|vcenter
-											using = Font_Size_Very_Small
-										}
+										# Promote Center of Learning
+										widget = {
+											layoutpolicy_horizontal = expanding
+											size = { -1 34 }
 
-										icon = {
-											size = { 16 16 }
-											parentanchor = right|vcenter
-											position = { -11 0 }
-											texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
-										}
-									}
-								}
+											button_regular_diamond = {
+												size = { 100% 30 }
+												text = "promote_center_learning"
+												enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+												tooltipmeta = {
+													title = "promote_center_learning"
+												}
+												scripted_action_tooltip = {
+													click_type = left
+													click_mode = single
+													action_name = "promote_center_learning"
+													actor = "[Player]"
+												}
 
-								# Promote Center of Learning
-								widget = {
-									layoutpolicy_horizontal = expanding
-									size = { -1 34 }
+												tooltipwidget = { 
+													using = action_tooltip_pop_out
+													blockoverride "title_icon" {
+														icon = {
+															using = tooltip_title_icon_size
+															texture = "gfx/interface/icons/flat_icons/gold.dds"
+														}
+													}
+												}
 
-									action_button_regular = {
-										size = { 100% 30 }
-										text = "promote_center_learning"
-										title = "promote_center_learning"
-										actor = "[Player]"
-										left_action = {
-											action_name = "promote_center_learning"
-										}
+												text_single = {
+													text = "PROMOTE_CENTER_OF_LEARNING_COST"
+													default_format = "#color_yellow"
+													autoresize = no
+													margin_right = 20
+													size = { 98% 30 }
+													align = right|vcenter
+													using = Font_Size_Very_Small
+												}
 
-										tooltipwidget = { 
-											using = action_tooltip_pop_out
-											blockoverride "title_icon" {
 												icon = {
-													using = tooltip_title_icon_size
+													size = { 16 16 }
+													parentanchor = right|vcenter
+													position = { -11 0 }
 													texture = "gfx/interface/icons/flat_icons/gold.dds"
 												}
 											}
 										}
 
-										text_single = {
-											text = "PROMOTE_CENTER_OF_LEARNING_COST"
-											default_format = "#color_yellow"
-											autoresize = no
-											margin_right = 20wai
-											size = { 98% 30 }
-											align = right|vcenter
-											using = Font_Size_Very_Small
-										}
+										# Dissolve Academy
+										widget = {
+											layoutpolicy_horizontal = expanding
+											size = { -1 34 }
 
-										icon = {
-											size = { 16 16 }
-											parentanchor = right|vcenter
-											position = { -11 0 }
-											texture = "gfx/interface/icons/flat_icons/gold.dds"
-										}
-									}
-								}
+											button_regular_diamond = {
+												size = { 100% 30 }
+												text = "dissolve_academy"
+												enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+												tooltipmeta = {
+													title = "dissolve_academy"
+												}
+												scripted_action_tooltip = {
+													click_type = left
+													click_mode = confirm
+													action_name = "dissolve_academy"
+													actor = "[Player]"
+												}
 
-								# Dissolve Academy
-								widget = {
-									layoutpolicy_horizontal = expanding
-									size = { -1 34 }
-
-									action_button_regular = {
-										size = { 100% 30 }
-										text = "dissolve_academy"
-										title = "dissolve_academy"
-										actor = "[Player]"
-										left_action = {
-											action_name = "dissolve_academy"
-										}
-
-										tooltipwidget = { 
-											using = action_tooltip_pop_out
-											blockoverride "title_icon" {
-												icon = {
-													using = tooltip_title_icon_size
-													texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
+												tooltipwidget = { 
+													using = action_tooltip_pop_out
+													blockoverride "title_icon" {
+														icon = {
+															using = tooltip_title_icon_size
+															texture = "gfx/interface/icons/flat_icons/academic_influence.dds"
+														}
+													}
 												}
 											}
 										}
 									}
 								}
+
 							}
 						}
-
-						expand = { }
 					}
 					
 					### COUNTRY ADVANCES CONTENT
@@ -1399,6 +1473,7 @@ lateralview = {
 									item = {
 										widget = {
 											size = { 100% 85 }
+											visible = "[Not(IsDataModelEmpty(AdvancesLateralView.GetUniqueAdvancesForAge(Age.Self)))]"
 											using = advances_age_card
 											blockoverride "age_card_button_visible" {
 												visible = no
@@ -1469,33 +1544,53 @@ lateralview = {
 																}
 															}
 
-															button = {
+															widget = {
 																parentanchor = center
 																size = { 32 32 }
-														
-																texture = "gfx/interface/advance/backgrounds/green.dds"
-																texture_density = 2
-														
-																enabled = "[Or3(AdvanceItem.CanAddToResearchQueue, AdvanceItem.CanRemoveFromResearchQueue, AdvanceItem.IsResearched)]"
-																# enabled = "[Not(IsFutureAge(Age.Self))]"
+
 																datacontext = "[AdvanceItem.GetAdvance]"
 																datacontext = "[Advance.GetDefinition]"
 																datacontext = "[GetPlayer]"
-														
-																tooltipwidget = {
-																	using = Advance_tooltip_for_tech_tree
-																	blockoverride "advance_prerequisites" {
-																		TooltipConditionList = {
-																			blockoverride "block_title" {
-																				text = "COUNTRY_ADVANCE_PREREQUISITES_LABEL"
+
+																button = {
+																	visible = "[Not(AdvanceItem.IsResearched)]"
+																	size = { 100% 100% }
+															
+																	texture = "gfx/interface/advance/backgrounds/green.dds"
+																	texture_density = 2
+															
+																	enabled = "[Or3(AdvanceItem.CanAddToResearchQueue, AdvanceItem.CanRemoveFromResearchQueue, AdvanceItem.IsResearched)]"
+																	# enabled = "[Not(IsFutureAge(Age.Self))]"
+
+																	tooltipwidget = {
+																		using = Advance_tooltip_for_tech_tree
+																		blockoverride "advance_prerequisites" {
+																			TooltipConditionList = {
+																				blockoverride "block_title" {
+																					text = "COUNTRY_ADVANCE_PREREQUISITES_LABEL"
+																				}
+															
+																				visible = "[And(Not(AdvanceItem.IsResearched), Not(EqualTo_int32(AdvanceItem.GetPrerequisiteTotal, AdvanceItem.GetPrerequisiteProgress)))]"
+																				textcontext = "[AdvanceItem.GetPrerequisiteProgressTooltip]"
 																			}
-														
-																			visible = "[And(Not(AdvanceItem.IsResearched), Not(EqualTo_int32(AdvanceItem.GetPrerequisiteTotal, AdvanceItem.GetPrerequisiteProgress)))]"
-																			textcontext = "[AdvanceItem.GetPrerequisiteProgressTooltip]"
-																		}
-																	}	
+																		}	
+																	}
+
+																	using = advance_button_info			
 																}
-														
+
+																icon = {
+																	visible = "[AdvanceItem.IsResearched]"
+																	size = { 100% 100% }
+
+																	texture = "gfx/interface/advance/backgrounds/green.dds"
+																	texture_density = 2
+
+																	tooltipwidget = {
+																		using = Advance_tooltip_for_tech_tree
+																	}
+																}
+
 																widget = {
 																	size = { 25 25 }
 																	parentanchor = center
@@ -1503,8 +1598,6 @@ lateralview = {
 																	blockoverride "advance_enabled_visible"  { visible = "[Or3(AdvanceItem.IsResearched, AdvanceItem.CanAddToResearchQueue, AdvanceItem.CanRemoveFromResearchQueue)]" }
 																	blockoverride "advance_disabled_visible" { visible = "[Not(Or3(AdvanceItem.IsResearched, AdvanceItem.CanAddToResearchQueue, AdvanceItem.CanRemoveFromResearchQueue))]" }
 																}
-														
-																using = advance_button_info
 
 																icon = {
 																	visible = "[And(AdvanceItem.IsInResearchQueue, Not(AdvanceItem.IsCurrentResearch))]"
@@ -1533,7 +1626,7 @@ lateralview = {
 																size = { 6 32 }
 																position = { 25 0 }
 									
-																progressbar = {
+																progressbar_framed = {
 																	parentanchor = center
 																	size = { 100% 100% }
 																	using = progress_bar_green_red_alt
@@ -1696,6 +1789,42 @@ template advance_item {
 							text = "[AdvanceItem.GetName]"
 						}
 
+						icon = {
+							size = { 20 20 }
+							texture = "gfx/interface/icons/flat_icons/special_conditions.dds"
+							texture_density = 2
+							visible = "[AdvanceItem.GetAdvance.HasResearchCostDiscount]"
+							tooltipwidget = {
+								using = research_discount_tooltip
+							}
+						}
+
+						hbox = {
+							visible = "[AdvanceItem.HasChildAdvances]"
+							spacing = 2
+							margin_left = 6
+
+							text_single = {
+								autoresize = yes
+								fontsize = 12
+								raw_text = "("
+							}
+							text_single = {
+								autoresize = yes
+								fontsize = 12
+								raw_text = "[AdvanceItem.GetChildAdvancesCount]"
+							}
+							icon = {
+								size = { 14 14 }
+								texture = "gfx/interface/icons/flat_icons/lock.dds"
+							}
+							text_single = {
+								autoresize = yes
+								fontsize = 12
+								raw_text = ")"
+							}
+						}
+
 						expand = {}
 
 						text_single = {
@@ -1729,7 +1858,7 @@ template advance_item {
 								size = { 80 10 }
 								visible = "[GreaterThan_int32(AdvanceItem.GetPrerequisiteTotal, '(int32)0')]"
 	
-								progressbar = {
+								progressbar_framed = {
 									size = { 100% 100% }
 									using = progress_bar_green_red_alt
 									min = 0
@@ -1788,6 +1917,42 @@ template advance_item {
 							autoresize = yes
 							fontsize = 15
 							text = "[AdvanceItem.GetName]"
+						}
+
+						icon = {
+							size = { 20 20 }
+							texture = "gfx/interface/icons/flat_icons/special_conditions.dds"
+							texture_density = 2
+							visible = "[AdvanceItem.GetAdvance.HasResearchCostDiscount]"
+							tooltipwidget = {
+								using = research_discount_tooltip
+							}
+						}
+
+						hbox = {
+							visible = "[AdvanceItem.HasChildAdvances]"
+							spacing = 2
+							margin_left = 6
+
+							text_single = {
+								autoresize = yes
+								fontsize = 12
+								raw_text = "("
+							}
+							text_single = {
+								autoresize = yes
+								fontsize = 12
+								raw_text = "[AdvanceItem.GetChildAdvancesCount]"
+							}
+							icon = {
+								size = { 14 14 }
+								texture = "gfx/interface/icons/flat_icons/lock.dds"
+							}
+							text_single = {
+								autoresize = yes
+								fontsize = 12
+								raw_text = ")"
+							}
 						}
 
 						expand = {}
@@ -1888,6 +2053,41 @@ template advance_item {
 							text = "[AdvanceItem.GetName]"
 						}
 
+						icon = {
+							size = { 20 20 }
+							texture = "gfx/interface/icons/flat_icons/special_conditions.dds"
+							texture_density = 2
+							visible = "[AdvanceItem.GetAdvance.HasResearchCostDiscount]"
+							tooltipwidget = {
+								using = research_discount_tooltip
+							}
+						}
+
+						hbox = {
+							visible = "[AdvanceItem.HasChildAdvances]"
+							spacing = 2
+							margin_left = 6
+
+							text_single = {
+								autoresize = yes
+								fontsize = 12
+								raw_text = "("
+							}
+							text_single = {
+								autoresize = yes
+								fontsize = 12
+								raw_text = "[AdvanceItem.GetChildAdvancesCount]"
+							}
+							icon = {
+								size = { 14 14 }
+								texture = "gfx/interface/icons/flat_icons/lock.dds"
+							}
+							text_single = {
+								autoresize = yes
+								fontsize = 12
+								raw_text = ")"
+							}
+						}
 
 						expand = {}
 
@@ -1965,9 +2165,41 @@ template advance_item {
 						blockoverride "block_title" {
 							text = "COUNTRY_ADVANCE_PREREQUISITES_LABEL"
 						}
-						
+
 						visible = "[And(Not(AdvanceItem.IsResearched), Not(EqualTo_int32(AdvanceItem.GetPrerequisiteTotal, AdvanceItem.GetPrerequisiteProgress)))]"
 						textcontext = "[AdvanceItem.GetPrerequisiteProgressTooltip]"
+					}
+				}
+
+				blockoverride "advance_children_preview" {
+					TooltipListBase = {
+						visible = "[AdvanceItem.HasChildAdvances]"
+
+						blockoverride "block_title" {
+							text = "ADVANCE_UNLOCKS_LABEL"
+						}
+
+						TooltipListRowContent = {
+							datamodel = "[AdvanceItem.GetChildAdvanceItems]"
+							item = {
+								TooltipManualTableField = {
+									blockoverride "field_content" {
+										widget = {
+											size = { 26 26 }
+											datacontext = "[ChildAdvanceItem.GetDefinition]"
+											datacontext = "[GetPlayer]"
+											using = advance_icon_base
+										}
+										text_single = {
+											autoresize = yes
+											tagtooltip_enabled = yes
+											text = "[ChildAdvanceItem.GetName]"
+										}
+										expand = {}
+									}
+								}
+							}
+						}
 					}
 				}
 			}
@@ -1976,23 +2208,12 @@ template advance_item {
 		}
 
 		advances_card_button = {
-			visible = "[Not(AdvanceItem.IsCurrentResearch)]"
+			visible = "[AdvanceItem.IsCurrentResearch]"
 			size = {100% 100%}
-			
+
 			datacontext = "[AdvanceItem.GetAdvance]"
 			tooltipwidget = {
-				using = Advance_tooltip_for_tech_tree
-
-				blockoverride "advance_prerequisites" {
-					TooltipConditionList = {
-						blockoverride "block_title" {
-							text = "COUNTRY_ADVANCE_PREREQUISITES_LABEL"
-						}
-
-						visible = "[And(Not(AdvanceItem.IsResearched), Not(EqualTo_int32(AdvanceItem.GetPrerequisiteTotal, AdvanceItem.GetPrerequisiteProgress)))]"
-						textcontext = "[AdvanceItem.GetPrerequisiteProgressTooltip]"
-					}
-				}
+				using = current_research_tooltip
 			}
 
 			using = advance_button_info
@@ -2001,7 +2222,7 @@ template advance_item {
 		icon = {
 			size = {100% 100%}
 			visible = "[AdvanceItem.IsResearched]"
-			
+
 			texture = "gfx/interface/buttons/advance_card_button.dds"
 			frame_grid = { 3 1 }
 			spriteType = Corneredstretched
@@ -2296,24 +2517,87 @@ template advance_item {
 		}
 
 		button = {
-			parentanchor = right|top
+			parentanchor = left|top
+			visible = "[AdvanceItem.CanPrioritizeInResearchQueue]"
+			size = { 20 20 }
+			position = { 23 14 }
+			using = header_button_template
 
-			size = { 25 25 }
-			position = { -14 14 }
-			texture = "gfx/interface/icons/unit_actions/go_to.dds"
+			blockoverride "header_button_full_content" {
+				widget = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
 
-			modify_texture = {
-				using = color_white_texture
-				alpha = 0.1
+					icon = {
+						parentanchor = center
+						size = { 75% 75% }
+						texture = "gfx/interface/icons/unit_actions/upgrade_army.dds"
+						glow = {
+							name = "drop_shadow"
+							glow_radius = 3
+							color = { 0.0 0.0 0.0 1.0 }
+							alpha = 0.3
+						}
+					}
+				}
 			}
 
 			action_tooltip = {
-				title = "OPEN_TECHNOLOGY_VIEW_AND_PAN_TO_ADVANCE"
-				on_action = "[OpenTechnologyViewAndPanToAdvance(AdvanceItem.GetAdvance)]"
+				click_type = left
+				click_mode = confirm
+				title = "PRIORITIZE_RESEARCH_QUEUE"
+				description = "PRIORITIZE_RESEARCH_QUEUE_DESC"
+				enabled = "[AdvanceItem.CanPrioritizeInResearchQueue]"
+				conditions = "[MakeItFailIf(Not(AdvanceItem.CanPrioritizeInResearchQueue), AdvanceItem.GetPrioritizeInResearchQueueConditions)]"
+				on_action = "[AdvanceItem.PrioritizeInResearchQueue]"
 			}
 
 			tooltipwidget = { BasicFunctionalTooltip = {} }
-			using = snd_UI_backward
+		}
+
+		widget = {
+			parentanchor = right|top
+			size = { 26 26 }
+			position = { -14 14 }
+			using = bg_building_card_colors
+			blockoverride "building_color" {}
+
+			card_header_button_04 = {
+				allow_outside = yes
+				size = { 100% 100% }
+
+				action_tooltip = {
+					click_type = left
+					click_mode = single
+					title = "OPEN_TECHNOLOGY_VIEW_AND_PAN_TO_ADVANCE"
+					on_action = "[OpenTechnologyViewAndPanToAdvance(AdvanceItem.GetAdvance)]"
+				}
+
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+				using = snd_UI_backward
+
+				hbox = {
+					spacing = 2
+					parentanchor = vcenter
+
+					widget = {
+						size = { 20 20 }
+						using = bg_circle_piechart
+
+						icon = {
+							size = { 110% 110% }
+							parentanchor = center
+							texture = "gfx/interface/icons/unit_actions/go_to.dds"
+							glow = {
+								name = "drop_shadow"
+								glow_radius = 3
+								color = { 0.0 0.0 0.0 1.0 }
+								alpha = 0.3
+							}
+						}
+					}
+				}
+			}
 		}
 
 		widget = {
@@ -2392,7 +2676,7 @@ template advance_button_info {
 	enabled = "[Or(AdvanceItem.CanAddToResearchQueue,AdvanceItem.CanRemoveFromResearchQueue)]"
 	action_tooltip = {
 		click_type = left
-		click_mode = confirm
+		click_mode = single #only a click, confirm popup isn't necessary and it's a bit annoying
 		title = "ADD_TO_RESEARCH_QUEUE"
 		enabled = "[AdvanceItem.CanAddToResearchQueue]"
 		description = "[AdvanceItem.GetAdvance.GetTooltip]"
@@ -3114,6 +3398,7 @@ template institution_item_overview {
     }
 }
 
+
 template background_advance {
     icon = {
         visible = "[Not(AdvanceDefinition.HasUnlocks)]"
@@ -3136,6 +3421,7 @@ template background_advance {
         texture = "gfx/interface/advance/backgrounds/red.dds"
     }
 }
+
 
 types AdvancesTypes {
     type academy_list_item = widget {
@@ -3520,7 +3806,7 @@ template local_research_speed_tooltip {
 				}
 				text_single = {
 					autoresize = yes
-					raw_text = "x0.0005"
+					raw_text = "x0.001"
 				}
 			}
 

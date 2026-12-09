@@ -1,0 +1,51 @@
+﻿# Jade
+TRY_INJECT:chinese_group = {
+	goods_demand_modifier = {
+		jade = 2.0
+	}
+}
+TRY_INJECT:confucian_group = {
+	goods_demand_modifier = {
+		jade = 1.5
+	}
+}
+TRY_INJECT:polynesian_group = { # Māori pounamu
+	goods_demand_modifier = {
+		jade = 1.5
+	}
+}
+
+
+
+# Obsidian & jade (Mesoamerica)
+TRY_INJECT:nahua_group = {
+	goods_demand_modifier = {
+		obsidian = 2.0
+		jade = 1.5
+	}
+}
+TRY_INJECT:maya_group = {
+	goods_demand_modifier = {
+		obsidian = 1.5
+		jade = 2.0
+	}
+}
+TRY_INJECT:purepecha_group = {
+	goods_demand_modifier = {
+		obsidian = 1.5
+	}
+}
+
+
+
+# Plaster (stucco traditions)
+TRY_INJECT:iranian_group = {
+	goods_demand_modifier = {
+		plaster = 1.5
+	}
+}
+TRY_INJECT:arabic_group = {
+	goods_demand_modifier = {
+		plaster = 1.25
+	}
+}

@@ -1,0 +1,30 @@
+﻿cheese_estate_production = {
+	icon_type = goods
+	icon = livestock
+
+	livestock = 0.3472
+			
+	produced = cheese
+	output = 0.25
+
+	category = guild_input
+}
+
+almonry_maintenance = {
+	icon_type = building_type
+	icon = almonry
+
+	wheat = 0.1
+	cheese = 0.1
+
+	category = building_maintenance
+}
+
+ripening_house_maintenance = { 
+	icon_type = building_type
+	icon = ripening_house
+	
+	cheese = 0.2
+
+	category = building_maintenance
+}

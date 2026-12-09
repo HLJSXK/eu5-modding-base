@@ -1,0 +1,889 @@
+﻿namespace = cattle_run
+
+# Road hazards
+cattle_run.1 = { # Wolves
+	type = country_event
+	title = cattle_run.1.title
+	desc = cattle_run.1.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = cattle_run_wolves_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Keep watch through the night
+		name = cattle_run.1.a
+		cattle_run_cull_herd_effect = { PERCENT = 10 }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Hire local hunters
+		name = cattle_run.1.b
+		change_gold_effect = { scale = -1 }
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 0  gold <= cattle_run_cost_1 }
+		}
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+cattle_run.2 = { # Cattle thieves
+	type = country_event
+	title = cattle_run.2.title
+	desc = cattle_run.2.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = cattle_run_thieves_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Give chase
+		name = cattle_run.2.a
+		random_list = {
+			50 = {
+				modifier = { add = 15  scope:cattle_run_leader ?= { mil >= 50 } }
+				modifier = { add = 10  scope:cattle_run_leader ?= { mil >= 75 } }
+				custom_tooltip = cattle_run.2.a.success
+			}
+			50 = { cattle_run_cull_herd_effect = { PERCENT = 15 } }
+		}
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Count our losses and move on
+		name = cattle_run.2.b
+		cattle_run_cull_herd_effect = { PERCENT = 10 }
+		ai_chance = { base = 50 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+cattle_run.3 = { # River crossing
+	type = country_event
+	title = cattle_run.3.title
+	desc = cattle_run.3.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = cattle_run_river_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Swim them across
+		name = cattle_run.3.a
+		cattle_run_cull_herd_effect = { PERCENT = 10 }
+		ai_chance = { base = 30 }
+	}
+
+	option = { # Wait for the waters to fall (drovers' wages while we wait)
+		name = cattle_run.3.b
+		change_gold_effect = { scale = -1 }
+		scope:expedition ?= { pause_expedition = 30 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0  gold <= cattle_run_cost_1 }
+		}
+	}
+
+	option = { # Pay the ferrymen
+		name = cattle_run.3.c
+		change_gold_effect = { scale = -2 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 0  gold <= cattle_run_cost_2 }
+		}
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+cattle_run.4 = { # Toll on foreign land
+	type = country_event
+	title = cattle_run.4.title
+	desc = cattle_run.4.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= {
+			set_variable = cattle_run_toll_done
+			expedition_current_location ?= {
+				save_scope_as = cattle_run_toll_location
+				top_owner ?= { save_scope_as = cattle_run_toll_lord }
+			}
+		}
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Pay the toll - the gold goes to the lord of the land
+		name = cattle_run.4.a
+		trigger = { exists = scope:cattle_run_toll_lord }
+		transfer_gold_effect_bounded = { target = scope:cattle_run_toll_lord scale = -1 min = 1 max = 500 }
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 0  gold <= cattle_run_cost_1 }
+		}
+	}
+
+	option = { # Pay in cattle
+		name = cattle_run.4.b
+		cattle_run_cull_herd_effect = { PERCENT = 5 }
+		ai_chance = { base = 25 }
+	}
+
+	option = { # Take the back roads
+		name = cattle_run.4.c
+		scope:expedition ?= { pause_expedition = 20 }
+		random_list = {
+			50 = {
+				modifier = { add = 15  scope:cattle_run_leader ?= { mil >= 50 } }
+				modifier = { add = 10  scope:cattle_run_leader ?= { mil >= 75 } }
+				custom_tooltip = cattle_run.4.c.safe_tt
+			}
+			50 = { cattle_run_cull_herd_effect = { PERCENT = 5 } }
+		}
+		ai_chance = { base = 25 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+cattle_run.5 = { # Murrain
+	type = country_event
+	title = cattle_run.5.title
+	desc = cattle_run.5.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = cattle_run_murrain_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Cull the sick beasts
+		name = cattle_run.5.a
+		cattle_run_cull_herd_effect = { PERCENT = 15 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Press on and hope it passes
+		name = cattle_run.5.b
+		random_list = {
+			50 = {
+				modifier = { add = 15  scope:cattle_run_leader ?= { adm >= 50 } }
+				modifier = { add = 10  scope:cattle_run_leader ?= { adm >= 75 } }
+				cattle_run_cull_herd_effect = { PERCENT = 5 }
+			}
+			50 = { cattle_run_cull_herd_effect = { PERCENT = 30 } }
+		}
+		ai_chance = { base = 40 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+# Buyers on the road
+cattle_run.7 = { # Cattle dealer - 25 cattle, local price
+	type = country_event
+	title = cattle_run.7.title
+	desc = cattle_run.7.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= {
+			set_variable = cattle_run_buyer_done
+			expedition_current_location ?= { save_scope_as = cattle_run_road_location }
+		}
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Sell him a quarter of the herd
+		name = cattle_run.7.a
+		trigger = { scope:expedition ?= { var:cattle_run_herd > 25 } }
+		change_gold_effect = { scale = 4 }
+		cattle_run_lose_herd_effect = { AMOUNT = 25 }
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 3  monthly_balance < 0 }
+		}
+	}
+
+	option = { # Hold out for the ox market
+		name = cattle_run.7.b
+		ai_chance = { base = 50 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+cattle_run.11 = { # Army provisioner - takes a lot, pays little
+	type = country_event
+	title = cattle_run.11.title
+	desc = cattle_run.11.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= {
+			set_variable = cattle_run_provisioner_done
+			expedition_current_location ?= { save_scope_as = cattle_run_road_location }
+		}
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Sell him half the drove
+		name = cattle_run.11.a
+		trigger = { scope:expedition ?= { var:cattle_run_herd > 50 } }
+		change_gold_effect = { scale = 6 }
+		cattle_run_lose_herd_effect = { AMOUNT = 50 }
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 3  monthly_balance < 0 }
+		}
+	}
+
+	option = { # Hold out for the ox market
+		name = cattle_run.11.b
+		ai_chance = { base = 50 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+cattle_run.12 = { # Town butcher - takes a few, pays well
+	type = country_event
+	title = cattle_run.12.title
+	desc = cattle_run.12.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= {
+			set_variable = cattle_run_butcher_done
+			expedition_current_location ?= { save_scope_as = cattle_run_road_location }
+		}
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Let him pick his beasts
+		name = cattle_run.12.a
+		trigger = { scope:expedition ?= { var:cattle_run_herd > 10 } }
+		change_gold_effect = { scale = 2 }
+		cattle_run_lose_herd_effect = { AMOUNT = 10 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Every beast goes to the ox market
+		name = cattle_run.12.b
+		ai_chance = { base = 40 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+ # Pickups
+cattle_run.10 = { # The graziers are ready
+	type = country_event
+	title = cattle_run.10.title
+	desc = cattle_run.10.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_field_survey }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Round up the whole herd
+		name = cattle_run.10.a
+		trigger = {
+			gold >= cattle_run_cost_3
+			scope:expedition ?= { var:cattle_run_herd <= 175 }
+		}
+		change_gold_effect = { scale = -3 }
+		cattle_run_gain_herd_effect = { AMOUNT = 25 }
+		cattle_run_pickup_bought_effect = yes
+		scope:expedition ?= { pause_expedition = 15 }
+		ai_chance = { base = 70 }
+	}
+
+	option = { # Take what is in the pens
+		name = cattle_run.10.b
+		trigger = {
+			gold >= cattle_run_cost_2
+			scope:expedition ?= { var:cattle_run_herd <= 185 }
+		}
+		change_gold_effect = { scale = -2 }
+		cattle_run_gain_herd_effect = { AMOUNT = 15 }
+		ai_chance = { base = 30 }
+	}
+
+	option = { # We cannot afford them
+		name = cattle_run.10.c
+		cattle_run_pickup_skipped_effect = yes
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 50  monthly_balance < 0 }
+		}
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+cattle_run.13 = { # A hard bargainer
+	type = country_event
+	title = cattle_run.13.title
+	desc = cattle_run.13.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_field_survey }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Pay what he asks
+		name = cattle_run.13.a
+		trigger = {
+			gold >= cattle_run_cost_4
+			scope:expedition ?= { var:cattle_run_herd <= 175 }
+		}
+		change_gold_effect = { scale = -4 }
+		cattle_run_gain_herd_effect = { AMOUNT = 25 }
+		cattle_run_pickup_bought_effect = yes
+		scope:expedition ?= { pause_expedition = 15 }
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Haggle him down
+		name = cattle_run.13.b
+		trigger = {
+			gold >= cattle_run_cost_2
+			scope:expedition ?= { var:cattle_run_herd <= 175 }
+		}
+		random_list = {
+			50 = {
+				modifier = { add = 15  scope:cattle_run_leader ?= { dip >= 50 } }
+				modifier = { add = 10  scope:cattle_run_leader ?= { dip >= 75 } }
+				change_gold_effect = { scale = -2 }
+				cattle_run_gain_herd_effect = { AMOUNT = 25 }
+				scope:expedition ?= { pause_expedition = 15 }
+			}
+			50 = {
+				custom_tooltip = cattle_run.13.b.fail_tt
+				cattle_run_pickup_skipped_effect = yes
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Not at that price
+		name = cattle_run.13.c
+		cattle_run_pickup_skipped_effect = yes
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 50  monthly_balance < 0 }
+		}
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+cattle_run.14 = { # A lean year
+	type = country_event
+	title = cattle_run.14.title
+	desc = cattle_run.14.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_field_survey }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Take what they have
+		name = cattle_run.14.a
+		trigger = {
+			gold >= cattle_run_cost_1
+			scope:expedition ?= { var:cattle_run_herd <= 190 }
+		}
+		change_gold_effect = { scale = -1 }
+		cattle_run_gain_herd_effect = { AMOUNT = 10 }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Wait a month for the rest
+		name = cattle_run.14.b
+		trigger = {
+			gold >= cattle_run_cost_2
+			scope:expedition ?= { var:cattle_run_herd <= 180 }
+		}
+		change_gold_effect = { scale = -2 }
+		cattle_run_gain_herd_effect = { AMOUNT = 20 }
+		cattle_run_pickup_bought_effect = yes
+		scope:expedition ?= { pause_expedition = 30 }
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Not worth the trouble
+		name = cattle_run.14.c
+		cattle_run_pickup_skipped_effect = yes
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 50  monthly_balance < 0 }
+		}
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+cattle_run.15 = { # Fair day
+	type = country_event
+	title = cattle_run.15.title
+	desc = cattle_run.15.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_field_survey }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+	}
+
+	option = { # A good herd at a good price
+		name = cattle_run.15.a
+		trigger = {
+			gold >= cattle_run_cost_2
+			scope:expedition ?= { var:cattle_run_herd <= 175 }
+		}
+		change_gold_effect = { scale = -2 }
+		cattle_run_gain_herd_effect = { AMOUNT = 25 }
+		scope:expedition ?= { pause_expedition = 15 }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # As many as the drovers can handle
+		name = cattle_run.15.b
+		trigger = {
+			gold >= cattle_run_cost_4
+			scope:expedition ?= { var:cattle_run_herd <= 165 }
+		}
+		change_gold_effect = { scale = -4 }
+		cattle_run_gain_herd_effect = { AMOUNT = 35 }
+		cattle_run_pickup_bought_effect = yes
+		scope:expedition ?= { pause_expedition = 20 }
+		ai_chance = { base = 40 }
+	}
+
+	option = { # We have enough
+		name = cattle_run.15.c
+		cattle_run_pickup_skipped_effect = yes
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 50  monthly_balance < 0 }
+		}
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+# Finish
+cattle_run.8 = { # Sold at the ox market
+	type = country_event
+	title = cattle_run.8.title
+	desc = cattle_run.8.desc
+	historical_info = cattle_run.historical_info
+	outcome = positive
+ 
+	location_backdrop = { backdrop_preset = backdrop_default }
+ 
+	option = {
+		name = cattle_run.8.a
+		if = {
+			limit = { has_variable = cattle_run_sale_scale }
+			change_gold_effect = { scale = var:cattle_run_sale_scale }		# the drove premium
+			var:cattle_run_sale_market ?= { save_scope_as = cattle_run_sale_location }
+			if = {
+				limit = { exists = scope:cattle_run_sale_location }
+				sell_goods_to_market = {
+					market = scope:cattle_run_sale_location.market
+					goods = goods:livestock
+					amount = var:cattle_run_sale_head
+				}
+				scope:cattle_run_sale_location = {
+					change_prosperity = prosperity_weak_bonus
+					add_location_modifier = { modifier = cattle_run_drove_arrived years = 10 mode = replace }
+				}
+			}
+			# The drover learns from a successful run
+			var:cattle_run_sale_leader ?= {
+				add_dip = 5
+				if = {
+					limit = { root = { has_variable = cattle_run_sale_big_herd } }
+					add_adm = 5
+				}
+			}
+		}
+		remove_variable = cattle_run_sale_scale
+		remove_variable = cattle_run_sale_head
+		remove_variable = cattle_run_sale_market
+		remove_variable = cattle_run_sale_leader
+		remove_variable = cattle_run_sale_big_herd
+		ai_chance = { base = 100 }
+	}
+}
+ 
+cattle_run.9 = { # The herd is lost
+	type = country_event
+	title = cattle_run.9.title
+	desc = cattle_run.9.desc
+	historical_info = cattle_run.historical_info
+	outcome = negative
+ 
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+ 
+	option = {
+		name = cattle_run.9.a
+		ai_chance = { base = 100 }
+	}
+}
+
+# Start
+cattle_run.6 = { # Departure - buying the first herd
+	type = country_event
+	title = cattle_run.6.title
+	desc = cattle_run.6.desc
+	historical_info = cattle_run.historical_info
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_home_departure }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+	}
+
+	option = { # A modest herd
+		name = cattle_run.6.a
+		change_gold_effect = { scale = -2 }
+		cattle_run_gain_herd_effect = { AMOUNT = 25 }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # A good herd
+		name = cattle_run.6.b
+		change_gold_effect = { scale = -4 }
+		cattle_run_gain_herd_effect = { AMOUNT = 50 }
+		scope:expedition ?= { pause_expedition = 15 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0  gold <= cattle_run_cost_4 }
+		}
+	}
+
+	option = { # Everything they will sell
+		name = cattle_run.6.c
+		change_gold_effect = { scale = -6 }
+		cattle_run_gain_herd_effect = { AMOUNT = 75 }
+		cattle_run_pickup_bought_effect = yes
+		scope:expedition ?= { pause_expedition = 30 }
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 0  gold <= cattle_run_cost_6 }
+		}
+	}
+
+	after = {
+		scope:expedition ?= { set_variable = cattle_run_departed }
+		if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition }
+	}
+}
+
+# Extra
+cattle_run.16 = { # Stampede
+	type = country_event
+	title = cattle_run.16.title
+	desc = cattle_run.16.desc
+	outcome = negative
+ 
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+ 
+	trigger = { exists = scope:expedition }
+ 
+	immediate = {
+		scope:expedition ?= { set_variable = cattle_run_stampede_done }
+		stall_expedition = scope:expedition
+	}
+ 
+	option = { # Ride after them and turn the leaders
+		name = cattle_run.16.a
+		random_list = {
+			50 = {
+				modifier = { add = 15  scope:cattle_run_leader ?= { mil >= 50 } }
+				modifier = { add = 10  scope:cattle_run_leader ?= { mil >= 75 } }
+				custom_tooltip = cattle_run.16.a.success_tt
+			}
+			50 = { cattle_run_cull_herd_effect = { PERCENT = 15 } }
+		}
+		ai_chance = { base = 50 }
+	}
+ 
+	option = { # Let them run, and gather them up after
+		name = cattle_run.16.b
+		cattle_run_cull_herd_effect = { PERCENT = 5 }
+		scope:expedition ?= { pause_expedition = 20 }
+		ai_chance = { base = 50 }
+	}
+ 
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+ 
+cattle_run.17 = { # Lame oxen
+	type = country_event
+	title = cattle_run.17.title
+	desc = cattle_run.17.desc
+	outcome = negative
+ 
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+ 
+	trigger = { exists = scope:expedition }
+ 
+	immediate = {
+		scope:expedition ?= { set_variable = cattle_run_lame_done }
+		stall_expedition = scope:expedition
+	}
+ 
+	option = { # Drive them on regardless
+		name = cattle_run.17.a
+		random_list = {
+			50 = {
+				modifier = { add = 15  scope:cattle_run_leader ?= { adm >= 50 } }
+				modifier = { add = 10  scope:cattle_run_leader ?= { adm >= 75 } }
+				cattle_run_cull_herd_effect = { PERCENT = 5 }
+			}
+			50 = { cattle_run_cull_herd_effect = { PERCENT = 15 } }
+		}
+		ai_chance = { base = 30 }
+	}
+ 
+	option = { # Rest them and send for a farrier
+		name = cattle_run.17.b
+		change_gold_effect = { scale = -1 }
+		scope:expedition ?= { pause_expedition = 20 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0  gold <= cattle_run_cost_1 }
+		}
+	}
+ 
+	option = { # Sell the lame ones to the nearest butcher
+		name = cattle_run.17.c
+		cattle_run_cull_herd_effect = { PERCENT = 10 }
+		change_gold_effect = { scale = 1 }
+		ai_chance = { base = 30 }
+	}
+ 
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+ 
+cattle_run.18 = { # The drovers want more pay
+	type = country_event
+	title = cattle_run.18.title
+	desc = cattle_run.18.desc
+	outcome = neutral
+ 
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+ 
+	trigger = { exists = scope:expedition }
+ 
+	immediate = {
+		scope:expedition ?= { set_variable = cattle_run_wages_done }
+		stall_expedition = scope:expedition
+	}
+ 
+	option = { # Pay them what they ask
+		name = cattle_run.18.a
+		change_gold_effect = { scale = -2 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0  gold <= cattle_run_cost_2 }
+		}
+	}
+ 
+	option = { # Remind them who hired them
+		name = cattle_run.18.b
+		random_list = {
+			50 = {
+				modifier = { add = 15  scope:cattle_run_leader ?= { dip >= 50 } }
+				modifier = { add = 10  scope:cattle_run_leader ?= { dip >= 75 } }
+				custom_tooltip = cattle_run.18.b.success_tt
+			}
+			50 = {
+				custom_tooltip = cattle_run.18.b.fail_tt
+				cattle_run_cull_herd_effect = { PERCENT = 15 }
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+ 
+	option = { # Pay them in beef
+		name = cattle_run.18.c
+		cattle_run_cull_herd_effect = { PERCENT = 5 }
+		ai_chance = { base = 20 }
+	}
+ 
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+ 
+cattle_run.19 = { # Early snow
+	type = country_event
+	title = cattle_run.19.title
+	desc = cattle_run.19.desc
+	outcome = negative
+ 
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+ 
+	trigger = { exists = scope:expedition }
+ 
+	immediate = {
+		scope:expedition ?= { set_variable = cattle_run_snow_done }
+		stall_expedition = scope:expedition
+	}
+ 
+	option = { # Push on through it
+		name = cattle_run.19.a
+		random_list = {
+			50 = {
+				modifier = { add = 15  scope:cattle_run_leader ?= { adm >= 50 } }
+				modifier = { add = 10  scope:cattle_run_leader ?= { adm >= 75 } }
+				cattle_run_cull_herd_effect = { PERCENT = 10 }
+			}
+			50 = { cattle_run_cull_herd_effect = { PERCENT = 30 } }
+		}
+		ai_chance = { base = 30 }
+	}
+ 
+	option = { # Shelter in the villages until it thaws
+		name = cattle_run.19.b
+		change_gold_effect = { scale = -2 }
+		scope:expedition ?= { pause_expedition = 60 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0  gold <= cattle_run_cost_2 }
+		}
+	}
+ 
+	option = { # Buy hay and go slowly
+		name = cattle_run.19.c
+		change_gold_effect = { scale = -1 }
+		cattle_run_cull_herd_effect = { PERCENT = 5 }
+		scope:expedition ?= { pause_expedition = 20 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 0  gold <= cattle_run_cost_1 }
+		}
+	}
+ 
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+ 
+cattle_run.20 = { # Grazing rights
+	type = country_event
+	title = cattle_run.20.title
+	desc = cattle_run.20.desc
+	outcome = positive
+ 
+	location_backdrop = { backdrop_preset = backdrop_field_survey }
+ 
+	trigger = { exists = scope:expedition }
+ 
+	immediate = {
+		scope:expedition ?= {
+			set_variable = cattle_run_grazing_done
+			expedition_current_location ?= { save_scope_as = cattle_run_road_location }
+		}
+		stall_expedition = scope:expedition
+	}
+ 
+	option = { # Rent the meadows for a fortnight
+		name = cattle_run.20.a
+		change_gold_effect = { scale = -1 }
+		scope:expedition ?= { pause_expedition = 15 }
+		custom_tooltip = {
+			text = cattle_run_fattened_tt
+			scope:expedition ?= { set_variable = cattle_run_fattened }
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 0  gold <= cattle_run_cost_1 }
+		}
+	}
+ 
+	option = { # Graze them on the verges and the commons
+		name = cattle_run.20.b
+		scope:expedition ?= { pause_expedition = 15 }
+		random_list = {
+			50 = {
+				modifier = { add = 15  scope:cattle_run_leader ?= { dip >= 50 } }
+				modifier = { add = 10  scope:cattle_run_leader ?= { dip >= 75 } }
+				custom_tooltip = {
+					text = cattle_run_fattened_tt
+					scope:expedition ?= { set_variable = cattle_run_fattened }
+				}
+			}
+			50 = {
+				custom_tooltip = cattle_run.20.b.fail_tt
+				change_gold_effect = { scale = -1 }
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+ 
+	option = { # No time. Keep them moving
+		name = cattle_run.20.c
+		ai_chance = { base = 20 }
+	}
+ 
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}

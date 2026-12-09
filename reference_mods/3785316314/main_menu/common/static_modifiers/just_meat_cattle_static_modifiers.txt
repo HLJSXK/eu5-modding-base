@@ -1,0 +1,24 @@
+﻿cattle_run_drove_arrived = {
+	game_data = {
+		category = location
+		decaying = yes
+	}
+	local_meat_output_modifier = 0.1
+	local_leather_output_modifier = 0.1
+}
+
+cattle_run_herds_sold = {
+	game_data = {
+		category = location
+		decaying = yes
+	}
+	local_livestock_output_modifier = 0.1
+}
+
+cattle_run_herds_unsold = {
+	game_data = {
+		category = location
+		decaying = yes
+	}
+	local_livestock_output_modifier = -0.1
+}

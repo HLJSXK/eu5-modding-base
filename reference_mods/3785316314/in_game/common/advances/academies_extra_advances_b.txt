@@ -67,8 +67,7 @@ onmyodo_cosmology_advance = {
         }
     }
 
-    naval_range = 50
-    trade_range = 50
+    global_merchant_capacity_modifier = 0.05
 
     requires = honji_suijaku_advance
 }

@@ -1,6 +1,8 @@
 ﻿INJECT:brewery_mill = {
 	unique_production_methods = {
 		brewery_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.4167
 
 			produced = beer
@@ -10,6 +12,8 @@
 			category = mills_input
 		}
 		brewery_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.4938
 
 			produced = beer
@@ -24,6 +28,8 @@
 INJECT:printing_mill = {
 	unique_production_methods = {
 		printing_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.6250
 
 			produced = books
@@ -33,6 +39,8 @@ INJECT:printing_mill = {
 			category = mills_input
 		}
 		printing_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.7407
 
 			produced = books
@@ -47,6 +55,8 @@ INJECT:printing_mill = {
 INJECT:textile_mill = {
 	unique_production_methods = {
 		textile_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.625
 
 			produced = cloth
@@ -56,6 +66,8 @@ INJECT:textile_mill = {
 			category = mills_input
 		}
 		textile_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.7407
 
 			produced = cloth
@@ -70,6 +82,8 @@ INJECT:textile_mill = {
 INJECT:dyes_mill = {
 	unique_production_methods = {
 		dyes_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.8333
 
 			produced = dyes
@@ -79,6 +93,8 @@ INJECT:dyes_mill = {
 			category = mills_input
 		}
 		dyes_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.9877
 
 			produced = dyes
@@ -93,6 +109,8 @@ INJECT:dyes_mill = {
 INJECT:fine_cloth_mill = {
 	unique_production_methods = {
 		fine_cloth_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 1.25
 
 			produced = fine_cloth
@@ -102,6 +120,8 @@ INJECT:fine_cloth_mill = {
 			category = mills_input
 		}
 		fine_cloth_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 1.4815
 
 			produced = fine_cloth
@@ -116,6 +136,8 @@ INJECT:fine_cloth_mill = {
 INJECT:furniture_mill = {
 	unique_production_methods = {
 		furniture_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.625
 
 			produced = furniture
@@ -125,6 +147,8 @@ INJECT:furniture_mill = {
 			category = mills_input
 		}
 		furniture_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.7407
 
 			produced = furniture
@@ -139,6 +163,8 @@ INJECT:furniture_mill = {
 INJECT:glass_mill = {
 	unique_production_methods = {
 		glass_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.625
 
 			produced = glass
@@ -148,6 +174,8 @@ INJECT:glass_mill = {
 			category = mills_input
 		}
 		glass_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.7407
 
 			produced = glass
@@ -162,6 +190,8 @@ INJECT:glass_mill = {
 INJECT:tannery_mill = {
 	unique_production_methods = {
 		leather_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.625
 
 			produced = leather
@@ -171,6 +201,8 @@ INJECT:tannery_mill = {
 			category = mills_input
 		}
 		leather_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.7407
 
 			produced = leather
@@ -185,6 +217,8 @@ INJECT:tannery_mill = {
 INJECT:distiller_mill = {
 	unique_production_methods = {
 		liquor_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.52
 
 			produced = liquor
@@ -194,6 +228,8 @@ INJECT:distiller_mill = {
 			category = mills_input
 		}
 		liquor_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.6173
 
 			produced = liquor
@@ -208,6 +244,8 @@ INJECT:distiller_mill = {
 INJECT:naval_supplies_mill = {
 	unique_production_methods = { 
 		naval_supplies_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.6250
 
 			produced = naval_supplies
@@ -217,6 +255,8 @@ INJECT:naval_supplies_mill = {
 			category = mills_input
 		}
 		naval_supplies_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.7407
 
 			produced = naval_supplies
@@ -231,6 +271,8 @@ INJECT:naval_supplies_mill = {
 INJECT:paper_mill = {
 	unique_production_methods = {
 		paper_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.4167
 
 			produced = paper
@@ -240,6 +282,8 @@ INJECT:paper_mill = {
 			category = mills_input
 		}
 		paper_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.4938
 
 			produced = paper
@@ -254,6 +298,8 @@ INJECT:paper_mill = {
 INJECT:pottery_mill = {
 	unique_production_methods = { 
 		pottery_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.2083
 
 			produced = pottery
@@ -263,6 +309,8 @@ INJECT:pottery_mill = {
 			category = mills_input
 		}
 		pottery_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.2469
 
 			produced = pottery
@@ -277,6 +325,8 @@ INJECT:pottery_mill = {
 INJECT:putrefaction_mill = {
 	unique_production_methods = {
 		saltpeter_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.4167
 
 			produced = saltpeter
@@ -286,6 +336,8 @@ INJECT:putrefaction_mill = {
 			category = mills_input
 		}
 		saltpeter_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.4938
 
 			produced = saltpeter
@@ -300,6 +352,8 @@ INJECT:putrefaction_mill = {
 INJECT:iron_mill = {
 	unique_production_methods = {
 		tools_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.6250
 
 			produced = tools
@@ -309,6 +363,8 @@ INJECT:iron_mill = {
 			category = mills_input
 		}
 		tools_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.7407
 
 			produced = tools
@@ -323,6 +379,8 @@ INJECT:iron_mill = {
 INJECT:steel_mill = {
 	unique_production_methods = {
 		steel_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 1.0417
 
 			produced = steel
@@ -332,6 +390,8 @@ INJECT:steel_mill = {
 			category = mills_input
 		}
 		steel_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 1.2346
 
 			produced = steel
@@ -346,6 +406,8 @@ INJECT:steel_mill = {
 INJECT:soap_mill = {
 	unique_production_methods = {
 		soap_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.6250
 
 			produced = soap
@@ -355,6 +417,8 @@ INJECT:soap_mill = {
 			category = mills_input
 		}
 		soap_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.7407
 
 			produced = soap
@@ -369,6 +433,8 @@ INJECT:soap_mill = {
 INJECT:candle_mill = {
 	unique_production_methods = {
 		candles_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.5208
 
 			produced = candles
@@ -378,6 +444,8 @@ INJECT:candle_mill = {
 			category = mills_input
 		}
 		candles_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.6173
 
 			produced = candles
@@ -394,6 +462,8 @@ INJECT:candle_mill = {
 INJECT:weapon_factory = { 
 	unique_production_methods = {
 		weapon_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.6250
 
 			produced = weaponry
@@ -403,6 +473,8 @@ INJECT:weapon_factory = {
 			category = mills_input
 		}
 		weapon_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.7407
 
 			produced = weaponry
@@ -417,6 +489,8 @@ INJECT:weapon_factory = {
 INJECT:firearms_factory = { 
 	unique_production_methods = {
 		firearms_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.6250
 
 			produced = firearms
@@ -426,6 +500,8 @@ INJECT:firearms_factory = {
 			category = mills_input
 		}
 		firearms_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.7407
 
 			produced = firearms
@@ -440,6 +516,8 @@ INJECT:firearms_factory = {
 INJECT:cannons_factory = { 
 	unique_production_methods = {
 		gun_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.8333
 
 			produced = cannons
@@ -449,6 +527,8 @@ INJECT:cannons_factory = {
 			category = mills_input
 		}
 		gun_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.9877
 
 			produced = cannons
@@ -460,18 +540,24 @@ INJECT:cannons_factory = {
 	}
 }
 
-TRY_INJECT:dairy_plant = { 
+
+
+TRY_INJECT:cheese_mill = { 
 	unique_production_methods = {
 		cheese_tallow_lubrication = {
-			tallow = 0.521
+			icon_type = goods
+			icon = tallow
+			tallow = 0.5208
 
 			produced = cheese
-			output = 0.5208
+			output = 0.5
 			
 			debug_max_profit = guild_profit_margin
 			category = mills_input
 		}
 		cheese_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.6173
 
 			produced = cheese
@@ -486,6 +572,8 @@ TRY_INJECT:dairy_plant = {
 TRY_INJECT:meat_mill = { 
 	unique_production_methods = {
 		meat_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.4167
 
 			produced = meat
@@ -495,6 +583,8 @@ TRY_INJECT:meat_mill = {
 			category = mills_input
 		}
 		meat_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.4938
 
 			produced = meat
@@ -509,6 +599,8 @@ TRY_INJECT:meat_mill = {
 TRY_INJECT:brassware_mill =  {
 	unique_production_methods = {
 		brassware_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.6250
 
 			produced = brassware
@@ -518,6 +610,8 @@ TRY_INJECT:brassware_mill =  {
 			category = mills_input
 		}
 		brassware_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.7407
 
 			produced = brassware
@@ -532,6 +626,8 @@ TRY_INJECT:brassware_mill =  {
 TRY_INJECT:pewterware_mill = { 
 	unique_production_methods = {
 		pewterware_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 0.5208
 
 			produced = pewterware
@@ -541,6 +637,8 @@ TRY_INJECT:pewterware_mill = {
 			category = mills_input
 		}
 		pewterware_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 0.6173
 
 			produced = pewterware
@@ -555,6 +653,8 @@ TRY_INJECT:pewterware_mill = {
 TRY_INJECT:printing_type_mill = { 
 	unique_production_methods = {
 		printing_type_tallow_lubrication = {
+			icon_type = goods
+			icon = tallow
 			tallow = 1.0417
 
 			produced = printing_type
@@ -564,11 +664,94 @@ TRY_INJECT:printing_type_mill = {
 			category = mills_input
 		}
 		printing_type_whaleoil_lubrication = {
+			icon_type = goods
+			icon = whaleoil
 			whaleoil = 1.2346
 
 			produced = printing_type
 			output = 0.5
 			
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+	}
+}
+
+TRY_INJECT:shot_mill = { 
+	unique_production_methods = { 
+		shot_tallow_lubrication = { 
+			icon_type = goods
+			icon = tallow
+			tallow = 0.5208
+
+			produced = shot
+			output = 0.5
+
+			debug_max_profit = guild_profit_margin
+			category = mills_input
+		}
+		shot_whaleoil_lubrication = { 
+			icon_type = goods
+			icon = whaleoil
+			whaleoil = 0.6173
+
+			produced = shot
+			output = 0.5
+
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+	}
+}
+
+TRY_INJECT:gunpowder_mill = { 
+	unique_production_methods = { 
+		gunpowder_tallow_lubrication = { 
+			icon_type = goods
+			icon = tallow
+			tallow = 0.5208
+
+			produced = gunpowder
+			output = 0.5
+
+			debug_max_profit = guild_profit_margin
+			category = mills_input
+		}
+		gunpowder_whaleoil_lubrication = { 
+			icon_type = goods
+			icon = whaleoil
+			whaleoil = 0.6173
+
+			produced = gunpowder
+			output = 0.5
+
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+	}
+}
+
+TRY_INJECT:plaster_mill = {
+	unique_production_methods = { 
+		plaster_tallow_lubrication = { 
+			icon_type = goods
+			icon = tallow
+			tallow = 0.3125
+
+			produced = plaster
+			output = 0.5
+
+			debug_max_profit = guild_profit_margin
+			category = mills_input
+		}
+		plaster_whaleoil_lubrication = { 
+			icon_type = goods
+			icon = whaleoil
+			whaleoil = 0.3704
+
+			produced = plaster
+			output = 0.5
+
 			debug_max_profit = mills_profit_margin
 			category = mills_input
 		}

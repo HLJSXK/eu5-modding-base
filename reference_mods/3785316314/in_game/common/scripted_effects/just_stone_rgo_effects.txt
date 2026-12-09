@@ -1,0 +1,2098 @@
+﻿### STANDARD ###
+# Obsidian
+add_obsidian_europe = {
+	location:kutina = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:ales = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:salemi = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:mykonos = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:tesin = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:borgarnes = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:panaskerti = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:tatev = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+}
+
+add_obsidian_asia = {
+	location:markha = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:yatsushiro = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:madaun = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:machevna = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:gapsan = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+}
+
+add_obsidian_africa = {
+	location:tedote = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:ambat = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:kuria = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:burunge = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:njamara = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+}
+
+add_obsidian_americas = {
+	location:ixmiquilpan = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:tetela = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:zongolica = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:ajuchitlan = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:atitlan = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:otzoya = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:xiotenko = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:dinetah = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:tih_go_tel = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:kuzedika = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:giiwas = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:st_at_imcets = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:yauto = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:alausi = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:olan = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:wankani = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:tupiza = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:currumil = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+}
+
+add_obsidian_oceania = {
+	location:wairoa = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+	location:melpa = { 
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+}
+
+# Jade
+add_jade_asia = {
+	location:yarkand = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:kunlun = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:xiuyan = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:inje = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:ishbukun = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:eringiin = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:ulenkhe = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:tizu = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:dikhu = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:agatsuma = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:baotong = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:monglong = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:mongkawng = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:phakant = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:tarung = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:poskam = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+}
+
+add_jade_americas = {
+	location:tzunun_kaab = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:chama = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:koyukuk = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:nlaka_pamux = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:birches = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:nisga_a = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+	location:kajyub = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+}
+
+add_jade_oceania = {
+	location:mawhera = { 
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+}
+
+# Limestone
+add_limestone_europe = {
+	location:poole = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ripon = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ewyas = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:caen = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:brie_comte_robert = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:tournai = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:maastricht = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:oland = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:weissenburg = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:visby = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:tivoli = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:vicenza = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:brindisi = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:modica = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:split = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:torres_vedras = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:castrojeriz = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:malta = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:dmitrov = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:suzdal = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:catalca = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:villapalacios = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:morella = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:prades = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:die = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:sallanches = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:aignay = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:tour_auvergne = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:villandro = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:leibnitz = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:kitzbuhel = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:interlaken = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:rezekne = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:lahoysk = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:volosovichy = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:dmitriyev = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:rakitnoye = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:kamenskaya = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:demetrias = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:nizhnyaya_salda = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:etain = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:gray = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:konjic = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:kicevo = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:drastar = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:kleisoura_epirus = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:kuzucan = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:chatyun = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:yessentuq = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:kurskaya = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:hallingdal = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:raisa = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:narva = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:linkava = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:budingen = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:heidelberg = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:senlis = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:namyslow = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:stryi = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:liuboml = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+}
+
+add_limestone_asia = {
+	location:madaba = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:suqian = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:yutai = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ranthambore = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:orchha = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:maksi = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:golhisar = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ermenek = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:kapan = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:mashdhubah = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:sisakht = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:dehdez = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:shaqrud = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ribat_ushturan = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:bakharz = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:esfarayen = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:uchkuduk = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:namjan = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ess = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:nidym = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:komsa = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:yerema = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:irelyakh = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:hasar = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:sumtiin = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:yangam = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:huju = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:enhua = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ansu = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:heshun = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:lingchuan_zezhou = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:fengjie = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:zigui = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:wulong = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:rongjing = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:kazhi = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:waerhdje = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:puge = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:weichu = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:kainan = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:mengban_jihong = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:menglei = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:mong_yawng = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:bangban = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:puan_puan = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:nishimorokata = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:kameshi = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ikeda = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:usui = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:date_loc = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:saru = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:minduso = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:barito = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:sambandete = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:hafik = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:sirdan = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:qumis = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:delijan = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ayn_tamr = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:dhurma = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:sayun = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:besima = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:zhob = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:timergara = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:gilgit = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:sanju = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:uur = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:balagansk = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:angoya = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ulakhan_vava = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:byrakan = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:tyokhtyur = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ebelyakh = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:bao_lac = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:muong_luan = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:kehsi = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:pasho = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:tsora = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:mendong = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:punakha = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:nuwakot = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:askot = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:mandi = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:rajouri = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:talmas_ata = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+}
+
+add_limestone_africa = {
+	location:qalyub = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:saint_paul_anchorite = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:mormor = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ilchamu = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:aware = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:skoura = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:guercif = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:boundiali = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:oshogbo = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:uele_ca = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:hambukushu = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:dedesi = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ajdabiya = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:nalut = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:timimoun = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ruguda = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:qardho = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+}
+
+add_limestone_americas = {
+	location:edzna = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:zinacantan = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:batanabo = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:acuera = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:piranga = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:itabira = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:bosa_colombia = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ilucan = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:willka_ulo = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:uyo_uyo = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ipueira = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:anhandui = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:xpaicheil = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:jootsuuk = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:atocpan = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:huaxcama = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:guazapayogliglas = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:mayeye = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:nanatsoho = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:chepoussa = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:pakamik = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:mishkwagokag = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:mahkato = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:tavaputs = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:doyahinee = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:shohopanaiti = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:skitswish = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:aqyam_nup = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:crescent_spur = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:ford_liard = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:goodpaster = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:kaltag = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+}
+
+add_limestone_oceania = {
+	location:mirning = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:yunggai = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:wakabunga = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:whakatu = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:aekyom = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+	location:melamela = { 
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+}
+
+# Diamonds
+add_diamonds_asia = {
+	location:golconda = { 
+		change_raw_material = goods:diamonds
+		add_location_modifier = stone_great_diamond_mine
+		just_goods_clear_village = yes
+	}
+	location:panna = { 
+		change_raw_material = goods:diamonds
+		just_goods_clear_village = yes
+	}
+	location:sundergarh = { 
+		change_raw_material = goods:diamonds
+		just_goods_clear_village = yes
+	}
+	location:sekayam = { 
+		change_raw_material = goods:diamonds
+		just_goods_clear_village = yes
+	}
+	location:muara_bahan = { 
+		change_raw_material = goods:diamonds
+		just_goods_clear_village = yes
+	}
+}
+
+add_diamonds_americas = {
+	location:opaye = { 
+		change_raw_material = goods:diamonds
+		just_goods_clear_village = yes
+	}
+	location:jequitinhonha = { 
+		change_raw_material = goods:diamonds
+		just_goods_clear_village = yes
+	}
+	location:kura = { 
+		change_raw_material = goods:diamonds
+		just_goods_clear_village = yes
+	}
+}
+
+# Gunflint
+add_gunflint_europe = {
+	location:bury = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:maubeuge = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:st_aignan = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:rovereto = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:kavaje = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:vordingborg = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:angelholm = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:rugen = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:roermond = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:oudenaarde = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:kunow = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:foggia = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:balaguer = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:ariano = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:ohrid = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:stanimaka = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:cesis = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:ulla = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:khotsimsk = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:kupiansk = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:mityakinskaya = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:bohorodchany = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:bayburt = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:gisors = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:jaca = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:las_navas = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:kelheim = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:catak = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:termini = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:aqmecit = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:chelm = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:cobeta = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:fulda = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:niemcza = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+}
+
+add_gunflint_asia = {
+	location:nablus = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:thadiq = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:azab = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:pivehzhan = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:passu = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:balykchy = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:inbatskoye = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:bur_nepa = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:tinnaya = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:tokuma = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:lhagang = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:baurang = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:langqu = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:kedu = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:sangacho = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:harrand = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:kami_shikoku = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:kuma = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:nakakamikawa = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:imanka = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:xunka = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:yixingzhou = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:taizhou = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:xiangning = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:zhuyang = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:jiachuan = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:baniyas = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:istanoz = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:srinagar_garhwal = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:kishtwar = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:yanal_densa = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:gangtok = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:tawang = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:darende = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+}
+
+add_gunflint_africa = {
+	location:qena = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:nekhel = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:seru = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:igiliz = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:katsina_ala = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:bosobolo = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:miandrivazo = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:asuf = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+}
+
+add_gunflint_americas = {
+	location:pawwikamsipi = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:nebraska = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:tonkawa = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:sequatchie = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:atrakwaye = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:lenape = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:natastan = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:kinosheo = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:buenaventura = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:sahpeech = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:dzithinahnde = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:caete_brasil = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:itamarandiba = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:tecohtzincalpan = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:ku = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:gidi_tika = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:lamatama = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:nahanni = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:ot_esh_otchore = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:dubawnt = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:wayustikw = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:east_cubanacan = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:cheslattat_en = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:matanuska = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:cariboo = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:uruapan = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:tora = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:andaymarca = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:watungasta = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+}
+
+add_gunflint_oceania = {
+	location:buljigu = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:wanamara = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:otepoti = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+	location:namo_me = { 
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+}
+
+### RANDOM ###
+# Obsidian
+add_obsidian_europe_random = {
+	continent:europe = {
+		# Guaranteed 6
+		while = {
+			count = 6
+			place_obsidian_random = yes
+		}
+		# Up to 4 more, 50% chance each
+		while = {
+			count = 4
+			random = { 
+				chance = 50
+				place_obsidian_random_loose = yes
+			}
+		}
+	}
+}
+
+add_obsidian_asia_random = {
+	continent:asia = {
+		# Guaranteed 4
+		while = {
+			count = 4
+			place_obsidian_random = yes
+		}
+		# Up to 2 more, 50% chance each
+		while = {
+			count = 2
+			random = { 
+				chance = 50
+				place_obsidian_random_loose = yes
+			}
+		}
+	}
+}
+
+add_obsidian_africa_random = {
+	continent:africa = {
+		# Guaranteed 4
+		while = {
+			count = 4
+			place_obsidian_random = yes
+		}
+		# Up to 2 more, 50% chance each
+		while = {
+			count = 2
+			random = { 
+				chance = 50
+				place_obsidian_random_loose = yes
+			}
+		}
+	}
+}
+
+add_obsidian_americas_random = {
+	continent:america = {
+		# Guaranteed 14
+		while = {
+			count = 14
+			place_obsidian_random = yes
+		}
+		# Up to 8 more, 50% chance each
+		while = {
+			count = 8
+			random = { 
+				chance = 50
+				place_obsidian_random_loose = yes
+			}
+		}
+	}
+}
+
+add_obsidian_oceania_random = {
+	continent:oceania = {
+		# Guaranteed 1
+		while = {
+			count = 1
+			place_obsidian_random = yes
+		}
+		# Up to 2 more, 50% chance each
+		while = {
+			count = 2
+			random = { 
+				chance = 50
+				place_obsidian_random_loose = yes
+			}
+		}
+	}
+}
+
+# Jade
+add_jade_asia_random = {
+	continent:asia = {
+		# Guaranteed 13
+		while = {
+			count = 13
+			place_jade_random = yes
+		}
+		# Up to 6 more, 50% chance each
+		while = {
+			count = 6
+			random = { 
+				chance = 50
+				place_jade_random = yes
+			}
+		}
+	}
+}
+
+add_jade_americas_random = {
+	continent:america = {
+		# Guaranteed 6
+		while = {
+			count = 6
+			place_jade_random = yes
+		}
+		# Up to 2 more, 50% chance each
+		while = {
+			count = 2
+			random = { 
+				chance = 50
+				place_jade_random = yes
+			}
+		}
+	}
+}
+
+add_jade_oceania_random = {
+	continent:oceania = {
+		# Up to 2 total, 50% chance each
+		while = {
+			count = 2
+			random = { 
+				chance = 50
+				place_jade_random = yes
+			}
+		}
+	}
+}
+
+# Limestone
+add_limestone_europe_random = {
+	continent:europe = {
+		# Guaranteed 48
+		while = {
+			count = 48
+			place_limestone_random = yes
+		}
+		# Up to 24 more, 50% chance each
+		while = {
+			count = 24
+			random = { 
+				chance = 50
+				place_limestone_random = yes
+			}
+		}
+	}
+}
+
+add_limestone_asia_random = {
+	continent:asia = {
+		# Guaranteed 68
+		while = {
+			count = 68
+			place_limestone_random = yes
+		}
+		# Up to 34 more, 50% chance each
+		while = {
+			count = 34
+			random = { 
+				chance = 50
+				place_limestone_random = yes
+			}
+		}
+	}
+}
+
+add_limestone_africa_random = {
+	continent:africa = {
+		# Guaranteed 14
+		while = {
+			count = 14
+			place_limestone_random = yes
+		}
+		# Up to 6 more, 50% chance each
+		while = {
+			count = 6
+			random = { 
+				chance = 50
+				place_limestone_random = yes
+			}
+		}
+	}
+}
+
+add_limestone_americas_random = {
+	continent:america = {
+		# Guaranteed 26
+		while = {
+			count = 26
+			place_limestone_random = yes
+		}
+		# Up to 12 more, 50% chance each
+		while = {
+			count = 12
+			random = { 
+				chance = 50
+				place_limestone_random = yes
+			}
+		}
+	}
+}
+
+add_limestone_oceania_random = {
+	continent:oceania = {
+		# Guaranteed 5
+		while = {
+			count = 5
+			place_limestone_random = yes
+		}
+		# Up to 2 more, 50% chance each
+		while = {
+			count = 2
+			random = { 
+				chance = 50
+				place_limestone_random = yes
+			}
+		}
+	}
+}
+
+# Diamonds
+add_diamonds_europe_random = {
+	continent:europe = {
+		# Up to 3 total, 50% chance each
+		while = {
+			count = 3
+			random = { 
+				chance = 50
+				place_diamonds_random = yes
+			}
+		}
+	}
+}
+
+add_diamonds_asia_random = {
+	continent:asia = {
+		# Up to 3 total, 50% chance each
+		while = {
+			count = 3
+			random = { 
+				chance = 50
+				place_diamonds_random = yes
+			}
+		}
+	}
+}
+
+add_diamonds_africa_random = {
+	continent:africa = {
+		# Up to 3 total, 50% chance each
+		while = {
+			count = 3
+			random = { 
+				chance = 50
+				place_diamonds_random = yes
+			}
+		}
+	}
+}
+
+add_diamonds_americas_random = {
+	continent:america = {
+		# Up to 3 total, 50% chance each
+		while = {
+			count = 3
+			random = { 
+				chance = 50
+				place_diamonds_random = yes
+			}
+		}
+	}
+}
+
+add_diamonds_oceania_random = {
+	continent:oceania = {
+		# Up to 3 total, 50% chance each
+		while = {
+			count = 3
+			random = { 
+				chance = 50
+				place_diamonds_random = yes
+			}
+		}
+	}
+}
+
+# Gunflint
+add_gunflint_europe_random = {
+	continent:europe = {
+		# Guaranteed 27
+		while = {
+			count = 27
+			place_gunflint_random = yes
+		}
+		# Up to 14 more, 50% chance each
+		while = {
+			count = 14
+			random = { 
+				chance = 50
+				place_gunflint_random = yes
+			}
+		}
+	}
+}
+
+add_gunflint_asia_random = {
+	continent:asia = {
+		# Guaranteed 27
+		while = {
+			count = 27
+			place_gunflint_random = yes
+		}
+		# Up to 14 more, 50% chance each
+		while = {
+			count = 14
+			random = { 
+				chance = 50
+				place_gunflint_random = yes
+			}
+		}
+	}
+}
+
+add_gunflint_africa_random = {
+	continent:africa = {
+		# Guaranteed 6
+		while = {
+			count = 6
+			place_gunflint_random = yes
+		}
+		# Up to 4 more, 50% chance each
+		while = {
+			count = 4
+			random = { 
+				chance = 50
+				place_gunflint_random = yes
+			}
+		}
+	}
+}
+
+add_gunflint_americas_random = {
+	continent:america = {
+		# Guaranteed 23
+		while = {
+			count = 23
+			place_gunflint_random = yes
+		}
+		# Up to 12 more, 50% chance each
+		while = {
+			count = 12
+			random = { 
+				chance = 50
+				place_gunflint_random = yes
+			}
+		}
+	}
+}
+
+add_gunflint_oceania_random = {
+	continent:oceania = {
+		# Guaranteed 3
+		while = {
+			count = 3
+			place_gunflint_random = yes
+		}
+		# Up to 2 more, 50% chance each
+		while = {
+			count = 2
+			random = { 
+				chance = 50
+				place_gunflint_random = yes
+			}
+		}
+	}
+}
+
+### PLACEMENT ###
+place_obsidian_random = {
+	random_ownable_location_in_continent = {
+		limit = {
+			just_goods_can_replace_raw_material = yes
+			has_earthquakes = yes
+			OR = {
+				topography = hills
+				topography = mountains
+				topography = plateau
+			}
+		}
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+}
+
+place_jade_random = {
+	random_ownable_location_in_continent = {
+		limit = {
+			just_goods_can_replace_raw_material = yes
+			OR = {
+				topography = hills
+				topography = mountains
+			}
+		}
+		change_raw_material = goods:jade
+		just_goods_clear_village = yes
+	}
+}
+
+place_limestone_random = {
+	random_ownable_location_in_continent = {
+		limit = {
+			just_goods_can_replace_raw_material = yes
+			OR = {
+				topography = flatland
+				topography = hills
+				topography = plateau
+			}
+		}
+		change_raw_material = goods:limestone
+		just_goods_clear_village = yes
+	}
+}
+
+place_diamonds_random = {
+	random_ownable_location_in_continent = {
+		limit = {
+			just_goods_can_replace_raw_material = yes
+			OR = {
+				topography = hills
+				topography = plateau
+				topography = flatland
+			}
+		}
+		change_raw_material = goods:diamonds
+		just_goods_clear_village = yes
+	}
+}
+
+place_gunflint_random = {
+	random_ownable_location_in_continent = {
+		limit = {
+			just_goods_can_replace_raw_material = yes
+			OR = {
+				topography = flatland
+				topography = hills
+			}
+			OR = {
+				climate = oceanic
+				climate = continental
+				climate = mediterranean
+			}
+		}
+		change_raw_material = goods:gunflint
+		just_goods_clear_village = yes
+	}
+}
+
+# Coin-flip extras: looser than place_obsidian_random
+place_obsidian_random_loose = {
+	random_ownable_location_in_continent = {
+		limit = {
+			just_goods_can_replace_raw_material = yes
+			OR = {
+				has_earthquakes = yes
+				topography = mountains
+				topography = plateau
+			}
+		}
+		change_raw_material = goods:obsidian
+		just_goods_clear_village = yes
+	}
+}
+
+### GREAT DIAMOND MINE ###
+# Asia on Random: one diamond location anywhere in the world becomes the great mine.
+# If no diamonds were placed anywhere, a new diamond spot is made for it.
+stone_pick_great_diamond_mine = {
+	if = {
+		limit = {
+			any_ownable_location = { raw_material ?= goods:diamonds }
+		}
+		random_ownable_location = {
+			limit = { raw_material ?= goods:diamonds }
+			add_location_modifier = stone_great_diamond_mine
+		}
+	}
+	else = {
+		random_ownable_location = {
+			limit = {
+				just_goods_can_replace_raw_material = yes
+				OR = {
+					topography = hills
+					topography = plateau
+					topography = flatland
+				}
+			}
+			change_raw_material = goods:diamonds
+			add_location_modifier = stone_great_diamond_mine
+			just_goods_clear_village = yes
+		}
+	}
+}

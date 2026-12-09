@@ -1,0 +1,23 @@
+﻿# common/script_values/just_meat_bison_hunt_values.txt
+# (The gold checks on options reuse cattle_run_cost_1 to _6 from just_meat_cattle_values.txt.)
+
+# Gold premium for the furs that come home. Furs are worth more than cattle: 100 furs = 25.
+# A diplomatic leader gets a better price, like the Cattle Run.
+bison_hunt_sale_scale = {
+	value = scope:expedition.var:bison_hunt_furs
+	divide = 4
+	if = {
+		limit = { exists = scope:bison_hunt_leader }
+		multiply = {
+			value = scope:bison_hunt_leader.dip
+			divide = 100
+			add = 1
+		}
+	}
+}
+
+# Furs delivered to the port's market. 100 furs = 33, 200 furs = 66.
+bison_hunt_furs_sold = {
+	value = scope:expedition.var:bison_hunt_furs
+	divide = 3
+}

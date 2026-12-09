@@ -4,7 +4,7 @@ is_foreign = no
 increase_per_level_cost = 0.18
 max_levels = rural_building_cap
 pop_type = laborers
-employment_size = 1
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
 custom_tags = { pp_mine_building }
 icon = coal_mine
@@ -25,19 +25,55 @@ can_close = yes
 
 unique_production_methods = {
     pp_coal_mine_base_coal = {
+        icon_type = building_type
+        icon = coal_mine
+        manual_labor = 0.048
         produced = coal
         output = 0.12
         category = building_maintenance
     }
 }
 unique_production_methods = {
+    pp_coal_mine_no_secondary = {
+        icon_type = building_type
+        icon = coal_mine
+        category = building_maintenance
+    }
+    pp_coal_mine_fireclay = {
+        icon_type = building_type
+        icon = coal_mine
+        lumber = 0.066 # props, weathering sheds
+        tools = 0.007 # picks, shovels
+        manual_labor = 0.028
+        produced = clay
+        output = 0.336
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
     pp_coal_mine_no_primary = {
+        icon_type = building_type
+        icon = coal_mine
+        category = building_maintenance
+    }
+    pp_coal_mine_bell_pits = {
+        icon_type = building_type
+        icon = coal_mine
+        lumber = 0.3
+        beeswax = 0.073
+        manual_labor = 0.55
+        produced = coal
+        output = 0.8
         category = building_maintenance
     }
     pp_coal_mine_coal = {
-        lumber = 0.24
-        tools = 0.28
-        beeswax = 0.06
+        icon_type = building_type
+        icon = coal_mine
+        lumber = 0.32 # pit props, headgear
+        tools = 0.065 # picks, wedges
+        beeswax = 0.06 # candles
+        fiber_crops = 0.15 # hemp winding ropes, wicker corves
+        manual_labor = 0.25
         produced = coal
         output = 1.0
         debug_max_profit = 1
@@ -45,25 +81,21 @@ unique_production_methods = {
     }
 }
 unique_production_methods = {
-    pp_coal_mine_no_secondary = {
-        category = building_maintenance
-    }
-    pp_coal_mine_fireclay = {
-        lumber = 0.04
-        tools = 0.03
-        produced = clay
-        output = 0.336
+    pp_coal_mine_market_sales = {
+        icon_type = goods
+        icon = coal
+        offset = 0.01
+        produced = coal
+        output = 0.005
         category = building_maintenance
     }
 }
 
-raw_modifier = {
-}
 
 modifier = {
-    local_population_growth = -0.0002
+    local_population_growth = -0.00015
     local_migration_attraction = 0.010
-    local_coal_output_modifier = 0.025
+    local_coal_output_modifier = 0.015
 }
 }
 # <<< eu5-building-pipeline:coal_mine:building

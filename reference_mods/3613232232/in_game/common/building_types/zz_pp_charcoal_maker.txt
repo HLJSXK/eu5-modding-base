@@ -7,7 +7,7 @@ increase_per_level_cost = 0.18
     pop_type = laborers
     max_levels = rural_building_cap
 
-    employment_size = 1
+    employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 
 
     category = rgo_building_category
@@ -26,21 +26,32 @@ increase_per_level_cost = 0.18
 
     unique_production_methods = {
         pp_char_coal_maintenance = {
+            icon_type = building_type
+            icon = charcoal_maker
             produced = coal
             output = 0.62
 
             debug_max_profit = 0.1
 
-            lumber = 0.51 # coppice poles and cordwood
-            clay = 1.20 # earth, turf, and clay sealing
+            lumber = 0.42 # coppice poles and cordwood
+            clay = 0.98 # earth, turf, and clay sealing
+            manual_labor = 0.27
             category = guild_input
         }
 
     }
+    unique_production_methods = {
+        pp_charcoal_maker_market_sales = {
+            icon_type = goods
+            icon = coal
+            offset = 0.01
+            produced = coal
+            output = 0.005
+            category = building_maintenance
+        }
+    }
 
     construction_demand = guild_construction
 
-    raw_modifier = {
-    }
 }
 # <<< eu5-building-pipeline:charcoal_maker:building

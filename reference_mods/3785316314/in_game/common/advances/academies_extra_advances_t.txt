@@ -1,0 +1,99 @@
+﻿# Age 1
+priestly_schools_advance = {
+    age = age_1_traditions
+ 
+    potential = {
+        religion.group = religion_group:tonal_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    monthly_academic_influence = 0.10
+    maximum_academic_influence = 20
+ 
+    requires = organized_religion
+ 
+    ai_weight = { add = 1 }
+}
+ 
+# Age 2
+the_wise_ones_advance = {
+    age = age_2_renaissance
+    icon = navadvipa_logic_academies_advance
+ 
+    potential = {
+        religion.group = religion_group:tonal_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    unlock_law = court_philosophy_law
+ 
+    requires = global_clergy_max_literacy_advance
+ 
+    ai_weight = { add = 200 }
+}
+ 
+# Age 3
+schools_for_all_advance = {
+    age = age_3_discovery
+    icon = oxford_calculators_advance
+ 
+    potential = {
+        religion.group = religion_group:tonal_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    unlock_law = academic_authority_law
+ 
+    requires = government_size_discovery
+ 
+    ai_weight = { add = 50 }
+}
+ 
+# Age 4
+painted_books_advance = {
+    age = age_4_reformation
+    icon = madhyamaka_dialectics_advance
+ 
+    potential = {
+        religion.group = religion_group:tonal_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    monthly_academic_influence = 0.10
+    maximum_academic_influence = 20
+ 
+    requires = pop_promotion_speed_age_4
+ 
+    ai_weight = { add = 1 }
+}
+ 
+# Age 5
+toltec_heritage_advance = {
+    age = age_5_absolutism
+ 
+    potential = {
+        religion.group = religion_group:tonal_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    unlock_policy = toltec_heritage_philosophy
+ 
+    requires = government_size_absolutism
+ 
+    ai_weight = { add = 2 }
+}

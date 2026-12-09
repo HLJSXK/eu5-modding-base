@@ -1,0 +1,62 @@
+﻿great_cannon_foundry = {
+	audio_tier = 6
+	is_special = yes
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 1
+	employment_size = mills_employment
+	category = weapons_industry_category
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+	expensive = yes
+
+	country_potential = {
+		always = no
+	}
+	allow = {
+		always = no
+	}
+
+	build_time = huge_port_building_time
+
+	modifier = {
+		local_cultural_tradition = 0.25
+		local_unrest = -0.025
+		local_cannons_output_modifier = 0.10
+		local_max_control = 0.05
+	}
+
+	unique_production_methods = {
+		great_cannon_foundry_bronze = {
+			icon_type = building_type
+			icon = great_cannon_foundry
+			copper = 2.7733
+			tin = 0.9600
+			coal = 0.6400
+			tools = 0.4267
+
+			produced = cannons
+			output = 4
+
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+		great_cannon_foundry_iron = {
+			icon_type = building_type
+			icon = great_cannon_foundry
+			iron = 3.4133
+			coal = 0.6400
+			tools = 0.4267
+
+			produced = cannons
+			output = 4
+
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+	}
+
+	construction_demand = fort_construction
+}

@@ -1,0 +1,378 @@
+﻿brass_charter_company_decision = { # Charter a Brass Company
+	decision_category = economy_decisions
+	hide_repeatable_tag = yes
+
+	potential = {
+		current_age_or_later = { age = age_4_reformation }
+		NOT = { has_variable = brass_battery_works_unlocked }
+	}
+
+	allow = {
+		at_war = no
+		gold >= {
+			value = country_tax_base
+			multiply = 3
+		}
+		any_owned_location = {
+			is_overseas_for_owner = no
+			any_buildings_in_location = {
+				building_type = building_type:brassware_workshop
+				building_level >= 9
+			}
+		}
+	}
+
+	ai_will_do = { value = 100 }
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_brassware.dds"
+
+	option = {
+		name = brass_charter_company_decision.a
+
+		ai_chance = { value = 100 }
+
+		effect = {
+			custom_tooltip = {
+				text = brass_unlock_battery_works_tt
+				set_variable = brass_battery_works_unlocked
+			}
+
+			add_gold = {
+				value = country_tax_base
+				multiply = -3
+			}
+
+			add_prestige = prestige_extreme_bonus
+
+			change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+			change_societal_value = { type = capital_economy_vs_traditional_economy value = societal_value_move_to_left }
+
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_bonus }
+		}
+	}
+}
+
+brass_hallmarking_decision = { # Establish Hallmarking
+	decision_category = economy_decisions
+	hide_repeatable_tag = yes
+
+	potential = {
+		current_age_or_later = { age = age_3_discovery }
+		NOT = { has_variable = brass_silversmith_rights_unlocked }
+	}
+
+	allow = {
+		at_war = no
+		has_advance = faceting
+		gold >= {
+			value = country_tax_base
+			multiply = 3
+		}
+		any_owned_location = {
+			any_buildings_in_location = {
+				building_type = building_type:jewelry_guild
+				building_level >= 10
+			}
+			any_buildings_in_location = {
+				building_type = building_type:silverware_guild
+				building_level >= 10
+			}
+		}
+	}
+
+	ai_will_do = { value = 100 }
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_silverware.dds"
+
+	option = {
+		name = brass_hallmarking_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			custom_tooltip = {
+				text = brass_unlock_hallmarking_tt
+				set_variable = brass_silversmith_rights_unlocked
+			}
+			add_gold = {
+				value = country_tax_base
+				multiply = -3
+			}
+			add_prestige = prestige_extreme_bonus
+
+			change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+			change_societal_value = { type = capital_economy_vs_traditional_economy value = societal_value_move_to_left }
+
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_bonus }
+		}
+	}
+}
+
+brass_great_bell_decision = { # Commission a Great Bell
+	decision_category = religious_decisions
+
+	potential = {
+		current_age_or_later = { age = age_2_renaissance }
+		NOT = { has_variable = brass_great_bell_cooldown }
+	}
+
+	allow = {
+		at_war = no
+		any_owned_location = {
+			has_building_with_at_least_one_level = cathedral
+			custom_tooltip = {
+				text = brass_no_great_bell_tt
+				NOT = {
+					any_work_of_art_in_location = {
+						work_of_art_type = work_of_art_type:great_bell
+						is_art_destroyed = no
+					}
+				}
+			}
+		}
+		gold >= brass_great_bell_cost
+	}
+
+	ai_will_do = { value = 100 }
+
+	image = "gfx/interface/illustrations/society/great_bell.dds"
+
+	option = {
+		name = brass_great_bell_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			# Pay first: the cost depends on whether we already have a founder and a foundry
+			add_gold = { value = brass_great_bell_cost multiply = -1 }
+			custom_tooltip = brass_great_bell_cost_tt
+
+			# The most populous town with a cathedral but no great bell yet
+			ordered_owned_location = {
+				limit = {
+					has_building_with_at_least_one_level = cathedral
+					NOT = {
+						any_work_of_art_in_location = {
+							work_of_art_type = work_of_art_type:great_bell
+							is_art_destroyed = no
+						}
+					}
+				}
+				order_by = population
+				max = 1
+				save_scope_as = bell_location
+			}
+
+			# Our own bell founder, or bring one to court
+			if = {
+				limit = { any_character = { artist_type = bell_founder } }
+				random_character = {
+					limit = { artist_type = bell_founder }
+					save_scope_as = bell_founder
+				}
+			}
+			else = {
+				# OR From our own bell foundries
+				if = {
+					limit = { any_owned_location = { has_building_with_at_least_one_level = bells_guild } }
+					random_owned_location = {
+						limit = { has_building_with_at_least_one_level = bells_guild }
+						save_scope_as = founder_origin
+					}
+				}
+				# OR From bell foundries elsewhere on our continent
+				else_if = {
+					limit = {
+						any_country = {
+							any_owned_location = {
+								has_building_with_at_least_one_level = bells_guild
+								continent = root.capital.continent
+							}
+						}
+					}
+					random_country = {
+						limit = {
+							any_owned_location = {
+								has_building_with_at_least_one_level = bells_guild
+								continent = root.capital.continent
+							}
+						}
+						random_owned_location = {
+							limit = {
+								has_building_with_at_least_one_level = bells_guild
+								continent = root.capital.continent
+							}
+							save_scope_as = founder_origin
+						}
+					}
+				}
+				# OR From a random foreign city on our continent
+				else = {
+					random_country = {
+						limit = {
+							NOT = { this = root }
+							any_owned_location = {
+								is_city = yes
+								continent = root.capital.continent
+							}
+						}
+						random_owned_location = {
+							limit = {
+								is_city = yes
+								continent = root.capital.continent
+							}
+							save_scope_as = founder_origin
+						}
+					}
+				}
+
+				create_character = {
+					trait_category = artist
+					artist = bell_founder
+					culture = scope:founder_origin.dominant_culture
+					religion = scope:founder_origin.dominant_religion
+					birth_location = scope:founder_origin
+					save_scope_as = bell_founder
+				}
+			}
+
+			scope:bell_location = {
+				create_art = {
+					artist = scope:bell_founder
+					quality = { 40 85 }
+					type = work_of_art_type:great_bell
+				}
+			}
+
+			set_variable = {
+				name = brass_great_bell_cooldown
+				years = 25
+			}
+
+			add_prestige = prestige_mild_bonus
+			if = { 
+				limit = { religion = { has_religious_influence = yes } }
+				add_religious_influence = religious_influence_severe_bonus
+			}
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		}
+	}
+}
+
+brass_great_cannon_foundry_decision = { # Found a Great Cannon Foundry
+	decision_category = economy_decisions
+	hide_repeatable_tag = yes
+
+	potential = {
+		current_age_or_later = { age = age_2_renaissance }
+		NOT = { has_variable = brass_great_cannon_foundry_founded }
+	}
+
+	allow = {
+		gold >= {
+			value = country_tax_base
+			multiply = 5
+		}
+		societal_value:traditionalist_vs_innovative > 40
+		army_tradition > 40
+		custom_tooltip = {
+			text = brass_great_cannon_foundry_location_tt
+			any_owned_location = {
+				any_buildings_in_location = {
+					building_type = building_type:cannon_workshop
+					building_level > 5
+				}
+			}
+		}
+	}
+
+	ai_will_do = { value = 100 }
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_cannons.dds"
+
+	option = {
+		name = brass_great_cannon_foundry_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_gold = {
+				value = country_tax_base
+				multiply = -5
+			}
+			set_variable = brass_great_cannon_foundry_founded
+			
+			ordered_owned_location = {
+				limit = {
+					any_buildings_in_location = {
+						building_type = building_type:cannon_workshop
+						building_level > 5
+					}
+				}
+				order_by = population
+				max = 1
+				construct_building = {
+					building_type = building_type:great_cannon_foundry
+					owner = root
+					cost_multiplier = 0
+					cost_multiplier_reason = "brass_event"
+				}
+			}
+
+			add_army_tradition = army_tradition_mild_bonus
+			add_prestige = prestige_mild_bonus
+		}
+	}
+}
+
+brass_melt_down_plate_decision = { # Melt Down the Plate
+	decision_category = economy_decisions
+
+	potential = {
+		current_age_or_later = { age = age_2_renaissance }
+	}
+
+	allow = {
+		at_war = yes
+		"estate_power(estate_type:crown_estate)" >= 0.25
+		NOT = { has_variable = brass_melt_plate_cooldown }
+	}
+
+	ai_will_do = { value = 0 }
+
+	option = {
+		name = brass_melt_down_plate_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = brass_melt_plate_cooldown years = 20 }
+			add_prestige = prestige_extreme_penalty
+			add_legitimacy = legitimacy_mild_penalty
+			add_country_modifier = { modifier = brass_melted_plate years = 5 }
+
+			# Burghers: always
+			add_gold = { value = country_tax_base multiply = 1 }
+			add_inflation = inflation_mild_penalty
+			add_estate_satisfaction = {
+				type = estate_type:burghers_estate
+				value = estate_satisfaction_severe_penalty
+			}
+
+			# Nobles: unless exempt
+			if = {
+				limit = { NOT = { modifier:noble_plate_smelting_banned = yes } }
+				add_gold = { value = country_tax_base multiply = 2 }
+				add_inflation = inflation_mild_penalty
+				add_estate_satisfaction = {
+					type = estate_type:nobles_estate
+					value = estate_satisfaction_severe_penalty
+				}
+			}
+
+			# Clergy: unless exempt
+			if = {
+				limit = { NOT = { modifier:clergy_plate_smelting_banned = yes } }
+				add_gold = { value = country_tax_base multiply = 2 }
+				add_inflation = inflation_mild_penalty
+				add_estate_satisfaction = {
+					type = estate_type:clergy_estate
+					value = estate_satisfaction_severe_penalty
+				}
+				add_country_modifier = { modifier = brass_melted_bells years = 5 }
+			}
+		}
+	}
+}

@@ -1,0 +1,57 @@
+﻿on_game_start = {
+	on_actions = { 
+		add_soap_rgos
+	}
+}
+
+add_soap_rgos = { 
+	effect = { 
+		if = { 
+			limit = { has_game_rule = tt_goods_europe_standard }
+			add_aromatics_europe = yes
+		}
+		else = { 
+			add_potash_europe_random = yes
+			add_aromatics_europe_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_asia_standard }
+			add_aromatics_asia = yes
+		}
+		else = { 
+			add_potash_asia_random = yes
+			add_aromatics_asia_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_africa_standard }
+			add_potash_africa = yes
+			add_aromatics_africa = yes
+			add_palm_oil_africa = yes
+		}
+		else = { 
+			add_potash_africa_random = yes
+			add_aromatics_africa_random = yes
+			add_palm_oil_africa_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_americas_standard }
+			add_aromatics_americas = yes
+		}
+		else = { 
+			add_potash_americas_random = yes
+			add_aromatics_americas_random = yes
+		}
+ 
+		if = { 
+			limit = { has_game_rule = tt_goods_oceania_standard }
+			add_aromatics_oceania = yes
+		}
+		else = { 
+			add_potash_oceania_random = yes
+			add_aromatics_oceania_random = yes
+		}
+	}
+}

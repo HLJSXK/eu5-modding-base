@@ -1,0 +1,48 @@
+﻿INJECT:infantry_construction = {
+	gunpowder = 0.09
+	shot = 0.06
+}
+INJECT:infantry_maintenance = {
+	gunpowder = 0.06
+	shot = 0.04
+}
+INJECT:heavy_infantry_construction = {
+	gunpowder = 0.09
+	shot = 0.06
+}
+INJECT:heavy_infantry_maintenance = {
+	gunpowder = 0.06
+	shot = 0.04
+}
+INJECT:rifle_infantry_construction = {
+	gunpowder = 0.5
+	shot = 0.35
+}
+INJECT:rifle_infantry_maintenance = {
+	gunpowder = 0.35
+	shot = 0.25
+}
+INJECT:camel_cavalry_late_construction = {
+	gunpowder = 0.05
+	shot = 0.03
+}
+INJECT:camel_cavalry_late_maintenance = {
+	gunpowder = 0.03
+	shot = 0.02
+}
+INJECT:camel_heavy_cavalry_late_construction = {
+	gunpowder = 0.05
+	shot = 0.03
+}
+INJECT:camel_heavy_cavalry_late_maintenance = {
+	gunpowder = 0.03
+	shot = 0.02
+}
+INJECT:artillery_construction = {
+	gunpowder = 0.9
+	shot = 0.6
+}
+INJECT:artillery_maintenance = {
+	gunpowder = 0.6
+	shot = 0.4
+}

@@ -1,0 +1,618 @@
+﻿# Soap
+soap_guild = {
+	is_foreign = no
+	pop_type = burghers
+	max_levels = guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = guild_employment
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+	
+	unique_production_methods = {
+		soap_guild_tallow_maintenance = {
+			icon_type = goods
+			icon = tallow
+
+			tallow = 0.8750
+			potash = 0.3750
+
+			produced = soap
+			output = 1
+			
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+
+		soap_guild_olives_maintenance = { 
+			icon_type = goods
+			icon = olives
+
+			olives = 1.9250
+			potash = 0.4125
+
+			produced = soap
+			output = 1.1
+			
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+
+		soap_guild_palmoil_maintenance = { 
+			icon_type = goods
+			icon = palmoil
+
+			palmoil = 1.2833
+			potash = 0.4125
+
+			produced = soap
+			output = 1.1
+			
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+
+		soap_guild_aromatics_maintenance = { 
+			icon_type = goods
+			icon = aromatics
+
+			olives = 1.6500
+			potash = 0.4125
+			aromatics = 0.0917
+
+			produced = soap
+			output = 1.1
+			
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+
+		soap_guild_fiber_crops_maintenance = {
+			icon_type = goods
+			icon = fiber_crops
+
+			fiber_crops = 0.9625
+			potash = 0.4125
+
+			produced = soap
+			output = 1.1
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+
+	unique_production_methods = {
+		soap_guild_herbs_enhancement = { 
+			icon_type = goods
+			icon = medicaments
+
+			medicaments = 0.5
+
+			produced = soap
+			output = 0.2
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		soap_guild_incense_enhancement = { 
+			icon_type = goods
+			icon = incense
+
+			incense = 0.2
+
+			produced = soap
+			output = 0.2
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		soap_guild_aromatics_enhancement = { 
+			icon_type = goods
+			icon = aromatics
+
+			aromatics = 0.1667
+
+			produced = soap
+			output = 0.2
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		soap_guild_perfume_enhancement = { 
+			icon_type = goods
+			icon = perfume
+
+			perfume = 0.1250
+
+			produced = soap
+			output = 0.2
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+
+	custom_tags = { guild }
+	construction_demand = guild_construction
+}
+
+soap_workshop = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = workshop_max_level
+	startup_ramp_target = workshop_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = workshop_employment
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = workshop_build_time
+	graphical_tags = { factory_medium }
+	
+	unique_production_methods = {
+		soap_workshop_tallow_maintenance = {
+			icon_type = goods
+			icon = tallow
+
+			tallow = 0.9240
+			potash = 0.3960
+
+			produced = soap
+			output = 1.1
+			
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+
+		soap_workshop_olives_maintenance = { 
+			icon_type = goods
+			icon = olives
+
+			olives = 2.0328
+			potash = 0.4356
+
+			produced = soap
+			output = 1.21
+			
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+
+		soap_workshop_palmoil_maintenance = { 
+			icon_type = goods
+			icon = palmoil
+
+			palmoil = 1.3552
+			potash = 0.4356
+
+			produced = soap
+			output = 1.21
+			
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+
+		soap_workshop_aromatics_maintenance = { 
+			icon_type = goods
+			icon = aromatics
+
+			olives = 1.7424
+			potash = 0.4356
+			aromatics = 0.0968
+
+			produced = soap
+			output = 1.21
+			
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+
+		soap_workshop_fiber_crops_maintenance = {
+			icon_type = goods
+			icon = fiber_crops
+
+			fiber_crops = 1.0164
+			potash = 0.4356
+
+			produced = soap
+			output = 1.21
+
+			debug_max_profit = workshop_profit_margin
+			category = workshop_input
+		}
+	}
+
+	unique_production_methods = {
+		soap_workshop_herbs_enhancement = { 
+			icon_type = goods
+			icon = medicaments
+
+			medicaments = 0.625
+
+			produced = soap
+			output = 0.25
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		soap_workshop_incense_enhancement = { 
+			icon_type = goods
+			icon = incense
+
+			incense = 0.2500
+
+			produced = soap
+			output = 0.25
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		soap_workshop_aromatics_enhancement = { 
+			icon_type = goods
+			icon = aromatics
+
+			aromatics = 0.2083
+
+			produced = soap
+			output = 0.25
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		soap_workshop_perfume_enhancement = { 
+			icon_type = goods
+			icon = perfume
+
+			perfume = 0.1563
+
+			produced = soap
+			output = 0.25
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+	
+	obsolete = soap_guild
+
+	custom_tags = { workshop }
+	construction_demand = workshop_construction
+}
+
+soap_manufactory = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = burghers
+	max_levels = manufactory_max_level
+	startup_ramp_target = manufactory_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = manufactory_employment
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = manufactory_build_time
+	graphical_tags = { factory_large }
+
+	unique_production_methods = {
+		soap_manufactory_tallow_maintenance = {
+			icon_type = goods
+			icon = tallow
+
+			tallow = 1.6154
+			potash = 0.6923
+
+			produced = soap
+			output = 2.0
+			
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+
+		soap_manufactory_olives_maintenance = { 
+			icon_type = goods
+			icon = olives
+
+			olives = 3.5538
+			potash = 0.7615
+
+			produced = soap
+			output = 2.2
+			
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+
+		soap_manufactory_palmoil_maintenance = { 
+			icon_type = goods
+			icon = palmoil
+
+			palmoil = 2.3692
+			potash = 0.7615
+
+			produced = soap
+			output = 2.2
+			
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+
+		soap_manufactory_aromatics_maintenance = { 
+			icon_type = goods
+			icon = aromatics
+
+			olives = 3.0462
+			potash = 0.7615
+			aromatics = 0.1692
+
+			produced = soap
+			output = 2.2
+			
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+
+		soap_manufactory_fiber_crops_maintenance = {
+			icon_type = goods
+			icon = fiber_crops
+
+			fiber_crops = 1.7769
+			potash = 0.7615
+
+			produced = soap
+			output = 2.2
+
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+
+		soap_manufactory_train_oil_maintenance = { 
+			icon_type = goods
+			icon = whaleoil
+
+			whaleoil = 2.3692
+			potash = 0.7615
+
+			produced = soap
+			output = 2.2
+
+			debug_max_profit = manufactory_profit_margin
+			category = manufactory_input
+		}
+	}
+
+	unique_production_methods = {
+		soap_manufactory_herbs_enhancement = { 
+			icon_type = goods
+			icon = medicaments
+
+			medicaments = 1
+
+			produced = soap
+			output = 0.4
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		soap_manufactory_incense_enhancement = { 
+			icon_type = goods
+			icon = incense
+
+			incense = 0.4
+
+			produced = soap
+			output = 0.4
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		soap_manufactory_aromatics_enhancement = { 
+			icon_type = goods
+			icon = aromatics
+			
+			aromatics = 0.3333
+
+			produced = soap
+			output = 0.4
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		soap_manufactory_perfume_enhancement = { 
+			icon_type = goods
+			icon = perfume
+
+			perfume = 0.2500
+
+			produced = soap
+			output = 0.4000
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+	
+	obsolete = soap_workshop
+
+	custom_tags = { midgame_manufactory }
+	construction_demand = manufactory_construction
+}
+
+soap_mill = {
+	audio_tier = 5
+	is_foreign = no
+	is_mill = yes
+	pop_type = laborers
+	max_levels = mills_max_level
+	startup_ramp_target = mills_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = mills_employment
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = mills_build_time
+	graphical_tags = { factory_large }
+	
+	unique_production_methods = {
+		soap_mill_tallow_maintenance = {
+			icon_type = goods
+			icon = tallow
+
+			tallow = 2.3333
+			potash = 1
+
+			produced = soap
+			output = 3
+			
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+
+		soap_mill_olives_maintenance = { 
+			icon_type = goods
+			icon = olives
+
+			olives = 5.1333
+			potash = 1.1
+
+			produced = soap
+			output = 3.3
+			
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+
+		soap_mill_palmoil_maintenance = { 
+			icon_type = goods
+			icon = palmoil
+
+			palmoil = 3.4222
+			potash = 1.1
+
+			produced = soap
+			output = 3.3
+			
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+
+		soap_mill_aromatics_maintenance = { 
+			icon_type = goods
+			icon = aromatics
+
+			olives = 4.4
+			potash = 1.1
+			aromatics = 0.2444
+
+			produced = soap
+			output = 3.3
+			
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+
+		soap_mill_fiber_crops_maintenance = {
+			icon_type = goods
+			icon = fiber_crops
+
+			fiber_crops = 2.5667
+			potash = 1.1000
+
+			produced = soap
+			output = 3.3
+
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+
+		soap_mill_train_oil_maintenance = { 
+			icon_type = goods
+			icon = whaleoil
+
+			whaleoil = 3.4222
+			potash = 1.1000
+
+			produced = soap
+			output = 3.3
+
+			debug_max_profit = mills_profit_margin
+			category = mills_input
+		}
+	}
+
+	unique_production_methods = {
+		soap_mill_herbs_enhancement = { 
+			icon_type = goods
+			icon = medicaments
+
+			medicaments = 1.5
+
+			produced = soap
+			output = 0.6
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		soap_mill_incense_enhancement = { 
+			icon_type = goods
+			icon = incense
+
+			incense = 0.6
+
+			produced = soap
+			output = 0.6
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		soap_mill_aromatics_enhancement = { 
+			icon_type = goods
+			icon = aromatics
+
+			aromatics = 0.5
+
+			produced = soap
+			output = 0.6
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		soap_mill_perfume_enhancement = { 
+			icon_type = goods
+			icon = perfume
+
+			perfume = 0.3750
+
+			produced = soap
+			output = 0.6000
+
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+
+	obsolete = soap_manufactory
+	
+	custom_tags = { lategame_manufactory }
+	construction_demand = mill_construction
+
+	raw_modifier = {
+		local_burghers_desired_pop = 0.05
+	}
+}

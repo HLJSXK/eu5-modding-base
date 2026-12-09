@@ -1,0 +1,100 @@
+﻿# Age 1
+keepers_of_the_old_lore_advance = {
+    age = age_1_traditions
+    icon = nyaya_vaisheshika_advance
+ 
+    potential = {
+        religion.group = religion_group:folk_european_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    monthly_academic_influence = 0.10
+    maximum_academic_influence = 20
+ 
+    requires = organized_religion
+ 
+    ai_weight = { add = 1 }
+}
+ 
+# Age 2
+folk_assemblies_advance = {
+    age = age_2_renaissance
+    icon = social_cohesion_theory_advance
+ 
+    potential = {
+        religion.group = religion_group:folk_european_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    unlock_law = court_philosophy_law
+ 
+    requires = global_clergy_max_literacy_advance
+ 
+    ai_weight = { add = 200 }
+}
+ 
+# Age 3
+sacred_priesthoods_advance = {
+    age = age_3_discovery
+    icon = ramist_logic_advance
+ 
+    potential = {
+        religion.group = religion_group:folk_european_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    unlock_law = academic_authority_law
+ 
+    requires = government_size_discovery
+ 
+    ai_weight = { add = 50 }
+}
+ 
+# Age 4
+sacred_calendars_advance = {
+    age = age_4_reformation
+ 
+    potential = {
+        religion.group = religion_group:folk_european_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    monthly_academic_influence = 0.10
+    maximum_academic_influence = 20
+ 
+    requires = pop_promotion_speed_age_4
+ 
+    ai_weight = { add = 1 }
+}
+ 
+# Age 6
+folk_revival_advance = {
+    age = age_6_revolutions
+    icon = romanticism_advance
+ 
+    potential = {
+        religion.group = religion_group:folk_european_group
+        custom_tooltip = {
+            text = expanded_technologies_why
+            has_game_rule = tt_expanded_on
+        }
+    }
+ 
+    unlock_policy = folk_revival_philosophy
+ 
+    requires = enlightenment_advance
+ 
+    ai_weight = { add = 2 }
+}

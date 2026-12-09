@@ -1,0 +1,1357 @@
+﻿namespace = bison_hunt
+
+# Outfitting
+bison_hunt.1 = { # Outfitting the hunt
+	type = country_event
+	title = bison_hunt.1.title
+	desc = bison_hunt.1.desc
+	historical_info = bison_hunt.1.historical_info
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_home_departure }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+	}
+
+	option = { # A small party, lightly provisioned
+		name = bison_hunt.1.a
+		change_gold_effect = { scale = -2 }
+		bison_hunt_gain_hunters_effect = { AMOUNT = 20 }
+		bison_hunt_gain_provisions_effect = { AMOUNT = 40 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 3  monthly_balance < 0 }
+		}
+	}
+
+	option = { # A proper company
+		name = bison_hunt.1.b
+		change_gold_effect = { scale = -4 }
+		bison_hunt_gain_hunters_effect = { AMOUNT = 30 }
+		bison_hunt_gain_provisions_effect = { AMOUNT = 65 }
+		scope:expedition ?= { pause_expedition = 15 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0  gold <= cattle_run_cost_4 }
+		}
+	}
+
+	option = { # Every hunter in port
+		name = bison_hunt.1.c
+		change_gold_effect = { scale = -6 }
+		bison_hunt_gain_hunters_effect = { AMOUNT = 50 }
+		bison_hunt_gain_provisions_effect = { AMOUNT = 110 }
+		scope:expedition ?= { pause_expedition = 30 }
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 0  gold <= cattle_run_cost_6 }
+		}
+	}
+
+	after = {
+		scope:expedition ?= { set_variable = bison_hunt_departed }
+		if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition }
+	}
+}
+
+
+# Cahokia
+bison_hunt.2 = { # Cahokia - our own trading post
+	type = country_event
+	title = bison_hunt.2.title
+	desc = bison_hunt.2.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_default }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Buy nothing
+		name = bison_hunt.2.a
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 5  monthly_balance < 0 }
+		}
+	}
+
+	option = { # Mostly provisions
+		name = bison_hunt.2.b
+		change_gold_effect = { scale = -2 }
+		bison_hunt_gain_provisions_effect = { AMOUNT = 45 }
+		bison_hunt_gain_furs_effect = { AMOUNT = 15 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2  scope:expedition ?= { var:bison_hunt_provisions < 30 } }
+		}
+	}
+
+	option = { # Mostly furs
+		name = bison_hunt.2.c
+		change_gold_effect = { scale = -2 }
+		bison_hunt_gain_provisions_effect = { AMOUNT = 15 }
+		bison_hunt_gain_furs_effect = { AMOUNT = 45 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0.25  scope:expedition ?= { var:bison_hunt_provisions < 30 } }
+		}
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+bison_hunt.3 = { # Cahokia - someone else's town
+	type = country_event
+	title = bison_hunt.3.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:bison_hunt_cahokia_owner }
+				desc = bison_hunt.3.desc
+			}
+			desc = bison_hunt.3.desc_unowned
+		}
+	}
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_wilderness_landing }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Buy nothing
+		name = bison_hunt.3.a
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 5  monthly_balance < 0 }
+		}
+	}
+
+	option = { # Mostly provisions
+		name = bison_hunt.3.b
+		bison_hunt_pay_cahokia_effect = yes
+		bison_hunt_gain_provisions_effect = { AMOUNT = 45 }
+		bison_hunt_gain_furs_effect = { AMOUNT = 15 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2  scope:expedition ?= { var:bison_hunt_provisions < 30 } }
+		}
+	}
+
+	option = { # Mostly furs
+		name = bison_hunt.3.c
+		bison_hunt_pay_cahokia_effect = yes
+		bison_hunt_gain_provisions_effect = { AMOUNT = 15 }
+		bison_hunt_gain_furs_effect = { AMOUNT = 45 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0.25  scope:expedition ?= { var:bison_hunt_provisions < 30 } }
+		}
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+# Finish
+bison_hunt.4 = { # Home with the furs
+	type = country_event
+	title = bison_hunt.4.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = bison_hunt_sale_scale }
+				desc = bison_hunt.4.desc
+			}
+			desc = bison_hunt.4.desc_empty
+		}
+	}
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_default }
+
+	option = {
+		name = bison_hunt.4.a
+		if = {
+			limit = { has_variable = bison_hunt_sale_scale }
+			change_gold_effect = { scale = var:bison_hunt_sale_scale }
+			var:bison_hunt_sale_port ?= { save_scope_as = bison_hunt_sale_location }
+			if = {
+				limit = { exists = scope:bison_hunt_sale_location }
+				sell_goods_to_market = {
+					market = scope:bison_hunt_sale_location.market
+					goods = goods:fur
+					amount = var:bison_hunt_sale_amount
+				}
+				scope:bison_hunt_sale_location = {
+					change_prosperity = prosperity_weak_bonus
+					add_location_modifier = { modifier = bison_hunt_furs_landed years = 10 mode = replace }
+				}
+			}
+			# The leader learns from a successful hunt
+			var:bison_hunt_sale_leader ?= {
+				add_dip = 5
+				if = {
+					limit = { root = { has_variable = bison_hunt_sale_big_haul } }
+					add_adm = 5
+				}
+			}
+		}
+		remove_variable = bison_hunt_sale_scale
+		remove_variable = bison_hunt_sale_amount
+		remove_variable = bison_hunt_sale_port
+		remove_variable = bison_hunt_sale_leader
+		remove_variable = bison_hunt_sale_big_haul
+		ai_chance = { base = 100 }
+	}
+}
+
+bison_hunt.5 = { # The hunt is lost
+	type = country_event
+	title = bison_hunt.5.title
+	desc = bison_hunt.5.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_wilderness_landing }
+
+	option = {
+		name = bison_hunt.5.a
+		if = {
+			limit = { exists = scope:bison_hunt_leader }
+			kill_character = scope:bison_hunt_leader
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# Hunting
+bison_hunt.10 = { # A great herd
+	type = country_event
+	title = bison_hunt.10.title
+	desc = bison_hunt.10.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_field_survey }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_herd_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Run them on horseback
+		name = bison_hunt.10.a
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { mil >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { mil >= 75 } }
+				bison_hunt_gain_furs_effect = { AMOUNT = 40 }
+				bison_hunt_gain_provisions_effect = { AMOUNT = 20 }
+			}
+			50 = {
+				custom_tooltip = bison_hunt.10.a.fail_tt
+				bison_hunt_gain_furs_effect = { AMOUNT = 25 }
+				bison_hunt_gain_provisions_effect = { AMOUNT = 20 }
+				bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 8 }
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Hunt from cover
+		name = bison_hunt.10.b
+		bison_hunt_gain_furs_effect = { AMOUNT = 20 }
+		bison_hunt_gain_provisions_effect = { AMOUNT = 20 }
+		scope:expedition ?= { pause_expedition = 20 }
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Meat for the pot
+		name = bison_hunt.10.c
+		bison_hunt_gain_provisions_effect = { AMOUNT = 40 }
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 4  scope:expedition ?= { var:bison_hunt_provisions < 30 } }
+		}
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+bison_hunt.11 = { # Stragglers
+	type = country_event
+	title = bison_hunt.11.title
+	desc = bison_hunt.11.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_field_survey }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_small_hunt_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Take the hides
+		name = bison_hunt.11.a
+		bison_hunt_gain_furs_effect = { AMOUNT = 15 }
+		scope:expedition ?= { pause_expedition = 10 }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Take the meat
+		name = bison_hunt.11.b
+		bison_hunt_gain_provisions_effect = { AMOUNT = 20 }
+		scope:expedition ?= { pause_expedition = 10 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 4  scope:expedition ?= { var:bison_hunt_provisions < 30 } }
+		}
+	}
+
+	option = { # No time
+		name = bison_hunt.11.c
+		ai_chance = { base = 10 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+bison_hunt.12 = { # Wolves at the carcasses
+	type = country_event
+	title = bison_hunt.12.title
+	desc = bison_hunt.12.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_field_survey }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_wolves_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Stand guard over the hides
+		name = bison_hunt.12.a
+		scope:expedition ?= { pause_expedition = 15 }
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Drive them off
+		name = bison_hunt.12.b
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { mil >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { mil >= 75 } }
+				custom_tooltip = bison_hunt.12.b.success_tt
+			}
+			50 = { bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 3 } }
+		}
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Let them have the scraps
+		name = bison_hunt.12.c
+		bison_hunt_lose_furs_pct_effect = { PERCENT = 10 }
+		ai_chance = { base = 20 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+bison_hunt.13 = { # Spoiled hides
+	type = country_event
+	title = bison_hunt.13.title
+	desc = bison_hunt.13.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_spoiled_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Scrape and dry them again
+		name = bison_hunt.13.a
+		scope:expedition ?= { pause_expedition = 20 }
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { adm >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { adm >= 75 } }
+				bison_hunt_lose_furs_pct_effect = { PERCENT = 5 }
+			}
+			50 = { bison_hunt_lose_furs_pct_effect = { PERCENT = 25 } }
+		}
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Throw out the worst of them
+		name = bison_hunt.13.b
+		bison_hunt_lose_furs_pct_effect = { PERCENT = 15 }
+		ai_chance = { base = 50 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+# Trading
+bison_hunt.20 = { # Native trading party
+	type = country_event
+	title = bison_hunt.20.title
+	desc = bison_hunt.20.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_wilderness_landing }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_trade_party_done }
+		scope:bison_hunt_road_location.dominant_culture ?= { save_scope_as = bison_hunt_natives }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Trade for robes
+		name = bison_hunt.20.a
+		change_gold_effect = { scale = -2 }
+		bison_hunt_gain_furs_effect = { AMOUNT = 30 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0  gold <= cattle_run_cost_2 }
+		}
+	}
+
+	option = { # Haggle
+		name = bison_hunt.20.b
+		change_gold_effect = { scale = -1 }
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { dip >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { dip >= 75 } }
+				bison_hunt_gain_furs_effect = { AMOUNT = 30 }
+			}
+			50 = {
+				custom_tooltip = bison_hunt.20.b.fail_tt
+				bison_hunt_gain_furs_effect = { AMOUNT = 10 }
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = { # Trade for food
+		name = bison_hunt.20.c
+		change_gold_effect = { scale = -1 }
+		bison_hunt_gain_provisions_effect = { AMOUNT = 40 }
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 4  scope:expedition ?= { var:bison_hunt_provisions < 30 } }
+		}
+	}
+
+	option = { # Send them on their way
+		name = bison_hunt.20.d
+		ai_chance = { base = 5 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+bison_hunt.21 = { # A village on the river
+	type = country_event
+	title = bison_hunt.21.title
+	desc = bison_hunt.21.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_village_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Buy provisions
+		name = bison_hunt.21.a
+		change_gold_effect = { scale = -1 }
+		bison_hunt_gain_provisions_effect = { AMOUNT = 40 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 3  scope:expedition ?= { var:bison_hunt_provisions < 30 } }
+		}
+	}
+
+	option = { # Buy the furs in the village store
+		name = bison_hunt.21.b
+		change_gold_effect = { scale = -2 }
+		bison_hunt_gain_furs_effect = { AMOUNT = 25 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 0  gold <= cattle_run_cost_2 }
+		}
+	}
+
+	option = { # Hire a few hands
+		name = bison_hunt.21.c
+		change_gold_effect = { scale = -1 }
+		bison_hunt_gain_hunters_effect = { AMOUNT = 5 }
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 3  scope:expedition ?= { var:bison_hunt_hunters < 15 } }
+		}
+	}
+
+	option = { # Move on
+		name = bison_hunt.21.d
+		ai_chance = { base = 10 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+bison_hunt.22 = { # Rival traders
+	type = country_event
+	title = bison_hunt.22.title
+	desc = bison_hunt.22.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_rivals_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Buy them out
+		name = bison_hunt.22.a
+		change_gold_effect = { scale = -3 }
+		bison_hunt_gain_furs_effect = { AMOUNT = 35 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 0  gold <= cattle_run_cost_3 }
+		}
+	}
+
+	option = { # Outbid them with the tribes
+		name = bison_hunt.22.b
+		change_gold_effect = { scale = -1 }
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { dip >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { dip >= 75 } }
+				bison_hunt_gain_furs_effect = { AMOUNT = 25 }
+			}
+			50 = { custom_tooltip = bison_hunt.22.b.fail_tt }
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = { # Warn them off
+		name = bison_hunt.22.c
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { mil >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { mil >= 75 } }
+				custom_tooltip = bison_hunt.22.c.success_tt
+			}
+			50 = { bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 3 } }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = { # Leave them be
+		name = bison_hunt.22.d
+		ai_chance = { base = 20 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+bison_hunt.23 = { # A coureur des bois
+	type = country_event
+	title = bison_hunt.23.title
+	desc = bison_hunt.23.desc
+	outcome = positive
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_coureur_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Buy his pelts
+		name = bison_hunt.23.a
+		change_gold_effect = { scale = -2 }
+		bison_hunt_gain_furs_effect = { AMOUNT = 25 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0  gold <= cattle_run_cost_2 }
+		}
+	}
+
+	option = { # Take him on
+		name = bison_hunt.23.b
+		change_gold_effect = { scale = -1 }
+		bison_hunt_gain_hunters_effect = { AMOUNT = 3 }
+		ai_chance = { base = 30 }
+	}
+
+	option = { # Send him off
+		name = bison_hunt.23.c
+		ai_chance = { base = 30 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+# Hazards
+bison_hunt.30 = { # War party
+	type = country_event
+	title = bison_hunt.30.title
+	desc = bison_hunt.30.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_wilderness_landing }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_war_party_done }
+		scope:bison_hunt_road_location.dominant_culture ?= { save_scope_as = bison_hunt_natives }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Stand and fight
+		name = bison_hunt.30.a
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { mil >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { mil >= 75 } }
+				custom_tooltip = bison_hunt.30.a.win_tt
+				bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 4 }
+			}
+			50 = {
+				custom_tooltip = bison_hunt.30.a.lose_tt
+				bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 10 }
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = { # Offer gifts
+		name = bison_hunt.30.b
+		change_gold_effect = { scale = -1 }
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { dip >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { dip >= 75 } }
+				custom_tooltip = bison_hunt.30.b.success_tt
+			}
+			50 = {
+				custom_tooltip = bison_hunt.30.b.fail_tt
+				bison_hunt_lose_furs_pct_effect = { PERCENT = 15 }
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Turn aside
+		name = bison_hunt.30.c
+		scope:expedition ?= { pause_expedition = 20 }
+		bison_hunt_lose_effect = { GAUGE = provisions AMOUNT = 10 }
+		ai_chance = { base = 30 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+bison_hunt.31 = { # Raid on the camp
+	type = country_event
+	title = bison_hunt.31.title
+	desc = bison_hunt.31.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_wilderness_landing }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_raid_done }
+		scope:bison_hunt_road_location.dominant_culture ?= { save_scope_as = bison_hunt_natives }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Fight them off in the dark
+		name = bison_hunt.31.a
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { mil >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { mil >= 75 } }
+				custom_tooltip = bison_hunt.31.a.win_tt
+				bison_hunt_lose_furs_pct_effect = { PERCENT = 5 }
+				bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 3 }
+			}
+			50 = {
+				custom_tooltip = bison_hunt.31.a.lose_tt
+				bison_hunt_lose_furs_pct_effect = { PERCENT = 15 }
+				bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 8 }
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Save the hunters, let the furs go
+		name = bison_hunt.31.b
+		bison_hunt_lose_furs_pct_effect = { PERCENT = 30 }
+		ai_chance = { base = 50 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+bison_hunt.32 = { # Prairie fire
+	type = country_event
+	title = bison_hunt.32.title
+	desc = bison_hunt.32.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_field_survey }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_fire_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Ride hard for the river
+		name = bison_hunt.32.a
+		bison_hunt_lose_effect = { GAUGE = provisions AMOUNT = 15 }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Set a backfire
+		name = bison_hunt.32.b
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { adm >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { adm >= 75 } }
+				custom_tooltip = bison_hunt.32.b.success_tt
+			}
+			50 = {
+				custom_tooltip = bison_hunt.32.b.fail_tt
+				bison_hunt_lose_furs_pct_effect = { PERCENT = 15 }
+				bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 3 }
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+bison_hunt.33 = { # River crossing
+	type = country_event
+	title = bison_hunt.33.title
+	desc = bison_hunt.33.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_river_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Ford it
+		name = bison_hunt.33.a
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { adm >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { adm >= 75 } }
+				custom_tooltip = bison_hunt.33.a.success_tt
+			}
+			50 = {
+				bison_hunt_lose_furs_pct_effect = { PERCENT = 10 }
+				bison_hunt_lose_effect = { GAUGE = provisions AMOUNT = 10 }
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Build bull boats
+		name = bison_hunt.33.b
+		scope:expedition ?= { pause_expedition = 20 }
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Pay to be ferried across
+		name = bison_hunt.33.c
+		change_gold_effect = { scale = -1 }
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 0  gold <= cattle_run_cost_1 }
+		}
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+bison_hunt.34 = { # Blizzard
+	type = country_event
+	title = bison_hunt.34.title
+	desc = bison_hunt.34.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_blizzard_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Push on
+		name = bison_hunt.34.a
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { adm >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { adm >= 75 } }
+				bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 3 }
+			}
+			50 = { bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 11 } }
+		}
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Dig in and wait
+		name = bison_hunt.34.b
+		scope:expedition ?= { pause_expedition = 45 }
+		bison_hunt_lose_effect = { GAUGE = provisions AMOUNT = 20 }
+		ai_chance = { base = 60 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+bison_hunt.35 = { # Fever in camp
+	type = country_event
+	title = bison_hunt.35.title
+	desc = bison_hunt.35.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_fever_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Rest until it passes
+		name = bison_hunt.35.a
+		scope:expedition ?= { pause_expedition = 30 }
+		bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 3 }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Press on
+		name = bison_hunt.35.b
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { adm >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { adm >= 75 } }
+				bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 4 }
+			}
+			50 = { bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 10 } }
+		}
+		ai_chance = { base = 50 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+bison_hunt.36 = { # Horses stolen
+	type = country_event
+	title = bison_hunt.36.title
+	desc = bison_hunt.36.desc
+	outcome = negative
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_horses_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Track them down
+		name = bison_hunt.36.a
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { mil >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { mil >= 75 } }
+				custom_tooltip = bison_hunt.36.a.success_tt
+			}
+			50 = { bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 5 } }
+		}
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Carry the furs on foot
+		name = bison_hunt.36.b
+		scope:expedition ?= { pause_expedition = 30 }
+		ai_chance = { base = 30 }
+	}
+
+	option = { # Buy new horses
+		name = bison_hunt.36.c
+		change_gold_effect = { scale = -2 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 0  gold <= cattle_run_cost_2 }
+		}
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+bison_hunt.37 = { # The hunters want to go home
+	type = country_event
+	title = bison_hunt.37.title
+	desc = bison_hunt.37.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_desert_done }
+		stall_expedition = scope:expedition
+	}
+
+	option = { # Pay them a bonus
+		name = bison_hunt.37.a
+		change_gold_effect = { scale = -2 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0  gold <= cattle_run_cost_2 }
+		}
+	}
+
+	option = { # Talk them round
+		name = bison_hunt.37.b
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { dip >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { dip >= 75 } }
+				custom_tooltip = bison_hunt.37.b.success_tt
+			}
+			50 = { bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 10 } }
+		}
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Let them go
+		name = bison_hunt.37.c
+		bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 5 }
+		ai_chance = { base = 20 }
+	}
+
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+
+## EXTRA
+bison_hunt.14 = { # A bear
+	type = country_event
+	title = bison_hunt.14.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:bison_hunt_road_location ?= { vegetation = forest } }
+				desc = bison_hunt.14.desc_forest
+			}
+			desc = bison_hunt.14.desc
+		}
+	}
+	outcome = neutral
+ 
+	location_backdrop = { backdrop_preset = backdrop_field_survey }
+ 
+	trigger = { exists = scope:expedition }
+ 
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_bear_done }
+		stall_expedition = scope:expedition
+	}
+ 
+	option = { # Hunt it
+		name = bison_hunt.14.a
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { mil >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { mil >= 75 } }
+				custom_tooltip = bison_hunt.14.a.success_tt
+				bison_hunt_gain_furs_effect = { AMOUNT = 10 }
+				bison_hunt_gain_provisions_effect = { AMOUNT = 15 }
+			}
+			50 = {
+				custom_tooltip = bison_hunt.14.a.fail_tt
+				bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 3 }
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+ 
+	option = { # Give it a wide berth
+		name = bison_hunt.14.b
+		ai_chance = { base = 50 }
+	}
+ 
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+ 
+bison_hunt.15 = { # An untouched valley
+	type = country_event
+	title = bison_hunt.15.title
+	desc = bison_hunt.15.desc
+	outcome = neutral
+ 
+	location_backdrop = { backdrop_preset = backdrop_field_survey }
+ 
+	trigger = { exists = scope:expedition }
+ 
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_valley_done }
+		stall_expedition = scope:expedition
+	}
+ 
+	option = { # Go and look
+		name = bison_hunt.15.a
+		scope:expedition ?= { pause_expedition = 30 }
+		bison_hunt_lose_effect = { GAUGE = provisions AMOUNT = 15 }
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { adm >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { adm >= 75 } }
+				custom_tooltip = bison_hunt.15.a.success_tt
+				bison_hunt_gain_furs_effect = { AMOUNT = 40 }
+			}
+			50 = { custom_tooltip = bison_hunt.15.a.fail_tt }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0  scope:expedition ?= { var:bison_hunt_provisions < 30 } }
+		}
+	}
+ 
+	option = { # Stay on the trail
+		name = bison_hunt.15.b
+		ai_chance = { base = 60 }
+	}
+ 
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+ 
+bison_hunt.16 = { # The buffalo jump
+	type = country_event
+	title = bison_hunt.16.title
+	desc = bison_hunt.16.desc
+	outcome = neutral
+ 
+	location_backdrop = { backdrop_preset = backdrop_field_survey }
+ 
+	trigger = { exists = scope:expedition }
+ 
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_jump_done }
+		stall_expedition = scope:expedition
+	}
+ 
+	option = { # Drive them over
+		name = bison_hunt.16.a
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { mil >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { mil >= 75 } }
+				custom_tooltip = bison_hunt.16.a.success_tt
+				bison_hunt_gain_furs_effect = { AMOUNT = 45 }
+				bison_hunt_gain_provisions_effect = { AMOUNT = 20 }
+			}
+			50 = {
+				custom_tooltip = bison_hunt.16.a.fail_tt
+				bison_hunt_gain_furs_effect = { AMOUNT = 10 }
+				bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 8 }
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+ 
+	option = { # Hunt them the usual way
+		name = bison_hunt.16.b
+		bison_hunt_gain_furs_effect = { AMOUNT = 15 }
+		scope:expedition ?= { pause_expedition = 15 }
+		ai_chance = { base = 50 }
+	}
+ 
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+ 
+bison_hunt.17 = { # Disputed hunting grounds
+	type = country_event
+	title = bison_hunt.17.title
+	desc = bison_hunt.17.desc
+	outcome = neutral
+ 
+	location_backdrop = { backdrop_preset = backdrop_wilderness_landing }
+ 
+	trigger = { exists = scope:expedition }
+ 
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_disputed_done }
+		scope:bison_hunt_road_location.dominant_culture ?= { save_scope_as = bison_hunt_natives }
+		scope:bison_hunt_road_location.owner ?= { save_scope_as = bison_hunt_grounds_owner }
+		stall_expedition = scope:expedition
+	}
+ 
+	option = { # Hunt anyway
+		name = bison_hunt.17.a
+		bison_hunt_gain_furs_effect = { AMOUNT = 35 }
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { mil >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { mil >= 75 } }
+				custom_tooltip = bison_hunt.17.a.success_tt
+			}
+			50 = {
+				custom_tooltip = bison_hunt.17.a.fail_tt
+				bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 9 }
+				bison_hunt_lose_furs_pct_effect = { PERCENT = 15 }
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+ 
+	option = { # Pay for hunting rights
+		name = bison_hunt.17.b
+		if = {
+			limit = { exists = scope:bison_hunt_grounds_owner }
+			transfer_gold_effect_bounded = { target = scope:bison_hunt_grounds_owner scale = -2 min = 1 max = 1000 }
+		}
+		else = {
+			change_gold_effect = { scale = -2 }
+		}
+		bison_hunt_gain_furs_effect = { AMOUNT = 25 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0  gold <= cattle_run_cost_2 }
+		}
+	}
+ 
+	option = { # Move on
+		name = bison_hunt.17.c
+		ai_chance = { base = 30 }
+	}
+ 
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+ 
+bison_hunt.24 = { # Boatmen heading downriver
+	type = country_event
+	title = bison_hunt.24.title
+	desc = bison_hunt.24.desc
+	outcome = neutral
+ 
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+ 
+	trigger = { exists = scope:expedition }
+ 
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_boatmen_done }
+		stall_expedition = scope:expedition
+	}
+ 
+	option = { # Furs for food
+		name = bison_hunt.24.a
+		trigger = { scope:expedition ?= { var:bison_hunt_furs >= 20 } }
+		bison_hunt_lose_effect = { GAUGE = furs AMOUNT = 20 }
+		bison_hunt_gain_provisions_effect = { AMOUNT = 30 }
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 5  scope:expedition ?= { var:bison_hunt_provisions < 30 } }
+		}
+	}
+ 
+	option = { # Food for furs
+		name = bison_hunt.24.b
+		trigger = { scope:expedition ?= { var:bison_hunt_provisions >= 20 } }
+		bison_hunt_lose_effect = { GAUGE = provisions AMOUNT = 20 }
+		bison_hunt_gain_furs_effect = { AMOUNT = 20 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 0  scope:expedition ?= { var:bison_hunt_provisions < 50 } }
+		}
+	}
+ 
+	option = { # Wave them on
+		name = bison_hunt.24.c
+		ai_chance = { base = 30 }
+	}
+ 
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+ 
+bison_hunt.38 = { # Thunderstorm
+	type = country_event
+	title = bison_hunt.38.title
+	desc = bison_hunt.38.desc
+	outcome = negative
+ 
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+ 
+	trigger = { exists = scope:expedition }
+ 
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_storm_done }
+		stall_expedition = scope:expedition
+	}
+ 
+	option = { # Wait it out
+		name = bison_hunt.38.a
+		scope:expedition ?= { pause_expedition = 15 }
+		bison_hunt_lose_effect = { GAUGE = provisions AMOUNT = 10 }
+		ai_chance = { base = 50 }
+	}
+ 
+	option = { # Push on
+		name = bison_hunt.38.b
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { adm >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { adm >= 75 } }
+				custom_tooltip = bison_hunt.38.b.success_tt
+			}
+			50 = { bison_hunt_lose_furs_pct_effect = { PERCENT = 10 } }
+		}
+		ai_chance = { base = 50 }
+	}
+ 
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+ 
+bison_hunt.39 = { # The river floods
+	type = country_event
+	title = bison_hunt.39.title
+	desc = bison_hunt.39.desc
+	outcome = negative
+ 
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+ 
+	trigger = { exists = scope:expedition }
+ 
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_flood_done }
+		stall_expedition = scope:expedition
+	}
+ 
+	option = { # Wait for the water to fall
+		name = bison_hunt.39.a
+		scope:expedition ?= { pause_expedition = 30 }
+		bison_hunt_lose_effect = { GAUGE = provisions AMOUNT = 15 }
+		ai_chance = { base = 40 }
+	}
+ 
+	option = { # Detour to high ground
+		name = bison_hunt.39.b
+		scope:expedition ?= { pause_expedition = 15 }
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { adm >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { adm >= 75 } }
+				custom_tooltip = bison_hunt.39.b.success_tt
+			}
+			50 = { bison_hunt_lose_effect = { GAUGE = provisions AMOUNT = 10 } }
+		}
+		ai_chance = { base = 40 }
+	}
+ 
+	option = { # Wade through
+		name = bison_hunt.39.c
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { adm >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { adm >= 75 } }
+				bison_hunt_lose_furs_pct_effect = { PERCENT = 5 }
+			}
+			50 = {
+				bison_hunt_lose_furs_pct_effect = { PERCENT = 15 }
+				bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 4 }
+			}
+		}
+		ai_chance = { base = 20 }
+	}
+ 
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}
+ 
+bison_hunt.40 = { # Summer heat
+	type = country_event
+	title = bison_hunt.40.title
+	desc = bison_hunt.40.desc
+	outcome = negative
+ 
+	location_backdrop = { backdrop_preset = backdrop_overland_caravan }
+ 
+	trigger = { exists = scope:expedition }
+ 
+	immediate = {
+		scope:expedition ?= { set_variable = bison_hunt_heat_done }
+		stall_expedition = scope:expedition
+	}
+ 
+	option = { # Travel by night
+		name = bison_hunt.40.a
+		scope:expedition ?= { pause_expedition = 15 }
+		ai_chance = { base = 60 }
+	}
+ 
+	option = { # Push on
+		name = bison_hunt.40.b
+		random_list = {
+			50 = {
+				modifier = { add = 20  scope:bison_hunt_leader ?= { adm >= 50 } }
+				modifier = { add = 15  scope:bison_hunt_leader ?= { adm >= 75 } }
+				bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 4 }
+			}
+			50 = { bison_hunt_lose_effect = { GAUGE = hunters AMOUNT = 8 } }
+		}
+		ai_chance = { base = 40 }
+	}
+ 
+	after = { if = { limit = { exists = scope:expedition } resume_expedition = scope:expedition } }
+}

@@ -1,0 +1,13 @@
+﻿INJECT:royal_weaponry_rights = { 
+	location_modifier = { 
+		local_gunpowder_output_modifier = 0.20
+		local_shot_output_modifier = 0.20
+	}
+}
+
+INJECT:weaponry_charter = { 
+	location_modifier = { 
+		local_gunpowder_output_modifier = 0.10
+		local_shot_output_modifier = 0.10
+	}
+}

@@ -1,0 +1,82 @@
+﻿royal_perfume_rights = {
+	location_modifier = {
+		local_perfume_output_modifier = 0.2
+		local_aromatics_output_modifier = 0.2
+		local_perfume_guild_building_levels = 10
+		local_cosmetics_output_modifier = 0.2
+		local_cosmetics_guild_building_levels = 10
+		local_production_efficiency = town_right_efficiency_penalty
+	}
+	is_specialization = yes
+	color = goods_perfume
+}
+
+perfume_rights = { 
+	location_modifier = { 
+		local_perfume_output_modifier = 0.1
+		local_aromatics_output_modifier = 0.1
+		local_perfume_guild_building_levels = 5
+		local_cosmetics_output_modifier = 0.1
+		local_cosmetics_guild_building_levels = 5
+		local_production_efficiency = town_right_charter_efficiency_penalty
+	}
+
+	upgrades_to = royal_perfume_rights
+	is_specialization = yes
+	color = goods_aromatics
+}
+
+royal_soap_rights = { 
+	location_modifier = { 
+		local_soap_output_modifier = 0.2
+		local_tallow_output_modifier = 0.2
+		local_candles_output_modifier = 0.2
+
+		local_production_efficiency = town_right_efficiency_penalty
+	}
+	
+
+	is_specialization = yes
+	color = goods_candles
+}
+
+soap_rights = {
+	location_modifier = {
+		local_soap_output_modifier = 0.1
+		local_tallow_output_modifier = 0.1
+		local_candles_output_modifier = 0.1
+
+		local_production_efficiency = town_right_charter_efficiency_penalty
+	}
+
+	upgrades_to = royal_soap_rights
+	is_specialization = yes
+	color = goods_soap
+}
+
+whaling_rights = { 
+
+	allow = {
+		scope:target = {
+			is_coastal = yes
+		}
+	}
+
+	location_modifier = {
+		local_whaleoil_output_modifier = 0.2
+		local_fish_output_modifier = 0.2
+		local_sailors_modifier = 0.2
+		harbor_suitability = 0.1
+		
+		local_production_efficiency = town_right_efficiency_penalty
+	}
+
+	is_specialization = yes
+	color = goods_whaleoil
+}
+
+INJECT:scandinavian_tar_privileges = {
+	location_modifier = {
+		local_potash_output_modifier = 0.2
+	}
+}

@@ -4,7 +4,7 @@ is_foreign = no
 increase_per_level_cost = 0.19
 max_levels = rural_building_cap
 pop_type = laborers
-employment_size = 1
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
 custom_tags = { pp_mine_building }
 icon = tin_stamping_mill
@@ -26,48 +26,75 @@ can_close = yes
 
 unique_production_methods = {
     pp_tin_stamping_mill_base_tin = {
+        icon_type = building_type
+        icon = tin_stamping_mill
+        manual_labor = 0.04
         produced = tin
         output = 0.1
         category = building_maintenance
     }
 }
 unique_production_methods = {
+    pp_tin_stamping_mill_no_secondary = {
+        icon_type = building_type
+        icon = tin_stamping_mill
+        category = building_maintenance
+    }
+    pp_tin_stamping_mill_lead = {
+        icon_type = building_type
+        icon = tin_stamping_mill
+        lumber = 0.063 # stamp frames, troughs
+        tools = 0.008 # stamp shoes, sieves
+        coal = 0.014 # lead smelting fuel
+        manual_labor = 0.025
+        produced = lead
+        output = 0.102
+        category = building_maintenance
+    }
+    pp_tin_stamping_mill_copper = {
+        icon_type = building_type
+        icon = tin_stamping_mill
+        lumber = 0.063 # stamp frames, troughs
+        tools = 0.008 # stamp shoes, sieves
+        coal = 0.014 # copper smelting fuel
+        manual_labor = 0.025
+        produced = copper
+        output = 0.068
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
     pp_tin_stamping_mill_no_primary = {
+        icon_type = building_type
+        icon = tin_stamping_mill
         category = building_maintenance
     }
     pp_tin_stamping_mill_tin = {
-        lumber = 0.425
-        tools = 0.31
+        icon_type = building_type
+        icon = tin_stamping_mill
+        lumber = 0.53 # stamp frames, water wheels, buddles
+        tools = 0.08 # stamp heads, picks
+        coal = 0.17 # blowing house fuel
+        manual_labor = 0.23
         produced = tin
         output = 0.95
         category = building_maintenance
     }
 }
 unique_production_methods = {
-    pp_tin_stamping_mill_no_secondary = {
-        category = building_maintenance
-    }
-    pp_tin_stamping_mill_copper = {
-        lumber = 0.053
-        tools = 0.03
-        produced = copper
-        output = 0.068
-        category = building_maintenance
-    }
-    pp_tin_stamping_mill_lead = {
-        lumber = 0.053
-        tools = 0.03
-        produced = lead
-        output = 0.102
+    pp_tin_stamping_mill_market_sales = {
+        icon_type = goods
+        icon = tin
+        offset = 0.01
+        produced = tin
+        output = 0.005
         category = building_maintenance
     }
 }
 
-raw_modifier = {
-}
 
 modifier = {
-    local_population_growth = -0.0002
+    local_population_growth = -0.00015
     local_migration_attraction = 0.010
     local_tin_output_modifier = 0.025
 }

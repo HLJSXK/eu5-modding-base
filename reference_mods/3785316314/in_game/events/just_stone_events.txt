@@ -1,0 +1,1094 @@
+﻿namespace = stone_events
+
+### Matthias of Arras & St Vitus
+stone_events.1 = { # Matthias of Arras
+	type = country_event
+	title = stone_events.1.title
+	desc = stone_events.1.desc
+	outcome = neutral
+	historical_info = stone_events.1.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = BOH
+		from = 1340.1.1
+		to = 1344.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		owns = location:prague
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		location:prague = { save_scope_as = target_location }
+		save_scope_as = target_nation
+
+		create_character = {
+			first_name = Matthias
+			last_name = of_arras
+			estate = estate_type:burghers_estate
+			adm = 44
+			dip = 42
+			mil = 30
+			birth_date = 1290.1.1
+			culture = location:arras.dominant_culture
+			religion = location:arras.dominant_religion
+			birth_location = location:arras
+			artist = architect
+			artist_skill = 0.70
+			script = matthias_of_arras
+			save_scope_as = matthias_of_arras
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = stone_events.1.a
+
+		add_gold = {
+			value = country_tax_base
+			multiply = -1
+		}
+		scope:matthias_of_arras = { move_country = root }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = stone_events.1.b
+
+		scope:matthias_of_arras = { banish_character = yes }
+		hidden_effect = { kill_character_silently = scope:matthias_of_arras }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+stone_events.2 = { # St Vitus Cathedral
+	type = country_event
+	title = stone_events.2.title
+	desc = stone_events.2.desc
+	outcome = neutral
+	historical_info = stone_events.2.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = BOH
+		from = 1344.1.1
+		to = 1352.1.1
+		monthly_chance = 2
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_limestone.dds"
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		owns = location:prague
+		character:matthias_of_arras ?= { is_alive = yes }
+	}
+
+	immediate = {
+		location:prague = { save_scope_as = target_location }
+		save_scope_as = target_nation
+		character:matthias_of_arras ?= { save_scope_as = matthias_of_arras }
+	}
+
+	option = {
+		name = stone_events.2.a
+
+		add_gold = {
+			value = country_tax_base
+			multiply = -2
+		}
+		add_prestige = prestige_mild_bonus
+		add_religious_influence = religious_influence_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = stone_events.2.b
+
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+### Peter Parler & Charles Bridge
+stone_events.3 = { # Peter Parler
+	type = country_event
+	title = stone_events.3.title
+	desc = stone_events.3.desc
+	outcome = neutral
+	historical_info = stone_events.3.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = BOH
+		from = 1353.1.1
+		to = 1357.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		owns = location:prague
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		location:prague = { save_scope_as = target_location }
+		save_scope_as = target_nation
+
+		create_character = {
+			first_name = Peter
+			last_name = Parler
+			estate = estate_type:burghers_estate
+			adm = 46
+			dip = 44
+			mil = 32
+			birth_date = 1333.1.1
+			culture = location:welzheim.dominant_culture
+			religion = location:welzheim.dominant_religion
+			birth_location = location:welzheim
+			artist = architect
+			artist_skill = 0.85
+			script = peter_parler
+			save_scope_as = peter_parler
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = stone_events.3.a
+
+		add_gold = {
+			value = country_tax_base
+			multiply = -1
+		}
+		scope:peter_parler = { move_country = root }
+
+		location:prague = {
+			create_art = {
+				artist = scope:matthias_of_arras
+				quality = { 66 100 }
+				type = work_of_art_type:monument
+				key = st_vitus_cathedral
+			}
+		}
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = stone_events.3.b
+
+		scope:peter_parler = { banish_character = yes }
+		hidden_effect = { kill_character_silently = scope:peter_parler }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+stone_events.4 = { # Charles Bridge
+	type = country_event
+	title = stone_events.4.title
+	desc = stone_events.4.desc
+	outcome = neutral
+	historical_info = stone_events.4.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = BOH
+		from = 1357.1.1
+		to = 1365.1.1
+		monthly_chance = 2
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_limestone.dds"
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		location:prague = {
+			owner = ROOT
+			NOT = { has_building_with_at_least_one_level = royal_bridge }
+		}
+		character:peter_parler ?= { is_alive = yes }
+	}
+
+	immediate = {
+		location:prague = { save_scope_as = target_location }
+		save_scope_as = target_nation
+		character:peter_parler ?= { save_scope_as = peter_parler }
+	}
+
+	option = {
+		name = stone_events.4.a
+
+		add_gold = {
+			value = country_tax_base
+			multiply = -2
+		}
+		location:prague = {
+			construct_building = {
+				building_type = building_type:royal_bridge
+				owner = root
+				cost_multiplier = 0
+				cost_multiplier_reason = "stone_event"
+			}
+		}
+		add_prestige = prestige_mild_bonus
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = stone_events.4.b
+
+		add_prestige = prestige_weak_penalty
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+### Benedikt Ried & Vladislav Hall
+stone_events.5 = { # Benedikt Ried
+	type = country_event
+	title = stone_events.5.title
+	desc = stone_events.5.desc
+	outcome = neutral
+	historical_info = stone_events.5.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = BOH
+		from = 1487.1.1
+		to = 1493.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		owns = location:prague
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		location:prague = { save_scope_as = target_location }
+		save_scope_as = target_nation
+
+		create_character = {
+			first_name = Benedikt
+			last_name = Ried
+			estate = estate_type:burghers_estate
+			adm = 42
+			dip = 40
+			mil = 34
+			birth_date = 1454.1.1
+			culture = location:vienna.dominant_culture
+			religion = location:vienna.dominant_religion
+			birth_location = location:vienna
+			artist = architect
+			artist_skill = 0.80
+			script = benedikt_ried
+			save_scope_as = benedikt_ried
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = stone_events.5.a
+
+		add_gold = {
+			value = country_tax_base
+			multiply = -1
+		}
+		scope:benedikt_ried = { move_country = root }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = stone_events.5.b
+
+		scope:benedikt_ried = { banish_character = yes }
+		hidden_effect = { kill_character_silently = scope:benedikt_ried }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+stone_events.6 = { # Vladislav Hall
+	type = country_event
+	title = stone_events.6.title
+	desc = stone_events.6.desc
+	outcome = neutral
+	historical_info = stone_events.6.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = BOH
+		from = 1493.1.1
+		to = 1505.1.1
+		monthly_chance = 2
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		owns = location:prague
+		character:benedikt_ried ?= { is_alive = yes }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		location:prague = { save_scope_as = target_location }
+		save_scope_as = target_nation
+		character:benedikt_ried ?= { save_scope_as = benedikt_ried }
+	}
+
+	option = {
+		name = stone_events.6.a
+
+		location:prague = {
+			create_art = {
+				artist = scope:benedikt_ried
+				quality = { 66 100 }
+				type = work_of_art_type:monument
+				key = vladislav_hall
+			}
+		}
+
+		historical_option = yes
+	}
+}
+
+### Pietro Antonio Solari
+stone_events.7 = { # Pietro Antonio Solari
+	type = country_event
+	title = stone_events.7.title
+	desc = stone_events.7.desc
+	outcome = neutral
+	historical_info = stone_events.7.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = MOS
+		from = 1487.1.1
+		to = 1493.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		owns = location:moscow
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		location:moscow = { save_scope_as = target_location }
+		save_scope_as = target_nation
+
+		create_character = {
+			first_name = pietro_antonio
+			last_name = Solari
+			estate = estate_type:burghers_estate
+			adm = 40
+			dip = 44
+			mil = 42
+			birth_date = 1445.1.1
+			culture = location:milano.dominant_culture
+			religion = location:milano.dominant_religion
+			birth_location = location:milano
+			artist = architect
+			artist_skill = 0.72
+			script = pietro_antonio_solari
+			save_scope_as = pietro_antonio_solari
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = stone_events.7.a
+
+		add_gold = {
+			value = country_tax_base
+			multiply = -2
+		}
+		scope:pietro_antonio_solari = { move_country = root }
+		add_prestige = prestige_mild_bonus
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = stone_events.7.b
+
+		add_prestige = prestige_weak_penalty
+		scope:pietro_antonio_solari = { banish_character = yes }
+		hidden_effect = { kill_character_silently = scope:pietro_antonio_solari }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+### The Thunder Stone
+stone_events.10 = { # The Thunder Stone
+	type = country_event
+	title = stone_events.10.title
+	desc = stone_events.10.desc
+	outcome = neutral
+	historical_info = stone_events.10.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = RUS
+		from = 1765.1.1
+		to = 1775.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		owns = location:neva
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_limestone.dds"
+
+	immediate = {
+		location:neva = { save_scope_as = target_location }
+		save_scope_as = target_nation
+	}
+
+	option = {
+		name = stone_events.10.a
+
+		add_gold = {
+			value = country_tax_base
+			multiply = -2
+		}
+		add_prestige = prestige_mild_bonus
+		add_legitimacy = legitimacy_weak_bonus
+
+		location:neva = {
+			create_art = {
+				quality = { 56 86 }
+				type = work_of_art_type:statue
+				key = the_bronze_horseman
+			}
+		}
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = stone_events.10.b
+
+		add_prestige = prestige_weak_penalty
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+### The Opificio delle Pietre Dure
+stone_events.11 = { # The Opificio delle Pietre Dure
+	type = country_event
+	title = stone_events.11.title
+	desc = stone_events.11.desc
+	outcome = neutral
+	historical_info = stone_events.11.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = TUS
+		tag = FLO
+		from = 1585.1.1
+		to = 1595.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		owns = location:florence
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		location:florence = { save_scope_as = target_location }
+		save_scope_as = target_nation
+	}
+
+	option = {
+		name = stone_events.11.a
+
+		add_gold = {
+			value = country_tax_base
+			multiply = -1
+		}
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		every_artist = { add_artist_skill = 0.05 }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = stone_events.11.b
+
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+### Eleanor Coade
+stone_events.12 = { # Eleanor Coade
+	type = country_event
+	title = stone_events.12.title
+	desc = stone_events.12.desc
+	outcome = neutral
+	historical_info = stone_events.12.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GBR
+		tag = ENG
+		from = 1765.1.1
+		to = 1775.1.1
+		monthly_chance = 2
+	}
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		owns = location:london
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		location:london = { save_scope_as = target_location }
+		save_scope_as = target_nation
+
+		create_character = {
+			first_name = Eleanor
+			last_name = Coade
+			female = yes
+			estate = estate_type:burghers_estate
+			adm = 58
+			dip = 50
+			mil = 20
+			birth_date = 1733.6.3
+			culture = location:exeter.dominant_culture
+			religion = location:exeter.dominant_religion
+			birth_location = location:exeter
+			script = eleanor_coade
+			save_scope_as = eleanor_coade
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = stone_events.12.a
+		add_gold = {
+			value = country_tax_base
+			multiply = -0.5
+		}
+		scope:eleanor_coade = { move_country = root }
+		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_tiny_move_to_right }
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = stone_events.12.b
+
+		scope:eleanor_coade = { banish_character = yes }
+		hidden_effect = { kill_character_silently = scope:eleanor_coade }
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+stone_events.13 = { # The Knappers of Saint-Aignan
+	type = country_event
+	title = stone_events.13.title
+	desc = stone_events.13.desc
+	outcome = neutral
+	historical_info = stone_events.13.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = FRA
+
+		from = 1650.1.1
+		to = 1700.1.1
+		monthly_chance = 2
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		hidden_trigger = { at_war = no }
+		owns = location:st_aignan
+		location:st_aignan = { raw_material ?= goods:gunflint }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		save_scope_as = target_nation
+		location:st_aignan = { save_scope_as = target_location }
+		goods:gunflint = { save_scope_as = gunflint }
+	}
+
+	option = {
+		name = stone_events.13.a
+
+		add_gold = {
+			value = country_tax_base
+			multiply = -1
+		}
+		location:st_aignan = { add_location_modifier = stone_st_aignan_knappers }
+		add_prestige = prestige_weak_bonus
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = stone_events.13.b
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+stone_events.14 = { # The Knappers of Brandon
+	type = country_event
+	title = stone_events.14.title
+	desc = stone_events.14.desc
+	outcome = neutral
+	historical_info = stone_events.14.historical_info
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = ENG
+		tag = GBR
+
+		from = 1780.1.1
+		to = 1800.1.1
+		monthly_chance = 2
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		hidden_trigger = { at_war = no }
+		owns = location:bury
+		location:bury = { raw_material ?= goods:gunflint }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		save_scope_as = target_nation
+		location:bury = { save_scope_as = target_location }
+		goods:gunflint = { save_scope_as = gunflint }
+	}
+
+	option = {
+		name = stone_events.14.a
+
+		add_gold = {
+			value = country_tax_base
+			multiply = -1
+		}
+		location:bury = { add_location_modifier = stone_brandon_knappers }
+		add_prestige = prestige_weak_bonus
+
+		ai_will_select = { value = 100 }
+		historical_option = yes
+	}
+
+	option = {
+		name = stone_events.14.b
+
+		ai_will_select = { value = 20 }
+	}
+}
+
+### Random Events
+stone_events.101 = { # A Fossil in the Rock
+	type = country_event
+
+	title = stone_events.101.title
+	desc = stone_events.101.desc
+	outcome = neutral
+
+	trigger = {
+		any_owned_location = {
+			raw_material = goods:limestone
+		}
+	}
+
+	immediate = {
+		goods:limestone = { save_scope_as = limestone }
+		save_scope_as = target_nation
+		random_owned_location = {
+			limit = {
+				raw_material = goods:limestone
+			}
+			save_scope_as = first_location
+		}
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_limestone.dds"
+
+	option = {
+		name = stone_events.101.a
+
+		add_research_progress = research_progress_weak_bonus
+
+		ai_will_select = { value = 40 }
+	}
+
+	option = {
+		name = stone_events.101.b
+
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+
+		ai_will_select = { value = 30 }
+	}
+
+	option = {
+		name = stone_events.101.c
+
+		add_gold = {
+			value = country_tax_base
+			multiply = 0.25
+		}
+
+		ai_will_select = { value = 30 }
+	}
+}
+
+stone_events.102 = { # Thunderstones
+	type = country_event
+
+	title = stone_events.102.title
+	desc = stone_events.102.desc
+	outcome = neutral
+
+	trigger = {
+		any_owned_location = {
+			raw_material = goods:gunflint
+		}
+	}
+
+	immediate = {
+		goods:gunflint = { save_scope_as = gunflint }
+		save_scope_as = target_nation
+		random_owned_location = {
+			limit = {
+				raw_material = goods:gunflint
+			}
+			save_scope_as = first_location
+		}
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_gunflint.dds"
+
+	option = {
+		name = stone_events.102.a
+
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_tiny_move_to_left }
+
+		ai_will_select = { value = 50 }
+	}
+
+	option = {
+		name = stone_events.102.b
+
+		add_research_progress = research_progress_weak_bonus
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_tiny_move_to_right }
+
+		ai_will_select = { value = 50 }
+	}
+}
+
+stone_events.103 = { # The Smoking Mirror
+	type = country_event
+
+	title = stone_events.103.title
+	desc = stone_events.103.desc
+	outcome = neutral
+
+	trigger = {
+		any_owned_location = {
+			raw_material = goods:obsidian
+		}
+	}
+
+	immediate = {
+		goods:obsidian = { save_scope_as = obsidian }
+		save_scope_as = target_nation
+		random_owned_location = {
+			limit = {
+				raw_material = goods:obsidian
+			}
+			save_scope_as = first_location
+		}
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_obsidian.dds"
+
+	option = {
+		name = stone_events.103.a
+
+		add_prestige = prestige_weak_bonus
+
+		ai_will_select = { value = 50 }
+	}
+
+	option = {
+		name = stone_events.103.b
+
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+
+		ai_will_select = { value = 50 }
+	}
+}
+
+stone_events.104 = { # A Tribute of Jade
+	type = country_event
+
+	title = stone_events.104.title
+	desc = stone_events.104.desc
+	outcome = neutral
+
+	trigger = {
+		any_owned_location = {
+			raw_material = goods:jade
+		}
+	}
+
+	immediate = {
+		goods:jade = { save_scope_as = jade }
+		save_scope_as = target_nation
+		random_owned_location = {
+			limit = {
+				raw_material = goods:jade
+			}
+			save_scope_as = first_location
+		}
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_jade.dds"
+
+	option = {
+		name = stone_events.104.a
+
+		add_prestige = prestige_weak_bonus
+
+		ai_will_select = { value = 50 }
+	}
+
+	option = {
+		name = stone_events.104.b
+
+		add_gold = {
+			value = country_tax_base
+			multiply = 0.5
+		}
+
+		ai_will_select = { value = 50 }
+	}
+}
+
+stone_events.105 = { # A Great Diamond
+	type = country_event
+
+	title = stone_events.105.title
+	desc = stone_events.105.desc
+	outcome = neutral
+
+	trigger = {
+		any_owned_location = {
+			raw_material = goods:diamonds
+		}
+	}
+
+	immediate = {
+		goods:diamonds = { save_scope_as = diamonds }
+		save_scope_as = target_nation
+		random_owned_location = {
+			limit = {
+				raw_material = goods:diamonds
+			}
+			save_scope_as = first_location
+		}
+	}
+
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_diamonds.dds"
+
+	option = {
+		name = stone_events.105.a
+
+		add_prestige = prestige_mild_bonus
+
+		ai_will_select = { value = 50 }
+	}
+
+	option = {
+		name = stone_events.105.b
+
+		add_gold = {
+			value = country_tax_base
+			multiply = 1
+		}
+
+		ai_will_select = { value = 50 }
+	}
+}
+
+# Diamond Quarter
+stone_events.106 = { # A Diamond Quarter
+	type = country_event
+
+	title = stone_events.106.title
+	desc = stone_events.106.desc
+	outcome = neutral
+
+	trigger = {
+		any_owned_location = {
+			is_overseas_for_owner = no
+			stone_can_have_diamond_quarter = yes
+		}
+	}
+
+    illustration_tags = {
+        10 = regular
+        10 = interior
+    }
+
+	immediate = {
+        event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		goods:diamonds = { save_scope_as = diamonds }
+		save_scope_as = target_nation
+		random_owned_location = {
+			limit = {
+				is_overseas_for_owner = no
+				stone_can_have_diamond_quarter = yes
+			}
+			save_scope_as = target_location
+		}
+	}
+
+	option = {
+		name = stone_events.106.a
+
+		scope:target_location = {
+			construct_building = {
+				building_type = building_type:diamond_quarter
+				owner = root
+				cost_multiplier = 0
+				cost_multiplier_reason = "stone_event"
+			}
+		}
+
+		ai_will_select = { value = 100 }
+	}
+
+	option = {
+		name = stone_events.106.b
+
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+
+		ai_will_select = { value = 10 }
+	}
+}

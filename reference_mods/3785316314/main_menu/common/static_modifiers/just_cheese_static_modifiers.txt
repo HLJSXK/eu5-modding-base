@@ -1,0 +1,14 @@
+﻿cheese_lower_taxes_peasants = {
+	game_data = {
+		category = country
+	}
+	peasants_estate_max_tax = -0.05
+}
+
+national_cheese_festivals = {
+	game_data = {
+		category = country
+	}
+	stability_investment = small_stability_investment
+	global_cheese_pop_demand = 0.05
+}

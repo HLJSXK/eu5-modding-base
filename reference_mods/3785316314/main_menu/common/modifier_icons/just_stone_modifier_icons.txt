@@ -1,0 +1,223 @@
+﻿can_extract_obsidian = {
+	positive = "gfx/interface/icons/modifier_types/obsidian_positive.dds"
+}
+ban_exports_of_obsidian = {
+	positive = "gfx/interface/icons/modifier_types/obsidian_negative.dds" 
+}
+ban_imports_of_obsidian = {
+	positive = "gfx/interface/icons/modifier_types/obsidian_negative.dds" 
+}
+local_obsidian_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/obsidian_positive.dds" 
+}
+global_obsidian_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/obsidian_positive.dds" 
+}
+global_obsidian_pop_demand = {
+	positive = "gfx/interface/icons/modifier_types/global_obsidian_pop_demand.dds"
+}
+obsidian_impacts_inflation= {
+	positive = "gfx/interface/icons/modifier_types/obsidian_impacts_inflation.dds" 
+}
+obsidian_used_for_minting= {
+	positive = "gfx/interface/icons/modifier_types/obsidian_impacts_inflation.dds" 
+}
+local_obsidian_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/obsidian_positive.dds"
+}
+global_obsidian_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/obsidian_positive.dds"
+}
+
+can_extract_jade = {
+	positive = "gfx/interface/icons/modifier_types/jade_positive.dds"
+}
+ban_exports_of_jade = {
+	positive = "gfx/interface/icons/modifier_types/jade_negative.dds" 
+}
+ban_imports_of_jade = {
+	positive = "gfx/interface/icons/modifier_types/jade_negative.dds" 
+}
+local_jade_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/jade_positive.dds" 
+}
+global_jade_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/jade_positive.dds" 
+}
+global_jade_pop_demand = {
+	positive = "gfx/interface/icons/modifier_types/global_jade_pop_demand.dds"
+}
+jade_impacts_inflation= {
+	positive = "gfx/interface/icons/modifier_types/jade_impacts_inflation.dds" 
+}
+jade_used_for_minting= {
+	positive = "gfx/interface/icons/modifier_types/jade_impacts_inflation.dds" 
+}
+local_jade_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/jade_positive.dds"
+}
+global_jade_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/jade_positive.dds"
+}
+
+can_extract_limestone = {
+	positive = "gfx/interface/icons/modifier_types/limestone_positive.dds"
+}
+ban_exports_of_limestone = {
+	positive = "gfx/interface/icons/modifier_types/limestone_negative.dds" 
+}
+ban_imports_of_limestone = {
+	positive = "gfx/interface/icons/modifier_types/limestone_negative.dds" 
+}
+local_limestone_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/limestone_positive.dds" 
+}
+global_limestone_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/limestone_positive.dds" 
+}
+global_limestone_pop_demand = {
+	positive = "gfx/interface/icons/modifier_types/global_limestone_pop_demand.dds"
+}
+limestone_impacts_inflation= {
+	positive = "gfx/interface/icons/modifier_types/limestone_impacts_inflation.dds" 
+}
+limestone_used_for_minting= {
+	positive = "gfx/interface/icons/modifier_types/limestone_impacts_inflation.dds" 
+}
+local_limestone_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/limestone_positive.dds"
+}
+global_limestone_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/limestone_positive.dds"
+}
+
+can_extract_lime = {
+	positive = "gfx/interface/icons/modifier_types/lime_positive.dds"
+}
+ban_exports_of_lime = {
+	positive = "gfx/interface/icons/modifier_types/lime_negative.dds" 
+}
+ban_imports_of_lime = {
+	positive = "gfx/interface/icons/modifier_types/lime_negative.dds" 
+}
+local_lime_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/lime_positive.dds" 
+}
+global_lime_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/lime_positive.dds" 
+}
+global_lime_pop_demand = {
+	positive = "gfx/interface/icons/modifier_types/global_lime_pop_demand.dds"
+}
+lime_impacts_inflation= {
+	positive = "gfx/interface/icons/modifier_types/lime_impacts_inflation.dds" 
+}
+lime_used_for_minting= {
+	positive = "gfx/interface/icons/modifier_types/lime_impacts_inflation.dds" 
+}
+local_lime_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/lime_positive.dds"
+}
+global_lime_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/lime_positive.dds"
+}
+
+can_extract_plaster = {
+	positive = "gfx/interface/icons/modifier_types/plaster_positive.dds"
+}
+ban_exports_of_plaster = {
+	positive = "gfx/interface/icons/modifier_types/plaster_negative.dds" 
+}
+ban_imports_of_plaster = {
+	positive = "gfx/interface/icons/modifier_types/plaster_negative.dds" 
+}
+local_plaster_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/plaster_positive.dds" 
+}
+global_plaster_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/plaster_positive.dds" 
+}
+global_plaster_pop_demand = {
+	positive = "gfx/interface/icons/modifier_types/global_plaster_pop_demand.dds"
+}
+plaster_impacts_inflation= {
+	positive = "gfx/interface/icons/modifier_types/plaster_impacts_inflation.dds" 
+}
+plaster_used_for_minting= {
+	positive = "gfx/interface/icons/modifier_types/plaster_impacts_inflation.dds" 
+}
+local_plaster_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/plaster_positive.dds"
+}
+global_plaster_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/plaster_positive.dds"
+}
+
+can_extract_gunflint = {
+	positive = "gfx/interface/icons/modifier_types/gunflint_positive.dds"
+}
+ban_exports_of_gunflint = {
+	positive = "gfx/interface/icons/modifier_types/gunflint_negative.dds" 
+}
+ban_imports_of_gunflint = {
+	positive = "gfx/interface/icons/modifier_types/gunflint_negative.dds" 
+}
+local_gunflint_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/gunflint_positive.dds" 
+}
+global_gunflint_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/gunflint_positive.dds" 
+}
+global_gunflint_pop_demand = {
+	positive = "gfx/interface/icons/modifier_types/global_gunflint_pop_demand.dds"
+}
+gunflint_impacts_inflation= {
+	positive = "gfx/interface/icons/modifier_types/gunflint_impacts_inflation.dds" 
+}
+gunflint_used_for_minting= {
+	positive = "gfx/interface/icons/modifier_types/gunflint_impacts_inflation.dds" 
+}
+local_gunflint_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/gunflint_positive.dds"
+}
+global_gunflint_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/gunflint_positive.dds"
+}
+
+can_extract_diamonds = {
+	positive = "gfx/interface/icons/modifier_types/diamonds_positive.dds"
+}
+ban_exports_of_diamonds = {
+	positive = "gfx/interface/icons/modifier_types/diamonds_negative.dds" 
+}
+ban_imports_of_diamonds = {
+	positive = "gfx/interface/icons/modifier_types/diamonds_negative.dds" 
+}
+local_diamonds_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/diamonds_positive.dds" 
+}
+global_diamonds_output_modifier = {
+	positive = "gfx/interface/icons/modifier_types/diamonds_positive.dds" 
+}
+global_diamonds_pop_demand = {
+	positive = "gfx/interface/icons/modifier_types/global_diamonds_pop_demand.dds"
+}
+diamonds_impacts_inflation= {
+	positive = "gfx/interface/icons/modifier_types/diamonds_impacts_inflation.dds" 
+}
+diamonds_used_for_minting= {
+	positive = "gfx/interface/icons/modifier_types/diamonds_impacts_inflation.dds" 
+}
+local_diamonds_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/diamonds_positive.dds"
+}
+global_diamonds_establishment_speed = {
+	positive = "gfx/interface/icons/modifier_types/diamonds_positive.dds"
+}
+
+rock_quarries_max_level = {
+	positive = "gfx/interface/icons/modifier_types/rock_quarries_max_level.dds" 
+}
+field_kilns_max_level = {
+	positive = "gfx/interface/icons/modifier_types/field_kilns_max_level.dds" 
+}

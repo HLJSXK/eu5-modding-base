@@ -1,0 +1,178 @@
+﻿meat_hall = { 
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = 1
+
+	category = trade_category
+	employment_size = trade_employment
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+	expensive = yes
+	build_time = merchant_build_time
+	
+	country_potential = {
+		always = no
+	}
+	allow = {
+		always = no
+	}
+
+	unique_production_methods = { 
+		meat_market_maintenance = {
+			icon_type = building_type
+			icon = meat_hall
+
+			meat = 0.08
+			paper = 0.05
+			salt = 0.05
+			beeswax = 0.04
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		local_burghers_estate_power = 0.20
+		local_monthly_prosperity = 0.0001
+		local_merchant_power = 0.5
+		local_merchant_capacity = 0.5
+		local_meat_output_modifier = 0.1
+		local_disease_resistance = -0.005
+	}
+	
+	construction_demand =  town_building_construction
+}
+
+smithfield_market = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = 1
+
+	category = trade_category
+	employment_size = trade_employment
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = market_build_time
+
+	allow = {
+		always = no
+	}
+
+	can_destroy = {
+		always = no
+	}
+
+	modifier = {
+		local_pop_assimilation_speed_modifier = 0.05
+		local_burghers_estate_power = 0.2
+		
+		local_merchant_power = 5.0
+		local_trades_per_burgher = 5.0
+		local_merchant_capacity = 5.0
+		local_merchant_capacity_modifier = 0.1
+	}
+	
+	possible_production_methods = {
+		market_center_building_maintenance
+	}
+}
+
+les_halles = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = 1
+
+	category = trade_category
+	employment_size = trade_employment
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = market_build_time
+
+	allow = {
+		always = no
+	}
+
+	can_destroy = {
+		always = no
+	}
+
+	modifier = {
+		local_pop_assimilation_speed_modifier = 0.05
+		local_burghers_estate_power = 0.2
+		
+		local_merchant_power = 5.0
+		local_trades_per_burgher = 5.0
+		local_merchant_capacity = 5.0
+		local_merchant_capacity_modifier = 0.1
+	}
+	
+	possible_production_methods = {
+		market_center_building_maintenance
+	}
+}
+
+ox_market = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = 1
+ 
+	category = trade_category
+	employment_size = trade_employment
+ 
+	town = yes
+	city = yes
+	megalopolis = yes
+	expensive = yes
+	build_time = merchant_build_time
+ 
+	country_potential = {
+		always = no
+	}
+	allow = {
+		always = no
+	}
+ 
+	location_potential = {
+		is_market_center = yes
+	}
+ 
+	remove_if = {
+		location = { is_market_center = no }
+	}
+ 
+	unique_production_methods = {
+		ox_market_maintenance = {
+			icon_type = building_type
+			icon = ox_market
+			
+			wheat = 0.05		
+			lumber = 0.05		
+			paper = 0.05		
+			category = building_maintenance
+		}
+	}
+ 
+	modifier = {
+		local_burghers_estate_power = 0.20
+		local_monthly_prosperity = 0.0001
+		local_merchant_power = 0.5
+		local_merchant_capacity = 0.5
+		local_meat_output_modifier = 0.1
+		local_disease_resistance = -0.01
+	}
+ 
+	construction_demand = town_building_construction
+}

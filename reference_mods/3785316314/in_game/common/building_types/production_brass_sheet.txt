@@ -15,9 +15,12 @@
 
 	unique_production_methods = {
 		brass_foundry_shruff_maintenance = {
-			copper = 0.5667
-			zinc = 0.0333
-			coal = 0.1000
+			icon_type = goods
+			icon = copper
+
+			copper = 0.5000
+			zinc = 0.0667
+			coal = 0.1500
 
 			produced = brass
 			output = 0.8
@@ -28,12 +31,31 @@
 		}
 
 		brass_foundry_maintenance = {
-			copper = 0.7000
+			icon_type = goods
+			icon = zinc
+
+			copper = 0.6500
 			zinc = 0.2000
-			coal = 0.1500
+			coal = 0.2250
 
 			produced = brass
 			output = 1.2
+
+			category = guild_input
+
+			debug_max_profit = rural_profit_margin
+		}
+
+		brass_foundry_spelter_maintenance = {
+			icon_type = goods
+			icon = zinc
+
+			copper = 0.6875
+			zinc = 0.3750
+			coal = 0.2813
+
+			produced = brass
+			output = 1.5
 
 			category = guild_input
 
@@ -63,9 +85,12 @@ brass_mill = {
 
 	unique_production_methods = {	
 		brass_mill_shruff_maintenance = {
-			copper = 1.1333
-			zinc = 0.0667
-			coal = 0.2000
+			icon_type = goods
+			icon = copper
+
+			copper = 1.0000
+			zinc = 0.1333
+			coal = 0.3000
 
 			produced = brass
 			output = 1.6
@@ -76,12 +101,31 @@ brass_mill = {
 		}
 
 		brass_mill_maintenance = {
-			copper = 1.4000
+			icon_type = goods
+			icon = zinc
+
+			copper = 1.3000
 			zinc = 0.4000
-			coal = 0.3000
+			coal = 0.4500
 
 			produced = brass
 			output = 2.4
+
+			category = guild_input
+
+			debug_max_profit = rural_profit_margin
+		}
+
+		brass_mill_spelter_maintenance = {
+			icon_type = goods
+			icon = zinc
+			
+			copper = 1.3750
+			zinc = 0.7500
+			coal = 0.5625
+
+			produced = brass
+			output = 3
 
 			category = guild_input
 

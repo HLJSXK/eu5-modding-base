@@ -1,0 +1,139 @@
+﻿spices_west_indies_fleet_expedition = {
+
+	unique = yes
+	travel_mode = sea
+	dynamic_first_waypoint = yes
+	origin = none
+	category = commercial
+	icon = category_commercial
+	travel_speed = 0.8
+	show_start_message = no
+	show_end_message = no
+
+	variables = {
+		fleet_ships = {
+			icon = "gfx/interface/icons/control_groups/navy.dds"
+			start = 0					# set in the outfitting event
+			min = 0
+			max = 8
+			change_format = "VARIABLE_CHANGE_FORMAT"
+		}
+		fleet_provisions = {
+			display = piechart
+			icon = "gfx/interface/icons/unit_view/food.dds"
+			start = 0					# bought in the outfitting event
+			min = 0
+			max = 250
+			change_format = "VARIABLE_CHANGE_FORMAT"
+			monthly_change = {
+				subtract = {
+					desc = "FLEET_PROVISIONS_DRAIN"
+					value = var:fleet_ships		# each ship eats 2 provisions a month
+					multiply = 2
+				}
+			}
+		}
+		fleet_cargo = {
+			icon = "gfx/interface/icons/trade_goods/icon_goods_vanilla.dds"
+			start = 0
+			min = 0
+			max = 200					# real capacity is fleet_hold (ships x 25)
+			change_format = "VARIABLE_CHANGE_FORMAT"
+		}
+
+		# Hidden bookkeeping
+		fleet_hold = { start = 0 min = 0 max = 200 hidden = yes }
+		fleet_phase = { start = 1 min = 1 max = 3 hidden = yes }			# 1 outbound, 2 trading, 3 homeward
+		fleet_stretch_events = { start = 0 min = 0 max = 10 hidden = yes }	# road events since the last waypoint
+
+		# Cargo
+		fleet_vanilla = { start = 0 min = 0 max = 200 hidden = yes }
+		fleet_cocoa = { start = 0 min = 0 max = 200 hidden = yes }
+		fleet_chili = { start = 0 min = 0 max = 200 hidden = yes }
+		fleet_tobacco = { start = 0 min = 0 max = 200 hidden = yes }
+		fleet_jade = { start = 0 min = 0 max = 200 hidden = yes }
+	}
+
+	potential = {
+		capital ?= { sub_continent = sub_continent:western_europe }
+		current_age_or_later = { age = age_3_discovery }
+		NOT = { current_age_or_later = { age = age_5_absolutism } }
+		continent:america = {
+			any_location_in_continent = { is_discovered_by = root }
+		}
+	}
+
+	can_start = {
+		NOT = { has_cooldown = spices_trade_fleet_cooldown }
+		at_war = no
+		just_goods_fleet_has_home_port_trigger = yes
+		custom_tooltip = {
+			text = spices_west_indies_fleet_can_start_tt
+			any_owned_location = { spices_west_indies_port_trigger = yes }
+		}
+	}
+
+	leader = {
+		just_goods_fleet_leader_trigger = yes
+	}
+
+	ai_leader_source_list = {
+		every_character = {
+			limit = { just_goods_fleet_leader_trigger = yes }
+			add_to_list = source
+		}
+	}
+
+	on_start = {
+		just_goods_fleet_save_scopes_effect = yes
+		just_goods_fleet_start_effect = { FLEET = west_indies }
+		spices_west_indies_fleet_route_effect = yes
+		just_goods_fleet_outfitting_effect = yes
+	}
+
+	on_arrive_to_waypoint = {
+		just_goods_fleet_save_scopes_effect = yes
+		just_goods_fleet_discover_stop_effect = yes
+		just_goods_fleet_arrive_effect = { FLEET = west_indies }
+	}
+
+	on_arrive_to_new_location = {
+		just_goods_fleet_save_scopes_effect = yes
+		just_goods_fleet_discover_location_effect = yes
+		just_goods_fleet_road_events_effect = yes
+	}
+
+	on_monthly = {
+		just_goods_fleet_save_scopes_effect = yes
+		just_goods_fleet_fail_check_effect = yes
+	}
+
+	on_end = {
+		just_goods_fleet_save_scopes_effect = yes
+		just_goods_fleet_store_sale_effect = yes
+		just_goods_fleet_homecoming_effect = yes
+		just_goods_fleet_cleanup_effect = yes
+	}
+
+	on_fail = {
+		just_goods_fleet_save_scopes_effect = yes
+		just_goods_fleet_lost_effect = yes
+		just_goods_fleet_cleanup_effect = yes
+	}
+
+	ai_chance_to_check = {
+		value = define:NAI|EXPEDITION_DEFAULT_CHANCE_TO_CHECK
+	}
+
+	utility = {
+		value = 6
+		if = {
+			limit = { monthly_balance < 0 }
+			add = 4
+		}
+	}
+
+	leader_utility = {
+		value = just_goods_fleet_leader_utility
+	}
+}

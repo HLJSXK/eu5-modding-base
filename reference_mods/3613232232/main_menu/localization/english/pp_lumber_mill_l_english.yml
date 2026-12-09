@@ -2,10 +2,9 @@
 
 # >>> eu5-building-pipeline:lumber_mill:localization
   lumber_mill_slot_0: "Woodland Cutting"
-  lumber_mill_slot_1: "Logging Method"
-  lumber_mill_slot_2: "Crew Support"
-  lumber_improvements_discovery: "Dedicated Forestry"
-  lumber_improvements_discovery_desc: "Dedicated woodland management prepares larger forest districts for later sawmill improvements."
+  lumber_mill_slot_1: "Crew Support"
+  lumber_mill_slot_2: "Logging Method"
+  lumber_mill_slot_3: "Market"
   pp_lumber_mill_base_lumber: "Woodland Cutting"
   pp_lumber_mill_extra_rations: "Extra Rations"
   pp_lumber_mill_horse_tools: "Horse Logging Teams"
@@ -15,4 +14,6 @@
   pp_lumber_mill_no_extra_rations: "No Extra Rations"
   pp_lumber_mill_no_primary: "No Logging Method"
   pp_lumber_mill_wound_salves: "Wound Salves"
+  pp_lumber_mill_market_sales: "Market Sales"
+  pp_lumber_mill_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
 # <<< eu5-building-pipeline:lumber_mill:localization

@@ -1,0 +1,642 @@
+﻿# Prizes: one per fleet. Each stop in a prize region rolls 20%. On a hit the
+# stop's event is followed by a prize event from that region's pool. The
+# leader's traits add their own events to the pool.
+#
+# Expedition variables:
+#   fleet_prize_pending    rolled at this stop, fire after the stop event
+#   fleet_prize_rolled     this fleet has had its prize event
+#   fleet_prize_location   the stop where it happened
+#   fleet_prize            the prize event id that was taken
+#   fleet_prize_gold       gold to pay at home (already x fleet multiplier)
+#   fleet_prize_owner      the port owner (gifts and audiences)
+# Country variables (on_end -> event .6):
+#   just_goods_fleet_prize, _place, _gold, _owner
+
+# Roll and firing
+# just_goods_fleet_arrive_effect, at every stop.
+just_goods_fleet_prize_roll_effect = {
+	if = {
+		limit = {
+			scope:expedition = {
+				NOT = { has_variable = fleet_prize_rolled }
+				NOT = { has_variable = fleet_prize_pending }
+			}
+			NOT = { scope:fleet_stop = { owner ?= { is_enemy_of = root } } }
+			scope:fleet_stop = {
+				OR = {
+					just_goods_fleet_prize_west_africa_trigger = yes
+					just_goods_fleet_prize_east_africa_trigger = yes
+					just_goods_fleet_prize_india_trigger = yes
+					just_goods_fleet_prize_east_indies_trigger = yes
+					just_goods_fleet_prize_cathay_trigger = yes
+					just_goods_fleet_prize_caribbean_trigger = yes
+				}
+			}
+		}
+		random = {
+			chance = 20
+			scope:expedition = {
+				set_variable = fleet_prize_pending
+				set_variable = { name = fleet_prize_location value = scope:fleet_stop }
+			}
+		}
+	}
+}
+
+# after = { } of every stop event (watering, trade, West Indies African stops):
+# the prize event follows if one was rolled, otherwise the fleet sails on.
+just_goods_fleet_stop_after_effect = {
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_prize_pending } }
+		hidden_effect = { just_goods_fleet_prize_fire_effect = yes }	# a surprise: not in the option tooltip
+	}
+	else = {
+		resume_expedition = scope:expedition
+	}
+}
+
+# after = { } of event .13 (hostile shore / port closed): no prize here.
+just_goods_fleet_stop_after_no_prize_effect = {
+	scope:expedition = { remove_variable = fleet_prize_pending }
+	resume_expedition = scope:expedition
+}
+
+# immediate = { } of every prize event.
+just_goods_fleet_prize_scopes_effect = {
+	just_goods_fleet_save_scopes_effect = yes
+	scope:expedition.var:fleet_prize_location = {
+		save_scope_as = fleet_prize_place
+		owner ?= { save_scope_as = fleet_prize_owner }
+	}
+}
+
+# Options
+# Prize option: store what comes home. $GOLD$ = 0 for prizes without gold.
+just_goods_fleet_take_prize_effect = {
+	custom_tooltip = just_goods_fleet_prize_$PRIZE$_tt
+	scope:expedition = {
+		set_variable = { name = fleet_prize value = $PRIZE$ }
+		set_variable = {
+			name = fleet_prize_gold
+			value = {
+				value = $GOLD$
+				multiply = var:fleet_value_mult
+			}
+		}
+		if = {
+			limit = { exists = scope:fleet_prize_owner }
+			set_variable = { name = fleet_prize_owner value = scope:fleet_prize_owner }
+		}
+	}
+}
+
+# Alternative option: extra cargo of the fleet's own staple.
+just_goods_fleet_bonus_cargo_effect = {
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_india } }
+		just_goods_fleet_buy_effect = { GOOD = pepper AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:expedition = { has_variable = fleet_east_indies } }
+		just_goods_fleet_buy_effect = { GOOD = cloves AMOUNT = $AMOUNT$ }
+	}
+	else_if = {
+		limit = { scope:expedition = { has_variable = fleet_cathay } }
+		just_goods_fleet_buy_effect = { GOOD = porcelain AMOUNT = $AMOUNT$ }
+	}
+	else = {
+		just_goods_fleet_buy_effect = { GOOD = tobacco AMOUNT = $AMOUNT$ }
+	}
+}
+
+# Homecoming
+# on_end, inside just_goods_fleet_store_sale_effect (country scope).
+just_goods_fleet_store_prize_effect = {
+	if = {
+		limit = { scope:expedition = { has_variable = fleet_prize } }
+		set_variable = { name = just_goods_fleet_prize value = scope:expedition.var:fleet_prize }
+		set_variable = { name = just_goods_fleet_prize_place value = scope:expedition.var:fleet_prize_location }
+		set_variable = { name = just_goods_fleet_prize_gold value = scope:expedition.var:fleet_prize_gold }
+		if = {
+			limit = { scope:expedition = { has_variable = fleet_prize_owner } }
+			set_variable = { name = just_goods_fleet_prize_owner value = scope:expedition.var:fleet_prize_owner }
+		}
+	}
+}
+
+# Event .6 option clears the country variables after paying.
+just_goods_fleet_prize_clear_effect = {
+	remove_variable = just_goods_fleet_prize
+	remove_variable = just_goods_fleet_prize_place
+	remove_variable = just_goods_fleet_prize_gold
+	remove_variable = just_goods_fleet_prize_owner
+}
+
+just_goods_fleet_prize_gold_effect = {
+	change_gold_effect = { scale = var:just_goods_fleet_prize_gold }
+}
+
+# A work of art by a craftsman from the place it came from, made at the capital.
+# Needs scope:fleet_prize_place (saved in event .6).
+just_goods_fleet_prize_art_effect = {
+	hidden_effect = {
+		create_character = {
+			artist = $ARTIST$
+			artist_skill = 0.6
+			culture = scope:fleet_prize_place.dominant_culture
+			religion = scope:fleet_prize_place.dominant_religion
+			birth_location = scope:fleet_prize_place
+			create_in_limbo = yes
+			save_scope_as = fleet_prize_artist
+		}
+	}
+	capital = {
+		create_art = {
+			artist = scope:fleet_prize_artist
+			quality = $QUALITY$
+			type = work_of_art_type:$TYPE$
+			key = $KEY$
+		}
+	}
+	hidden_effect = { kill_character_silently = scope:fleet_prize_artist }	# a one-off craftsman, not a court artist
+}
+
+just_goods_fleet_prize_opinion_effect = {
+	if = {
+		limit = { exists = scope:fleet_prize_owner }
+		scope:fleet_prize_owner = {
+			add_opinion = { target = root modifier = just_goods_fleet_opinion_gifts }
+		}
+	}
+}
+
+just_goods_fleet_prize_all_estates_effect = {
+	add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+	add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+	add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+	add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+}
+
+# Discover 2 undiscovered spots (a location and its neighbours each) in the
+# prize's region, or a treatise if there is nothing left to discover.
+# Unverified: the location -> .region link and any_location_in_region.
+just_goods_fleet_prize_discover_effect = {
+	if = {
+		limit = {
+			scope:fleet_prize_place.region = {
+				any_location_in_region = { NOT = { is_discovered_by = root } }
+			}
+		}
+		custom_tooltip = just_goods_fleet_prize_discover_tt
+		hidden_effect = {
+			scope:fleet_prize_place.region = {
+				random_location_in_region = {
+					limit = { NOT = { is_discovered_by = root } }
+					discover_location = root
+					every_neighbor_location = { discover_location = root }
+				}
+				random_location_in_region = {
+					limit = { NOT = { is_discovered_by = root } }
+					discover_location = root
+					every_neighbor_location = { discover_location = root }
+				}
+			}
+		}
+	}
+	else = {
+		just_goods_fleet_prize_art_effect = { ARTIST = scientist TYPE = treatise KEY = $KEY$ QUALITY = 70 }
+	}
+}
+
+# Same, always in the Moluccas.
+just_goods_fleet_prize_discover_moluccas_effect = {
+	if = {
+		limit = {
+			area:moluccas_area = {
+				any_location_in_area = { NOT = { is_discovered_by = root } }
+			}
+		}
+		custom_tooltip = just_goods_fleet_prize_discover_moluccas_tt
+		hidden_effect = {
+			area:moluccas_area = {
+				random_location_in_area = {
+					limit = { NOT = { is_discovered_by = root } }
+					discover_location = root
+					every_neighbor_location = { discover_location = root }
+				}
+				random_location_in_area = {
+					limit = { NOT = { is_discovered_by = root } }
+					discover_location = root
+					every_neighbor_location = { discover_location = root }
+				}
+			}
+		}
+	}
+	else = {
+		just_goods_fleet_prize_art_effect = { ARTIST = scientist TYPE = treatise KEY = $KEY$ QUALITY = 70 }
+	}
+}
+
+
+# Called from just_goods_fleet_stop_after_effect: picks the region pool and fires the prize event.
+just_goods_fleet_prize_fire_effect = {
+	scope:expedition = {
+		remove_variable = fleet_prize_pending
+		set_variable = fleet_prize_rolled
+	}
+	scope:expedition.var:fleet_prize_location = { save_scope_as = fleet_prize_place }
+	if = {
+		limit = { scope:fleet_prize_place = { just_goods_fleet_prize_west_africa_trigger = yes } }
+		just_goods_fleet_prize_pool_west_africa_effect = yes
+	}
+	else_if = {
+		limit = { scope:fleet_prize_place = { just_goods_fleet_prize_east_africa_trigger = yes } }
+		just_goods_fleet_prize_pool_east_africa_effect = yes
+	}
+	else_if = {
+		limit = { scope:fleet_prize_place = { just_goods_fleet_prize_india_trigger = yes } }
+		just_goods_fleet_prize_pool_india_effect = yes
+	}
+	else_if = {
+		limit = { scope:fleet_prize_place = { just_goods_fleet_prize_east_indies_trigger = yes } }
+		just_goods_fleet_prize_pool_east_indies_effect = yes
+	}
+	else_if = {
+		limit = { scope:fleet_prize_place = { just_goods_fleet_prize_cathay_trigger = yes } }
+		just_goods_fleet_prize_pool_cathay_effect = yes
+	}
+	else_if = {
+		limit = { scope:fleet_prize_place = { just_goods_fleet_prize_caribbean_trigger = yes } }
+		just_goods_fleet_prize_pool_caribbean_effect = yes
+	}
+	else = { resume_expedition = scope:expedition }
+}
+
+# Pools (one per region)
+# General events weigh 10, trait events 15.
+# west_africa
+just_goods_fleet_prize_pool_west_africa_effect = {
+	random_list = {
+		10 = {	# The ivory carvers of Sherbro
+			trigger_event_non_silently = just_goods_fleet.801
+		}
+		10 = {	# Akan gold dust
+			trigger_event_non_silently = just_goods_fleet.802
+		}
+		15 = {	# The gold fields of Bambuk
+			trigger = {
+				scope:fleet_leader ?= { has_trait = treasure_hunter }
+			}
+			trigger_event_non_silently = just_goods_fleet.803
+		}
+		15 = {	# Wild men of the woods
+			trigger = {
+				scope:fleet_leader ?= { has_trait = scientist_on_sea }
+			}
+			trigger_event_non_silently = just_goods_fleet.804
+		}
+		15 = {	# The Oba's envoy
+			trigger = {
+				scope:fleet_leader ?= { has_trait = navigator }
+				scope:fleet_prize_place = { has_owner = yes NOT = { owner = root } }
+			}
+			trigger_event_non_silently = just_goods_fleet.805
+		}
+		15 = {	# A rival's merchant fleet
+			trigger = {
+				scope:fleet_leader ?= { OR = { has_trait = buccaneer has_trait = extortioner has_trait = ruthless_blockader } }
+				any_country = { just_goods_fleet_west_africa_monopoly_trigger = yes }
+			}
+			trigger_event_non_silently = just_goods_fleet.806
+		}
+	}
+}
+
+# east_africa
+just_goods_fleet_prize_pool_east_africa_effect = {
+	random_list = {
+		10 = {	# A chair of state
+			trigger_event_non_silently = just_goods_fleet.811
+		}
+		10 = {	# Mutapa gold
+			trigger_event_non_silently = just_goods_fleet.812
+		}
+		15 = {	# The Malindi giraffe
+			trigger = {
+				scope:fleet_leader ?= { has_trait = naval_showman }
+			}
+			trigger_event_non_silently = just_goods_fleet.813
+		}
+		15 = {	# A roc's egg
+			trigger = {
+				scope:fleet_leader ?= { has_trait = scientist_on_sea }
+			}
+			trigger_event_non_silently = just_goods_fleet.814
+		}
+		15 = {	# The mines of Ophir
+			trigger = {
+				scope:fleet_leader ?= { has_trait = treasure_hunter }
+			}
+			trigger_event_non_silently = just_goods_fleet.815
+		}
+		15 = {	# A dhow convoy
+			trigger = {
+				scope:fleet_leader ?= { OR = { has_trait = buccaneer has_trait = extortioner has_trait = ruthless_blockader } }
+			}
+			trigger_event_non_silently = just_goods_fleet.816
+		}
+	}
+}
+
+# india
+just_goods_fleet_prize_pool_india_effect = {
+	random_list = {
+		10 = {	# A miniature painter's workshop
+			trigger_event_non_silently = just_goods_fleet.821
+		}
+		10 = {	# A white elephant
+			trigger_event_non_silently = just_goods_fleet.822
+		}
+		15 = {	# Golconda diamonds
+			trigger = {
+				scope:fleet_leader ?= { has_trait = treasure_hunter }
+			}
+			trigger_event_non_silently = just_goods_fleet.823
+		}
+		15 = {	# The Sultan's rhinoceros
+			trigger = {
+				scope:fleet_leader ?= { has_trait = navigator }
+			}
+			trigger_event_non_silently = just_goods_fleet.824
+		}
+		15 = {	# The book of an Arab pilot
+			trigger = {
+				scope:fleet_leader ?= { has_trait = cartographer }
+			}
+			trigger_event_non_silently = just_goods_fleet.825
+		}
+		15 = {	# The herb gardens of Goa
+			trigger = {
+				scope:fleet_leader ?= { has_trait = scientist_on_sea }
+			}
+			trigger_event_non_silently = just_goods_fleet.826
+		}
+	}
+}
+
+# east_indies
+just_goods_fleet_prize_pool_east_indies_effect = {
+	random_list = {
+		10 = {	# A kris smith
+			trigger_event_non_silently = just_goods_fleet.831
+		}
+		10 = {	# Minangkabau gold
+			trigger_event_non_silently = just_goods_fleet.832
+		}
+		15 = {	# Birds of paradise
+			trigger = {
+				scope:fleet_leader ?= { has_trait = scientist_on_sea }
+			}
+			trigger_event_non_silently = just_goods_fleet.833
+		}
+		15 = {	# A Javanese chart
+			trigger = {
+				scope:fleet_leader ?= { has_trait = cartographer }
+			}
+			trigger_event_non_silently = just_goods_fleet.834
+		}
+		15 = {	# The wreck of the Flor de la Mar
+			trigger = {
+				scope:fleet_leader ?= { has_trait = treasure_hunter }
+			}
+			trigger_event_non_silently = just_goods_fleet.835
+		}
+		15 = {	# A rich junk
+			trigger = {
+				scope:fleet_leader ?= { has_trait = prize_hunter }
+			}
+			trigger_event_non_silently = just_goods_fleet.836
+		}
+	}
+}
+
+# cathay
+just_goods_fleet_prize_pool_cathay_effect = {
+	random_list = {
+		10 = {	# A scroll painting
+			trigger_event_non_silently = just_goods_fleet.841
+		}
+		10 = {	# A lacquer screen
+			trigger_event_non_silently = just_goods_fleet.842
+		}
+		15 = {	# A Chinese map of the world
+			trigger = {
+				scope:fleet_leader ?= { has_trait = cartographer }
+			}
+			trigger_event_non_silently = just_goods_fleet.843
+		}
+		15 = {	# Junk shipwrights
+			trigger = {
+				scope:fleet_leader ?= { has_trait = naval_engineer }
+			}
+			trigger_event_non_silently = just_goods_fleet.844
+		}
+		15 = {	# An audience at court
+			trigger = {
+				scope:fleet_leader ?= { has_trait = navigator }
+				scope:fleet_prize_place = { has_owner = yes NOT = { owner = root } }
+			}
+			trigger_event_non_silently = just_goods_fleet.845
+		}
+		15 = {	# The secret of porcelain
+			trigger = {
+				scope:fleet_leader ?= { has_trait = curious_adventurer }
+			}
+			trigger_event_non_silently = just_goods_fleet.846
+		}
+	}
+}
+
+# caribbean
+just_goods_fleet_prize_pool_caribbean_effect = {
+	random_list = {
+		10 = {	# Mexican featherwork
+			trigger_event_non_silently = just_goods_fleet.851
+		}
+		10 = {	# Macaws
+			trigger_event_non_silently = just_goods_fleet.852
+		}
+		15 = {	# Muzo emeralds
+			trigger = {
+				scope:fleet_leader ?= { has_trait = treasure_hunter }
+			}
+			trigger_event_non_silently = just_goods_fleet.853
+		}
+		15 = {	# A straggling silver ship
+			trigger = {
+				scope:fleet_leader ?= { has_trait = prize_hunter }
+				any_country = { just_goods_fleet_treasure_fleet_owner_trigger = yes NOT = { is_allied_with = { target = root } } }
+			}
+			trigger_event_non_silently = just_goods_fleet.854
+		}
+		15 = {	# The pearl fishery
+			trigger = {
+				scope:fleet_leader ?= { OR = { has_trait = buccaneer has_trait = extortioner has_trait = ruthless_blockader } }
+				NOT = { scope:fleet_prize_place = { owner ?= root } }
+				NOT = { scope:fleet_prize_place = { owner ?= { is_allied_with = { target = root } } } }
+			}
+			trigger_event_non_silently = just_goods_fleet.855
+		}
+		15 = {	# Holy wood
+			trigger = {
+				scope:fleet_leader ?= { has_trait = scientist_on_sea }
+			}
+			trigger_event_non_silently = just_goods_fleet.856
+		}
+	}
+}
+
+# Payout (country scope, from event .6)
+just_goods_fleet_prize_payout_effect = {
+	if = {	# The ivory carvers of Sherbro
+		limit = { var:just_goods_fleet_prize = 801 }
+		just_goods_fleet_prize_art_effect = { ARTIST = sculptor TYPE = statue KEY = just_goods_fleet_art_ivory_saltcellar QUALITY = 70 }
+	}
+	else_if = {	# Akan gold dust
+		limit = { var:just_goods_fleet_prize = 802 }
+		just_goods_fleet_prize_gold_effect = yes
+	}
+	else_if = {	# The gold fields of Bambuk
+		limit = { var:just_goods_fleet_prize = 803 }
+		just_goods_fleet_prize_gold_effect = yes
+	}
+	else_if = {	# Wild men of the woods
+		limit = { var:just_goods_fleet_prize = 804 }
+		add_research_progress = research_progress_severe_bonus
+		add_prestige = prestige_mild_bonus
+	}
+	else_if = {	# The Oba's envoy
+		limit = { var:just_goods_fleet_prize = 805 }
+		just_goods_fleet_prize_opinion_effect = yes
+		just_goods_fleet_prize_art_effect = { ARTIST = sculptor TYPE = statue KEY = just_goods_fleet_art_benin_plaque QUALITY = 80 }
+	}
+	else_if = {	# A chair of state
+		limit = { var:just_goods_fleet_prize = 811 }
+		just_goods_fleet_prize_art_effect = { ARTIST = sculptor TYPE = statue KEY = just_goods_fleet_art_chair_of_state QUALITY = 70 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+	else_if = {	# Mutapa gold
+		limit = { var:just_goods_fleet_prize = 812 }
+		just_goods_fleet_prize_gold_effect = yes
+	}
+	else_if = {	# The Malindi giraffe
+		limit = { var:just_goods_fleet_prize = 813 }
+		add_prestige = prestige_severe_bonus
+		just_goods_fleet_prize_all_estates_effect = yes
+	}
+	else_if = {	# A roc's egg
+		limit = { var:just_goods_fleet_prize = 814 }
+		add_prestige = prestige_mild_bonus
+		just_goods_fleet_prize_gold_effect = yes
+	}
+	else_if = {	# The mines of Ophir
+		limit = { var:just_goods_fleet_prize = 815 }
+		just_goods_fleet_prize_gold_effect = yes
+	}
+	else_if = {	# A dhow convoy
+		limit = { var:just_goods_fleet_prize = 816 }
+		just_goods_fleet_prize_gold_effect = yes
+	}
+	else_if = {	# A miniature painter's workshop
+		limit = { var:just_goods_fleet_prize = 821 }
+		just_goods_fleet_prize_art_effect = { ARTIST = painter TYPE = miniature_painting KEY = just_goods_fleet_art_miniature QUALITY = 75 }
+		add_prestige = prestige_mild_bonus
+	}
+	else_if = {	# A white elephant
+		limit = { var:just_goods_fleet_prize = 822 }
+		add_prestige = prestige_severe_bonus
+	}
+	else_if = {	# Golconda diamonds
+		limit = { var:just_goods_fleet_prize = 823 }
+		just_goods_fleet_prize_gold_effect = yes
+		add_prestige = prestige_severe_bonus
+	}
+	else_if = {	# The Sultan's rhinoceros
+		limit = { var:just_goods_fleet_prize = 824 }
+		add_prestige = prestige_severe_bonus
+	}
+	else_if = {	# The book of an Arab pilot
+		limit = { var:just_goods_fleet_prize = 825 }
+		just_goods_fleet_prize_discover_effect = { KEY = just_goods_fleet_art_pilot_book }
+	}
+	else_if = {	# The herb gardens of Goa
+		limit = { var:just_goods_fleet_prize = 826 }
+		add_research_progress = research_progress_severe_bonus
+	}
+	else_if = {	# A kris smith
+		limit = { var:just_goods_fleet_prize = 831 }
+		just_goods_fleet_prize_art_effect = { ARTIST = metalsmith TYPE = weapon KEY = just_goods_fleet_art_kris QUALITY = 70 }
+	}
+	else_if = {	# Minangkabau gold
+		limit = { var:just_goods_fleet_prize = 832 }
+		just_goods_fleet_prize_gold_effect = yes
+	}
+	else_if = {	# Birds of paradise
+		limit = { var:just_goods_fleet_prize = 833 }
+		add_research_progress = research_progress_severe_bonus
+	}
+	else_if = {	# A Javanese chart
+		limit = { var:just_goods_fleet_prize = 834 }
+		just_goods_fleet_prize_discover_moluccas_effect = { KEY = just_goods_fleet_art_javanese_chart }
+	}
+	else_if = {	# The wreck of the Flor de la Mar
+		limit = { var:just_goods_fleet_prize = 835 }
+		just_goods_fleet_prize_gold_effect = yes
+	}
+	else_if = {	# A scroll painting
+		limit = { var:just_goods_fleet_prize = 841 }
+		just_goods_fleet_prize_art_effect = { ARTIST = painter TYPE = painting KEY = just_goods_fleet_art_scroll_painting QUALITY = 75 }
+	}
+	else_if = {	# A lacquer screen
+		limit = { var:just_goods_fleet_prize = 842 }
+		just_goods_fleet_prize_art_effect = { ARTIST = painter TYPE = painting KEY = just_goods_fleet_art_lacquer_screen QUALITY = 75 }
+	}
+	else_if = {	# A Chinese map of the world
+		limit = { var:just_goods_fleet_prize = 843 }
+		just_goods_fleet_prize_discover_effect = { KEY = just_goods_fleet_art_chinese_world_map }
+	}
+	else_if = {	# An audience at court
+		limit = { var:just_goods_fleet_prize = 845 }
+		just_goods_fleet_prize_opinion_effect = yes
+		add_prestige = prestige_mild_bonus
+	}
+	else_if = {	# The secret of porcelain
+		limit = { var:just_goods_fleet_prize = 846 }
+		add_research_progress = research_progress_severe_bonus
+	}
+	else_if = {	# Mexican featherwork
+		limit = { var:just_goods_fleet_prize = 851 }
+		just_goods_fleet_prize_art_effect = { ARTIST = painter TYPE = painting KEY = just_goods_fleet_art_featherwork QUALITY = 75 }
+	}
+	else_if = {	# Macaws
+		limit = { var:just_goods_fleet_prize = 852 }
+		add_prestige = prestige_mild_bonus
+		just_goods_fleet_prize_all_estates_effect = yes
+	}
+	else_if = {	# Muzo emeralds
+		limit = { var:just_goods_fleet_prize = 853 }
+		just_goods_fleet_prize_gold_effect = yes
+	}
+	else_if = {	# A straggling silver ship
+		limit = { var:just_goods_fleet_prize = 854 }
+		just_goods_fleet_prize_gold_effect = yes
+	}
+	else_if = {	# The pearl fishery
+		limit = { var:just_goods_fleet_prize = 855 }
+		just_goods_fleet_prize_gold_effect = yes
+	}
+	else_if = {	# Holy wood
+		limit = { var:just_goods_fleet_prize = 856 }
+		add_research_progress = research_progress_severe_bonus
+	}
+}

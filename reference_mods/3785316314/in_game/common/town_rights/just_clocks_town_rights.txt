@@ -1,0 +1,66 @@
+﻿# Artificery
+royal_artificer_rights = { 
+	is_specialization = yes
+
+	location_modifier = {
+		local_precision_instruments_output_modifier = 0.2
+		local_precision_instruments_guild_building_levels = 10
+		local_clocks_output_modifier = 0.2
+		local_clocks_guild_building_levels = 10
+
+		local_monthly_development_modifier = 0.05
+
+		local_production_efficiency = town_right_efficiency_penalty
+	}
+	
+	color = goods_clocks
+}
+
+artificer_rights = { 
+	is_specialization = yes
+	upgrades_to = royal_artificer_rights
+
+	location_modifier = {
+		local_precision_instruments_output_modifier = 0.1
+		local_precision_instruments_guild_building_levels = 5
+		local_clocks_output_modifier = 0.1
+		local_clocks_guild_building_levels = 5
+
+		local_production_efficiency = town_right_charter_efficiency_penalty
+	}
+	
+	color = goods_precision_instruments
+}
+
+royal_grinder_rights = { 
+	is_specialization = yes
+
+	location_modifier = {
+		local_mirrors_output_modifier = 0.2
+		local_mirrors_guild_building_levels = 10
+		local_optics_output_modifier = 0.2
+		local_optics_guild_building_levels = 10
+
+		local_monthly_development_modifier = 0.05
+
+		local_production_efficiency = town_right_efficiency_penalty
+	}
+	
+	color = goods_mirrors
+}
+
+grinder_rights = {
+	is_specialization = yes
+	upgrades_to = royal_grinder_rights
+
+	location_modifier = {
+		local_mirrors_output_modifier = 0.1
+		local_mirrors_guild_building_levels = 5
+		local_optics_output_modifier = 0.1
+		local_optics_guild_building_levels = 5
+
+		local_production_efficiency = town_right_charter_efficiency_penalty
+	}
+	
+	color = goods_optics
+}

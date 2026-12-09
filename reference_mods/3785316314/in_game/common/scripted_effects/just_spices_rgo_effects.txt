@@ -1,0 +1,1630 @@
+﻿### STANDARD ###
+# Nutmeg, Historical rule: Banda only
+add_nutmeg_historical = {
+	# Banda - 1000% bonus
+	location:banda_island = {
+		change_raw_material = goods:nutmeg
+		add_location_modifier = spices_banda_islands
+		just_goods_clear_village = yes
+	}
+}
+
+# Nutmeg, Extra rule
+add_nutmeg_asia = {
+	location:banda_island = {
+		change_raw_material = goods:nutmeg
+		add_location_modifier = spices_banda_extra_extra
+		just_goods_clear_village = yes
+	}
+	location:sangata = {
+		change_raw_material = goods:nutmeg
+		add_location_modifier = spices_banda_extra_extra
+		just_goods_clear_village = yes
+	}
+	location:nagara_borneo = {
+		change_raw_material = goods:nutmeg
+		add_location_modifier = spices_banda_extra_extra
+		just_goods_clear_village = yes
+	}
+	location:arut = {
+		change_raw_material = goods:nutmeg
+		add_location_modifier = spices_banda_extra_extra
+		just_goods_clear_village = yes
+	}
+	location:kendari = {
+		change_raw_material = goods:nutmeg
+		add_location_modifier = spices_banda_extra_extra
+		just_goods_clear_village = yes
+	}
+
+	location:bula = {
+		change_raw_material = goods:nutmeg
+		add_location_modifier = spices_banda_extra_extra
+		just_goods_clear_village = yes
+	}
+	location:kobroor = {
+		change_raw_material = goods:nutmeg
+		add_location_modifier = spices_banda_extra_extra
+		just_goods_clear_village = yes
+	}
+	location:lifau = {
+		change_raw_material = goods:nutmeg
+		add_location_modifier = spices_banda_extra_extra
+		just_goods_clear_village = yes
+	}
+	location:mamboro = {
+		change_raw_material = goods:nutmeg
+		add_location_modifier = spices_banda_extra_extra
+		just_goods_clear_village = yes
+	}
+	location:kinabatangan = {
+		change_raw_material = goods:nutmeg
+		add_location_modifier = spices_banda_extra_extra
+		just_goods_clear_village = yes
+	}
+}
+
+# Cinnamon
+add_cinnamon_asia = {
+	### ~30
+	# Cinnamon / C. zeylanicum (Sri Lanka Cinnamon) - 125% Bonus
+	location:salavata = {
+		change_raw_material = goods:cinnamon
+		add_location_modifier = spices_ceylon_cinnamon
+		just_goods_clear_village = yes
+	}
+	location:negombo = {
+		change_raw_material = goods:cinnamon
+		add_location_modifier = spices_ceylon_cinnamon
+		just_goods_clear_village = yes
+	}
+	location:yapavu = {
+		change_raw_material = goods:cinnamon
+		add_location_modifier = spices_ceylon_cinnamon
+		just_goods_clear_village = yes
+	}
+	location:galle = {
+		change_raw_material = goods:cinnamon
+		add_location_modifier = spices_ceylon_cinnamon
+		just_goods_clear_village = yes
+	}
+	location:devanagara = {
+		change_raw_material = goods:cinnamon
+		add_location_modifier = spices_ceylon_cinnamon
+		just_goods_clear_village = yes
+	}
+	location:hambantota = {
+		change_raw_material = goods:cinnamon
+		add_location_modifier = spices_ceylon_cinnamon
+		just_goods_clear_village = yes
+	}
+
+	# Cassia Cinnamon / Cinnamomum mindanaense (Philippine Cinnamon) - Worse Quality
+	location:dapitan = {
+		change_raw_material = goods:cinnamon
+		just_goods_clear_village = yes
+	}
+	location:lamitan = {
+		change_raw_material = goods:cinnamon
+		just_goods_clear_village = yes
+	}
+	location:kalamansig = {
+		change_raw_material = goods:cinnamon
+		just_goods_clear_village = yes
+	}
+	location:sugut = {
+		change_raw_material = goods:cinnamon
+		just_goods_clear_village = yes
+	}
+	location:kubu = {
+		change_raw_material = goods:cinnamon
+		just_goods_clear_village = yes
+	}
+	location:indrapura = {
+		change_raw_material = goods:cinnamon
+		just_goods_clear_village = yes
+	}
+	location:nghe_ann = {
+		change_raw_material = goods:cinnamon
+		just_goods_clear_village = yes
+	}
+	location:apui = {
+		change_raw_material = goods:cinnamon
+		just_goods_clear_village = yes
+	}
+	location:wuyuan_nanning = {
+		change_raw_material = goods:cinnamon
+		just_goods_clear_village = yes
+	}
+	location:thu_vat = {
+		change_raw_material = goods:cinnamon
+		just_goods_clear_village = yes
+	}
+	location:weimo = {
+		change_raw_material = goods:cinnamon
+		just_goods_clear_village = yes
+	}
+	location:chan_bo = {
+		change_raw_material = goods:cinnamon
+		just_goods_clear_village = yes
+	}
+}
+
+# Turmeric
+add_turmeric_asia = {
+	# ~60
+	location:bassein = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:janjira = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:gokak = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:karwar = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:thrissur = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:kottarakkara = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:pattukkottai = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:padaividu = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:dindigul = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:gurramkonda = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+
+	location:vinukonda = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:pallakolu = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:bagalkot = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:devanahalli = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:kambam = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:gadag = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:barasuru = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:badulla = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:jalesar = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:barabhum = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+
+	location:muang_yuam = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:mawlamyine = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:dianbai = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:bago_negros = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:kota_rentang = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:inderapura = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:angul = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:narsinghpur = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:nilagiri = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:satgaon = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+
+	location:roh = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:birampur = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:khaliajuri = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:lushai = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:weithali = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:taungup = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:danubyu = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:wetwin = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:tak = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:chaisri = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+
+	location:kaset_sombun = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:buriram = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:ishanapura = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:ia = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:kramuon_sa = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:ky_son = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:machang = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:yongfu = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:zhanyi = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+
+	location:binchuan = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:siming = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:yala = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:gerik = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:pannai = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:barus = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:cibadak = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:teluk_melano = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:hulu_paser = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+	location:matano = {
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+}
+
+# Ginger
+add_ginger_asia = {
+	# 60
+	location:tamluk = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:belabo = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+		if = {
+			limit = { has_building = building_type:elephant_hunting_grounds }
+			destroy_building = "building(building_type:elephant_hunting_grounds|owner)"
+		}
+	}
+	location:chandpur = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+		if = {
+			limit = { has_building = building_type:elephant_hunting_grounds }
+			destroy_building = "building(building_type:elephant_hunting_grounds|owner)"
+		}
+	}
+	location:yawnghwe = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:mergui = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:thung_yang = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:quynh_lam = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:prasat_andet = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:quang_yen = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:yongning_hengzhou = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+
+	location:shahe_bobai = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:ganen = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:enping = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:tanjungpura = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:pajang = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:pangandaran = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:pariaman = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:perbaungan = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:aborlan = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:tanjay = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+
+	location:khanapur = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:savantvadi = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:mangalore = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:uppinangady = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:kodungallur = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:batlagundu = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:pakala = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:kandakura = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:adanki = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:tiruppur = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+
+	location:parlakimidi = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+		if = {
+			limit = { has_building = building_type:elephant_hunting_grounds }
+			destroy_building = "building(building_type:elephant_hunting_grounds|owner)"
+		}
+	}
+	location:jajjaldeypur = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:saintala = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:bonaigarh = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:baripada = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:kanthi = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:chisobibra = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:laungshe = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:porahat = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:kawardha = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+
+	location:aheri = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:anumagallu = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:amrabad = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:taungdwingyi = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:chakangrao = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:dong_lakhon = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:srey_sarchhor = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:asahan = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:sibolga = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:wangung = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+
+	location:puning = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:longxi = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:siraya = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:qianlong = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:vrddha_ratnapura = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:bong_son = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:changle_fujian = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:shaowu = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:ningdu = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:qiaokou = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+
+	location:wuling = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:lingling = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:dinghai = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:xinchang = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:pingyang = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:fengcheng_fengcheng = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:jangheung = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:yeongcheon = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:qingliu_chuzhou = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:jintan = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+
+	location:higashimatsuura = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:hita = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:nagaoka = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:toyota = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:nishisonogi = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:pantabangan = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:hulu_padas = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:laung = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:katibas = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+	location:kyainseikgyi = {
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+}
+
+# Cardamom
+add_cardamom_asia = {
+	# ~25
+	# Kardamom hills + 100% ~12
+	location:satyamanagalam = {
+		change_raw_material = goods:cardamom
+		add_location_modifier = spices_cardamom_hills
+		just_goods_clear_village = yes
+		if = {
+			limit = { has_building = building_type:elephant_hunting_grounds }
+			destroy_building = "building(building_type:elephant_hunting_grounds|owner)"
+		}
+	}
+	location:angadippuram = {
+		change_raw_material = goods:cardamom
+		add_location_modifier = spices_cardamom_hills
+		just_goods_clear_village = yes
+	}
+	location:ummatur = {
+		change_raw_material = goods:cardamom
+		add_location_modifier = spices_cardamom_hills
+		just_goods_clear_village = yes
+	}
+	location:nanjanagud = {
+		change_raw_material = goods:cardamom
+		add_location_modifier = spices_cardamom_hills
+		just_goods_clear_village = yes
+	}
+	location:karikkode = {
+		change_raw_material = goods:cardamom
+		add_location_modifier = spices_cardamom_hills
+		just_goods_clear_village = yes
+	}
+	location:bhavani = {
+		change_raw_material = goods:cardamom
+		add_location_modifier = spices_cardamom_hills
+		just_goods_clear_village = yes
+	}
+	location:pandalam = {
+		change_raw_material = goods:cardamom
+		add_location_modifier = spices_cardamom_hills
+		just_goods_clear_village = yes
+	}
+
+	location:hatthigiripura = {
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+	location:perambalur = {
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+	location:pennagaram = {
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+	location:dahrur = {
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+	location:chambargonda = {
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+
+	location:mahur = {
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+	location:bhalki = {
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+	location:bir = {
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+	location:jagadevipalayam = {
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+	location:kangundi = {
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+	location:vellore = {
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+	location:chakan = {
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+	location:pune = {
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+	location:nasik = {
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+}
+
+# Star Anise
+add_star_anise_asia = {
+	location:prasat_pram_lovet = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:ban_don = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:aryaru = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:muang_phin = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:khamkeut = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:quy_chau = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:prasat_don_kau = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:rong_damrel = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:muang_khemarat = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:keutkeut = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+
+	location:muang_et = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:thuy_vi = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:phong_tho = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:shiping = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:yunnan = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:sicheng = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:cangwu = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:chengxiang = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+		if = {
+			limit = { has_building = building_type:elephant_hunting_grounds }
+			destroy_building = "building(building_type:elephant_hunting_grounds|owner)"
+		}
+	}
+	location:jieyang = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+
+	location:sihui = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:yangjiang = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:yande = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:shuihui = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:puning_rongzhou = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:doukang = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:muli = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:jiajiang = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:qingjiang = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+	location:muang_sing = {
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+}
+
+# Vanilla
+add_vanilla_americas = {
+	location:xamapan = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:cempoala = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:cosamaloapan = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:cupilco = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:kaan_peech = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+
+	location:ahuya_yari = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:uxarraci = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:comogre = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:burica = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:tezoatega = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+
+	location:huehuetan = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:ometepec = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:tomatlan = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:papantla = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:nauhtlan = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:oxitlan = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:suchilapan = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:teutila = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:tziuhcoac = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:altun_ha = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+
+	location:xicotepec = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:otlaquiquixtla = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:coatlicamac = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:ixtutz = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+	location:hocabail = {
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+}
+
+### RANDOM ###
+# A heartland is an area with at least 5 fitting spots. It gets up to 8 RGOs with the heartland modifier;
+# anything that does not fit spills over into scattering. After a heartland is picked, scattered RGOs
+# stay on the heartland's continent. No fitting heartland: everything is scattered across the pool.
+add_nutmeg_random = {
+	random_area = {
+		limit = {
+			any_location_in_area = {
+				count >= 5
+				just_spices_nutmeg_heartland_spot = yes
+			}
+		}
+		save_scope_as = nutmeg_heartland
+	}
+	if = {
+		limit = { exists = scope:nutmeg_heartland }
+		scope:nutmeg_heartland = {
+			# Remember a location so scattering can stay on this continent
+			random_location_in_area = {
+				limit = { just_spices_nutmeg_heartland_spot = yes }
+				save_scope_as = nutmeg_heartland_location
+			}
+			# Up to 8, the rest spills over
+			while = {
+				count = 8
+				place_nutmeg_heartland = yes
+			}
+		}
+	}
+	else = {
+		while = {
+			count = 8
+			place_nutmeg_scatter = yes
+		}
+	}
+	# Up to 4 more, 50% chance each
+	while = {
+		count = 4
+		random = { 
+			chance = 50
+			place_nutmeg_scatter = yes
+		}
+	}
+}
+
+add_cinnamon_random = {
+	random_area = {
+		limit = {
+			any_location_in_area = {
+				count >= 5
+				just_spices_cinnamon_heartland_spot = yes
+			}
+		}
+		save_scope_as = cinnamon_heartland
+	}
+	if = {
+		limit = { exists = scope:cinnamon_heartland }
+		scope:cinnamon_heartland = {
+			# Remember a location so scattering can stay on this continent
+			random_location_in_area = {
+				limit = { just_spices_cinnamon_heartland_spot = yes }
+				save_scope_as = cinnamon_heartland_location
+			}
+			# Up to 8, the rest spills over
+			while = {
+				count = 8
+				place_cinnamon_heartland = yes
+			}
+		}
+	}
+	else = {
+		while = {
+			count = 8
+			place_cinnamon_scatter = yes
+		}
+	}
+	# Scattered: guaranteed 6
+	while = {
+		count = 6
+		place_cinnamon_scatter = yes
+	}
+	# Up to 8 more, 50% chance each
+	while = {
+		count = 8
+		random = { 
+			chance = 50
+			place_cinnamon_scatter = yes
+		}
+	}
+}
+
+add_turmeric_random = {
+	random_area = {
+		limit = {
+			any_location_in_area = {
+				count >= 5
+				just_spices_turmeric_heartland_spot = yes
+			}
+		}
+		save_scope_as = turmeric_heartland
+	}
+	if = {
+		limit = { exists = scope:turmeric_heartland }
+		scope:turmeric_heartland = {
+			# Remember a location so scattering can stay on this continent
+			random_location_in_area = {
+				limit = { just_spices_turmeric_heartland_spot = yes }
+				save_scope_as = turmeric_heartland_location
+			}
+			# Up to 8, the rest spills over
+			while = {
+				count = 8
+				place_turmeric_heartland = yes
+			}
+		}
+	}
+	else = {
+		while = {
+			count = 8
+			place_turmeric_scatter = yes
+		}
+	}
+	# Scattered: guaranteed 39
+	while = {
+		count = 39
+		place_turmeric_scatter = yes
+	}
+	# Up to 24 more, 50% chance each
+	while = {
+		count = 24
+		random = { 
+			chance = 50
+			place_turmeric_scatter = yes
+		}
+	}
+}
+
+add_ginger_random = {
+	random_area = {
+		limit = {
+			any_location_in_area = {
+				count >= 5
+				just_spices_ginger_heartland_spot = yes
+			}
+		}
+		save_scope_as = ginger_heartland
+	}
+	if = {
+		limit = { exists = scope:ginger_heartland }
+		scope:ginger_heartland = {
+			# Remember a location so scattering can stay on this continent
+			random_location_in_area = {
+				limit = { just_spices_ginger_heartland_spot = yes }
+				save_scope_as = ginger_heartland_location
+			}
+			# Up to 8, the rest spills over
+			while = {
+				count = 8
+				place_ginger_heartland = yes
+			}
+		}
+	}
+	else = {
+		while = {
+			count = 8
+			place_ginger_scatter = yes
+		}
+	}
+	# Scattered: guaranteed 56
+	while = {
+		count = 56
+		place_ginger_scatter = yes
+	}
+	# Up to 32 more, 50% chance each
+	while = {
+		count = 32
+		random = { 
+			chance = 50
+			place_ginger_scatter = yes
+		}
+	}
+}
+
+add_cardamom_random = {
+	random_area = {
+		limit = {
+			any_location_in_area = {
+				count >= 5
+				just_spices_cardamom_heartland_spot = yes
+			}
+		}
+		save_scope_as = cardamom_heartland
+	}
+	if = {
+		limit = { exists = scope:cardamom_heartland }
+		scope:cardamom_heartland = {
+			# Remember a location so scattering can stay on this continent
+			random_location_in_area = {
+				limit = { just_spices_cardamom_heartland_spot = yes }
+				save_scope_as = cardamom_heartland_location
+			}
+			# Up to 8, the rest spills over
+			while = {
+				count = 8
+				place_cardamom_heartland = yes
+			}
+		}
+	}
+	else = {
+		while = {
+			count = 8
+			place_cardamom_scatter = yes
+		}
+	}
+	# Scattered: guaranteed 9
+	while = {
+		count = 9
+		place_cardamom_scatter = yes
+	}
+	# Up to 8 more, 50% chance each
+	while = {
+		count = 8
+		random = { 
+			chance = 50
+			place_cardamom_scatter = yes
+		}
+	}
+}
+
+add_star_anise_random = {
+	random_area = {
+		limit = {
+			any_location_in_area = {
+				count >= 5
+				just_spices_star_anise_heartland_spot = yes
+			}
+		}
+		save_scope_as = star_anise_heartland
+	}
+	if = {
+		limit = { exists = scope:star_anise_heartland }
+		scope:star_anise_heartland = {
+			# Remember a location so scattering can stay on this continent
+			random_location_in_area = {
+				limit = { just_spices_star_anise_heartland_spot = yes }
+				save_scope_as = star_anise_heartland_location
+			}
+			# Up to 8, the rest spills over
+			while = {
+				count = 8
+				place_star_anise_heartland = yes
+			}
+		}
+	}
+	else = {
+		while = {
+			count = 8
+			place_star_anise_scatter = yes
+		}
+	}
+	# Scattered: guaranteed 15
+	while = {
+		count = 15
+		place_star_anise_scatter = yes
+	}
+	# Up to 12 more, 50% chance each
+	while = {
+		count = 12
+		random = { 
+			chance = 50
+			place_star_anise_scatter = yes
+		}
+	}
+}
+
+add_vanilla_random = {
+	random_area = {
+		limit = {
+			any_location_in_area = {
+				count >= 5
+				just_spices_vanilla_heartland_spot = yes
+			}
+		}
+		save_scope_as = vanilla_heartland
+	}
+	if = {
+		limit = { exists = scope:vanilla_heartland }
+		scope:vanilla_heartland = {
+			# Remember a location so scattering can stay on this continent
+			random_location_in_area = {
+				limit = { just_spices_vanilla_heartland_spot = yes }
+				save_scope_as = vanilla_heartland_location
+			}
+			# Up to 8, the rest spills over
+			while = {
+				count = 8
+				place_vanilla_heartland = yes
+			}
+		}
+	}
+	else = {
+		while = {
+			count = 8
+			place_vanilla_scatter = yes
+		}
+	}
+	# Scattered: guaranteed 12
+	while = {
+		count = 12
+		place_vanilla_scatter = yes
+	}
+	# Up to 10 more, 50% chance each
+	while = {
+		count = 10
+		random = { 
+			chance = 50
+			place_vanilla_scatter = yes
+		}
+	}
+}
+
+### PLACEMENT ###
+# Area scope: the heartland. Spills over into scattering once the area is full.
+place_nutmeg_heartland = {
+	if = {
+		limit = {
+			any_location_in_area = { just_spices_nutmeg_heartland_spot = yes }
+		}
+		random_location_in_area = {
+			limit = { just_spices_nutmeg_heartland_spot = yes }
+			change_raw_material = goods:nutmeg
+			add_location_modifier = spices_nutmeg_heartland
+			just_goods_clear_village = yes
+		}
+	}
+	else = {
+		place_nutmeg_scatter = yes
+	}
+}
+
+place_nutmeg_scatter = {
+	random_ownable_location = {
+		limit = {
+			just_spices_nutmeg_scatter_spot = yes
+			# Stay on the heartland's continent if there is one
+			trigger_if = {
+				limit = { exists = scope:nutmeg_heartland_location }
+				continent = scope:nutmeg_heartland_location.continent
+			}
+		}
+		change_raw_material = goods:nutmeg
+		just_goods_clear_village = yes
+	}
+}
+
+# Area scope: the heartland. Spills over into scattering once the area is full.
+place_cinnamon_heartland = {
+	if = {
+		limit = {
+			any_location_in_area = { just_spices_cinnamon_heartland_spot = yes }
+		}
+		random_location_in_area = {
+			limit = { just_spices_cinnamon_heartland_spot = yes }
+			change_raw_material = goods:cinnamon
+			add_location_modifier = spices_cinnamon_heartland
+			just_goods_clear_village = yes
+		}
+	}
+	else = {
+		place_cinnamon_scatter = yes
+	}
+}
+
+place_cinnamon_scatter = {
+	random_ownable_location = {
+		limit = {
+			just_spices_cinnamon_scatter_spot = yes
+			# Stay on the heartland's continent if there is one
+			trigger_if = {
+				limit = { exists = scope:cinnamon_heartland_location }
+				continent = scope:cinnamon_heartland_location.continent
+			}
+		}
+		change_raw_material = goods:cinnamon
+		just_goods_clear_village = yes
+	}
+}
+
+# Area scope: the heartland. Spills over into scattering once the area is full.
+place_turmeric_heartland = {
+	if = {
+		limit = {
+			any_location_in_area = { just_spices_turmeric_heartland_spot = yes }
+		}
+		random_location_in_area = {
+			limit = { just_spices_turmeric_heartland_spot = yes }
+			change_raw_material = goods:turmeric
+			add_location_modifier = spices_turmeric_heartland
+			just_goods_clear_village = yes
+		}
+	}
+	else = {
+		place_turmeric_scatter = yes
+	}
+}
+
+place_turmeric_scatter = {
+	random_ownable_location = {
+		limit = {
+			just_spices_turmeric_scatter_spot = yes
+			# Stay on the heartland's continent if there is one
+			trigger_if = {
+				limit = { exists = scope:turmeric_heartland_location }
+				continent = scope:turmeric_heartland_location.continent
+			}
+		}
+		change_raw_material = goods:turmeric
+		just_goods_clear_village = yes
+	}
+}
+
+# Area scope: the heartland. Spills over into scattering once the area is full.
+place_ginger_heartland = {
+	if = {
+		limit = {
+			any_location_in_area = { just_spices_ginger_heartland_spot = yes }
+		}
+		random_location_in_area = {
+			limit = { just_spices_ginger_heartland_spot = yes }
+			change_raw_material = goods:ginger
+			add_location_modifier = spices_ginger_heartland
+			just_goods_clear_village = yes
+		}
+	}
+	else = {
+		place_ginger_scatter = yes
+	}
+}
+
+place_ginger_scatter = {
+	random_ownable_location = {
+		limit = {
+			just_spices_ginger_scatter_spot = yes
+			# Stay on the heartland's continent if there is one
+			trigger_if = {
+				limit = { exists = scope:ginger_heartland_location }
+				continent = scope:ginger_heartland_location.continent
+			}
+		}
+		change_raw_material = goods:ginger
+		just_goods_clear_village = yes
+	}
+}
+
+# Area scope: the heartland. Spills over into scattering once the area is full.
+place_cardamom_heartland = {
+	if = {
+		limit = {
+			any_location_in_area = { just_spices_cardamom_heartland_spot = yes }
+		}
+		random_location_in_area = {
+			limit = { just_spices_cardamom_heartland_spot = yes }
+			change_raw_material = goods:cardamom
+			add_location_modifier = spices_cardamom_heartland
+			just_goods_clear_village = yes
+		}
+	}
+	else = {
+		place_cardamom_scatter = yes
+	}
+}
+
+place_cardamom_scatter = {
+	random_ownable_location = {
+		limit = {
+			just_spices_cardamom_scatter_spot = yes
+			# Stay on the heartland's continent if there is one
+			trigger_if = {
+				limit = { exists = scope:cardamom_heartland_location }
+				continent = scope:cardamom_heartland_location.continent
+			}
+		}
+		change_raw_material = goods:cardamom
+		just_goods_clear_village = yes
+	}
+}
+
+# Area scope: the heartland. Spills over into scattering once the area is full.
+place_star_anise_heartland = {
+	if = {
+		limit = {
+			any_location_in_area = { just_spices_star_anise_heartland_spot = yes }
+		}
+		random_location_in_area = {
+			limit = { just_spices_star_anise_heartland_spot = yes }
+			change_raw_material = goods:star_anise
+			add_location_modifier = spices_star_anise_heartland
+			just_goods_clear_village = yes
+		}
+	}
+	else = {
+		place_star_anise_scatter = yes
+	}
+}
+
+place_star_anise_scatter = {
+	random_ownable_location = {
+		limit = {
+			just_spices_star_anise_scatter_spot = yes
+			# Stay on the heartland's continent if there is one
+			trigger_if = {
+				limit = { exists = scope:star_anise_heartland_location }
+				continent = scope:star_anise_heartland_location.continent
+			}
+		}
+		change_raw_material = goods:star_anise
+		just_goods_clear_village = yes
+	}
+}
+
+# Area scope: the heartland. Spills over into scattering once the area is full.
+place_vanilla_heartland = {
+	if = {
+		limit = {
+			any_location_in_area = { just_spices_vanilla_heartland_spot = yes }
+		}
+		random_location_in_area = {
+			limit = { just_spices_vanilla_heartland_spot = yes }
+			change_raw_material = goods:vanilla
+			add_location_modifier = spices_vanilla_heartland
+			just_goods_clear_village = yes
+		}
+	}
+	else = {
+		place_vanilla_scatter = yes
+	}
+}
+
+place_vanilla_scatter = {
+	random_ownable_location = {
+		limit = {
+			just_spices_vanilla_scatter_spot = yes
+			# Stay on the heartland's continent if there is one
+			trigger_if = {
+				limit = { exists = scope:vanilla_heartland_location }
+				continent = scope:vanilla_heartland_location.continent
+			}
+		}
+		change_raw_material = goods:vanilla
+		just_goods_clear_village = yes
+	}
+}

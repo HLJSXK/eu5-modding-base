@@ -15,9 +15,12 @@
 
 	
 	build_time = guild_build_time
+	graphical_tags = { factory_small }
 	
 	unique_production_methods = {
 		pottery_maintenance = {
+			icon_type = building_type
+			icon = pottery_guild
 			clay = 1
 			potash = 0.0833
 			tools = 0.0556
@@ -50,12 +53,15 @@ pottery_workshop = {
 
 	
 	build_time = workshop_build_time
+	graphical_tags = { factory_medium }
 
 	
 	obsolete = pottery_guild
 	
 	unique_production_methods = {
 		pottery_w_maintenance = {
+			icon_type = building_type
+			icon = pottery_workshop
 			clay = 1.0560
 			potash = 0.0880
 			tools = 0.0587
@@ -90,11 +96,14 @@ pottery_manufactory = {
 	
 
 	build_time = manufactory_build_time
+	graphical_tags = { factory_large }
 	
 	obsolete = pottery_workshop
 	
 	unique_production_methods = {
 		pottery_manufactory_maintenance = {
+			icon_type = building_type
+			icon = pottery_manufactory
 			clay = 1.3846
 			potash = 0.1154
 			tools = 0.0769
@@ -106,7 +115,24 @@ pottery_manufactory = {
 			
 			debug_max_profit = manufactory_profit_margin
 		}
-	
+
+		#JUST GOODS
+		pottery_manufactory_creamware = { 
+			icon_type = goods
+			icon = gunflint
+
+			clay = 1.3846
+			gunflint = 0.3077
+			lead = 0.1154
+			potash = 0.0769
+			tools = 0.0513
+
+			produced = pottery
+			output = 2
+
+			category = manufactory_input
+			debug_max_profit = manufactory_profit_margin
+		}
 	}
 	
 	
@@ -139,9 +165,12 @@ pottery_mill = {
 	obsolete = pottery_manufactory
 
 	build_time = mills_build_time
+	graphical_tags = { factory_large }
 	
 	unique_production_methods = {
 		pottery_mill_maintenance = {
+			icon_type = building_type
+			icon = pottery_mill
 			clay = 2.8889
 			potash = 0.2407
 			tools = 0.1605
@@ -153,6 +182,24 @@ pottery_mill = {
 			debug_max_profit = mills_profit_margin
 			
 			category = mills_input
+		}
+
+		#JUST GOODS
+		pottery_mill_creamware = { 
+			icon_type = goods
+			icon = gunflint
+
+			clay = 2.6667
+			gunflint = 0.5926
+			lead = 0.2222
+			potash = 0.1481
+			tools = 0.0988
+
+			produced = pottery
+			output = 4
+
+			category = mills_input
+			debug_max_profit = mills_profit_margin
 		}
 	}
 	

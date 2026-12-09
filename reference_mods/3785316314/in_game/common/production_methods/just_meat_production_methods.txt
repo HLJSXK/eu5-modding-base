@@ -1,0 +1,49 @@
+﻿meat_estate_production = {
+	icon_type = goods
+	icon = meat
+
+	livestock = 0.2778
+			
+	produced = meat
+	output = 0.25
+
+	category = guild_input
+}
+
+pilgrims_hostel_maintenance = {
+	icon_type = building_type
+	icon = pilgrims_hostel
+
+	cloth = 0.1
+	wheat = 0.1
+
+	category = building_maintenance
+}
+
+curing_loft_maintenance = {
+	icon_type = building_type
+	icon = curing_loft
+
+	meat = 0.2
+
+	category = building_maintenance
+}
+
+shambles_maintenance = {
+	icon_type = building_type
+	icon = shambles
+
+	meat = 0.1
+
+	category = building_maintenance
+}
+
+drovers_inn_maintenance = {
+	icon_type = building_type
+	icon = drovers_inn
+	
+	wheat = 0.1
+	cloth = 0.1
+
+	category = building_maintenance
+}

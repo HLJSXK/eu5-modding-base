@@ -1,0 +1,225 @@
+﻿namespace = just_goods_fleet
+
+just_goods_fleet.20 = { # The pepper market
+	type = country_event
+	title = just_goods_fleet.20.title
+	desc = just_goods_fleet.20.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Buy a full load
+		name = just_goods_fleet.20.a
+		scope:expedition = { pause_expedition = 20 }
+		just_goods_fleet_pay_stop_effect = { SCALE = 10 }
+		spices_india_fleet_buy_local_effect = { AMOUNT = 60 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 15 }
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Buy a modest load
+		name = just_goods_fleet.20.b
+		just_goods_fleet_pay_stop_effect = { SCALE = 5 }
+		spices_india_fleet_buy_local_effect = { AMOUNT = 30 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		ai_chance = { base = 30 }
+	}
+
+	option = { # Haggle
+		name = just_goods_fleet.20.c
+		scope:expedition = { pause_expedition = 25 }
+		random_list = {
+			50 = {
+				modifier = { add = just_goods_fleet_skill_bonus_50  scope:fleet_leader ?= { dip >= 50 } }
+				modifier = { add = just_goods_fleet_skill_bonus_75  scope:fleet_leader ?= { dip >= 75 } }
+				custom_tooltip = just_goods_fleet.20.c.success_tt
+				just_goods_fleet_pay_stop_effect = { SCALE = 6 }
+			}
+			50 = {
+				modifier = { add = just_goods_fleet_skill_malus_50  scope:fleet_leader ?= { dip >= 50 } }
+				modifier = { add = just_goods_fleet_skill_malus_75  scope:fleet_leader ?= { dip >= 75 } }
+				custom_tooltip = just_goods_fleet.20.c.fail_tt
+				just_goods_fleet_pay_stop_effect = { SCALE = 10 }
+			}
+		}
+		spices_india_fleet_buy_local_effect = { AMOUNT = 50 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		ai_chance = { base = 30 }
+	}
+
+	after = { just_goods_fleet_stop_after_effect = yes }
+}
+
+just_goods_fleet.21 = { # The Zamorin's court
+	type = country_event
+	title = just_goods_fleet.21.title
+	desc = just_goods_fleet.21.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Present a gift
+		name = just_goods_fleet.21.a
+		scope:expedition = { pause_expedition = 25 }
+		just_goods_fleet_pay_effect = { SCALE = 4 }
+		just_goods_fleet_pay_stop_effect = { SCALE = 6 }
+		spices_india_fleet_buy_local_effect = { AMOUNT = 60 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 15 }
+		scope:fleet_stop_owner ?= { add_opinion = { target = root modifier = just_goods_fleet_opinion_gifts } }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Trade without ceremony
+		name = just_goods_fleet.21.b
+		just_goods_fleet_pay_stop_effect = { SCALE = 6 }
+		spices_india_fleet_buy_local_effect = { AMOUNT = 30 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		ai_chance = { base = 50 }
+	}
+
+	after = { just_goods_fleet_stop_after_effect = yes }
+}
+
+just_goods_fleet.22 = { # Gujarati brokers
+	type = country_event
+	title = just_goods_fleet.22.title
+	desc = just_goods_fleet.22.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Take their credit
+		name = just_goods_fleet.22.a
+		spices_india_fleet_buy_local_effect = { AMOUNT = 60 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		scope:expedition = { set_variable = fleet_investors }
+		custom_tooltip = just_goods_fleet.22.a.tt
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Pay in cash
+		name = just_goods_fleet.22.b
+		just_goods_fleet_pay_stop_effect = { SCALE = 5 }
+		spices_india_fleet_buy_local_effect = { AMOUNT = 30 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		ai_chance = { base = 50 }
+	}
+
+	after = { just_goods_fleet_stop_after_effect = yes }
+}
+
+just_goods_fleet.23 = { # The pearl season
+	type = country_event
+	title = just_goods_fleet.23.title
+	desc = just_goods_fleet.23.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Wait for the divers
+		name = just_goods_fleet.23.a
+		scope:expedition = { pause_expedition = 40 }
+		just_goods_fleet_pay_stop_effect = { SCALE = 6 }
+		just_goods_fleet_buy_effect = { GOOD = pearls AMOUNT = 50 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 15 }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Buy what is on offer
+		name = just_goods_fleet.23.b
+		just_goods_fleet_pay_stop_effect = { SCALE = 4 }
+		just_goods_fleet_buy_effect = { GOOD = pearls AMOUNT = 25 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		ai_chance = { base = 50 }
+	}
+
+	after = { just_goods_fleet_stop_after_effect = yes }
+}
+
+just_goods_fleet.24 = { # The cinnamon king
+	type = country_event
+	title = just_goods_fleet.24.title
+	desc = just_goods_fleet.24.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Pay the king's price
+		name = just_goods_fleet.24.a
+		just_goods_fleet_pay_stop_effect = { SCALE = 10 }
+		just_goods_fleet_buy_effect = { GOOD = cinnamon AMOUNT = 50 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # Offer him guns
+		name = just_goods_fleet.24.b
+		just_goods_fleet_pay_effect = { SCALE = 3 }
+		just_goods_fleet_buy_effect = { GOOD = cinnamon AMOUNT = 50 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		scope:fleet_stop_owner ?= { add_opinion = { target = root modifier = just_goods_fleet_opinion_gifts } }
+		ai_chance = { base = 50 }
+	}
+
+	after = { just_goods_fleet_stop_after_effect = yes }
+}
+
+just_goods_fleet.25 = { # Rival bidders
+	type = country_event
+	title = just_goods_fleet.25.title
+	desc = just_goods_fleet.25.desc
+	outcome = neutral
+
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	trigger = { exists = scope:expedition }
+
+	immediate = { stall_expedition = scope:expedition }
+
+	option = { # Outbid them
+		name = just_goods_fleet.25.a
+		just_goods_fleet_pay_stop_effect = { SCALE = 10 }
+		spices_india_fleet_buy_local_effect = { AMOUNT = 40 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Wait until they leave
+		name = just_goods_fleet.25.b
+		scope:expedition = { pause_expedition = 30 }
+		just_goods_fleet_pay_stop_effect = { SCALE = 5 }
+		spices_india_fleet_buy_local_effect = { AMOUNT = 40 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 15 }
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Buy what is left
+		name = just_goods_fleet.25.c
+		just_goods_fleet_pay_stop_effect = { SCALE = 3 }
+		spices_india_fleet_buy_local_effect = { AMOUNT = 20 }
+		just_goods_fleet_gain_provisions_effect = { AMOUNT = 10 }
+		ai_chance = { base = 20 }
+	}
+
+	after = { just_goods_fleet_stop_after_effect = yes }
+}

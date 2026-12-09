@@ -1,0 +1,198 @@
+﻿# Fire Buildings
+watch_house = {
+	audio_tier = 1
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 1
+	forbidden_for_estates = yes
+ 
+	employment_size = generic_peasant_building_employment
+	category = infrastructure_category
+ 
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+ 
+	build_time = infrastructure_build_time
+ 
+	modifier = {
+		local_fire_risk = -0.0010
+		local_migration_attraction = 0.05
+		local_defensive = 0.05
+	}
+ 
+	unique_production_methods = {
+		watch_house_maintenance = {
+			icon_type = building_type
+			icon = watch_house
+			tools = 0.05
+			lumber = 0.05
+			lime = 0.05
+			category = building_maintenance
+		}
+	}
+ 
+	construction_demand = bridge_construction
+}
+ 
+fire_tower = {
+	audio_tier = 1
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 1
+	forbidden_for_estates = yes
+ 
+	employment_size = generic_peasant_building_employment
+	category = infrastructure_category
+ 
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+ 
+	build_time = infrastructure_build_time
+ 
+	modifier = {
+		local_fire_risk = -0.0025
+		local_migration_attraction = 0.1
+		local_defensive = 0.1
+	}
+ 
+	unique_production_methods = {
+		fire_tower_maintenance = {
+			icon_type = building_type
+			icon = fire_tower
+			lumber = 0.1
+			tools = 0.1
+			lime = 0.1
+			category = building_maintenance
+		}
+	}
+	
+	obsolete = watch_house
+	construction_demand = bridge_construction
+}
+
+waterworks = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 1
+	forbidden_for_estates = yes
+ 
+	employment_size = generic_peasant_building_employment
+	category = infrastructure_category
+ 
+	rural_settlement = no
+	town = no
+	city = yes
+	megalopolis = yes
+ 
+	build_time = infrastructure_build_time
+ 
+	location_potential = {
+		OR = {
+			has_river = yes
+			is_coastal = yes
+		}
+	}
+ 
+	modifier = {
+		local_fire_risk = -0.005
+		local_migration_attraction = 0.15
+		local_defensive = 0.15
+	}
+ 
+	unique_production_methods = {
+		waterworks_maintenance = {
+			icon_type = building_type
+			icon = waterworks
+			lumber = 0.15
+			tools = 0.15
+			lime = 0.15
+			category = building_maintenance
+		}
+	}
+	
+	obsolete = fire_tower
+	construction_demand = bridge_construction
+}
+ 
+fire_insurance_office = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = 1
+	forbidden_for_estates = yes
+ 
+	employment_size = estate_burgher_employment
+	category = infrastructure_category
+ 
+	rural_settlement = no
+	town = no
+	city = yes
+	megalopolis = yes
+ 
+	build_time = infrastructure_build_time
+ 
+	modifier = {
+		local_fire_risk = -0.0075
+		local_migration_attraction = 0.2
+		local_defensive = 0.2
+	}
+ 
+	unique_production_methods = {
+		fire_insurance_office_maintenance = {
+			icon_type = building_type
+			icon = fire_insurance_office
+			leather = 0.05
+			tools = 0.20
+			lumber = 0.20
+			lime = 0.20
+			category = building_maintenance
+		}
+	}
+	
+	obsolete = waterworks
+	construction_demand = bridge_construction
+}
+ 
+fire_engine_house = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 1
+	forbidden_for_estates = yes
+ 
+	employment_size = generic_peasant_building_employment
+	category = infrastructure_category
+ 
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+ 
+	build_time = infrastructure_build_time
+ 
+	modifier = {
+		local_fire_risk = -0.01
+		local_migration_attraction = 0.25
+		local_defensive = 0.25
+	}
+ 
+	unique_production_methods = {
+		fire_engine_house_maintenance = {
+			icon_type = building_type
+			icon = fire_engine_house
+			leather = 0.10
+			tools = 0.25
+			lumber = 0.25
+			lime = 0.25
+			category = building_maintenance
+		}
+	}
+	
+	obsolete = fire_insurance_office
+	construction_demand = bridge_construction
+}

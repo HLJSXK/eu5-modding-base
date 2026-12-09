@@ -1,0 +1,10 @@
+﻿gunpowder_location_fire_risk = {
+	value = modifier:local_fire_risk
+	add = owner.modifier:global_fire_risk
+	min = 0
+}
+
+gunpowder_location_fire_chance = {	# 0.05 risk = 5% per year
+	value = gunpowder_location_fire_risk
+	multiply = 100
+}

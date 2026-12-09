@@ -16,9 +16,13 @@
 	}
 
 	build_time = guild_build_time
+	graphical_tags = { factory_small }
 
 	unique_production_methods = {
 		bronze_mirrors = { 
+			icon_type = goods
+			icon = copper
+
 			copper = 0.5833
 			tin = 0.1875
 			tools = 0.1250
@@ -30,6 +34,9 @@
 			debug_max_profit = guild_profit_margin
 		}
 		convex_mirrors = { 
+			icon_type = goods
+			icon = lead
+
 			glass = 0.5833
 			lead = 0.4375
 			antimony = 0.2625
@@ -42,6 +49,9 @@
 			debug_max_profit = guild_profit_margin
 		}
 		metal_backed_mirrors = { 
+			icon_type = goods
+			icon = mercury
+
 			glass = 1.0000
 			mercury = 0.1667
 			tin = 0.2500
@@ -54,6 +64,9 @@
 			debug_max_profit = guild_profit_margin
 		}
 		silver_backed_mirrors = { 
+			icon_type = goods
+			icon = silver
+			
 			glass = 1.8750
 			silver = 0.1875
 			copper = 0.2500

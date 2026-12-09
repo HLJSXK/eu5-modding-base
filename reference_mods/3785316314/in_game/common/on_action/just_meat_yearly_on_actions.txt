@@ -1,0 +1,58 @@
+﻿yearly_country_pulse = {
+	random_events =
+	{
+
+		10 = meat_events.101
+		10 = meat_events.102
+		10 = meat_events.103
+		10 = meat_events.104
+		10 = meat_events.105
+		10 = meat_events.106
+
+		chance_to_happen = 50
+	}
+}
+
+four_yearly_country_pulse = {
+	on_actions = { 
+		bison_depletation_events
+	}
+}
+
+on_game_start = {
+	on_actions = { 
+		add_meat_rgos
+	}
+}
+
+add_meat_rgos = { 
+	effect = { 
+		# Bison only follow the Americas rule. On Random they go to one picked place.
+		if = { 
+			limit = { has_game_rule = tt_goods_americas_standard }
+			add_bisons_americas = yes
+		}
+		else = { 
+			add_bisons_random = yes
+		}
+	}
+}
+
+bison_depletation_events = { 
+	effect = { 
+		if = { 
+			limit = { 
+				any_owned_location = { 
+					raw_material ?= goods:bisons
+					has_building = building_type:bison_hunting_grounds
+				}
+			}
+			random = { 
+				chance = 40
+				trigger_event_non_silently = {
+					id = meat_events.50
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,9 @@
+﻿husbandry = {
+	color = hsv { 0.28 0.50 0.55 }
+
+	potential = { num_locations > 0 }
+
+	goods = { cheese meat }
+	output = industry_promotion_output
+	pop_demand = industry_promotion_pop_demand
+}

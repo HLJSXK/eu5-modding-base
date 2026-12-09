@@ -1,0 +1,117 @@
+﻿# Noble Privileges
+patronage_of_chairs = {
+	estate = nobles_estate
+
+	potential = {
+		has_game_rule = tt_expanded_on
+	}
+
+	allow = { 
+		any_owned_location = { 
+			has_building = building_type:university
+		}
+		modifier:nobles_academic_authority = yes 
+	}
+
+	country_modifier = {
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_nobles_estate_power = 0.25
+
+		global_academic_tradition_modifier = 0.05
+		maximum_academic_influence = 20
+		monthly_academic_influence = 0.10
+
+		clergy_estate_target_satisfaction = tiny_privilege_target_satisfaction_penalty
+		burghers_estate_target_satisfaction = tiny_privilege_target_satisfaction_penalty
+
+		monthly_towards_aristocracy = societal_value_minor_monthly_move
+		monthly_towards_traditionalist = societal_value_tiny_monthly_move
+	}
+}
+
+# Clergy Privileges
+licence_in_mortmain = {
+	estate = clergy_estate
+
+	potential = {
+		has_game_rule = tt_expanded_on
+	}
+
+	allow = { 
+		any_owned_location = { 
+			has_building = building_type:university
+		}
+		NOR = { 
+			modifier:burghers_academic_authority = yes
+			modifier:nobles_academic_authority = yes 
+			modifier:crown_academic_authority = yes
+		}			
+	}
+
+	country_modifier = {
+		clergy_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_clergy_estate_power = 0.33
+
+		global_academic_tradition_modifier = 0.05
+		academic_momentum_decay = -0.0005
+
+		nobles_estate_target_satisfaction = tiny_privilege_target_satisfaction_penalty
+		burghers_estate_target_satisfaction = tiny_privilege_target_satisfaction_penalty
+
+		tax_income_efficiency = tiny_tax_income_efficiency_penalty
+		monthly_towards_spiritualist = societal_value_minor_monthly_move
+	}
+}
+
+scholars_toll_exemption = {
+	estate = clergy_estate
+
+	potential = {
+		has_game_rule = tt_expanded_on
+	}
+
+	allow = {
+		any_owned_location = { 
+			has_building = building_type:university
+		}
+	}
+
+	country_modifier = {
+		clergy_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_clergy_estate_power = 0.33
+
+		global_academic_tradition_modifier = 0.10
+		max_tariff = -0.025
+
+		nobles_estate_target_satisfaction = tiny_privilege_target_satisfaction_penalty
+		burghers_estate_target_satisfaction = tiny_privilege_target_satisfaction_penalty
+
+		monthly_towards_traditionalist = societal_value_tiny_monthly_move
+		monthly_towards_spiritualist = societal_value_tiny_monthly_move
+	}
+}
+
+# Burgher Privileges
+licensed_chartmakers = {
+	estate = burghers_estate
+
+	potential = {
+		has_advance = precision_instruments_guild_advance
+	}
+
+	country_modifier = {
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_burghers_estate_power = 0.25
+
+		global_precision_instruments_output_modifier = 0.10
+		global_optics_output_modifier = 0.05
+
+		exploration_maintenance_efficiency = 0.10
+		exploration_mission_speed_modifier = 0.10
+
+		tax_income_efficiency = tiny_tax_income_efficiency_penalty
+		monthly_towards_mercantilism = societal_value_tiny_monthly_move
+		monthly_towards_traditional_economy = societal_value_tiny_monthly_move
+		monthly_towards_outward = societal_value_tiny_monthly_move
+	}
+}

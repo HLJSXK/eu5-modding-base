@@ -1,0 +1,277 @@
+﻿# Age 1 Traditions
+
+# Age 2 Renaissance
+INJECT:gunpowder_advance = { 
+    unlock_building = gunpowder_guild
+}
+
+INJECT:gun_smith_advance = { 
+    unlock_building = shot_guild
+}
+
+sicilian_heap_melting_advance = { 
+    age = age_2_renaissance
+
+    potential = { 
+        OR = { 
+            has_or_had_tag = SIC
+            has_or_had_tag = NAP
+        }
+    }
+
+    global_sulfur_output_modifier = 0.33
+
+    requires = gunpowder_advance
+
+    ai_weight = { add = 20 }
+}
+
+watch_house_advance = { 
+    age = age_2_renaissance
+
+    unlock_building = watch_house
+
+    requires = armory_advance
+
+    ai_weight = { add = 1 }
+}
+
+city_ordinance_law_advance = { 
+    age = age_2_renaissance
+
+    unlock_law = city_ordinance_law
+
+    requires = watch_house_advance
+    ai_weight = { add = 3 }
+}
+
+# Age 3 Discovery
+corned_gunpowder_advance = { 
+    age = age_3_discovery
+
+    unlock_production_method = gunpowder_guild_corned_w_maintenance
+    unlock_production_method = gunpowder_guild_corned_l_maintenance
+    unlock_production_method = gunpowder_workshop_corned_l_maintenance
+    unlock_production_method = gunpowder_workshop_corned_w_maintenance
+
+    requires = pike_and_shot_advance
+
+    ai_weight = { add = 1 }
+}
+
+pyrite_roasting_advance = { 
+    age = age_3_discovery
+
+    unlock_building = pyrite_works
+
+    requires = blast_furnace
+
+    ai_weight = { add = 4 }
+}
+
+schutterij_advance = { 
+    age = age_3_discovery
+
+    potential = { 
+        OR = { 
+            has_or_had_tag = NED
+            has_or_had_tag = HOL
+        }
+    }
+
+    unlock_building = schutterij
+
+    requires = dry_dock_advance
+
+    ai_weight = { add = 3 }
+}
+
+powder_magazines_advance = { 
+    age = age_3_discovery
+
+    unlock_building = powder_magazine
+
+    requires = supply_lines
+
+    ai_weight = { add = 3 }
+}
+
+fire_tower_advance = { 
+    age = age_3_discovery
+
+    unlock_building = fire_tower
+    
+    requires = powder_magazines_advance
+
+    ai_weight = { add = 1 }
+}
+
+saltpeter_law_advance = { 
+    age = age_3_discovery
+
+    unlock_law = saltpeter_law
+
+    requires = fire_tower_advance
+    ai_weight = { add = 1 }
+}
+
+# Age 4 Reformation
+gunpowder_workshop_advance = { 
+    age = age_4_reformation
+
+    unlock_building = gunpowder_workshop
+
+    requires = cannon_workshop_advance
+
+    ai_weight = { add = 1 }
+}
+
+shot_workshop_advance = { 
+    age = age_4_reformation
+
+    unlock_building = shot_workshop
+
+    requires = cannon_workshop_advance
+
+    ai_weight = { add = 1 }
+}
+
+paper_cartridges_advance = { 
+    age = age_4_reformation
+
+    global_gunpowder_output_modifier = 0.25
+
+    requires = unlock_arquebusiers_advance
+
+    ai_weight = { add = 2 }
+}
+
+vermillion_advance = { 
+    age = age_4_reformation
+
+    unlock_production_method = dye_workshop_vermillion
+    unlock_production_method = dyesworks_vermillion
+    unlock_production_method = dyesmill_vermillion
+
+    requires = dyes_workshop_advance
+
+    ai_weight = { add = 1 }
+}
+
+waterworks_advance = { 
+    age = age_4_reformation
+
+    unlock_building = waterworks
+
+    requires = correct_box_advance_reformation
+    ai_weight = { add = 1 }
+}
+
+# Age 5 Absolutism
+sulfur_sublimation_advance = { 
+    age = age_5_absolutism
+
+    global_sulfur_output_modifier = 0.10
+    global_gunpowder_output_modifier = 0.10
+
+    requires = paper_manufactory_advance
+}
+
+gunpowder_manufactory_advance = { 
+    age = age_5_absolutism
+
+    unlock_building = gunpowder_manufactory
+
+    requires = cannon_foundry_advance
+
+    ai_weight = { add = 1 }
+}
+
+shot_manufactory_advance = { 
+    age = age_5_absolutism
+
+    unlock_building = shot_manufactory
+
+    requires = firearms_manufactory_advance
+
+    ai_weight = { add = 1 }
+}
+
+blasting_works_advance = { 
+    age = age_5_absolutism
+
+    unlock_building = blasting_works
+
+    requires = gunpowder_manufactory_advance
+
+    ai_weight = { add = 3 }
+}
+
+fire_insurance_office_advance = { 
+    age = age_5_absolutism
+
+    unlock_building = fire_insurance_office
+
+    requires = army_doctrine_law_advance
+    ai_weight = { add = 1 }
+}
+
+# Age 6 Revolutions
+sulfuric_acid_advance = { 
+    age = age_6_revolutions
+
+    global_cloth_output_modifier = 0.10
+    global_dyes_output_modifier = 0.10
+
+    requires = textile_mill_advance
+}
+
+shot_towers_advance = { 
+    age = age_6_revolutions
+
+    global_shot_output_modifier = 0.25
+    army_heavy_infantry_power = 0.05
+
+    requires = fortress_advance
+
+    ai_weight = { add = 1 }
+}
+
+shot_mill_advance = { 
+    age = age_6_revolutions
+
+    unlock_building = shot_mill
+
+    requires = firearms_factory_advance
+
+    ai_weight = { add = 1 }
+}
+
+gunpowder_mill_advance = { 
+    age = age_6_revolutions
+
+    unlock_building = gunpowder_mill
+
+    requires = gun_factory_advance
+
+    ai_weight = { add = 1 }
+}
+
+ore_roasting_yards_advance = { 
+    age = age_6_revolutions
+
+    unlock_building = roasting_yards
+
+    requires = merchant_power_from_maritime_revolutions_advance
+
+    ai_weight = { add = 5 }
+}
+
+fire_engine_house_advance = { 
+    age = age_6_revolutions
+
+    unlock_building = fire_engine_house
+
+    requires = napoleonic_warfare
+    ai_weight = { add = 1 }
+}

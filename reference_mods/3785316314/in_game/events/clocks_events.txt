@@ -88,6 +88,10 @@ clocks_events.2 = { # Giovanni de' Dondi
 		hidden_trigger = {
 			at_war = no
 		}
+		OR = {
+			has_advance = cathedral_clocks_advance
+			has_advance = clocks_guild_advance
+		}
 	}
 
 	illustration_tags = {
@@ -2450,6 +2454,7 @@ clocks_events.66 = { # The Royal Observatory
 		location:london = { 
 			is_capital = yes
 		}
+		NOT = { any_owned_location = { has_building = building_type:royal_observatory } }
 	}
 
 	illustration_tags = {

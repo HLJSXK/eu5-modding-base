@@ -1,0 +1,10 @@
+﻿just_goods_clear_village = {
+	if = { 
+		limit = { has_building = building_type:farming_village }
+		destroy_building = "building(building_type:farming_village|owner)"
+	}
+	else_if = { 
+		limit = { has_building = building_type:forest_village }
+		destroy_building = "building(building_type:forest_village|owner)"
+	}
+}

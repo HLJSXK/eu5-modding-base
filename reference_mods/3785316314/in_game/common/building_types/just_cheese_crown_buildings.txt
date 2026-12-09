@@ -1,0 +1,95 @@
+﻿weighing_house = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = 1
+
+	category = trade_category
+	employment_size = trade_employment
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+	
+	expensive = yes
+	build_time = merchant_build_time
+	
+	location_potential = {
+		OR = { 
+			has_building = building_type:cheese_guild
+			has_building = building_type:cheese_workshop
+		 	has_building = building_type:cheese_manufactory
+			has_building = building_type:cheese_mill
+		}
+	}
+
+	unique_production_methods = { 
+		weighing_house_maintenance = {
+			icon_type = building_type
+			icon = weighing_house
+
+			cloth = 0.1
+			jewelry = 0.1
+			paper = 0.1
+			salt = 0.1
+			beeswax = 0.04
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		local_burghers_estate_power = 0.25
+		local_monthly_prosperity = 0.0005
+		local_merchant_power = 1.0
+		local_merchant_capacity = 1.0
+		local_merchant_capacity_modifier = 0.025
+	}
+	
+	construction_demand =  town_building_construction
+}
+
+cheese_market = { 
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = 1
+
+	category = trade_category
+	employment_size = trade_employment
+	
+	town = yes
+	city = yes
+	megalopolis = yes
+	expensive = yes
+	build_time = merchant_build_time
+	
+	country_potential = {
+		always = no
+	}
+	allow = {
+		always = no
+	}
+
+	unique_production_methods = { 
+		cheese_market_maintenance = {
+			icon_type = building_type
+			icon = cheese_market
+			
+			cheese = 0.08
+			paper = 0.05
+			salt = 0.05
+			beeswax = 0.04
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		local_burghers_estate_power = 0.20
+		local_monthly_prosperity = 0.0001
+		local_merchant_power = 0.5
+		local_merchant_capacity = 0.5
+		local_cheese_output_modifier = 0.2
+	}
+	
+	construction_demand =  town_building_construction
+}

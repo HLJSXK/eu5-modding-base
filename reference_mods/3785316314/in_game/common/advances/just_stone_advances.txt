@@ -1,0 +1,164 @@
+﻿# Age 1 Traditions
+lime_kiln_advance = { 
+    age = age_1_traditions
+
+    unlock_building = lime_kiln
+
+    requires = alchemy_advance
+
+    starting_technology_level = 3
+}
+
+marling_advance = { 
+    age = age_1_traditions
+
+    unlock_building = field_kilns
+
+    requires = lime_kiln_advance
+
+    starting_technology_level = 3
+}
+
+urban_expansion_law_advance = { 
+    age = age_1_traditions
+
+    unlock_law = urban_expansion_law
+
+    requires = guilds
+
+    ai_weight = { add = 3 }
+}
+
+# Age 2 Renaissance (1343-1437)
+boiling_house_advance = { 
+    age = age_2_renaissance
+
+    unlock_building = boiling_house
+
+    requires = merchants_and_trade
+}
+
+treasury_building_advance = { 
+    age = age_2_renaissance
+
+    unlock_building = royal_treasury
+
+    requires = entrepot_advance
+
+    ai_weight = { add = 3 }
+}
+
+# Age 3 Discovery (1437-1537)
+plaster_workshop_advance = { 
+    age = age_3_discovery
+
+    unlock_building = plaster_workshop
+
+    requires = blast_furnace
+
+    ai_weight = { add = 1 }
+}
+
+trass_mortar_advance = { 
+    age = age_3_discovery
+
+    potential = {
+        OR = {
+		original_capital ?= { area = area:rhineland_area }
+        original_capital ?= { area = area:holland_area }
+        original_capital ?= { area = area:brabant_area }
+        original_capital ?= { area = area:wallonia_area }
+        }
+	}
+
+    global_plaster_output_modifier = 0.10
+    global_masonry_output_modifier = 0.10
+
+    requires = plaster_workshop_advance
+
+    ai_weight = { add = 1 }
+}
+
+# Age 4 Reformation
+limeworks_advance = { 
+    age = age_4_reformation
+
+    unlock_building = limeworks
+
+    requires = slitting_mills
+
+    ai_weight = { add = 4 }
+}
+
+burnt_lime_advance = { 
+    age = age_4_reformation
+
+    global_lime_output_modifier = 0.10
+    field_kilns_max_level = 1
+
+    requires = limeworks_advance
+
+    ai_weight = { add = 1 }
+}
+
+rag_chain_pumps_advance = { 
+    age = age_4_reformation
+
+    rock_quarries_max_level = 1
+
+    requires = lumber_improvements_reformation
+
+    ai_weight = { add = 1 }
+}
+
+# Age 5 Absolution
+plaster_manufactory_advance = { 
+    age = age_5_absolutism
+
+    unlock_building = plaster_manufactory
+
+    requires = newspapers_advance
+
+    ai_weight = { add = 1 }
+}
+
+national_treasury_advance = { 
+    age = age_5_absolutism
+
+    unlock_building = national_treasury
+
+    requires = economical_policies_law_advance
+
+    ai_weight = { add = 4 }
+}
+
+# Age 6 Revolutions
+plaster_mill_advance = { 
+    age = age_6_revolutions
+
+    unlock_building = plaster_mill
+
+    requires = merchant_power_from_maritime_revolutions_advance
+
+    ai_weight = { add = 1 }
+}
+
+draw_kilns_advance = { 
+    age = age_6_revolutions
+
+    global_lime_output_modifier = 0.5
+
+    requires = plaster_mill_advance
+
+    ai_weight = { add = 2 }
+}
+
+wagonways_advance = { 
+    age = age_6_revolutions
+
+    rock_quarries_max_level = 1
+
+    requires = iron_mill_advance
+
+    ai_weight = { add = 1 }
+}

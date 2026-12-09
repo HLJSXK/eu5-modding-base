@@ -1,0 +1,3 @@
+﻿allow_banalities = {
+	positive = "gfx/interface/icons/modifier_types/allow_banalities.dds" 
+}

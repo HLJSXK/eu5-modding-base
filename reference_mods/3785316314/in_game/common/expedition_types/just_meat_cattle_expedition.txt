@@ -1,0 +1,361 @@
+﻿meat_cattle_run_expedition = {
+ 
+	unique = yes
+	travel_speed = 0.40
+	travel_mode = land
+	dynamic_first_waypoint = yes
+	origin = none
+	category = commercial
+	icon = category_commercial
+	show_end_message = no
+	show_start_message = no
+ 
+	variables = {
+		cattle_run_herd = {
+			display = piechart
+			icon = "gfx/interface/icons/trade_goods/icon_goods_livestock.dds"
+			start = 0
+			min = 0
+			max = 200
+			change_format = "VARIABLE_CHANGE_FORMAT"
+			monthly_change = {
+				subtract = {
+					desc = "CATTLE_RUN_HERD_TRAVEL_LOSS"
+					value = 3
+				}
+			}
+		}
+	}
+ 
+	potential = {
+		current_age_or_later = { age = age_2_renaissance }
+		NOT = { current_age_or_later = { age = age_4_reformation } }	# gone after the Age of Discovery
+		any_owned_location = { raw_material ?= goods:livestock }
+	}
+ 
+	can_start = {
+		at_war = no
+		NOT = { has_cooldown = meat_cattle_run_cooldown }
+		custom_tooltip = {
+			text = meat_cattle_run_can_start_tt
+			any_owned_location = { cattle_run_herd_trigger = yes }
+		}
+	}
+
+	leader = {
+		is_ruler = no
+		is_adult = yes
+		is_female = no
+		OR = { 
+			has_estate = estate_type:burghers_estate
+			has_estate = estate_type:nobles_estate
+		}
+		is_expedition_leader = no
+		has_exploration = no
+	}
+	
+	leader_utility = {
+		value = 1
+		if = {
+			limit = { dip >= 50 }
+			add = 2
+		}
+	}
+
+	ai_leader_source_list = {
+		every_character = {
+			limit = {
+				is_ruler = no
+				is_adult = yes
+				is_female = no
+				OR = { 
+					has_estate = estate_type:burghers_estate
+					has_estate = estate_type:nobles_estate
+				}
+				is_expedition_leader = no
+				has_exploration = no
+			}
+			add_to_list = source
+		}
+	}
+
+	on_start = {
+		scope:expedition.expedition_leader ?= { save_scope_as = cattle_run_leader }
+		add_cooldown = {
+			type = meat_cattle_run_cooldown
+			years = 10
+		}
+		scope:expedition = {
+			if = {
+				limit = { exists = expedition_leader }
+				remove_commander = expedition_leader
+			}
+		}
+				# Destination: the capital's market if it has an ox market and a herd that can walk there
+		capital ?= {
+			market.location ?= {
+				if = {
+					limit = { has_building = building_type:ox_market }
+					save_scope_as = cattle_run_capital_market
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:cattle_run_capital_market
+				any_owned_location = { cattle_run_herd_for_market_trigger = { MARKET = scope:cattle_run_capital_market } }
+			}
+			scope:cattle_run_capital_market = { save_scope_as = cattle_run_market }
+		}
+		else = {
+			# Otherwise the ox market of our biggest herd that can walk to one
+			ordered_owned_location = {
+				limit = { cattle_run_herd_trigger = yes }
+				order_by = population
+				max = 1
+				market.location = { save_scope_as = cattle_run_market }
+			}
+		}
+		# Departure: the biggest herd that can walk to that market
+		ordered_owned_location = {
+			limit = { cattle_run_herd_for_market_trigger = { MARKET = scope:cattle_run_market } }
+			order_by = population
+			max = 1
+			save_scope_as = cattle_run_origin
+		}
+		scope:expedition = {
+			set_variable = { name = cattle_run_market value = scope:cattle_run_market }
+			add_new_waypoint = scope:cattle_run_origin		# departure
+		}
+		# Up to three more herds, collected on the way
+		ordered_owned_location = {
+			limit = {
+				cattle_run_herd_for_market_trigger = { MARKET = scope:cattle_run_market }
+				NOT = { this = scope:cattle_run_origin }
+			}
+			order_by = population
+			max = 3
+			check_range_bounds = no
+			scope:expedition = {
+				add_new_waypoint = prev
+				add_to_variable_list = { name = cattle_run_pickups target = prev }
+			}
+		}
+		scope:expedition = {
+			add_new_waypoint = scope:cattle_run_market		# destination
+		}
+		scope:cattle_run_origin = { save_scope_as = cattle_run_pickup_location }	# so the bought effect lands here
+		trigger_event_non_silently = cattle_run.6
+	}
+ 
+	on_arrive_to_waypoint = {
+		scope:expedition.expedition_leader ?= { save_scope_as = cattle_run_leader }
+		# A herd waiting to join: one of the pickup events (they stall the drove themselves).
+		if = {
+			limit = {
+				scope:expedition = { is_target_in_variable_list = { name = cattle_run_pickups target = scope:location } }
+			}
+			scope:expedition = { remove_list_variable = { name = cattle_run_pickups target = scope:location } }
+			scope:location = { save_scope_as = cattle_run_pickup_location }
+			random_list = {
+				2 = { trigger_event_non_silently = cattle_run.10 }	# the graziers are ready
+				1 = { trigger_event_non_silently = cattle_run.13 }	# a hard bargainer
+				1 = { trigger_event_non_silently = cattle_run.14 }	# a lean year
+				1 = { trigger_event_non_silently = cattle_run.15 }	# a cattle fair
+			}
+		}
+	}
+ 
+	on_monthly = {
+		scope:expedition.expedition_leader ?= { save_scope_as = cattle_run_leader }
+		if = {
+			limit = {
+				scope:expedition = {
+					has_variable = cattle_run_departed		
+					var:cattle_run_herd <= 0
+				}
+			}
+			fail_expedition = scope:expedition
+		}
+	}
+ 
+	# Hazards roll on every new location the drove walks into (not the ox market itself),
+	# so even a short drive inside one market gets its share of trouble.
+	on_arrive_to_new_location = {
+		scope:expedition.expedition_leader ?= { save_scope_as = cattle_run_leader }
+		if = {
+			limit = {
+				scope:expedition = {
+					var:cattle_run_herd > 0
+					NOT = { expedition_is_paused = yes }
+				}
+				NOT = { scope:location = scope:expedition.var:cattle_run_market }
+				# no hazards on our own grazing lands - that is where the herds join (cattle_run.10)
+				NOT = {
+					scope:location = {
+						owner ?= root
+						raw_material ?= goods:livestock
+					}
+				}
+			}
+			random_list = {
+				# Wolves
+				1 = {
+					trigger = {
+						scope:location = { vegetation = forest }
+						scope:expedition = { NOT = { has_variable = cattle_run_wolves_done } }
+					}
+					trigger_event_non_silently = cattle_run.1
+				}
+				# Cattle thieves
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = cattle_run_thieves_done } } }
+					trigger_event_non_silently = cattle_run.2
+				}
+				# River crossing
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = cattle_run_river_done } } }
+					trigger_event_non_silently = cattle_run.3
+				}
+				# Toll on foreign land
+				1 = {
+					trigger = {
+						scope:location = {
+							has_owner = yes
+							top_owner != root
+						}
+						scope:expedition = { NOT = { has_variable = cattle_run_toll_done } }
+					}
+					trigger_event_non_silently = cattle_run.4
+				}
+				# Murrain
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = cattle_run_murrain_done } } }
+					trigger_event_non_silently = cattle_run.5
+				}
+				# Buyer on the road
+				1 = {
+					trigger = {
+						scope:expedition = {
+							var:cattle_run_herd > 25
+							NOT = { has_variable = cattle_run_buyer_done }
+						}
+					}
+					trigger_event_non_silently = cattle_run.7
+				}
+				# Army provisioner
+				1 = {
+					trigger = {
+						scope:expedition = {
+							var:cattle_run_herd > 50
+							NOT = { has_variable = cattle_run_provisioner_done }
+						}
+					}
+					trigger_event_non_silently = cattle_run.11
+				}
+				# Town butcher
+				1 = {
+					trigger = {
+						scope:expedition = {
+							var:cattle_run_herd > 10
+							NOT = { has_variable = cattle_run_butcher_done }
+						}
+					}
+					trigger_event_non_silently = cattle_run.12
+				}
+				# Stampede
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = cattle_run_stampede_done } } }
+					trigger_event_non_silently = cattle_run.16
+				}
+				# Lame oxen
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = cattle_run_lame_done } } }
+					trigger_event_non_silently = cattle_run.17
+				}
+				# The drovers want more pay
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = cattle_run_wages_done } } }
+					trigger_event_non_silently = cattle_run.18
+				}
+				# Early snow - autumn and winter, on high ground or where winters are severe
+				1 = {
+					trigger = {
+						OR = {
+							current_month = 10
+							current_month = 11
+							current_month = 12
+							current_month = 1
+							current_month = 2
+							current_month = 3
+						}
+						scope:location = {
+							OR = {
+								winter_level = severe
+								topography = hills
+								topography = mountains
+								topography = plateau
+							}
+						}
+						scope:expedition = { NOT = { has_variable = cattle_run_snow_done } }
+					}
+					trigger_event_non_silently = cattle_run.19
+				}
+				# Grazing rights
+				1 = {
+					trigger = {
+						scope:location = { has_owner = yes }
+						scope:expedition = { NOT = { has_variable = cattle_run_grazing_done } }
+					}
+					trigger_event_non_silently = cattle_run.20
+				}
+				13 = {		# nothing happens - more likely with a capable leader
+					modifier = { add = 3  scope:cattle_run_leader ?= { mil >= 50 } }
+					modifier = { add = 3  scope:cattle_run_leader ?= { mil >= 75 } }
+				}
+			}
+		}
+	}
+ 
+	on_end = {
+		scope:expedition.expedition_leader ?= { save_scope_as = cattle_run_leader }
+		# The sale is worked out here, while the expedition's variables still exist,
+		# and paid out in cattle_run.8 so the player sees it in the option tooltip.
+		scope:expedition.var:cattle_run_market = { save_scope_as = cattle_run_market }
+		if = {
+			limit = { scope:expedition = { var:cattle_run_herd > 0 } }
+			set_variable = { name = cattle_run_sale_scale value = cattle_run_sale_scale }
+			set_variable = { name = cattle_run_sale_head value = cattle_run_head_sold }
+			set_variable = { name = cattle_run_sale_market value = scope:cattle_run_market }
+			scope:expedition.expedition_leader ?= { save_scope_as = cattle_run_leader }
+			if = {
+				limit = { exists = scope:cattle_run_leader }
+				set_variable = { name = cattle_run_sale_leader value = scope:cattle_run_leader }
+			}
+			if = {
+				limit = { scope:expedition = { var:cattle_run_herd >= 150 } }
+				set_variable = cattle_run_sale_big_herd
+			}
+		}
+		trigger_event_non_silently = cattle_run.8
+		cattle_run_cleanup_effect = yes
+	}
+ 
+	on_fail = {
+		scope:expedition.expedition_leader ?= { save_scope_as = cattle_run_leader }
+		trigger_event_non_silently = cattle_run.9
+		cattle_run_cleanup_effect = yes
+	}
+ 
+	ai_chance_to_check = {
+		value = define:NAI|EXPEDITION_DEFAULT_CHANCE_TO_CHECK
+	}
+ 
+	utility = {
+		value = 5
+		if = {
+			limit = { monthly_balance < 0 }
+			add = 5
+		}
+	}
+}

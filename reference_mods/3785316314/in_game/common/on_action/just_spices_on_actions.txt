@@ -1,0 +1,48 @@
+﻿on_game_start = {
+	on_actions = { 
+		add_spices_rgos
+	}
+}
+
+add_spices_rgos = { 
+	effect = { 
+		# Nutmeg: the Historical nutmeg rule always means Banda alone
+		if = { 
+			limit = { has_game_rule = tt_nutmeg_historical }
+			add_nutmeg_historical = yes
+		}
+		else_if = { 
+			limit = { has_game_rule = tt_goods_asia_standard }
+			add_nutmeg_asia = yes
+		}
+		else = { 
+			add_nutmeg_random = yes
+		}
+ 
+		# Asian spices
+		if = { 
+			limit = { has_game_rule = tt_goods_asia_standard }
+			add_cinnamon_asia = yes
+			add_turmeric_asia = yes
+			add_ginger_asia = yes
+			add_cardamom_asia = yes
+			add_star_anise_asia = yes
+		}
+		else = { 
+			add_cinnamon_random = yes
+			add_turmeric_random = yes
+			add_ginger_random = yes
+			add_cardamom_random = yes
+			add_star_anise_random = yes
+		}
+ 
+		# Vanilla
+		if = { 
+			limit = { has_game_rule = tt_goods_americas_standard }
+			add_vanilla_americas = yes
+		}
+		else = { 
+			add_vanilla_random = yes
+		}
+	}
+}

@@ -1,0 +1,74 @@
+﻿# Expeditions
+cattle_run_cleanup_effect = {
+	scope:expedition = {
+		remove_variable = cattle_run_herd
+		remove_variable = cattle_run_market
+		clear_variable_list = cattle_run_pickups
+		remove_variable = cattle_run_wolves_done
+		remove_variable = cattle_run_thieves_done
+		remove_variable = cattle_run_river_done
+		remove_variable = cattle_run_toll_done
+		remove_variable = cattle_run_murrain_done
+		remove_variable = cattle_run_buyer_done
+		remove_variable = cattle_run_provisioner_done
+		remove_variable = cattle_run_butcher_done
+		remove_variable = cattle_run_departed
+		remove_variable = cattle_run_stampede_done
+		remove_variable = cattle_run_lame_done
+		remove_variable = cattle_run_wages_done
+		remove_variable = cattle_run_snow_done
+		remove_variable = cattle_run_grazing_done
+		remove_variable = cattle_run_fattened
+	}
+}
+ 
+# Herd changes, wrapped so the event option shows a readable line.
+# Each AMOUNT used needs its own loc key (see just_meat_cattle_run_l_english.yml).
+cattle_run_lose_herd_effect = {
+	custom_tooltip = {
+		text = cattle_run_lose_herd_$AMOUNT$_tt
+		scope:expedition = { change_variable = { name = cattle_run_herd subtract = $AMOUNT$ } }
+	}
+}
+ 
+cattle_run_gain_herd_effect = {
+	custom_tooltip = {
+		text = cattle_run_gain_herd_$AMOUNT$_tt
+		scope:expedition = {
+			change_variable = { name = cattle_run_herd add = $AMOUNT$ }
+			clamp_variable = { name = cattle_run_herd max = 200 }		# hard cap, in case anything slips past the option checks
+		}
+	}
+}
+ 
+# Losses on the road, as a share of the herd (rounded): a big drove loses more, a small one less.
+cattle_run_cull_herd_effect = {
+	custom_tooltip = {
+		text = cattle_run_cull_herd_$PERCENT$_tt
+		scope:expedition = {
+			change_variable = {
+				name = cattle_run_herd
+				subtract = {
+					value = var:cattle_run_herd
+					multiply = $PERCENT$
+					divide = 100
+					multiply = cattle_run_leader_loss_factor
+					round = yes
+				}
+			}
+		}
+	}
+}
+ 
+# Pickup location rewards (cattle_run.10/.13/.14/.15)
+cattle_run_pickup_bought_effect = {
+	scope:cattle_run_pickup_location = {
+		add_location_modifier = { modifier = cattle_run_herds_sold years = 10 mode = add_and_extend }
+	}
+}
+ 
+cattle_run_pickup_skipped_effect = {
+	scope:cattle_run_pickup_location = {
+		add_location_modifier = { modifier = cattle_run_herds_unsold years = 10 mode = add_and_extend }
+	}
+}

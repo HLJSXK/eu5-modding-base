@@ -1,0 +1,5 @@
+﻿colors = {
+	goods_gunpowder = rgb { 64 62 66 }
+	goods_sulfur    = rgb { 226 220 64 }
+	goods_shot      = rgb { 112 120 134 }
+}

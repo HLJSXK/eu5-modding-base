@@ -1,0 +1,56 @@
+﻿just_goods_fleet_prize_west_africa_trigger = {
+	OR = {
+		sub_continent = sub_continent:west_africa
+		area = area:gulf_of_guinea_area
+		area = area:north_gabun_area
+		area = area:south_gabun_area
+		area = area:west_kongo_area
+		area = area:kongo_area
+		area = area:south_kongo_area
+	}
+}
+
+just_goods_fleet_prize_east_africa_trigger = {
+	OR = {
+		sub_continent = sub_continent:southern_africa
+		AND = {
+			sub_continent = sub_continent:east_africa
+			NOT = { region = region:ethiopia_region }
+			NOT = { region = region:nubia_region }
+			NOT = { region = region:somalia_region }
+		}
+	}
+}
+
+just_goods_fleet_prize_india_trigger = {
+	OR = {
+		region = region:deccan_region
+		region = region:bengal_region
+		area = area:sailan_area
+		area = area:maldives_area
+	}
+}
+
+just_goods_fleet_prize_east_indies_trigger = {
+	OR = {
+		area = area:north_sumatra_area
+		area = area:south_sumatra_area
+		area = area:java_area
+		area = area:celebes_area
+		area = area:moluccas_area
+		area = area:malay_peninsula_area
+		area = area:north_borneo_area
+	}
+}
+
+just_goods_fleet_prize_cathay_trigger = {
+	OR = {
+		area = area:guangdong_area
+		area = area:fujian_area
+		area = area:zhejiang_area
+	}
+}
+
+just_goods_fleet_prize_caribbean_trigger = {
+	spices_west_indies_port_trigger = yes
+}

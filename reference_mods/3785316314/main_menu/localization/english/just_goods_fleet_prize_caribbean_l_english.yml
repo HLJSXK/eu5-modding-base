@@ -1,0 +1,33 @@
+﻿l_english:
+
+ just_goods_fleet.851.title: "Featherwork"
+ just_goods_fleet.851.desc: "At [fleet_prize_place.GetName], a featherworker shows [fleet_leader.GetName] a picture made entirely of hummingbird feathers, glued down one by one so that the colours shift from green to gold as you walk past. A piece like this was sent to the Emperor once, and the court thought it was the work of angels."
+ just_goods_fleet.851.a: "Commission a feather mosaic."
+ just_goods_fleet.851.b: "Buy tobacco instead."
+
+ just_goods_fleet.852.title: "Macaws"
+ just_goods_fleet.852.desc: "The trees near [fleet_prize_place.GetName] are full of macaws, red, blue and gold, and the locals keep them as pets that can be taught to speak. Back home, a talking parrot would be the pride of any court."
+ just_goods_fleet.852.a: "Bring back a cage of them."
+ just_goods_fleet.852.b: "Buy food from the locals instead."
+
+ just_goods_fleet.853.title: "Emeralds"
+ just_goods_fleet.853.desc: "A trader at [fleet_prize_place.GetName] has emeralds from the mines of Muzo, in the mountains inland, deep green and as big as walnuts. He is in no hurry to sell, and neither is anyone else in this town."
+ just_goods_fleet.853.a: "Haggle for the stones."
+ just_goods_fleet.853.b: "Buy food and tobacco instead."
+
+ just_goods_fleet.854.title: "A Straggling Silver Ship"
+ just_goods_fleet.854.desc: "A ship of the silver fleet of [fleet_prize_rival.GetName] has fallen behind the convoy, her mainmast sprung. She is alone off [fleet_prize_place.GetName], and her hold is full of silver."
+ just_goods_fleet.854.a: "Take her."
+ just_goods_fleet.854.a.success_tt: "She strikes her colours, and the silver is ours"
+ just_goods_fleet.854.a.fail_tt: "Her guns are better manned than we thought, and we lose a ship"
+ just_goods_fleet.854.b: "Not worth a war."
+
+ just_goods_fleet.855.title: "The Pearl Fishery"
+ just_goods_fleet.855.desc: "The pearl fishery at [fleet_prize_place.GetName] is guarded by a handful of men and a rusty gun. The season's pearls are in the strongroom. [fleet_leader.GetName]'s officers are already counting them."
+ just_goods_fleet.855.a: "Sack the fishery."
+ just_goods_fleet.855.b: "Trade honestly and sail on."
+
+ just_goods_fleet.856.title: "Holy Wood"
+ just_goods_fleet.856.desc: "The locals at [fleet_prize_place.GetName] treat the French pox with a tea brewed from the wood of the guaiacum tree, and they say it cures it. The physicians at home would pay a fortune to know if that is true."
+ just_goods_fleet.856.a: "Collect the wood and learn the cure."
+ just_goods_fleet.856.b: "Buy tobacco instead."

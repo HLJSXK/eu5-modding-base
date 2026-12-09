@@ -1,0 +1,45 @@
+﻿cattle_run_head_sold = {
+	value = scope:expedition.var:cattle_run_herd
+	divide = 3
+}
+
+cattle_run_sale_scale = {
+	value = scope:expedition.var:cattle_run_herd
+	divide = 5
+	if = {
+		limit = { exists = scope:expedition.expedition_leader }
+		multiply = {
+			value = scope:expedition.expedition_leader.dip
+			divide = 100
+			add = 1
+		}
+	}
+	if = {
+		limit = { scope:expedition = { has_variable = cattle_run_fattened } }
+		multiply = 1.1		
+	}
+}
+ 
+ cattle_run_leader_loss_factor = {
+	value = 1
+	if = {
+		limit = { exists = scope:cattle_run_leader }
+		subtract = {
+			value = scope:cattle_run_leader.adm
+			divide = 300
+		}
+	}
+	min = 0.5
+}
+
+cattle_run_gold_unit = {
+   	value = 1
+   	add = { value = capital_wealth  multiply = 0.2 }
+   	add = { value = country_economical_base  multiply = 0.05 }
+   	max = 5000
+   }
+   cattle_run_cost_1 = { value = cattle_run_gold_unit }
+   cattle_run_cost_2 = { value = cattle_run_gold_unit  multiply = 2 }
+   cattle_run_cost_3 = { value = cattle_run_gold_unit  multiply = 3 }
+   cattle_run_cost_4 = { value = cattle_run_gold_unit  multiply = 4 }
+   cattle_run_cost_6 = { value = cattle_run_gold_unit  multiply = 6 }
