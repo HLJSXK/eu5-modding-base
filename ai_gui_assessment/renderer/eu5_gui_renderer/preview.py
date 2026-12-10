@@ -37,7 +37,8 @@ def load_resources(*, extra_files: list[Path] | None = None) -> RenderResources:
             raise ValueError(f"GUI file does not exist: {path}")
         if path not in files:
             files.append(path)
-    return RenderResources(GuiDB(files), Loc(), Formats(), TextIcons())
+    db = GuiDB(files)
+    return RenderResources(db, Loc(), Formats(), TextIcons(db.roots.values()))
 
 
 def has_diagnostics(report: dict) -> bool:
@@ -69,9 +70,15 @@ def render_tree(element, expander, resources: RenderResources, mocks: list, *,
     # Cached failures must still appear in every scene's own report.
     TEXTURES.load.cache_clear()
     TEXTURES.missing.clear()
-    engine.place(element, 0, 0, width, height)
+    viewport = element
+    if element.kind == "window" and "parentanchor" in element.props and (
+        element.props.get("size") or any(c.props.get("set_parent_size_to_minimum") == "yes" for c in element.children)
+    ):
+        # A standalone window's parentanchor is relative to the preview viewport.
+        viewport = Element("widget", "viewport", children=[element])
+    engine.place(viewport, 0, 0, width, height)
     image = Image.new("RGBA", size, (29, 35, 42, 255))
-    engine.render(element, image)
+    engine.render(viewport, image)
     output = output if output.is_absolute() else OUTPUT / output
     output.parent.mkdir(parents=True, exist_ok=True)
     image.save(output)
@@ -96,6 +103,7 @@ def render_tree(element, expander, resources: RenderResources, mocks: list, *,
         "unresolved_contexts": sorted(engine.unresolved_contexts),
         "unsupported_textcontexts": sorted(engine.unsupported_textcontexts),
         "missing_textures": sorted(TEXTURES.missing),
+        "shared_texticon_texture_sizes": getattr(resources.icons, "shared_texticon_texture_sizes", []),
         "missing_text": sorted(set(engine.missing_text)),
         "missing_localizations": sorted(engine.missing_localizations | evaluator.missing_localizations),
         "output": str(output), "tree": str(tree), "details": details,

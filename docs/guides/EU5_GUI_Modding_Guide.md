@@ -136,6 +136,8 @@ line diagnostic; top-level templates still compose through `using` in types.
 | `\|<1%`, `\|W`, `\|R`, `\|G`, `\|-=`, `\|=+`, `\|Y`: not yet confirmed. Engine-formatted strings (e.g. `GetGrowthForUI`) keep their own colour. | 推 |
 | **Goods icons (`@wheat!`, `@amber!` …) are registered by the engine from the goods database and are NOT in `font_icons.gui`.** Check `in_game/common/goods/` instead. They render at `NJominiIcons.MODIFIER_TEXT_ICON_SIZE` (32 px at font 18, ≈27 px at font 15). | 实机 |
 | Other `@icon!` names: `main_menu/gui/shared/font_icons.gui`. | 源 |
+| Inline icons scale on both axes by the surrounding text size divided by the icon's `fontsize` (default 16). For icons that share an exact texture path, the first registered native size applies to later uses. The renderer lists conflicting declarations in `shared_texticon_texture_sizes`. | In-game screenshot findings supplied 2026-12-11. Vanilla examples include `button_simple` and `button_simple_smaller`. |
+| `StandardGameFont` advances the pen by `round(hmtx_advance * pixel_size / unitsPerEm)` for each glyph. Add the rounded advances to locate the next label or icon. | In-game measurements supplied 2026-12-11 matched all ten English labels. The offline regression also exercises the Japanese and Korean fallback fonts. |
 
 ## 6. What the renderer cannot do (verify in game)
 

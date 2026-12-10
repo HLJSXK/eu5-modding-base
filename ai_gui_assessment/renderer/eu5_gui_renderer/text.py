@@ -6,7 +6,12 @@ from functools import lru_cache
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from .paths import GAME
+try:
+    from fontTools.ttLib import TTFont
+except ImportError:
+    TTFont = None
+
+from .paths import GAME, LANGUAGE
 
 FONT_DIR = GAME / "loading_screen" / "fonts"
 # (latin file, CJK file) per fontfiles entry, simp_chinese groups (see loading_screen_fonts.font)
@@ -42,6 +47,9 @@ def font_pair(fontname: str, style: str, px: int):
     fam = FONTS.get(fontname, FONTS["StandardGameFont"])
     ff = fam.get(style) or fam.get("bold" if "bold" in style else "regular") or fam["regular"]
     latin, cjk = FONTFILES.get(ff, FONTFILES["NotoSerif-Regular"])
+    region = {"japanese": "JP", "korean": "KR"}.get(LANGUAGE)
+    if region:
+        cjk = cjk.replace("SC", region)
     return (ImageFont.truetype(str(FONT_DIR / latin), px), ImageFont.truetype(str(FONT_DIR / cjk), px))
 
 
@@ -105,30 +113,52 @@ def style_font(st, scale):
     return font_pair(st.get("font", "StandardGameFont"), style, max(4, int(round(st.get("size", 15) * scale))))
 
 
-_NOTDEF = {}
+@lru_cache(maxsize=64)
+def _font_metrics(path):
+    """Unscaled advances indexed by Unicode code point; keep no open font file."""
+    if TTFont is None:
+        return None
+    with TTFont(path, lazy=True) as font:
+        hmtx = font["hmtx"].metrics
+        return font["head"].unitsPerEm, {
+            code: hmtx[name][0] for code, name in (font.getBestCmap() or {}).items()
+        }
 
 
+@lru_cache(maxsize=8192)
+def _glyph_run(font, chunk):
+    """Glyphs and pen offsets in atlas pixels, followed by the final pen position."""
+    metrics = _font_metrics(font.path)
+    if metrics is not None:
+        upm, advances = metrics
+        glyphs = []
+        x = 0
+        for ch in chunk:
+            advance = advances.get(ord(ch))
+            if advance is None:
+                break
+            glyphs.append((ch, x))
+            x += round(advance * font.size / upm)
+        else:
+            return glyphs, x
+    return [(chunk, 0)], font.getlength(chunk)
+
+
+@lru_cache(maxsize=4096)
 def has_glyph(font, ch):
-    key = (font.path, ch)
-    if key in _GLYPH:
-        return _GLYPH[key]
-    if font.path not in _NOTDEF:
-        _NOTDEF[font.path] = bytes(font.getmask("￿"))
-    m = font.getmask(ch)
-    ok = bytes(m) != _NOTDEF[font.path] or ch.isspace()
-    _GLYPH[key] = ok
-    return ok
+    metrics = _font_metrics(font.path)
+    if metrics is not None:
+        return ord(ch) in metrics[1]
+    return ch.isspace() or bytes(font.getmask(ch)) != bytes(font.getmask("￿"))
 
 
-_GLYPH = {}
-_PRIMARY = ImageFont.truetype(str(FONT_DIR / "NotoSerif/NotoSerif_SemiCondensed-Regular.ttf"), 20)
-
-
-def split_script(text):
-    """split into (is_cjk, chunk): CJK font for CJK ranges and for glyphs missing in the latin font"""
+def split_script(text, latin=None):
+    """Prefer the selected Latin face, then the language's fallback face."""
+    if latin is None:
+        latin, _ = font_pair("StandardGameFont", "regular", 15)
     out = []
     for ch in text:
-        c = is_cjk(ch) or not has_glyph(_PRIMARY, ch)
+        c = not has_glyph(latin, ch)
         if out and out[-1][0] == c:
             out[-1][1] += ch
         else:
@@ -166,10 +196,10 @@ class RichText:
             st = style.resolve(r[2])
             if r[0] == "icon":
                 info = icons.get(r[1])
-                if info.get("__goods__"):
-                    k = st.get("size", 15) / float(info.get("fontsize", 18))
-                    info = dict(info, size=[info["size"][0] * k, info["size"][1] * k])
-                w = (info.get("size") or [20, 20])[0]
+                k = st.get("size", 15) / float(info.get("fontsize", 16))
+                size = info.get("size") or [20, 20]
+                info = dict(info, size=[v * k for v in size])
+                w = info["size"][0]
                 if maxw and x + w > maxw and x > 0:
                     newline()
                 self.items.append((x, line, "icon", info, st, w))
@@ -179,7 +209,8 @@ class RichText:
             # word wrapping at spaces and between CJK characters
             tokens = re.findall(r"\s+|[⺀-￿]|[^\s⺀-￿]+", r[1])
             for tok in tokens:
-                w = sum((cjk if c else lat).getlength(chunk) for c, chunk in split_script(tok)) / scale
+                w = sum(_glyph_run(cjk if c else lat, chunk)[1]
+                        for c, chunk in split_script(tok, lat)) / scale
                 if maxw and x + w > maxw and x > 0 and not tok.isspace():
                     newline()
                 if x == 0 and tok.isspace() and line > 0:
@@ -211,7 +242,7 @@ class RichText:
                     continue
                 size = payload.get("size") or [20, 20]
                 off = payload.get("offset") or [0, 4]
-                iw, ih = int(size[0] * scale), int(size[1] * scale)
+                iw, ih = round(size[0] * scale), round(size[1] * scale)
                 im = tex.resize((max(1, iw), max(1, ih)), Image.LANCZOS)
                 iy = ly + (self.line_h - size[1]) / 2 + (off[1] - 4) * 0.5
                 img.alpha_composite(im, (int(lx * scale), int(iy * scale)))
@@ -222,19 +253,23 @@ class RichText:
             glow = st.get("glow_color")
             cx = lx * scale
             base_y = (ly + self.line_h * 0.5) * scale
-            for c, chunk in split_script(payload):
+            for c, chunk in split_script(payload, lat):
                 f = cjk if c else lat
+                glyphs, advance = _glyph_run(f, chunk)
                 if glow and glow[3] > 0:
                     off = st.get("glow_offset", (0, 1))
-                    fw = int(f.getlength(chunk)) + 12
+                    fw = round(advance) + 12
                     fh = int(f.size * 2) + 8
                     layer = Image.new("RGBA", (fw, fh), (0, 0, 0, 0))
-                    ImageDraw.Draw(layer).text((6, fh / 2), chunk, font=f, anchor="lm",
-                                               fill=tuple(int(g * 255) for g in glow[:3]) + (int(255 * min(1, glow[3] * 1.6) * alpha),))
+                    glow_draw = ImageDraw.Draw(layer)
+                    glow_fill = tuple(int(g * 255) for g in glow[:3]) + (int(255 * min(1, glow[3] * 1.6) * alpha),)
+                    for glyph, dx in glyphs:
+                        glow_draw.text((6 + dx, fh / 2), glyph, font=f, anchor="lm", fill=glow_fill)
                     layer = layer.filter(ImageFilter.GaussianBlur(scale * 0.9))
                     gx = int(cx + off[0] * scale * 0.5 - 6)
                     gy = int(base_y + off[1] * scale * 0.5 - fh / 2)
                     if gx >= 0 and gy >= 0:
                         img.alpha_composite(layer, (gx, gy))
-                d.text((cx, base_y), chunk, font=f, fill=rgba, anchor="lm")
-                cx += f.getlength(chunk)
+                for glyph, dx in glyphs:
+                    d.text((cx + dx, base_y), glyph, font=f, fill=rgba, anchor="lm")
+                cx += advance

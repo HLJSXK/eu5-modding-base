@@ -1,7 +1,7 @@
 # EU5 Shared Knowledge Brief
 
 > Generated from this base checkout. Do not edit directly.
-> Last updated: 2026-12-08
+> Last updated: 2026-12-11
 
 ## Startup
 

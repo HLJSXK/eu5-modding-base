@@ -340,11 +340,13 @@ class Expander:
         return self.build(key, body, ctx, src, line)
 
     def texture_spec(self, body: list[Node], ctx: dict) -> dict:
+        body = self.splice_usings(body)
+        ctx = {**ctx, **{n.key[14:]: (n.value, None) for n in body if n.key.startswith("blockoverride:")}}
         entries = self.expand_entries(body, ctx)
         spec = {"modifies": []}
         for n in entries:
             if n.key == "modify_texture" and n.is_block():
-                spec["modifies"].append(self.texture_spec(n.value, ctx))
+                spec["modifies"].append(self.texture_spec(n.value, getattr(n, "ctx", ctx)))
             elif n.is_block():
                 spec[n.key] = scalars(n)
             else:

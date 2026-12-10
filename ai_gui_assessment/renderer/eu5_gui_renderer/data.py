@@ -80,21 +80,24 @@ class Formats:
 
 # ------------------------------------------------------------------ texticons
 class TextIcons:
-    def __init__(self):
+    def __init__(self, node_groups=None):
         self.d: dict[str, dict] = {}
-        files = {}
-        for content in (GAME, MOD):
-            for stage in ("loading_screen", "main_menu", "in_game"):
-                root = content / stage / "gui"
-                for path in sorted(root.rglob("*font_icons*.gui")):
-                    files[f"{stage}/{path.relative_to(root).as_posix()}"] = path
-        for path in files.values():
-            self._load(path)
+        self.shared_texticon_texture_sizes = []
+        self._texture_sizes = {}
+        if node_groups is None:
+            node_groups = self._icon_files()
+        for nodes in node_groups:
+            self._register(nodes)
 
-    def _load(self, path):
-        txt = path.read_text(encoding="utf-8-sig")
-        consts: dict = {}
-        nodes = parse(txt, "font_icons", consts)
+    @staticmethod
+    def _icon_files():
+        from .gui import collect_files
+        for path in collect_files(GAME, MOD):
+            txt = path.read_text(encoding="utf-8-sig", errors="replace")
+            if "texticon" in txt:
+                yield parse(txt, str(path), {})
+
+    def _register(self, nodes):
         for n in nodes:
             if n.key == "texticon" and n.is_block():
                 icon = None
@@ -109,6 +112,16 @@ class TextIcons:
                             else:
                                 info[cc.key] = cc.value
                 if icon:
+                    texture = info.get("texture")
+                    if texture:
+                        size = info.get("size", [20, 20])
+                        first_icon, first_size = self._texture_sizes.setdefault(texture, (icon, size))
+                        if size != first_size:
+                            self.shared_texticon_texture_sizes.append({
+                                "texture": texture, "first_icon": first_icon, "first_size": first_size,
+                                "icon": icon, "declared_size": size, "source": n.src, "line": n.line,
+                            })
+                            info["size"] = first_size.copy()
                     self.d[icon] = info
 
     def get(self, name):
@@ -455,6 +468,12 @@ class Evaluator:
 
     def fn_DataModelRepeatedItem(self, n):
         return [{} for _ in range(max(0, int(_num(n))))]
+
+    def fn_DataModelSubSpan(self, items, start, count):
+        if not isinstance(items, list):
+            return []
+        start = max(0, int(_num(start)))
+        return items[start:start + max(0, int(_num(count)))]
 
     def fn_Select_int32(self, condition, a, b):
         return int(_num(a) if condition else _num(b))

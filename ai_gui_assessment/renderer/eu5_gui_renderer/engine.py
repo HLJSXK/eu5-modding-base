@@ -15,12 +15,15 @@ from .textures import TEXTURES, compose, lower_spec, sprite, select_frame, to_np
 
 INF = 1e9
 ZERO = {"hint": (0.0, 0.0), "min": (0.0, 0.0), "max": (0.0, 0.0)}
-BOX = ("hbox", "vbox")
+BOX = ("hbox", "vbox", "scrollvbox")
 TEXT = ("textbox", "editbox")
 
 
 def num(v, d=0.0):
     try:
+        # Vanilla GUI dimensions occasionally carry an ordinal suffix (e.g. 6º).
+        if isinstance(v, str):
+            v = v.removesuffix("º")
         return float(v)
     except (TypeError, ValueError):
         return d
@@ -257,7 +260,7 @@ class Engine:
             return None
         if isinstance(v, str):
             r = self.resolve(v)
-            if isinstance(r, tuple) and r and r[0] == "vec":
+            if isinstance(r, (list, tuple)) and len(r) == 3 and r[0] == "vec":
                 return [str(r[1]), str(r[2])]
             return None
         return v
@@ -338,7 +341,7 @@ class Engine:
                 if not self._shown(c):
                     measured.append(ZERO)
                     continue
-                child_avail = inner_avail if kind == "vbox" else None
+                child_avail = inner_avail if kind != "hbox" else None
                 # Multiline text in a row needs the row's available width in
                 # order to wrap.  Other hbox children keep their intrinsic
                 # width so columns and spacer widgets still measure normally.
@@ -370,7 +373,7 @@ class Engine:
             autoresize = el.props.get("autoresize", "no") == "yes"
             maxw = None
             if el.props.get("multiline") == "yes":
-                maxw = num(el.props.get("max_width"), 0) or sw or (avail_w - l - r if avail_w else None)
+                maxw = sw or (max(1, avail_w - l - r) if avail_w is not None else None)
             rt = self.richtext(el, maxw)
             tw, th = rt.width + l + r, rt.height + t + b
             hw = tw if (autoresize or sw is None) else sw
@@ -385,13 +388,8 @@ class Engine:
             n = self._dm_count(el)
             cw = str(el.props.get("addcolumn", "0"))
             rh = num(el.props.get("addrow"), 0)
-            wrap = int(num(el.props.get("datamodel_wrap"), 0) or num(el.props.get("maxhorizontalslots"), 0) or 0)
-            if cw.endswith("%"):
-                cols = 1
-                hw = 0
-            else:
-                cols = wrap or max(n, 1)
-                hw = num(cw) * min(cols, max(n, 1))
+            cols = self._grid_columns(el, cw, n)
+            hw = num(cw) * min(cols, max(n, 1))
             rows = math.ceil(n / max(cols, 1)) if n else 0
             hh = rows * rh
             mw, mh = hw, hh
@@ -436,7 +434,9 @@ class Engine:
                 tooltip_avail = avail_w
             child_min_w = 0.0
             for c in kids:
-                if c.props.get("set_parent_size_to_minimum") == "yes" or c.props.get("resizeparent") == "yes":
+                both = c.props.get("set_parent_size_to_minimum") == "yes" or c.props.get("resizeparent") == "yes"
+                dimension = c.props.get("set_parent_dimension_to_minimum")
+                if both or dimension in ("width", "height"):
                     # A shrinking child reports its intrinsic size.  Passing the
                     # free parent width into it makes expanding descendants
                     # consume the whole slot, which is wrong for contextual
@@ -445,11 +445,13 @@ class Engine:
                     if kind == "tooltip_widget":
                         child_avail = tooltip_avail
                     else:
-                        child_avail = None if self.policy(c, 0) == "shrinking" else avail_w
+                        child_avail = None if self.policy(c, 0) == "shrinking" else (sw if sw is not None else avail_w)
                     m = self.measure(c, child_avail)
-                    hw = max(hw, m["hint"][0])
-                    hh = max(hh, m["hint"][1])
-                    child_min_w = max(child_min_w, m["min"][0])
+                    if both or dimension == "width":
+                        hw = max(hw, m["hint"][0])
+                        child_min_w = max(child_min_w, m["min"][0])
+                    if both or dimension == "height":
+                        hh = max(hh, m["hint"][1])
             if kind in ("icon", "button") and sw is None and sh is None and not size:
                 tex = self.resolve(el.props.get("texture"))
                 img = TEXTURES.load(tex) if isinstance(tex, str) else None
@@ -499,6 +501,14 @@ class Engine:
         self.realize(el)
         return len([c for c in el.children if c.props.get("__dm_item__")])
 
+    def _grid_columns(self, el, column_width, count):
+        if column_width.endswith("%"):
+            return 1
+        wrap = num(el.props.get("datamodel_wrap")) or num(el.props.get("maxhorizontalslots"))
+        if wrap > 0:
+            return max(1, int(wrap))
+        return max(1, count) if el.props.get("flipdirection") == "yes" else 1
+
     # ------------------------------------------------------------ placement
     def place(self, el, x, y, w, h):
         p = self.push(el)
@@ -513,13 +523,14 @@ class Engine:
         l, t, r, b = self.margins(el)
         if kind in BOX:
             self._place_box(el, x + l, y + t, max(0, w - l - r), max(0, h - t - b), 0 if kind == "hbox" else 1)
+            if kind == "scrollvbox":
+                el.clip = (x, y, w, h)
         elif kind == "fixedgridbox":
             kids = [c for c in self.vis_children(el)]
             cw = str(el.props.get("addcolumn", "0"))
             colw = w * num(cw[:-1]) / 100 if cw.endswith("%") else num(cw)
             rh = num(el.props.get("addrow"), 0)
-            wrap = int(num(el.props.get("datamodel_wrap"), 0) or num(el.props.get("maxhorizontalslots"), 0) or 0)
-            cols = 1 if cw.endswith("%") else (wrap or max(len(kids), 1))
+            cols = self._grid_columns(el, cw, len(kids))
             for i, c in enumerate(kids):
                 cx, cy = x + (i % cols) * colw, y + (i // cols) * rh
                 self._place_free(c, cx, cy, colw, rh)
@@ -580,10 +591,17 @@ class Engine:
                 if s1.endswith("%"):
                     ch = ph * num(s1[:-1]) / 100
             if c.kind in BOX + ("scrollarea", "dynamicgridbox") and not size:
-                if c.props.get("set_parent_size_to_minimum") != "yes":
-                    cw, ch = pw, ph
+                intrinsic = c.props.get("set_parent_size_to_minimum") == "yes"
+                dimension = c.props.get("set_parent_dimension_to_minimum")
+                if not intrinsic and dimension != "width":
+                    cw = min(pw, m["max"][0])
+                if intrinsic or dimension == "height":
+                    ch = self.measure(c, cw)["hint"][1]
                 else:
-                    cw, ch = m["hint"]
+                    ch = min(ph, m["max"][1])
+            elif c.kind == "window" and not size and cw != pw:
+                # Its wrapping content must report height at the window's final width.
+                ch = self.measure(c, cw)["hint"][1]
             pa = str(c.props.get("parentanchor", "top|left")).lower()
             wa = str(c.props.get("widgetanchor", pa)).lower()
             pos = c.props.get("position")
@@ -655,6 +673,10 @@ class Engine:
             self.pop(pu)
         avail = main_total - sp * (len(items) - 1)
         total_hint = sum(i["hint"] for i in items)
+        if el.kind == "scrollvbox":
+            # The content keeps its natural height below the clipped viewport.
+            avail = max(avail, total_hint)
+            el.content_height = total_hint + sp * (len(items) - 1) + el.h - h
         extra = avail - total_hint
         if extra > 0.01:
             # expanding children take extra space first; growing (e.g. `expand = {}`) only gets leftovers
@@ -873,6 +895,8 @@ class Engine:
             self.render(c, img, a, cclip, descendant_mask)
         if el.kind == "scrollarea" and el.props.get("scrollbar_vertical") and kids:
             self._scrollbar(el, img, max(k.h for k in kids), clip, own_mask)
+        if el.kind == "scrollvbox" and el.props.get("scrollbar_vertical") and kids:
+            self._scrollbar(el, img, getattr(el, "content_height", 0), cclip, own_mask)
 
     def _resolved_num(self, value, default):
         value = self.resolve(value)

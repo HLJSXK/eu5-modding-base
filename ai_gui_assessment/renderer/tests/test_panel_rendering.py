@@ -12,6 +12,8 @@ from eu5_gui_renderer.data import Evaluator
 from eu5_gui_renderer.engine import Engine
 from eu5_gui_renderer.gui import Element, Expander, GuiDB
 from eu5_gui_renderer.gui import build_target
+from eu5_gui_renderer.pdx import parse
+from eu5_gui_renderer.preview import RenderResources, render_tree
 
 
 class PanelRenderingTests(unittest.TestCase):
@@ -65,6 +67,64 @@ class PanelRenderingTests(unittest.TestCase):
         el = Element("widget", "widget", props={"margin_left": "[Add_int32('(int32)10','(int32)5')]"})
         self.assertEqual(self.engine.margins(el), (15, 0, 0, 0))
         self.assertEqual(self.ev.eval_str("[ToString_int32('(int32)3')]"), "3")
+
+    def test_scrolled_description_in_a_content_sized_reversed_box(self):
+        source = """
+            types Test {
+                type text_multi = textbox { multiline=yes autoresize=yes fontsize=16 }
+            }
+            template band { block "art" { texture="default" } }
+            window = { parentanchor=center
+                vbox = { set_parent_size_to_minimum=yes bottomtotop=yes
+                    fixedgridbox = { addcolumn=120 addrow=12 datamodel="[Options]"
+                        item = { widget = { size={120 12} } }
+                    }
+                    widget = { layoutpolicy_horizontal=expanding
+                        hbox = { widget = { layoutpolicy_horizontal=expanding layoutpolicy_vertical=expanding } }
+                        scrollvbox = { set_parent_dimension_to_minimum=height maximumsize={-1 50}
+                            text_multi = { raw_text="[Body]" margin={10 2} layoutpolicy_horizontal=expanding }
+                        }
+                    }
+                    widget = { size={120 14}
+                        background = { using=band blockoverride "art" { texture="blue" } }
+                        textbox = { margin_top=6º }
+                    }
+                }
+            }
+        """
+        db = GuiDB([])
+        nodes = parse(source)
+        db._register(nodes)
+        ex = Expander(db)
+        resources = RenderResources(db, self.loc, None, {"tile": {"texture": "tile", "size": [40, 16]}})
+        colors = {"tile": "red", "blue": "blue"}
+        def texture(path):
+            return Image.new("RGBA", (1, 1), colors[path]) if path in colors else None
+        for tiles, viewport_height, text_height in [(2, 26, 26), (6, 50, 70)]:
+            with self.subTest(tiles=tiles), tempfile.TemporaryDirectory() as folder:
+                root = ex.build("window", nodes[-1].value, {})
+                options, body, title = root.children[0].children
+                background, scroll = body.children
+                # Exercise the normal preview entry point, including viewport anchoring.
+                output = Path(folder) / "panel.png"
+                with patch("eu5_gui_renderer.textures.TEXTURES.load", side_effect=texture):
+                    render_tree(root, ex, resources, [("Body", "@tile!" * tiles), ("Options", [{}, {}])],
+                                width=200, height=140, output=output)
+                self.assertEqual((root.w, root.h), (120, 14 + viewport_height + 24))
+                self.assertEqual((root.x, root.y), (40, (140 - root.h) / 2))
+                self.assertEqual(title.y, root.y)
+                self.assertEqual(self.engine.margins(title.children[0])[1], 6)
+                self.assertEqual(title.backgrounds[0]["texture"], "blue")
+                self.assertEqual((body.y, body.h), (title.y + 14, viewport_height))
+                self.assertEqual((background.w, background.h), (120, viewport_height))
+                self.assertEqual(scroll.clip, (body.x, body.y, 120, viewport_height))
+                self.assertEqual(scroll.children[0].h, text_height)
+                self.assertEqual([(c.x, c.y) for c in options.children],
+                                 [(body.x, body.y + viewport_height + dy) for dy in (0, 12)])
+                with Image.open(output) as image:
+                    self.assertEqual(image.getpixel((52, int(title.y + 1)))[:3], (0, 0, 255))
+                    self.assertEqual(image.getpixel((52, int(body.y + 8)))[:3], (255, 0, 0))
+                    self.assertEqual(image.getpixel((52, int(options.y + 4)))[:3], (29, 35, 42))
 
     def test_mod_concepts_and_font_icons_override_game(self):
         with tempfile.TemporaryDirectory() as folder:
