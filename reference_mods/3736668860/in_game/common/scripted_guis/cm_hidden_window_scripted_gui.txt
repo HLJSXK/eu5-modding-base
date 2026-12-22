@@ -14,6 +14,22 @@ cm_q_fire_approved_gate = {
 	}
 }
 
+# Gates the hidden window's engine automation watcher, which runs the effect as soon as this shows.
+# The Automation panel toggle and vanilla Alt+click auto-expand toggles (including ones from a GUI
+# mod loaded after this one) switch the engine's own auto-expand back on mid-month. Root is the player.
+cm_engine_auto_expand_on = {
+	is_shown = {
+		OR = {
+			is_system_automated = expandbuildings
+			is_system_automated = expandrgo
+		}
+	}
+	effect = {
+		if = { limit = { debug_only = yes } debug_log = "CM: switching the engine's auto-expand automation back off" }
+		cm_suppress_engine_automation = yes
+	}
+}
+
 # Ends the cycle after the fire pass. Root is the player.
 cm_q_end_cycle = {
 	effect = {
@@ -169,7 +185,7 @@ cm_should_building_type_section_show = {
 
 # Root is the country
 cm_building_type_section_buildings_init = {
-	saved_scopes = { cm_building_type is_producing is_multiple_levels is_fort pop_type upgrade_type }
+	saved_scopes = { cm_building_type is_producing is_multiple_levels is_fort pop_type }
 	effect = {
 		# debug_log = "CM: Initializing buildings [TopScope.sBuildingType('building_type').GetNameWithNoTooltip]"
 
@@ -195,11 +211,6 @@ cm_building_type_section_buildings_init = {
 			add_to_global_variable_map = { name = cm_building_type_to_pop_type key = scope:cm_building_type value = scope:cm_pop_type }
 		}
 
-		# Set the building type that this building upgrades into if there is one
-		if = { limit = { exists = scope:cm_upgrade_type }
-			add_to_global_variable_map = { name = cm_building_type_to_upgrade_type key = scope:cm_building_type value = scope:cm_upgrade_type }
-	  }
-
 		# Set that this building type has been processed
 		add_to_global_variable_map = { name = cm_building_type_processed key = scope:cm_building_type value = 1 }
 
@@ -210,7 +221,20 @@ cm_building_type_section_buildings_init = {
 			global_variable_map_size = { name = cm_building_type_processed value >= global_var:cm_building_types_to_process_count }
 		} }
 			remove_global_variable = cm_process_buildings
+			# The load-time visibility pass ran before the upgrade chains were known.
+			cm_update_auto_build_list_visibility = yes
 		}
+	}
+}
+
+# Root is the player. Records that cm_upgrade_type replaces cm_building_type, from
+# BuildingType.GetReplacedBy in the hidden window. That list comes from the game's building
+# data whatever the player has unlocked, so a chain such as dock -> dry_dock is known before
+# its advance is researched.
+cm_building_type_replaced_by_init = {
+	saved_scopes = { cm_building_type cm_upgrade_type }
+	effect = {
+		add_to_global_variable_map = { name = cm_building_type_to_upgrade_type key = scope:cm_building_type value = scope:cm_upgrade_type }
 	}
 }
 
@@ -222,6 +246,10 @@ cm_construction_demand = {
 			goods:books = {
 				remove_from_global_variable_map = { name = cm_construction_demand_books key = scope:cm_building_type }
 				add_to_global_variable_map = { name = cm_construction_demand_books key = scope:cm_building_type value = scope:cm_amount }
+			}
+			goods:camels = {
+				remove_from_global_variable_map = { name = cm_construction_demand_camels key = scope:cm_building_type }
+				add_to_global_variable_map = { name = cm_construction_demand_camels key = scope:cm_building_type value = scope:cm_amount }
 			}
 			goods:clay = {
 				remove_from_global_variable_map = { name = cm_construction_demand_clay key = scope:cm_building_type }
@@ -336,12 +364,32 @@ cm_construction_demand = {
 }
 
 cm_produced_good = {
-	saved_scopes = { cm_building_type produced_good }
+	saved_scopes = { cm_building_type produced_good cm_output_per_level }
 	effect = {
 		add_to_global_variable_map = { name = cm_building_type_to_produced_good key = scope:cm_building_type value = scope:cm_produced_good }
+		# Base output per level for Max New Supply in Progress per Good. Runs once per producing method,
+		# so a type with several methods keeps the largest.
+		if = {
+			limit = {
+				has_global_variable_map = cm_building_type_output_per_level
+				is_key_in_global_variable_map = { name = cm_building_type_output_per_level target = scope:cm_building_type }
+			}
+			if = {
+				limit = { "global_variable_map(cm_building_type_output_per_level|scope:cm_building_type)" < scope:cm_output_per_level }
+				add_to_global_variable_map = { name = cm_building_type_output_per_level key = scope:cm_building_type value = scope:cm_output_per_level }
+			}
+		}
+		else = {
+			add_to_global_variable_map = { name = cm_building_type_output_per_level key = scope:cm_building_type value = scope:cm_output_per_level }
+		}
 		switch = { trigger = scope:cm_produced_good
 			goods:books = {
 				if = { limit = { has_global_variable_map = cm_construction_demand_books is_key_in_global_variable_map = { name = cm_construction_demand_books target = scope:cm_building_type } }
+					add_to_global_variable_map = { name = cm_building_type_produces_own_construction_good key = scope:cm_building_type value = 1 }
+				}
+			}
+			goods:camels = {
+				if = { limit = { has_global_variable_map = cm_construction_demand_camels is_key_in_global_variable_map = { name = cm_construction_demand_camels target = scope:cm_building_type } }
 					add_to_global_variable_map = { name = cm_building_type_produces_own_construction_good key = scope:cm_building_type value = 1 }
 				}
 			}

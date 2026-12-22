@@ -8,5 +8,6 @@ The base corpus is authoritative for shared engine syntax and reference paths. C
 
 ## Shared tools
 
+- [Event review workbench](docs/guides/Event_Review_Site.md) · [`scripts/export_event_review_site.py`](scripts/export_event_review_site.py) builds a bilingual offline catalogue from EU5 scripts or YAML/JSON design drafts. Run its [offline tests](scripts/test_event_review_site.py) with `& $env:EU5_PYTHON scripts/test_event_review_site.py` (includes Node.js UI checks).
 - [`scripts/update_workshop_tags.py`](scripts/update_workshop_tags.py) updates only the category tags of an existing EU5 Workshop item. Pass both `--item-id` and `--metadata`; the default is an offline preview, `--check` reads Steam, and `--apply` submits and verifies the tags. It uses the installed Windows Steam DLL without extra packages or API keys. See [Workshop tag instructions](docs/guides/Workshop_Tags.md).
 - Run its offline regressions with `& $env:EU5_PYTHON scripts/test_update_workshop_tags.py` from this checkout. Workspaces may retain thin launchers with their own metadata defaults; implementation and shared tests belong here.

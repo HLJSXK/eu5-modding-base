@@ -8,10 +8,11 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
-import yaml
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+import yaml
 
 SCRIPTS = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("task_context_builder", SCRIPTS / "ai_context.py")
@@ -91,6 +92,21 @@ class TaskRoutingTests(unittest.TestCase):
             else:
                 self.assertIn("LOCAL CARD", result.stdout)
                 self.assertIn("source: task", result.stdout)
+
+
+class EventReviewRoutingTests(unittest.TestCase):
+    def test_review_tasks_route_to_handbook_and_event_checks(self):
+        self.addCleanup(context.configure_workspace, context.REPO_ROOT)
+        context.configure_workspace(SCRIPTS.parent)
+        for task in ("打开事件图鉴", "事件展示", "事件设计", "事件审阅", "事件草案", "我想看事件",
+                     "Event Review", "event design", "event catalogue", "event draft"):
+            with self.subTest(task=task):
+                result = context.build_context([], task)
+                self.assertIn("event_review_site", {r["id"] for r in result["task_routes"]})
+                self.assertIn("docs/guides/Event_Review_Site.md", {r["path"] for r in result["reads"]})
+                self.assertIn("docs/knowledge/risk_cards/events.md", {r["path"] for r in result["cards"]})
+        result = context.build_context([], "Review a building design")
+        self.assertNotIn("event_review_site", {r["id"] for r in result["task_routes"]})
 
 
 class SharedSecretProtocolRoutingTests(unittest.TestCase):

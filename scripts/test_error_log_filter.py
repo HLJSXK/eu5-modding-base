@@ -11,6 +11,9 @@ from datetime import datetime, timedelta
 from types import SimpleNamespace
 import unittest
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 
 FILTER_PATH = Path(__file__).resolve().parents[1] / "error_log_filter.py"
 api = SimpleNamespace(**runpy.run_path(str(FILTER_PATH), run_name="filter_tests"))

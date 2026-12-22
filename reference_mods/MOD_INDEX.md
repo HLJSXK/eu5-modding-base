@@ -260,6 +260,21 @@ Complete index of all community mods included in this directory.
 
 ---
 
+### 3736668860 - Construction Manager
+
+**Type:** Construction automation and UI<br>
+**Size:** 143 files, 3,530,945 bytes<br>
+**Version:** 2.2.21<br>
+**Game Version:** 1.4.10 (supports 1.4.*)<br>
+**Workshop update:** 2026-12-22T07:23:53Z<br>
+**Dependency:** Community Mod Framework 2.*
+
+The full `in_game/gui/location_window.gui` override defines `row_building_card` and
+`location_card` inline. Its RGO and building controls use the automation widgets
+in `in_game/gui/cm_auto_*.gui` and actions in `in_game/common/scripted_guis/`.
+
+---
+
 ## Summary by Category
 
 ### Translation Mods (3)
@@ -278,7 +293,8 @@ Complete index of all community mods included in this directory.
 - 3605677866 - Better Road Builder (1.3M) ⭐⭐⭐⭐
 - 3610757528 - Expanded Build View (496K) ⭐⭐⭐⭐
 
-### Mechanics Mods (2)
+### Mechanics Mods (3)
+- 3736668860 - Construction Manager (v2.2.21, EU5 1.4.10)
 - 3601937478 - Dense Tech Tree (368K) ⭐⭐⭐⭐⭐
 - 3626895335 - More stable HRE (636K) ⭐⭐⭐⭐
 
@@ -301,6 +317,6 @@ Complete index of all community mods included in this directory.
 
 ---
 
-**Total Mods:** 12  
-**Total Size:** ~47MB  
-**Last Updated:** January 28, 2026
+**Total Mods:** 13<br>
+**Total Size:** ~50MB<br>
+**Last Updated:** December 22, 2026

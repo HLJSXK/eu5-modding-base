@@ -137,6 +137,14 @@ maintenance_routes:
     reason: AI workflow or knowledge file touched
 
 task_routes:
+  - id: event_review_site
+    keywords: ["事件图鉴", "事件展示", "事件设计", "事件审阅", "事件草案", "看事件", "event review", "event design", "event catalogue", "event catalog", "event draft"]
+    card: events.md
+    reads:
+      - path: .eu5-base/docs/guides/Event_Review_Site.md
+        reason: build a local event workbench from scripts or design drafts
+    summary: offline EU5 event review and Markdown feedback
+    reason: presenting or reviewing event designs or implemented events
   - id: gui
     keywords: ["UI缓存", "GUI缓存", "购买力显示缓存", "tooltip每帧", "tooltip缓存", "hidden tooltip", "GUI performance", "UI caching", "cache-first UI", "界面卡顿"]
     card: gui.md

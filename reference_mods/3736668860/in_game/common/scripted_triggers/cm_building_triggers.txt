@@ -63,7 +63,7 @@ cm_is_building_not_max_level_and_not_obsolete_or_is_building_type_upgradeable_an
 	}
 }
 
-# Root is the location. Effective cap is free_building_levels plus the owner's cm_allowed_building_overbuild_levels, default 0.
+# Root is the location. Effective cap is cm_get_supported_building_levels plus the owner's cm_allowed_building_overbuild_levels, default 0.
 cm_is_location_under_building_limit = {
 	0 < { value = cm_get_remaining_free_building_levels_allowed ceiling = yes }
 }
@@ -103,10 +103,17 @@ cm_expand_metric_is = {
 	}
 }
 
+# Expects scope:cm_country. True when Judge Projected Profit is on and the caller passed
+# scope:cm_profit_drop, the engine's estimated 6-month profitability change from one more level.
+cm_expand_uses_projected_profit = {
+	exists = scope:cm_profit_drop
+	scope:cm_country = { exists = var:cm_expand_projected_profit }
+}
+
 # Metric gate for the GUI construction executor. Expects scopes: country, building_type,
-# cost, income, profit. Non-production types, zero construction demand, and a zero
-# threshold are exempt. The threshold is monthly gold per level for Tax Income and
-# Profit, years to recoup the cost for the ROI metrics.
+# cost, income, profit, and profit_drop for Judge Projected Profit. Non-production types,
+# zero construction demand, and a zero threshold are exempt. The threshold is monthly gold
+# per level for Tax Income and Profit, years to recoup the cost for the ROI metrics.
 cm_gui_metric_gate_passes = {
 	OR = {
 		NOT = { scope:cm_building_type = { cm_is_building_type_production_building = yes } }
@@ -115,16 +122,16 @@ cm_gui_metric_gate_passes = {
 		"scope:cm_country.variable_map(cm_priority_min_profit|flag:cm_feature_auto_expand_buildings)" = 0
 		AND = {
 			cm_expand_metric_is_tax_income = yes
-			scope:cm_income >= "scope:cm_country.variable_map(cm_priority_min_profit|flag:cm_feature_auto_expand_buildings)"
+			cm_gate_income >= "scope:cm_country.variable_map(cm_priority_min_profit|flag:cm_feature_auto_expand_buildings)"
 		}
 		AND = {
 			cm_expand_metric_is = { metric = 2 }
-			scope:cm_profit >= "scope:cm_country.variable_map(cm_priority_min_profit|flag:cm_feature_auto_expand_buildings)"
+			cm_gate_profit >= "scope:cm_country.variable_map(cm_priority_min_profit|flag:cm_feature_auto_expand_buildings)"
 		}
 		AND = {
 			cm_expand_metric_is = { metric = 3 }
 			scope:cm_cost <= {
-				value = scope:cm_income
+				value = cm_gate_income
 				multiply = "scope:cm_country.variable_map(cm_priority_min_profit|flag:cm_feature_auto_expand_buildings)"
 				multiply = 12
 			}
@@ -132,12 +139,72 @@ cm_gui_metric_gate_passes = {
 		AND = {
 			cm_expand_metric_is = { metric = 4 }
 			scope:cm_cost <= {
-				value = scope:cm_profit
+				value = cm_gate_profit
 				multiply = "scope:cm_country.variable_map(cm_priority_min_profit|flag:cm_feature_auto_expand_buildings)"
 				multiply = 12
 			}
 		}
 	}
+}
+
+# Expects scope:cm_country. $max$ = Max Expansion Risk dropdown index 1 to 4.
+cm_expand_max_risk_is = {
+	scope:cm_country = {
+		exists = var:cm_expand_max_risk
+		var:cm_expand_max_risk = $max$
+	}
+}
+
+# Expansion-risk gate for the GUI construction executor, from the engine's one-level
+# risk badges. Max Expansion Risk: 1 Any, 2 up to Medium, 3 up to Low, 4 No Risk only.
+# Non-production types carry no risk badge and are exempt.
+# Expects scopes: country, building_type, risk_red, risk_yellow, risk_green.
+cm_gui_risk_gate_passes = {
+	OR = {
+		NOT = { scope:cm_building_type = { cm_is_building_type_production_building = yes } }
+		NOT = { scope:cm_country = { exists = var:cm_expand_max_risk } }
+		cm_expand_max_risk_is = { max = 1 }
+		AND = {
+			NOT = { scope:cm_risk_red = yes }
+			OR = {
+				cm_expand_max_risk_is = { max = 2 }
+				AND = {
+					NOT = { scope:cm_risk_yellow = yes }
+					OR = {
+						cm_expand_max_risk_is = { max = 3 }
+						NOT = { scope:cm_risk_green = yes }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Expects scope:cm_country. True when Max New Supply in Progress per Good is above 0.
+cm_market_output_cap_active = {
+	scope:cm_country = {
+		exists = var:cm_expand_max_new_supply
+		var:cm_expand_max_new_supply > 0
+	}
+}
+
+# Same-good cap for the GUI construction executor. Root is the location. Expects scopes:
+# country, building_type. Passes while none of this country's levels of the type's output good
+# are under construction or approved this cycle in the market, or while their output is below
+# the cap's share of the market's current supply. The level's own output is left out so a
+# large level is not held back where small ones still fit. Types without an output good pass.
+cm_gui_output_cap_passes = {
+	OR = {
+		cm_market_output_cap_active = no
+		cm_get_market_new_supply <= 0
+		cm_get_market_new_supply < cm_get_market_new_supply_limit
+	}
+}
+
+# Root is the location. Expects scope:cm_country. Min Control for auto-expand buildings, judged
+# on current control. Every type faces it, including those exempt from the metric.
+cm_location_meets_min_control_for_auto_expand_buildings = {
+	local_control >= cm_get_min_control_for_auto_expand_buildings
 }
 
 # Expects scope:cm_building_type. Checks if the building type produces a good that is also
@@ -182,6 +249,7 @@ cm_building_can_auto_expand_for_upgrade = {
 		cm_is_building_fully_employed = yes
 		is_lacking_goods = no
 		cm_building_meets_minimum_discount = { threshold = cm_get_min_discount_for_auto_expand_buildings }
+		location = { cm_location_meets_min_control_for_auto_expand_buildings = yes }
 		location = { cm_location_has_enough_pops_available = yes }
 		location = { cm_is_location_under_building_limit = yes }
 	}
@@ -205,6 +273,7 @@ cm_location_will_auto_expand_from_zero_levels = {
 	AND = {
 		scope:cm_country = { cm_should_pause_auto_expand = no }
 		NOT = { integration_level = conquered }
+		cm_location_meets_min_control_for_auto_expand_buildings = yes
 		cm_location_has_enough_pops_available = yes
 		cm_is_location_under_building_limit = yes
 		save_temporary_scope_as = cm_location

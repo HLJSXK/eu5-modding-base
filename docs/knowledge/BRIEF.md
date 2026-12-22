@@ -1,7 +1,7 @@
 # EU5 Shared Knowledge Brief
 
 > Generated from this base checkout. Do not edit directly.
-> Last updated: 2026-12-11
+> Last updated: 2026-12-20
 
 ## Startup
 
@@ -36,6 +36,7 @@
 
 ## Shared tools
 
+- `scripts/export_event_review_site.py`: build an offline catalogue from EU5 scripts or YAML/JSON design drafts and collect Markdown feedback. See `docs/guides/Event_Review_Site.md` and `scripts/test_event_review_site.py`.
 - `scripts/workshop_manager.py`: full Steam Workshop manager (`validate`, `status`, `pull`, `diff`, `update`) combining Web API multilingual inspection/readback with granular `steam_api64.dll` updates (description-only, title-only, tags-only, thumbnail, visibility, content) and `7999`-byte / BBCode checks. See `docs/guides/Workshop_Manager.md` and `docs/knowledge/risk_cards/secrets_and_workshop_api.md`.
 - `scripts/test_workshop_manager.py`: offline regressions for payload validation, BBCode checks, CRLF/LF diffing, `--check`/`--apply` guards, per-setter DLL isolation, and secret redaction.
 - `scripts/fetch_workshop_item.py`: read-only Steam Workshop item fetcher (raw BBCode `file_description`, title, tags, UTF-8 byte count vs 8000-byte UGC limit); supports `--lang` via `STEAM_WEB_API_KEY` (`IPublishedFileService/GetDetails/v1`, process env then Windows `HKCU\Environment`) with unauthenticated English fallback and secret redaction. See `docs/guides/Workshop_Item_Fetch.md` and `docs/knowledge/risk_cards/secrets_and_workshop_api.md`.

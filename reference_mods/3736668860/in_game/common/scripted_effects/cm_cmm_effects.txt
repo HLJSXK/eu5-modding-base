@@ -35,6 +35,24 @@ cm_register_cmf_mod = {
 	cmm_disable_list_field_for_item = { mod_id = cm setting_id = priority_list field_id = min_profit item = 6 }
 	cmm_disable_list_field_for_item = { mod_id = cm setting_id = priority_list field_id = min_profit item = 7 }
 
+	# Older saves registered this column last or not at all; cm_migrate_priority_list_columns
+	# moves it here before registration. Only auto-expand uses it.
+	cmm_register_list_numeric_field = {
+		mod_id = cm
+		setting_id = priority_list
+		field_id = min_control
+		default_value = 0
+		min_value = 0
+		max_value = 100
+		step_value = 5
+	}
+	cmm_set_list_field_format = { mod_id = cm setting_id = priority_list field_id = min_control }
+	cmm_disable_list_field_for_item = { mod_id = cm setting_id = priority_list field_id = min_control item = 3 }
+	cmm_disable_list_field_for_item = { mod_id = cm setting_id = priority_list field_id = min_control item = 4 }
+	cmm_disable_list_field_for_item = { mod_id = cm setting_id = priority_list field_id = min_control item = 5 }
+	cmm_disable_list_field_for_item = { mod_id = cm setting_id = priority_list field_id = min_control item = 6 }
+	cmm_disable_list_field_for_item = { mod_id = cm setting_id = priority_list field_id = min_control item = 7 }
+
 	cmm_register_list_numeric_field = {
 		mod_id = cm
 		setting_id = priority_list
@@ -67,6 +85,52 @@ cm_register_cmf_mod = {
 	cmm_sync_setting_alias = {
 		setting = cm__expand_metric
 		alias = cm_expand_metric
+	}
+
+	# Highest engine expansion-risk badge auto-expand buildings accepts: 1 Any,
+	# 2 Medium Risk, 3 Low Risk, 4 No Risk.
+	cmm_register_dropdown_setting = {
+		mod_id = cm
+		setting_id = expand_max_risk
+		tab_id = settings
+		group_id = priority_list
+		default_index = 2
+		option_count = 4
+	}
+	cmm_sync_setting_alias = {
+		setting = cm__expand_max_risk
+		alias = cm_expand_max_risk
+	}
+
+	# Judge the auto-expand buildings metric on the engine's 6-month projection after one more level.
+	cmm_register_bool_setting = {
+		mod_id = cm
+		setting_id = expand_projected_profit
+		tab_id = settings
+		group_id = priority_list
+		default_value = 1
+	}
+	cmm_sync_bool_alias = {
+		setting = cm__expand_projected_profit
+		alias = cm_expand_projected_profit
+	}
+
+	# Per market and output good, the most new supply from levels under construction or approved
+	# this cycle, as a percentage of the market's current supply, before auto-expand buildings and
+	# RGOs stop adding levels of it; one level is always allowed. 0 turns the cap off.
+	cmm_register_slider_setting = {
+		mod_id = cm
+		setting_id = expand_max_new_supply
+		tab_id = settings
+		group_id = priority_list
+		default_value = 20
+		min_value = 0
+		max_value = 200
+		step_value = 5
+	}
+	cmm_sync_setting_alias = {
+		setting = cm__expand_max_new_supply
+		alias = cm_expand_max_new_supply
 	}
 
 	cmm_register_slider_setting = {
@@ -117,7 +181,7 @@ cm_register_cmf_mod = {
 		mod_id = cm
 		setting_id = auto_build_list
 		tab_id = auto_build
-		item_count = 21
+		item_count = 44
 		is_ordered = 1
 	}
 
@@ -132,7 +196,7 @@ cm_register_cmf_mod = {
 		mod_id = cm
 		setting_id = auto_build_list
 		item = 2
-		value = building_type:minting_office
+		value = building_type:temple
 	}
 
 	cmm_set_list_item_value = {
@@ -266,6 +330,167 @@ cm_register_cmf_mod = {
 		setting_id = auto_build_list
 		item = 21
 		value = building_type:dock
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 22
+		value = building_type:entrepot
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 23
+		value = building_type:trading_hub
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 24
+		value = building_type:customs_house
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 25
+		value = building_type:stock_exchange
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 26
+		value = building_type:clearing_house
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 27
+		value = building_type:theater
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 28
+		value = building_type:opera_house
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 29
+		value = building_type:medical_school
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 30
+		value = building_type:lazaretto
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 31
+		value = building_type:mercury_patio
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 32
+		value = building_type:monastery
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 33
+		value = building_type:orthodox_monastery
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 34
+		value = building_type:miaphysite_monastery
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 35
+		value = building_type:sufi_lodge
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 36
+		value = building_type:madrasa
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 37
+		value = building_type:jesuit_college
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 38
+		value = building_type:caravanserai
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 39
+		value = building_type:caravan_stop
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 40
+		value = building_type:terraces
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 41
+		value = building_type:incamisana
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 42
+		value = building_type:german_river_toll_castle
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 43
+		value = building_type:german_mountain_toll_castle
+	}
+
+	cmm_set_list_item_value = {
+		mod_id = cm
+		setting_id = auto_build_list
+		item = 44
+		value = building_type:coastal_settlements
 	}
 
 	cmm_register_list_bool_field = {
@@ -421,13 +646,160 @@ cm_register_cmf_mod = {
 		field_id = min_rgos
 		item = 21
 	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 22
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 23
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 24
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 25
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 26
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 27
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 28
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 29
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 30
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 32
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 33
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 34
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 35
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 36
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 37
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 38
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 39
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 40
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 41
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 42
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 43
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cm
+		setting_id = auto_build_list
+		field_id = min_rgos
+		item = 44
+	}
+	# The numeric controls are 120 px wide, so the default 132 px columns only add empty space
+	# that the building names need. CMF resets widths on every registration pass.
+	cmm_set_list_field_width = { mod_id = cm setting_id = auto_build_list field_id = min_control width = 120 }
+	cmm_set_list_field_width = { mod_id = cm setting_id = auto_build_list field_id = min_discount width = 120 }
+	cmm_set_list_field_width = { mod_id = cm setting_id = auto_build_list field_id = min_rgos width = 120 }
 	# Auto-Food (auto_food) Tab
 	## Auto-Food RGO Types (auto_food_list) Group
+	# CMF builds list item identities only on first registration.
+	if = {
+		limit = {
+			has_variable = cmm_list_initialized_cm__auto_food_list
+			var:cmm_setting_list_count_cm__auto_food_list < 15
+		}
+		remove_variable = cmm_list_initialized_cm__auto_food_list
+		remove_from_variable_map = { name = cmm_list_count key = flag:cm__auto_food_list }
+		remove_from_variable_map = { name = cmm_list_last_index key = flag:cm__auto_food_list }
+	}
 	cmm_register_settings_list = {
 		mod_id = cm
 		setting_id = auto_food_list
 		tab_id = auto_food
-		item_count = 13
+		item_count = 15
 		is_ordered = 1
 	}
 
@@ -444,6 +816,9 @@ cm_register_cmf_mod = {
 	cmm_set_list_item_value = { mod_id = cm setting_id = auto_food_list item = 11 value = goods:wild_game }
 	cmm_set_list_item_value = { mod_id = cm setting_id = auto_food_list item = 12 value = goods:beeswax }
 	cmm_set_list_item_value = { mod_id = cm setting_id = auto_food_list item = 13 value = goods:fur }
+	# Food goods since 1.4
+	cmm_set_list_item_value = { mod_id = cm setting_id = auto_food_list item = 14 value = goods:wool }
+	cmm_set_list_item_value = { mod_id = cm setting_id = auto_food_list item = 15 value = goods:horses }
 
 	cmm_register_list_data_field = {
 		mod_id = cm
@@ -573,7 +948,7 @@ cm_register_cmf_mod = {
 		setting_id = town_rights_min_gov_power
 		tab_id = auto_town_rights
 		group_id = auto_town_rights
-		default_value = 90
+		default_value = 50 # political influence reserve; influence caps at 100 and a grant costs 20
 		min_value = 0
 		max_value = 100
 		step_value = 5
@@ -588,14 +963,15 @@ cm_register_cmf_mod = {
 	}
 
 	## Town Rights Priority (auto_town_rights_list) Group
-	# Specialized-goods-output rights (royal_*, flemish_cloth, scandinavian_tar,
+	# Specialized-goods-output rights (royal_*_rights for goods, the 1.4 *_charter
+	# rights that upgrade into them, flemish_cloth, scandinavian_tar,
 	# constantinopolitan_silk) are intentionally omitted: blindly granting them
 	# without knowing where each good is produced isn't useful.
 	# CMF builds list item identities only on first registration.
 	if = {
 		limit = {
 			has_variable = cmm_list_initialized_cm__auto_town_rights_list
-			var:cmm_setting_list_count_cm__auto_town_rights_list < 38
+			var:cmm_setting_list_count_cm__auto_town_rights_list < 43
 		}
 		remove_variable = cmm_list_initialized_cm__auto_town_rights_list
 		remove_from_variable_map = { name = cmm_list_count key = flag:cm__auto_town_rights_list }
@@ -605,7 +981,7 @@ cm_register_cmf_mod = {
 		mod_id = cm
 		setting_id = auto_town_rights_list
 		tab_id = auto_town_rights
-		item_count = 38
+		item_count = 43
 		is_ordered = 1
 	}
 
@@ -657,6 +1033,12 @@ cm_register_cmf_mod = {
 	# Reform-gated
 	cmm_set_list_item_value = { mod_id = cm setting_id = auto_town_rights_list item = 37 value = town_rights_type:agrarian_community_town_right }
 	cmm_set_list_item_value = { mod_id = cm setting_id = auto_town_rights_list item = 38 value = town_rights_type:enlightened_leadership_reform_town_right }
+	# Added in 1.4
+	cmm_set_list_item_value = { mod_id = cm setting_id = auto_town_rights_list item = 39 value = town_rights_type:royal_market_rights }
+	cmm_set_list_item_value = { mod_id = cm setting_id = auto_town_rights_list item = 40 value = town_rights_type:royal_staple_rights }
+	cmm_set_list_item_value = { mod_id = cm setting_id = auto_town_rights_list item = 41 value = town_rights_type:plantation_charter }
+	cmm_set_list_item_value = { mod_id = cm setting_id = auto_town_rights_list item = 42 value = town_rights_type:novo_brdo_charter }
+	cmm_set_list_item_value = { mod_id = cm setting_id = auto_town_rights_list item = 43 value = town_rights_type:ara_consulate_sea_town_rights }
 
 	cmm_register_list_bool_field = {
 		mod_id = cm
@@ -718,6 +1100,24 @@ cm_handle_cmf_callback = {
 		}
 		flag:cm__expand_metric = {
 			cm_apply_expand_metric_change = yes
+		}
+		flag:cm__expand_max_risk = {
+			cmm_sync_setting_alias = {
+				setting = cm__expand_max_risk
+				alias = cm_expand_max_risk
+			}
+		}
+		flag:cm__expand_projected_profit = {
+			cmm_sync_bool_alias = {
+				setting = cm__expand_projected_profit
+				alias = cm_expand_projected_profit
+			}
+		}
+		flag:cm__expand_max_new_supply = {
+			cmm_sync_setting_alias = {
+				setting = cm__expand_max_new_supply
+				alias = cm_expand_max_new_supply
+			}
 		}
 		# Auto Urbanize (auto_urbanize) Tab
 		## Auto Urbanize Settings (auto_urbanize) Group
